@@ -36,7 +36,7 @@ jobs:
             case "$status" in
               A)
                 case "$filename" in
-                  hinh-anh/nguon-drive/v1/png-master/*|du-lieu/bai-hoc/toan/*|qa/p1-2/*|qa/p1-2-b/*|qa/p1-3/*|qa/p1-4/*|qa/be-hoc-ui/*|.github/workflows/p1-3-*|.github/workflows/be-hoc-p1-4-*|89_Asset_Unified_Resolver_TEST.html|90_C2_Test_Integration_Bridge.html|P13_C2_CauHinhTEST.gs) ;;
+                  hinh-anh/nguon-drive/v1/png-master/*|du-lieu/bai-hoc/toan/*|qa/p1-2/*|qa/p1-2-b/*|qa/p1-3/*|qa/p1-4/*|qa/be-hoc-ui/*|.github/workflows/p1-3-*|.github/workflows/be-hoc-p1-4-*|89_Asset_Unified_Resolver_TEST.html|90_C2_Test_Integration_Bridge.html|P13_C2_CauHinhTEST.gs|DongBoGitHub.gs) ;;
                   *) echo "UNAPPROVED_ADD $filename"; exit 1;;
                 esac;;
               M)

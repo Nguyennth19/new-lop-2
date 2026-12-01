@@ -1,17 +1,17 @@
 /* G5: Đồng bộ tiến độ duy nhất từ máy chủ. Không ghi localStorage.
- * Nếu máy chủ lỗi: giữ trạng thái 'chưa xác minh', không tự đánh dấu đã học.
+- Nếu máy chủ lỗi: giữ trạng thái 'chưa xác minh', không tự đánh dấu đã học.
  */
 const TIEN_DO_HOC=(function(){
  let snapshot=null,pending=null;
  function apply(data){
-  if(!data||data.source!=='server'||data.lessonId!=='toan_b20')throw Error('Tiến độ máy chủ không hợp lệ.');
+  if(!data||data.source!=='server'||!/^toan_b\d{1,3}$/.test(String(data.lessonId||'')))throw Error('Tiến độ máy chủ không hợp lệ.');
   snapshot=data;
   if(typeof cauDaDungToan!=='undefined'){
    for(const k of Object.keys(cauDaDungToan))delete cauDaDungToan[k];
    Object.assign(cauDaDungToan,data.correctQuestions||{});
   }
   if(typeof subjectRoadmaps!=='undefined'){
-   const lesson=subjectRoadmaps['Toán 2']?.flatMap(t=>t.lessons).find(l=>l.id==='toan_b20');
+   const lesson=subjectRoadmaps['Toán 2']?.flatMap(t=>t.lessons).find(l=>l.id===data.lessonId);
    if(lesson)lesson.levels=['LV1','LV2','LV3'].map(l=>data.completedLevels?.[l]?'done':'new');
   }
   if(typeof subjects!=='undefined'&&typeof subjectCard==='function'){
@@ -27,11 +27,12 @@ const TIEN_DO_HOC=(function(){
   document.dispatchEvent(new CustomEvent('lop2:progress',{detail:data}));
   return data;
  }
- function refresh(){
+ function refresh(lessonId){
   if(pending)return pending;
+  const targetId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):'toan_b21';
   pending=new Promise((resolve,reject)=>{
    if(!window.google?.script?.run)return reject(Error('Không có kết nối máy chủ Apps Script'));
-   google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).layTienDoHocTap();
+   google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).layTienDoHocTap(targetId);
   }).then(apply).catch(e=>{
    console.warn('Chưa thể xác nhận tiến độ học từ máy chủ:',e&&e.message);
    throw e;
@@ -40,4 +41,4 @@ const TIEN_DO_HOC=(function(){
  }
  return Object.freeze({refresh,get:()=>snapshot});
 })();
-setTimeout(()=>TIEN_DO_HOC.refresh().catch(()=>{}),0);
+setTimeout(()=>TIEN_DO_HOC.refresh('toan_b21').catch(()=>{}),0);
