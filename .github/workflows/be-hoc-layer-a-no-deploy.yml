@@ -41,7 +41,7 @@ jobs:
                 esac;;
               M)
                 case "$filename" in
-                  19_KhongGianHocToan.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml) ;;
+                  19_KhongGianHocToan.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json) ;;
                   *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
                 esac;;
               '') ;;
