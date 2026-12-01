@@ -66,7 +66,6 @@ function start(index, lessonId){
  });
 }
 function exit(){
- window.BE_HOC_VISUAL_LAB?.dispose();
  if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
  const root=document.getElementById('mathFullScreen');if(root)root.hidden=true;
  document.body.classList.remove('math-learning');
@@ -80,7 +79,6 @@ function choose(id){
  try{history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/'+view);}catch(e){}
 }
 function render(){
- window.BE_HOC_VISUAL_LAB?.dispose();
  if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
  if(!fullData)return;
  const root=shell();refreshProgress();root.classList.toggle('ml-theory-mode',view==='THEORY');
@@ -232,7 +230,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-ml-submit]')){gradeLevel();return;}
  if(e.target.closest('[data-ml-reset-level]')){resetLevel();return;}
  const nav=e.target.closest('[data-ml-view]');if(nav){choose(nav.dataset.mlView);return;}
- const lab=e.target.closest('[data-ml-visual-lab]');if(lab){window.BE_HOC_VISUAL_LAB?.open(lab.dataset.mlVisualLab,root);return;}
 
  const toggle=e.target.closest('[data-ml-keyboard]');if(toggle){
   const dock=root.querySelector('#mlDock');dock.hidden=!dock.hidden;
