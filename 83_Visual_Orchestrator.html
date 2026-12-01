@@ -112,8 +112,16 @@ function mountEnvelope(host,envelope){
  }
  const p=r.core.compile(r.publicPlan);
  if(!p?.ok)return p||{ok:false,reason:'COMPILE_FAILED'};
- const result=r.view.mount(host,p.plan||p,{});
- if(result?.ok)mounted.push(result);
+ const result=r.view.mount(host,p.plan||p,{
+  resolveAsset(id){return id?chooseAsset({assetId:id,visualIntent:'DECORATIVE'}):null;},
+  onChange(st){
+   if(host.dataset)host.dataset.g74State=JSON.stringify(st);
+   if(typeof host.dispatchEvent==='function'&&typeof CustomEvent==='function'){
+    host.dispatchEvent(new CustomEvent('g74:change',{bubbles:true,detail:st}));
+   }
+  }
+ });
+ if(result?.ok){host._g74View=result;mounted.push(result);}
  return result||{ok:false,reason:'VIEW_FAILED'};
 }
 function planQuestion(data,q){
