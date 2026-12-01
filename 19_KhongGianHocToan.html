@@ -180,6 +180,7 @@ function installSvg(){
  const root=shell();const ns='http://www.w3.org/2000/svg';
  const tags=new Set(['svg','circle','rect','polygon','path','text','ellipse','line','polyline']);
  const attrs=new Set(['viewBox','cx','cy','r','rx','ry','x','y','x1','y1','x2','y2','width','height','points','d','fill','stroke','stroke-width','font-size','font-weight','text-anchor','transform','opacity']);
+ const isPlaceholderCircleSvg=s=>/<circle[^>]*cx="38"[^>]*cy="40"[^>]*r="14"[^>]*fill="#fde68a"/i.test(String(s||''));
  const copy=node=>{
   if(node.nodeType!==1||!tags.has(node.localName))return null;
   const out=document.createElementNS(ns,node.localName);
@@ -190,17 +191,24 @@ function installSvg(){
  root.querySelectorAll('[data-ml-svg]').forEach(el=>{
   const q=fullData.questions.find(x=>x.id===el.dataset.mlSvg);
   if(!q)return;
-  if(q.svg){
+  const fallback=()=>{if(typeof HINH_ANH_APP!=='undefined')HINH_ANH_APP.word(q,el);};
+  const assetId=q.asset_id||q.visualContract?.assetId||'';
+  const visualIntent=q.visual_intent||q.visualContract?.visualIntent||'DECORATIVE';
+  if(assetId&&window.BE_HOC_ASSETS_288?.mount){
+   const bound=window.BE_HOC_ASSETS_288.mount(el,assetId,{visualIntent,onError:fallback});
+   if(bound?.ok)return;
+  }
+  const mapped=window.BE_HOC_ASSETS_288?.mountMappedB20?.(q,el,{onError:fallback});
+  if(mapped?.ok)return;
+  if(q.svg&&!isPlaceholderCircleSvg(q.svg)){
    try{
     const doc=new DOMParser().parseFromString('<svg xmlns="'+ns+'" viewBox="0 0 110 80">'+q.svg+'</svg>','image/svg+xml');
     if(!doc.querySelector('parsererror')){
-     const safe=copy(doc.documentElement);if(safe)el.appendChild(safe);
+     const safe=copy(doc.documentElement);if(safe){el.appendChild(safe);return;}
     }
    }catch(e){}
   }
-  const fallback=()=>{if(typeof HINH_ANH_APP!=='undefined')HINH_ANH_APP.word(q,el);};
-  const bound=window.BE_HOC_ASSETS_288?.mountMappedB20(q,el,{onError:fallback});
-  if(!bound?.ok)fallback();
+  fallback();
  });
 }
 function inputList(){return [...shell().querySelectorAll('#mlContent [data-ml-field]')];}
