@@ -4,7 +4,7 @@ let n=0;const ok=(x,msg)=>{assert.ok(x,msg);n++;},eq=(a,b,msg)=>{assert.deepEqua
 const html=fs.readFileSync('GiaoDien.html','utf8'),math=fs.readFileSync('19_KhongGianHocToan.html','utf8');
 for(const name of ['53_Geometry_Core','54_Tangram_V12','55_Pictograph_Core','56_Pictograph_View','57_Visual_Lab_Host','58_CSS_Visual_Lab','59_Visual_Public_Assets','60_Geometry_Fixtures','61_Pictograph_Fixtures','62_CSS_Geometry','63_CSS_Pictograph','64_SVG_Math_Public'])
  eq(html.split("napThanhPhan('"+name+"')").length-1,1,'missing or duplicate '+name);
-ok(math.includes("data-ml-visual-lab=\"D5\""));ok(math.includes("data-ml-visual-lab=\"D9\""));ok(math.includes("data-ml-visual-lab=\"ASSETS\""));
+ok(!math.includes("PHÒNG HÌNH – TEST"),"learner sidebar must not expose test visual lab");ok(!math.includes("data-ml-visual-lab"),"learner sidebar must not wire test lab buttons");
 // P1.4 UX: SVG is independently QA-accessible, not auto-appended to learner cards.
 ok(!math.includes("BE_HOC_STRUCTURED_PUBLIC_V2.mountB20(fullData,root,view)"));
 ok(html.includes("napThanhPhan('64_SVG_Math_Public')"));
