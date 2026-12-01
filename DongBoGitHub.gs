@@ -1,6 +1,8 @@
+/* File: DongBoGitHub.gs */
 /**
  * Đồng bộ toàn bộ danh sách bài học từ manifest.json trên GitHub (nhánh data-lessons) về Google Sheets.
  * Tự động cập nhật đồng bộ cả 4 tab: 04_Cau_hoi, 02_Cap_do, 03_Nhom_bai, 01_Bai_hoc và xóa cache.
+ * Chuẩn Enterprise GAS: LockService, Batch 2D Array, tự động bổ sung cột mới (asset_id, visual_intent, puzzle_json).
  */
 const CAU_HINH_DONG_BO_GH = {
   MANIFEST_URL: 'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/lessons/manifest.json',
@@ -12,80 +14,98 @@ const CAU_HINH_DONG_BO_GH = {
   EP_GHI_LAI_TAT_CA: false
 };
 
+const COT_BAT_BUOC_CAU_HOI = [
+  'asset_id',
+  'visual_intent',
+  'puzzle_json',
+  'metadata_json',
+  'section_title'
+];
+
 function dongBoBaiHocTuGitHub() {
   const startMs = Date.now();
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const manifest = taiJsonTuGitHub_(CAU_HINH_DONG_BO_GH.MANIFEST_URL);
-
-  if (!manifest || !Array.isArray(manifest.lessons)) {
-    throw new Error('Manifest không hợp lệ hoặc thiếu mảng lessons.');
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) {
+    throw new Error('Hệ thống đang đồng bộ ở phiên khác. Vui lòng thử lại sau 30 giây.');
   }
 
-  const sheetBaiHoc = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_BAI_HOC);
-  const sheetCapDo = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_CAP_DO);
-  const sheetNhomBai = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_NHOM_BAI);
-  const sheetCauHoi = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const manifest = taiJsonTuGitHub_(CAU_HINH_DONG_BO_GH.MANIFEST_URL);
 
-  if (!sheetCauHoi) {
-    throw new Error('Không tìm thấy sheet câu hỏi: ' + CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI);
-  }
-
-  const props = PropertiesService.getScriptProperties();
-  let daCapNhat = 0;
-  let boQuaTrungPhienBan = 0;
-  let loiBai = 0;
-
-  const danhSach = manifest.lessons.slice(0, CAU_HINH_DONG_BO_GH.MAX_BAI_MOI_LAN_RUN);
-
-  for (let i = 0; i < danhSach.length; i++) {
-    const item = danhSach[i];
-    const lessonId = String(item.lesson_id || '').trim();
-    const versionMoi = String(item.version || '').trim();
-    const urlBai = String(item.rawUrl || '').trim();
-
-    if (!lessonId || !urlBai) {
-      loiBai++;
-      Logger.log('Bỏ qua mục thiếu lesson_id hoặc rawUrl ở vị trí ' + i);
-      continue;
+    if (!manifest || !Array.isArray(manifest.lessons)) {
+      throw new Error('Manifest không hợp lệ hoặc thiếu mảng lessons.');
     }
 
-    const propKey = 'GH_VER_' + lessonId;
-    const versionCu = props.getProperty(propKey) || '';
+    const sheetBaiHoc = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_BAI_HOC);
+    const sheetCapDo = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_CAP_DO);
+    const sheetNhomBai = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_NHOM_BAI);
+    const sheetCauHoi = ss.getSheetByName(CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI);
 
-    if (!CAU_HINH_DONG_BO_GH.EP_GHI_LAI_TAT_CA && versionMoi && versionCu === versionMoi) {
-      boQuaTrungPhienBan++;
-      Logger.log('Bỏ qua [' + lessonId + '] — trùng phiên bản (' + versionMoi + ')');
-      continue;
+    if (!sheetCauHoi) {
+      throw new Error('Không tìm thấy sheet câu hỏi: ' + CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI);
     }
 
-    try {
-      const questions = taiJsonTuGitHub_(urlBai);
-      if (!Array.isArray(questions)) {
-        throw new Error('Dữ liệu bài học không phải mảng câu hỏi.');
+    const props = PropertiesService.getScriptProperties();
+    let daCapNhat = 0;
+    let boQuaTrungPhienBan = 0;
+    let loiBai = 0;
+
+    const danhSach = manifest.lessons.slice(0, CAU_HINH_DONG_BO_GH.MAX_BAI_MOI_LAN_RUN);
+
+    for (let i = 0; i < danhSach.length; i++) {
+      const item = danhSach[i];
+      const lessonId = String(item.lesson_id || '').trim();
+      const versionMoi = String(item.version || '').trim();
+      const urlBai = String(item.rawUrl || '').trim();
+
+      if (!lessonId || !urlBai) {
+        loiBai++;
+        Logger.log('Bỏ qua mục thiếu lesson_id hoặc rawUrl ở vị trí ' + i);
+        continue;
       }
 
-      ghiCauHoiTheoTenCot_(sheetCauHoi, lessonId, questions);
-      dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions);
-      capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionMoi, questions);
-      xoaCacheBaiHocAnToan_(lessonId);
+      const propKey = 'GH_VER_' + lessonId;
+      const versionCu = props.getProperty(propKey) || '';
 
-      if (versionMoi) {
-        props.setProperty(propKey, versionMoi);
+      if (!CAU_HINH_DONG_BO_GH.EP_GHI_LAI_TAT_CA && versionMoi && versionCu === versionMoi) {
+        boQuaTrungPhienBan++;
+        Logger.log('Bỏ qua [' + lessonId + '] — trùng phiên bản (' + versionMoi + ')');
+        continue;
       }
 
-      daCapNhat++;
-      Logger.log('Đã đồng bộ [' + lessonId + '] (' + questions.length + ' câu, v=' + versionMoi + ')');
-    } catch (err) {
-      loiBai++;
-      Logger.log('Lỗi đồng bộ [' + lessonId + ']: ' + (err && err.message ? err.message : err));
-    }
-  }
+      try {
+        const questions = taiJsonTuGitHub_(urlBai);
+        if (!Array.isArray(questions)) {
+          throw new Error('Dữ liệu bài học không phải mảng câu hỏi.');
+        }
 
-  const tongKet = 'Hoàn tất sau ' + (Date.now() - startMs) + 'ms | Cập nhật: ' + daCapNhat +
-    ' | Bỏ qua (trùng version): ' + boQuaTrungPhienBan +
-    ' | Lỗi: ' + loiBai;
-  Logger.log('=== ' + tongKet + ' ===');
-  return tongKet;
+        ghiCauHoiTheoTenCot_(sheetCauHoi, lessonId, questions);
+        dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions);
+        capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionMoi, questions);
+        SpreadsheetApp.flush();
+        xoaCacheBaiHocAnToan_(lessonId);
+
+        if (versionMoi) {
+          props.setProperty(propKey, versionMoi);
+        }
+
+        daCapNhat++;
+        Logger.log('Đã đồng bộ [' + lessonId + '] (' + questions.length + ' câu, v=' + versionMoi + ')');
+      } catch (err) {
+        loiBai++;
+        Logger.log('Lỗi đồng bộ [' + lessonId + ']: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    const tongKet = 'Hoàn tất sau ' + (Date.now() - startMs) + 'ms | Cập nhật: ' + daCapNhat +
+      ' | Bỏ qua (trùng version): ' + boQuaTrungPhienBan +
+      ' | Lỗi: ' + loiBai;
+    Logger.log('=== ' + tongKet + ' ===');
+    return tongKet;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function taiJsonTuGitHub_(url) {
@@ -108,23 +128,32 @@ function taiJsonTuGitHub_(url) {
 }
 
 function ghiCauHoiTheoTenCot_(sheet, lessonId, questions) {
-  const lastCol = sheet.getLastColumn();
+  let lastCol = sheet.getLastColumn();
   if (lastCol < 1) throw new Error('Sheet ' + sheet.getName() + ' chưa có dòng tiêu đề cột.');
 
-  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
+  let headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
   const colLessonId = headers.indexOf('lesson_id');
   if (colLessonId === -1) throw new Error('Sheet ' + sheet.getName() + ' thiếu cột "lesson_id".');
+
+  // Tự động bổ sung các cột chuẩn (asset_id, visual_intent, puzzle_json...) nếu sheet chưa có
+  const missingCols = COT_BAT_BUOC_CAU_HOI.filter(col => headers.indexOf(col) === -1);
+  if (missingCols.length > 0) {
+    sheet.getRange(1, lastCol + 1, 1, missingCols.length).setValues([missingCols]);
+    headers = headers.concat(missingCols);
+    lastCol = headers.length;
+  }
 
   const lastRow = sheet.getLastRow();
   const rowsGiuLai = [];
 
   if (lastRow > 1) {
-    const oldData = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+    let oldData = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
     for (let r = 0; r < oldData.length; r++) {
       if (String(oldData[r][colLessonId] || '').trim() !== lessonId) {
         rowsGiuLai.push(oldData[r]);
       }
     }
+    oldData = null;
   }
 
   const newRows = questions.map((q, idx) => {
@@ -171,7 +200,7 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
         lesson_id: lessonId,
         level_id: levelId,
         level: normLv,
-        name: String(q.group || secId).trim(),
+        name: String(q.section_title || q.group || secId).trim(),
         question_type: String(q.type || 'fill_in').trim(),
         question_count: 0
       };
@@ -286,26 +315,21 @@ function capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionHash, questions) 
 
   for (let i = 0; i < data.length; i++) {
     if (String(data[i][colId] || '').trim() === lessonId) {
-      const rowNum = i + 2;
-      if (colLevels !== -1 && levelsStr) {
-        sheetBaiHoc.getRange(rowNum, colLevels + 1).setValue(levelsStr);
-      }
-      if (colVersion !== -1) sheetBaiHoc.getRange(rowNum, colVersion + 1).setValue(versionHash);
-      if (colCount !== -1) sheetBaiHoc.getRange(rowNum, colCount + 1).setValue(soCau);
-      if (colSynced !== -1) sheetBaiHoc.getRange(rowNum, colSynced + 1).setValue(new Date());
+      const row = data[i].slice();
+      if (colLevels !== -1 && levelsStr) row[colLevels] = levelsStr;
+      if (colVersion !== -1) row[colVersion] = versionHash;
+      if (colCount !== -1) row[colCount] = soCau;
+      if (colSynced !== -1) row[colSynced] = new Date();
 
       if (colQaStatus !== -1) {
-        const curQa = String(data[i][colQaStatus] || '').trim();
-        if (!curQa || curQa === 'Chưa biên soạn') {
-          sheetBaiHoc.getRange(rowNum, colQaStatus + 1).setValue(activeQaStatusSample);
-        }
+        const curQa = String(row[colQaStatus] || '').trim();
+        if (!curQa || curQa === 'Chưa biên soạn') row[colQaStatus] = activeQaStatusSample;
       }
       if (colStatus !== -1 && activeStatusSample) {
-        const curSt = String(data[i][colStatus] || '').trim();
-        if (!curSt || curSt === 'Chưa biên soạn') {
-          sheetBaiHoc.getRange(rowNum, colStatus + 1).setValue(activeStatusSample);
-        }
+        const curSt = String(row[colStatus] || '').trim();
+        if (!curSt || curSt === 'Chưa biên soạn') row[colStatus] = activeStatusSample;
       }
+      sheetBaiHoc.getRange(i + 2, 1, 1, lastCol).setValues([row]);
       break;
     }
   }
