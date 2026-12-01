@@ -36,3 +36,4 @@ function levelRows(lesson,archived=false){
    ${!archived?`<button class="classic-action ${state==='done'?'outlined':''}" data-start-lesson="${lesson.id}" data-start-level="${i}" type="button">${muiIcon(state==='done'?'refresh':'play')} ${state==='done'?'Xem lại':state==='doing'?'Học tiếp':'Vào học'}</button>`:''}
   </div>`}).join('')}</div>`;
 }
+if(typeof dongBoSoBaiMonHoc==='function')dongBoSoBaiMonHoc();

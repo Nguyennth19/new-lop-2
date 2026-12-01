@@ -1,5 +1,4 @@
-
-/* Không gian bài học riêng – mô-đun v2.3, lấy duy nhất dữ liệu từ Google Sheets. */
+/* Không gian bài học riêng – mô-đun v2.4, hỗ trợ đa bài học động từ Google Sheets. */
 (function(){
 let fullData=null, level='LV1', view='LV1', drafts={}, currentLessonId='toan_b20';
 let gradingState={}, levelStart=Date.now();
@@ -13,7 +12,7 @@ function shell(){
  let root=document.getElementById('mathFullScreen');
  if(root)return root;
  root=document.createElement('div');root.id='mathFullScreen';root.className='math-screen';root.hidden=true;
- root.innerHTML='<header class="ml-top"><button class="ml-back" data-ml-exit aria-label="Trở về">‹</button><span class="ml-file">'+muiIcon('book-open')+'</span><div class="ml-heading"><div class="ml-heading-meta"><span class="ml-doc-label">Tài liệu</span><strong>Toán 2</strong><span class="ml-progress"><i id="mlBar"></i></span><strong id="mlPct">0%</strong></div><b id="mlTitle">Bài 20</b></div></header><div class="ml-layout"><aside class="ml-sidebar"><b class="ml-sidebar-title">NỘI DUNG BÀI HỌC</b><nav class="ml-navigation" id="mlMenu"></nav></aside><div class="ml-workspace"><main class="ml-content" id="mlContent" tabindex="-1"></main><aside class="ml-results" id="mlResults" aria-live="polite"></aside></div></div><div class="ml-dock" id="mlDock"><div class="ml-dock-keys" id="mlKeys"></div></div><button id="mlShowKeyboard" class="ml-show-keyboard" data-ml-keyboard hidden>Mở bàn phím số</button>';
+ root.innerHTML='<header class="ml-top"><button class="ml-back" data-ml-exit aria-label="Trở về">‹</button><span class="ml-file">'+muiIcon('book-open')+'</span><div class="ml-heading"><div class="ml-heading-meta"><span class="ml-doc-label">Tài liệu</span><strong>Toán 2</strong><span class="ml-progress"><i id="mlBar"></i></span><strong id="mlPct">0%</strong></div><b id="mlTitle">Toán 2</b></div></header><div class="ml-layout"><aside class="ml-sidebar"><b class="ml-sidebar-title">NỘI DUNG BÀI HỌC</b><nav class="ml-navigation" id="mlMenu"></nav></aside><div class="ml-workspace"><main class="ml-content" id="mlContent" tabindex="-1"></main><aside class="ml-results" id="mlResults" aria-live="polite"></aside></div></div><div class="ml-dock" id="mlDock"><div class="ml-dock-keys" id="mlKeys"></div></div><button id="mlShowKeyboard" class="ml-show-keyboard" data-ml-keyboard hidden>Mở bàn phím số</button>';
  document.body.appendChild(root);
  const keyboard=root.querySelector('#mlKeys');
  ['1','2','3','4','5','6','7','8','9','0','+','−','×','÷','=','⌫'].forEach(k=>{
@@ -32,7 +31,7 @@ function shell(){
 function activeQuestions(){return fullData?chonCauHoiTheoNhom(fullData):[];}
 function completed(){return activeQuestions().filter(q=>cauDaDungToan[q.id]).length;}
 function validCount(){return activeQuestions().length;}
-function levelDone(lv){return !!(typeof TIEN_DO_HOC!=='undefined'&&TIEN_DO_HOC.get()?.completedLevels?.[lv]);}
+function levelDone(lv){return !!(typeof TIEN_DO_HOC!=='undefined'&&TIEN_DO_HOC.get()?.lessonId===currentLessonId&&TIEN_DO_HOC.get()?.completedLevels?.[lv]);}
 function refreshProgress(){
  if(!fullData)return;
  const total=validCount(),p=total?Math.round(completed()/total*100):0;
@@ -43,7 +42,7 @@ function refreshProgress(){
 }
 function start(index, lessonId){
  const nextLessonId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):(activeLessonContext?.lessonId||'toan_b20');
- if(currentLessonId!==nextLessonId){fullData=null;boDuLieuToan=null;gradingState={};}
+ if(currentLessonId!==nextLessonId){fullData=null;boDuLieuToan=null;gradingState={};submissions={};drafts={};}
  currentLessonId=nextLessonId;
  level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  const root=shell();root.hidden=false;document.body.classList.add('math-learning');
@@ -79,7 +78,7 @@ function choose(id){
  if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
  view=id;level=id==='THEORY'?level:id;levelStart=Date.now();gradingState={};if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  render();
- try{history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/+view);}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/'+view);}catch(e){}
 }
 function render(){
  window.BE_HOC_VISUAL_LAB?.dispose();
@@ -99,8 +98,6 @@ function render(){
  target.innerHTML='<div class="ml-page">'+sections.map((s,i)=>section(s,i)).join('')+'</div>';
  restoreDrafts();
  installSvg();
-  // P1.4: do not auto-inject TEST D2 practice into a learner card.
-  // P1.4: place-value SVG stays available as a standalone QA/demo only.
  if(window.BE_HOC_VISUAL_ORCHESTRATOR)window.BE_HOC_VISUAL_ORCHESTRATOR.mountLesson(fullData,root,view);
  target.scrollTop=0;
  renderResults();
@@ -117,12 +114,9 @@ function section(s,i){
  }
  return '<section class="ml-section" id="ml-section-'+E(s.id)+'"><div class="ml-section-heading"><b class="ml-step">'+(i+1)+'</b><h3>'+E(s.name||'Bài tập '+(i+1))+'</h3></div><div class="ml-section-box">'+content+'</div></section>';
 }
-/* Structured renderer slot, isolated from legacy question grading. */
 function structured(q){
  if(!q.valid||!q.displayOnly||!q.visualContract)return invalid(q);
  const desc=String(q.prompt||q.label||'Bài tập tương tác');
- // No answer inputs: renderer-specific interaction is mounted by the trusted
- // visual orchestrator only after evidence-backed policy validation.
  return baseCard(q,'<p class="ml-structured-prompt">'+E(desc)+'</p><div class="ml-structured-host" data-visual-slot="'+E(q.id)+'" aria-label="Nội dung bài tập tương tác"></div>','ml-structured-card');
 }
 function input(q,key,max,extra=''){
@@ -144,7 +138,6 @@ function gradeQuestion(q){
  f.forEach(el=>el.classList.toggle('ml-right',ok));
  f.forEach(el=>el.classList.toggle('ml-wrong',!ok&&el.value!==''));
  f.forEach(el=>el.classList.toggle('ml-empty',!ok&&el.value===''));
- // Dấu tích đã học chỉ được máy chủ xác minh sau khi nộp.
  gradingState[q.id]=ok?'correct':f.every(x=>!x.value.trim())?'empty':'wrong';
  const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
  if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star&&ok)star.textContent='✓';}
@@ -152,17 +145,13 @@ function gradeQuestion(q){
 }
 function afterGrade(){
  refreshProgress();
- // Chỉ tiến độ từ layTienDoHocTap mới đánh dấu đã học trên sidebar và lộ trình.
 }
 function gradeLevel(){
  const qs=activeQuestions().filter(q=>q.level===view);
  qs.forEach(gradeQuestion);afterGrade();
- const n=qs.filter(q=>cauDaDungToan[q.id]).length;
-
  const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(q=>fields(q).some(el=>el.value.trim()!=='')).length};
  submissions[view]=record;
  renderResults();
- // Học sinh không thể tự cấp sao: gửi các ô đã nhập cho máy chủ kiểm tra lại.
  if(typeof THANH_TICH_GUI!=='undefined')THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);
 }
 function resetLevel(){
@@ -173,7 +162,6 @@ function resetLevel(){
   delete gradingState[q.id];
  }
  delete submissions[view];
- // Không lưu bản nháp hoặc dấu tích vào localStorage.
  levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  render();
 }
@@ -213,10 +201,6 @@ function installSvg(){
     }
    }catch(e){}
   }
-  // Ảnh kho dùng chung vẫn được gắn nếu SVG trống hoặc không đọc được.
-  // Nếu URL ảnh lỗi, DOM SVG dự phòng đã có sẽ giữ nguyên.
-  // Real G7 288-library WebP preferred only for explicit B20 curated word scenes.
-  // Existing G5/SVG fallback stays available; never infer the number of objects.
   const fallback=()=>{if(typeof HINH_ANH_APP!=='undefined')HINH_ANH_APP.word(q,el);};
   const bound=window.BE_HOC_ASSETS_288?.mountMappedB20(q,el,{onError:fallback});
   if(!bound?.ok)fallback();
@@ -266,7 +250,6 @@ document.addEventListener('input',e=>{
  const op=el.dataset.mlField.endsWith(':op');
  el.value=op?el.value.replace(/[^+\-*\/=]/g,'').slice(-1):el.value.replace(/\D/g,'').slice(0,el.maxLength);
  drafts[el.dataset.mlField]=el.value;
- // Bản nháp chỉ được giữ trong bộ nhớ của trang đang mở.
 });
 document.addEventListener('keydown',e=>{
  if(!e.target.matches('#mathFullScreen [data-ml-field]'))return;
