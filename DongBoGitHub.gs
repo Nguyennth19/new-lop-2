@@ -66,7 +66,7 @@ function dongBoBaiHocTuGitHub() {
 
       ghiCauHoiTheoTenCot_(sheetCauHoi, lessonId, questions);
       dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions);
-      capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionMoi, questions.length);
+      capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionMoi, questions);
       xoaCacheBaiHocAnToan_(lessonId);
 
       if (versionMoi) {
@@ -179,7 +179,6 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
     secMap[secId].question_count++;
   }
 
-  // 1. Ghi 02_Cap_do
   if (sheetCapDo && sheetCapDo.getLastColumn() > 0) {
     const lastCol = sheetCapDo.getLastColumn();
     const headers = sheetCapDo.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
@@ -218,7 +217,6 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
     }
   }
 
-  // 2. Ghi 03_Nhom_bai
   if (sheetNhomBai && sheetNhomBai.getLastColumn() > 0) {
     const lastCol = sheetNhomBai.getLastColumn();
     const headers = sheetNhomBai.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
@@ -249,35 +247,60 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
   }
 }
 
-function capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionHash, soCau) {
+function capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionHash, questions) {
   if (!sheetBaiHoc || sheetBaiHoc.getLastRow() < 2) return;
+  const soCau = Array.isArray(questions) ? questions.length : 0;
+
+  const lvOrder = ['LV1', 'LV2', 'LV3'];
+  const lvPresent = {};
+  for (let i = 0; i < soCau; i++) {
+    const lv = String((questions[i] && questions[i].level) || '').trim().toUpperCase();
+    if (lvOrder.indexOf(lv) !== -1) lvPresent[lv] = true;
+  }
+  const levelsStr = lvOrder.filter(lv => lvPresent[lv]).join('/');
+
   const lastCol = sheetBaiHoc.getLastColumn();
   const headers = sheetBaiHoc.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
   const colId = headers.indexOf('lesson_id');
   if (colId === -1) return;
 
+  const colLevels = headers.indexOf('levels');
   const colVersion = headers.indexOf('version');
   const colCount = headers.indexOf('question_count');
   const colSynced = headers.indexOf('synced_at');
+  const colQaStatus = headers.indexOf('qa_status');
   const colStatus = headers.indexOf('status');
 
   const data = sheetBaiHoc.getRange(2, 1, sheetBaiHoc.getLastRow() - 1, lastCol).getValues();
-  // Lấy mẫu trạng thái đang hiển thị từ toan_b20 nếu có
-  let activeStatusSample = 'ACTIVE';
-  if (colStatus !== -1) {
-    const b20Row = data.find(r => String(r[colId] || '').trim() === 'toan_b20');
-    if (b20Row && String(b20Row[colStatus] || '').trim()) {
-      activeStatusSample = String(b20Row[colStatus]).trim();
-    }
+  const b20Row = data.find(r => String(r[colId] || '').trim() === 'toan_b20');
+
+  let activeQaStatusSample = 'Chưa đối chiếu SGK';
+  if (colQaStatus !== -1 && b20Row && String(b20Row[colQaStatus] || '').trim()) {
+    activeQaStatusSample = String(b20Row[colQaStatus]).trim();
+  }
+
+  let activeStatusSample = '';
+  if (colStatus !== -1 && b20Row && String(b20Row[colStatus] || '').trim()) {
+    activeStatusSample = String(b20Row[colStatus]).trim();
   }
 
   for (let i = 0; i < data.length; i++) {
     if (String(data[i][colId] || '').trim() === lessonId) {
       const rowNum = i + 2;
+      if (colLevels !== -1 && levelsStr) {
+        sheetBaiHoc.getRange(rowNum, colLevels + 1).setValue(levelsStr);
+      }
       if (colVersion !== -1) sheetBaiHoc.getRange(rowNum, colVersion + 1).setValue(versionHash);
       if (colCount !== -1) sheetBaiHoc.getRange(rowNum, colCount + 1).setValue(soCau);
       if (colSynced !== -1) sheetBaiHoc.getRange(rowNum, colSynced + 1).setValue(new Date());
-      if (colStatus !== -1) {
+
+      if (colQaStatus !== -1) {
+        const curQa = String(data[i][colQaStatus] || '').trim();
+        if (!curQa || curQa === 'Chưa biên soạn') {
+          sheetBaiHoc.getRange(rowNum, colQaStatus + 1).setValue(activeQaStatusSample);
+        }
+      }
+      if (colStatus !== -1 && activeStatusSample) {
         const curSt = String(data[i][colStatus] || '').trim();
         if (!curSt || curSt === 'Chưa biên soạn') {
           sheetBaiHoc.getRange(rowNum, colStatus + 1).setValue(activeStatusSample);
