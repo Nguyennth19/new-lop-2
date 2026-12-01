@@ -96,6 +96,7 @@ function render(){
  restoreDrafts();
  installSvg();
  if(window.BE_HOC_VISUAL_ORCHESTRATOR)window.BE_HOC_VISUAL_ORCHESTRATOR.mountLesson(fullData,root,view);
+ if(!root._g74Bound){root._g74Bound=true;root.addEventListener('g74:change',()=>{renderResults();refreshProgress();});}
  target.scrollTop=0;
  renderResults();
 }
@@ -114,7 +115,8 @@ function section(s,i){
 function structured(q){
  if(!q.valid||!q.displayOnly||!q.visualContract)return invalid(q);
  const desc=String(q.prompt||q.label||'Bài tập tương tác');
- return baseCard(q,'<p class="ml-structured-prompt">'+E(desc)+'</p><div class="ml-structured-host" data-visual-slot="'+E(q.id)+'" aria-label="Nội dung bài tập tương tác"></div>','ml-structured-card');
+ const hasMedia=Boolean(String(q.svg||'').trim()||(q.visualContract&&q.visualContract.assetId));
+ return baseCard(q,(hasMedia?'<div class="ml-word-head ml-structured-media"><div class="ml-svg" data-ml-svg="'+E(q.id)+'" role="img" aria-label="Hình minh họa"></div><p class="ml-structured-prompt">'+E(desc)+'</p></div>':'<p class="ml-structured-prompt">'+E(desc)+'</p>')+'<div class="ml-structured-host" data-visual-slot="'+E(q.id)+'" aria-label="Nội dung bài tập tương tác"></div>','ml-structured-card ml-word-structured');
 }
 function input(q,key,max,extra=''){
  return '<input class="ml-input'+(key.endsWith(':carry')?' ml-carry':'')+'" type="text" inputmode="none" autocomplete="off" maxlength="'+max+'" data-ml-field="'+E(key)+'" data-ml-q="'+E(q.id)+'" '+extra+' aria-label="'+E(key.split(':').pop())+'">';
@@ -128,8 +130,55 @@ function keyValue(q,k){
  return el?el.value.trim():'';
 }
 function fields(q){return [...shell().querySelectorAll('[data-ml-q="'+q.id+'"]')];}
+function isInteractiveVisual(q){return (q.type==='matching'||q.type==='choice')&&!!q.visualContract;}
+function getInteractiveSlot(q){return shell().querySelector('[data-visual-slot="'+q.id+'"]');}
+function getInteractiveState(q){
+ const slot=getInteractiveSlot(q);
+ if(!slot||!slot.dataset||!slot.dataset.g74State)return null;
+ try{return JSON.parse(slot.dataset.g74State);}catch(_){return null;}
+}
+function isInteractiveAnswered(q){
+ const st=getInteractiveState(q);if(!st)return false;
+ if(q.type==='choice')return Array.isArray(st.selectedOptionIds)&&st.selectedOptionIds.length>0;
+ if(q.type==='matching')return st.pairs&&Object.keys(st.pairs).length>0;
+ return false;
+}
+function gradeInteractiveVisual(q){
+ const slot=getInteractiveSlot(q);
+ const st=getInteractiveState(q);
+ const exp=String(q.answer||'').trim();
+ let ok=false;
+ if(q.type==='choice'&&st&&Array.isArray(st.selectedOptionIds)){
+  const chosen=st.selectedOptionIds.slice().sort().join(',');
+  const target=exp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
+  ok=Boolean(target)&&chosen===target;
+  if(slot){
+   slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
+    const sel=btn.classList.contains('selected');
+    btn.classList.toggle('ml-right',sel&&ok);
+    btn.classList.toggle('ml-wrong',sel&&!ok);
+   });
+  }
+ }else if(q.type==='matching'&&st&&st.pairs){
+  const chosen=Object.keys(st.pairs).sort().map(k=>k+':'+st.pairs[k]).join(',');
+  const target=exp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
+  ok=Boolean(target)&&chosen===target;
+  if(slot){
+   slot.querySelectorAll('[data-match-id]').forEach(btn=>{
+    const paired=btn.classList.contains('paired');
+    btn.classList.toggle('ml-right',paired&&ok);
+    btn.classList.toggle('ml-wrong',paired&&!ok);
+   });
+  }
+ }
+ gradingState[q.id]=ok?'correct':isInteractiveAnswered(q)?'wrong':'empty';
+ const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
+ if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star&&ok)star.textContent='✓';}
+ return ok;
+}
 function gradeQuestion(q){
  if(!q.valid)return false;
+ if(isInteractiveVisual(q))return gradeInteractiveVisual(q);
  const f=fields(q);if(!f.length)return false;
  const ok=danhGiaCauToan(q,k=>keyValue(q,k));
  f.forEach(el=>el.classList.toggle('ml-right',ok));
@@ -146,7 +195,7 @@ function afterGrade(){
 function gradeLevel(){
  const qs=activeQuestions().filter(q=>q.level===view);
  qs.forEach(gradeQuestion);afterGrade();
- const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(q=>fields(q).some(el=>el.value.trim()!=='')).length};
+ const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(q=>isInteractiveVisual(q)?isInteractiveAnswered(q):fields(q).some(el=>el.value.trim()!=='')).length};
  submissions[view]=record;
  renderResults();
  if(typeof THANH_TICH_GUI!=='undefined')THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);
@@ -155,6 +204,7 @@ function resetLevel(){
  if(!fullData||view==='THEORY')return;
  const qs=activeQuestions().filter(q=>q.level===view);
  for(const q of qs){
+  if(isInteractiveVisual(q)){const sl=getInteractiveSlot(q);if(sl&&sl._g74View&&typeof sl._g74View.clear==='function')sl._g74View.clear();}
   for(const el of fields(q)){el.value='';delete drafts[el.dataset.mlField];el.classList.remove('ml-right','ml-wrong','ml-empty');}
   delete gradingState[q.id];
  }
@@ -166,7 +216,7 @@ function renderResults(){
  const panel=shell().querySelector('#mlResults');if(!panel||!fullData||view==='THEORY')return;
  const questions=activeQuestions().filter(q=>q.level===view);
  const record=submissions[view]&&submissions[view].total===questions.length?submissions[view]:null;
- const answered=questions.filter(q=>fields(q).some(el=>el.value.trim()!=='')).length;
+ const answered=questions.filter(q=>isInteractiveVisual(q)?isInteractiveAnswered(q):fields(q).some(el=>el.value.trim()!=='')).length;
  const items=questions.map((q,i)=>{const status=gradingState[q.id]||'unanswered';const mark=status==='correct'?'✓':status==='wrong'?'✕':status==='empty'?'–':'·';return '<span class="ml-answer-chip '+status+'" title="'+E(q.label||q.id)+'">'+(i+1)+':'+mark+'</span>';}).join('');
  const submitDate=record?new Date(record.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'Chưa nộp bài';
  const duration=record?Math.floor(record.seconds/60)+' phút '+record.seconds%60+' giây':'Chưa nộp';

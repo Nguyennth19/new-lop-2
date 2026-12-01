@@ -36,12 +36,12 @@ jobs:
             case "$status" in
               A)
                 case "$filename" in
-                  hinh-anh/nguon-drive/v1/png-master/*|du-lieu/bai-hoc/toan/*|qa/p1-2/*|qa/p1-2-b/*|qa/p1-3/*|qa/p1-4/*|qa/be-hoc-ui/*|.github/workflows/p1-3-*|.github/workflows/be-hoc-p1-4-*|89_Asset_Unified_Resolver_TEST.html|90_C2_Test_Integration_Bridge.html|P13_C2_CauHinhTEST.gs|DongBoGitHub.gs|QUY_TAC_LAM_VIEC_LOP2.md) ;;
+                  hinh-anh/nguon-drive/v1/png-master/*|du-lieu/bai-hoc/toan/*|qa/p1-2/*|qa/p1-2-b/*|qa/p1-3/*|qa/p1-4/*|qa/be-hoc-ui/*|.github/workflows/p1-3-*|.github/workflows/be-hoc-p1-4-*|89_Asset_Unified_Resolver_TEST.html|90_C2_Test_Integration_Bridge.html|P13_C2_CauHinhTEST.gs|DongBoGitHub.gs|QUY_TAC_LAM_VIEC_LOP2.md|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json|.github/workflows/be-hoc-layer-a-no-deploy.yml) ;;
                   *) echo "UNAPPROVED_ADD $filename"; exit 1;;
                 esac;;
               M)
                 case "$filename" in
-                  19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|appsscript.json|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json|DongBoGitHub.gs) ;;
+                  19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|appsscript.json|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json|DongBoGitHub.gs|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html) ;;
                   *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
                 esac;;
               '') ;;
@@ -51,8 +51,8 @@ jobs:
           for f in MayChu.gs 26_ChamCauHoiToan.html ThanhTichMayChu.gs KhoBaiHoc.gs; do
             test "$(git hash-object "$f")" = "$(git show "$base:$f" | git hash-object --stdin)"
           done
-          test "$(git hash-object 41_HienThiCauHoiToan.html)" = 25c2f0529c1612a385f8838df4cc6c5de1d08f37
-          test "$(git hash-object 43_CSS_ThanhPhanBaiToan.html)" = aee2e103567a9f53f23fa6b6f86680e541912420
+          test "$(git hash-object 41_HienThiCauHoiToan.html)" = 9544a1427ef4fec128fe9cc98db5a7bb14b60e86
+          test "$(git hash-object 43_CSS_ThanhPhanBaiToan.html)" = db735dca32959b63feb2c99fc3812fb4b07edf47
           if grep -q 'data-ml-speak-question' 41_HienThiCauHoiToan.html; then echo MENTAL_TTS_REGRESSION; exit 1; fi
           grep -q 'data-ml-speak-theory' 19_KhongGianHocToan.html
       - name: Pinned Layer A reference module bytes

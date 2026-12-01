@@ -1,5 +1,8 @@
 /* G6 – Renderer câu Toán thuần HTML, tách khỏi điều hướng và chấm điểm. */
 function taoHienThiCauToan({E,input,baseCard}){
+function formatSummaryLine(line){
+ return E(line).replace(/\*\*([^*]+)\*\*/g,'<strong class="ml-summary-key">$1</strong>');
+}
 function vertical(q){
  if(!q.valid)return invalid(q);
  const a=String(q.n1).padStart(2,'0'),b=String(q.n2).padStart(2,'0');
@@ -42,7 +45,7 @@ function word(q){
  const explanation=String(q.solutionPrompt||'').trim();
  const unit=String(q.unit||'').trim();
  const inside='<div class="ml-word-head"><div class="ml-svg" data-ml-svg="'+E(q.id)+'" role="img" aria-label="Hình minh họa cho bài toán"></div><p>'+E(q.prompt)+'</p></div>'+
- (summaryLines.length?'<div class="ml-word-summary"><b>TÓM TẮT:</b>'+summaryLines.map(x=>'<span class="ml-word-summary-line">'+E(x)+'</span>').join('')+'</div>':'')+
+ (summaryLines.length?'<div class="ml-word-summary"><b>TÓM TẮT:</b>'+summaryLines.map(x=>'<span class="ml-word-summary-line">'+formatSummaryLine(x)+'</span>').join('')+'</div>':'')+
  '<div class="ml-graph-paper"><h4>BÀI GIẢI</h4>'+
  '<p>'+E(explanation||'Em viết phép tính thích hợp:')+'</p>'+
  '<div class="ml-word-calc-line"><strong>Phép tính:</strong><div class="ml-word-calc">'+
