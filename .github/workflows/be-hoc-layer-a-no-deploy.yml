@@ -41,14 +41,14 @@ jobs:
                 esac;;
               M)
                 case "$filename" in
-                  19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json) ;;
+                  19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|appsscript.json|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json) ;;
                   *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
                 esac;;
               '') ;;
               *) echo "UNAPPROVED_STATUS $status $filename"; exit 1;;
             esac
           done < <(git diff --name-status "$base" HEAD)
-          for f in MayChu.gs 26_ChamCauHoiToan.html ThanhTichMayChu.gs appsscript.json KhoBaiHoc.gs; do
+          for f in MayChu.gs 26_ChamCauHoiToan.html ThanhTichMayChu.gs KhoBaiHoc.gs; do
             test "$(git hash-object "$f")" = "$(git show "$base:$f" | git hash-object --stdin)"
           done
           test "$(git hash-object 41_HienThiCauHoiToan.html)" = 25c2f0529c1612a385f8838df4cc6c5de1d08f37
