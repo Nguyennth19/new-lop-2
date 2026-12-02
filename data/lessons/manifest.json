@@ -1,6 +1,6 @@
 {
   "schemaVersion": "KIDLEARN_HYBRID_MANIFEST_V1",
-  "updatedAt": "2026-12-02T06:29:23.875Z",
+  "updatedAt": "2026-12-02T07:34:12.250Z",
   "lessons": [
     {
       "lesson_id": "toan_b20",
@@ -27,42 +27,15 @@
     },
     {
       "lesson_id": "toan_b22",
-      "id": "toan_b22",
-      "subject": "toan",
-      "grade": 2,
-      "title": "Bài 22: Luyện tập tổng hợp (D1 - D3 - D4)",
+      "title": "Bài 22. Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số",
       "file": "data/lessons/toan_b22.json",
-      "question_count": 4,
-      "sections": [
-        {
-          "section_id": "sec_1",
-          "section_title": "Tính nhẩm và điền số còn thiếu"
-        },
-        {
-          "section_id": "sec_2",
-          "section_title": "Nối phép tính với kết quả đúng"
-        },
-        {
-          "section_id": "sec_3",
-          "section_title": "Chọn đáp án đúng theo dữ kiện"
-        }
-      ],
-      "renderer_ids": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "skill_ids": [
-        "TOAN_B22_D1",
-        "TOAN_B22_D3",
-        "TOAN_B22_D4"
-      ],
-      "qa_status": "PASS",
       "rawUrl": "https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/lessons/toan_b22.json",
       "questionCount": 4,
-      "version": "v1.0.0-2ab3a0f4493b",
-      "sha256": "2ab3a0f4493bc197f9882c33a7b8a3828fc33bf33fb24559cc143569de43855d",
-      "updatedAt": "2026-12-02T06:29:23.875Z"
+      "version": "v1.1.0ec66c425ec9",
+      "sha256": "0ec66c425ec9ec70d14a7309e40de615a1eb96bdea33c589db0218ef6a3b098b",
+      "updatedAt": "2026-12-02T07:34:12.250Z",
+      "question_count": 4,
+      "visual_renderer_policy_json": "[{\"rendererId\":\"D3\",\"questionType\":\"matching\",\"skillId\":\"TOAN_B22_D3_MATCHING\",\"qaStatus\":\"PASS\",\"evidenceId\":\"TOAN-B22-D3-MATCHING-20261202\"},{\"rendererId\":\"D4\",\"questionType\":\"choice\",\"skillId\":\"TOAN_B22_D4_CHOICE\",\"qaStatus\":\"PASS\",\"evidenceId\":\"TOAN-B22-D4-CHOICE-20261202\"}]"
     }
   ]
 }
