@@ -4,10 +4,11 @@
  * đồng thời cung cấp bộ công cụ dọn tách các tab staging/backup cũ sang file Archive và chuẩn hóa
  * kiến trúc 9 tab vận hành sạch cho 75 bài Toán 2.
  *
- * Chuẩn Enterprise GAS: LockService.waitLock(30000), 100% Batch 2D Array (getValues/setValues),
- * phá cache CDN (?v=), đối soát 1:1 trước khi xóa tab cũ và ghi Audit Log vào Log_HeThong.
+ * Chuẩn Enterprise GAS V8: dùng var cho hằng cấu hình toàn cục (tránh đụng độ scope giữa các file .gs),
+ * LockService.waitLock(30000), 100% Batch 2D Array (getValues/setValues), phá cache CDN (?v=),
+ * đối soát 1:1 trước khi xóa tab cũ và ghi Audit Log vào Log_HeThong.
  */
-const CAU_HINH_DONG_BO_GH = {
+var CAU_HINH_DONG_BO_GH = {
   MANIFEST_URL: 'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/lessons/manifest.json',
   SHEET_BAI_HOC: '01_Bai_hoc',
   SHEET_CAP_DO: '02_Cap_do',
@@ -25,7 +26,7 @@ const CAU_HINH_DONG_BO_GH = {
   EP_GHI_LAI_TAT_CA: false
 };
 
-const DANH_SACH_9_TAB_CHUAN = [
+var DANH_SACH_9_TAB_CHUAN = [
   '01_Bai_hoc',
   '02_Cap_do',
   '03_Nhom_bai',
@@ -37,14 +38,14 @@ const DANH_SACH_9_TAB_CHUAN = [
   'Log_HeThong'
 ];
 
-const COT_CHUAN_01_BAI_HOC = [
+var COT_CHUAN_01_BAI_HOC = [
   'lesson_id', 'subject', 'grade', 'volume', 'lesson_no', 'title',
   'levels', 'version', 'question_count', 'synced_at', 'qa_status', 'status',
   'source_note', 'curriculum_topic', 'week_no', 'book_pages', 'owner_note',
   'visual_renderer_policy_json'
 ];
 
-const COT_CHUAN_02_CAP_DO = [
+var COT_CHUAN_02_CAP_DO = [
   'level_id', 'lesson_id', 'level', 'name', 'source_role',
   'section_count', 'question_count', 'plan_version', 'pedagogy_goal',
   'target_accuracy', 'time_budget_sec', 'reward_stars', 'unlock_rule',
@@ -52,12 +53,12 @@ const COT_CHUAN_02_CAP_DO = [
   'reviewer', 'implementation_notes'
 ];
 
-const COT_CHUAN_03_NHOM_BAI = [
+var COT_CHUAN_03_NHOM_BAI = [
   'section_id', 'lesson_id', 'level_id', 'level', 'order',
   'name', 'question_type', 'question_count'
 ];
 
-const COT_CHUAN_04_CAU_HOI_30 = [
+var COT_CHUAN_04_CAU_HOI_30 = [
   'question_id', 'lesson_id', 'level', 'section_id', 'order', 'label', 'type',
   'prompt', 'n1', 'op', 'n2', 'answer', 'unit', 'group', 'theme', 'summary',
   'solution_prompt', 'tts', 'svg', 'puzzle_json', 'metadata_json', 'asset_id',
@@ -65,7 +66,7 @@ const COT_CHUAN_04_CAU_HOI_30 = [
   'count_unit', 'exact_quantity', 'public_variant_json'
 ];
 
-const COT_BAT_BUOC_CAU_HOI = [
+var COT_BAT_BUOC_CAU_HOI = [
   'asset_id',
   'visual_intent',
   'puzzle_json',
@@ -79,14 +80,14 @@ const COT_BAT_BUOC_CAU_HOI = [
   'public_variant_json'
 ];
 
-const COT_CHUAN_05_CAU_HINH = ['key', 'value', 'description', 'updated_at'];
-const COT_CHUAN_90_LAN_LAM_BAI = [
+var COT_CHUAN_05_CAU_HINH = ['key', 'value', 'description', 'updated_at'];
+var COT_CHUAN_90_LAN_LAM_BAI = [
   'attempt_id', 'at_utc', 'profile_id', 'lesson_id', 'level',
   'correct', 'total', 'answered', 'active_seconds', 'subject', 'title', 'correct_ids'
 ];
-const COT_CHUAN_91_SO_SAO = ['star_id', 'at_utc', 'profile_id', 'lesson_id', 'level', 'attempt_id', 'reason', 'stars', 'note'];
-const COT_CHUAN_92_GHI_CHU_PH = ['note_id', 'at_utc', 'profile_id', 'author', 'lesson_id', 'content', 'status'];
-const COT_CHUAN_LOG_HE_THONG = ['timestamp_vn', 'timestamp_utc', 'user_email', 'action', 'module', 'status', 'detail_json'];
+var COT_CHUAN_91_SO_SAO = ['star_id', 'at_utc', 'profile_id', 'lesson_id', 'level', 'attempt_id', 'reason', 'stars', 'note'];
+var COT_CHUAN_92_GHI_CHU_PH = ['note_id', 'at_utc', 'profile_id', 'author', 'lesson_id', 'content', 'status'];
+var COT_CHUAN_LOG_HE_THONG = ['timestamp_vn', 'timestamp_utc', 'user_email', 'action', 'module', 'status', 'detail_json'];
 
 /**
  * 1. CHẠY THỬ (DRY-RUN): Kiểm kê các tab hiện có, liệt kê danh sách tab staging cũ sẽ tách sang Archive
@@ -253,20 +254,13 @@ function chuanHoaVaArchiveSheet75Bai() {
 }
 
 function chuanHoaTatCa9TabVanHanh_(ss) {
-  // 1. 01_Bai_hoc (Đảm bảo đủ 18 cột chuẩn và đủ 75 dòng mục lục toan_b1 -> toan_b75)
   const shBaiHoc = damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_BAI_HOC, COT_CHUAN_01_BAI_HOC, '#dbeafe');
   boSungDu75BaiMucLuc_(shBaiHoc);
 
-  // 2. 02_Cap_do (19 cột chuẩn)
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAP_DO, COT_CHUAN_02_CAP_DO, '#e0e7ff');
-
-  // 3. 03_Nhom_bai (8 cột chuẩn)
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_NHOM_BAI, COT_CHUAN_03_NHOM_BAI, '#ede9fe');
-
-  // 4. 04_Cau_hoi (Khóa cứng đúng 30 cột A:AD)
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI, COT_CHUAN_04_CAU_HOI_30, '#dcfce7');
 
-  // 5. 05_Cau_hinh
   const shCauHinh = damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAU_HINH, COT_CHUAN_05_CAU_HINH, '#fef3c7');
   if (shCauHinh.getLastRow() < 2) {
     const nowIso = new Date().toISOString();
@@ -279,16 +273,9 @@ function chuanHoaTatCa9TabVanHanh_(ss) {
     shCauHinh.getRange(2, 1, defaults.length, 4).setValues(defaults);
   }
 
-  // 6. 90_Lan_lam_bai
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_LAN_LAM_BAI, COT_CHUAN_90_LAN_LAM_BAI, '#f1f5f9');
-
-  // 7. 91_So_sao
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_SO_SAO, COT_CHUAN_91_SO_SAO, '#f1f5f9');
-
-  // 8. 92_Ghi_chu_phu_huynh
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_GHI_CHU_PH, COT_CHUAN_92_GHI_CHU_PH, '#f1f5f9');
-
-  // 9. Log_HeThong
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_LOG_HE_THONG, COT_CHUAN_LOG_HE_THONG, '#fee2e2');
 }
 
