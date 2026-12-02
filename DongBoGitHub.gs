@@ -380,6 +380,7 @@ function xoaCacheBaiHocAnToan_(lessonId) {
       if (keys.indexOf(verKey) === -1) keys.push(verKey);
     }
     CacheService.getScriptCache().removeAll(keys);
+    CacheService.getScriptCache().remove('kho_lo_trinh_v1');
   } catch (e) {
     Logger.log('Lưu ý khi xóa ScriptCache: ' + e.message);
   }
