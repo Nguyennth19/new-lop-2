@@ -146,7 +146,7 @@ function planQuestion(data,q){
  if(assetPlan&&!assetPlan.ok)return {ok:false,reason:assetPlan.reason,assetPlan};
  if(!rendererId&&!assetPlan)return {ok:false,reason:'NO_ROUTABLE_RESOURCE'};
  const envelope=rendererId?{lessonId:data.lesson.id,questionId:q.id,questionType:q.type,
-  skillId,rendererId,publicVariant:c.publicVariant||{}}:null;
+  skillId,rendererId,trustedSheetContract:Boolean(q.displayOnly&&q.visualContract),publicVariant:c.publicVariant||{}}:null;
  if(envelope){const grant=resolve(envelope);if(!grant.ok)return {ok:false,reason:grant.reason};}
  return {ok:true,rendererId,assetPlan,envelope,intent};
 }
