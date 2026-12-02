@@ -1,8 +1,8 @@
 /* File: DongBoGitHub.gs */
 /**
  * Đồng bộ toàn bộ danh sách bài học từ manifest.json trên GitHub (nhánh data-lessons) về Google Sheets.
- * Chuẩn Enterprise GAS: LockService, Batch 2D Array, tự động bổ sung cột mới (asset_id, D3/D4, puzzle_json),
- * bảo vệ tên tiếng Việt ở tab 03_Nhom_bai không bao giờ bị ghi đè bằng mã section_id thô.
+ * Chuẩn Enterprise GAS: LockService.waitLock, Batch 2D Array, phá cache CDN (?v=) cho cả manifest lẫn từng bài,
+ * tự động bổ sung cột mới (asset_id, D3-D9, puzzle_json), bảo vệ tên tiếng Việt ở tab 03_Nhom_bai.
  */
 const CAU_HINH_DONG_BO_GH = {
   MANIFEST_URL: 'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/lessons/manifest.json',
@@ -31,13 +31,15 @@ const COT_BAT_BUOC_CAU_HOI = [
 function dongBoBaiHocTuGitHub() {
   const startMs = Date.now();
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(30000)) {
-    throw new Error('Hệ thống đang đồng bộ ở phiên khác. Vui lòng thử lại sau 30 giây.');
+  try {
+    lock.waitLock(30000);
+  } catch (lockErr) {
+    throw new Error('Hệ thống đang đồng bộ ở phiên khác (quá 30 giây chờ khóa). Vui lòng thử lại sau: ' + (lockErr && lockErr.message ? lockErr.message : lockErr));
   }
 
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const manifest = taiJsonTuGitHub_(CAU_HINH_DONG_BO_GH.MANIFEST_URL);
+    const manifest = taiJsonTuGitHub_(CAU_HINH_DONG_BO_GH.MANIFEST_URL, 'manifest');
 
     if (!manifest || !Array.isArray(manifest.lessons)) {
       throw new Error('Manifest không hợp lệ hoặc thiếu mảng lessons.');
@@ -108,15 +110,19 @@ function dongBoBaiHocTuGitHub() {
     Logger.log('=== ' + tongKet + ' ===');
     return tongKet;
   } finally {
+    try {
+      SpreadsheetApp.flush();
+    } catch (_) {}
     lock.releaseLock();
   }
 }
 
 function taiJsonTuGitHub_(url, cacheBustTag) {
   let targetUrl = String(url || '').trim();
-  if (cacheBustTag && targetUrl.indexOf('raw.githubusercontent.com') !== -1) {
+  if (targetUrl.indexOf('raw.githubusercontent.com') !== -1) {
     const sep = targetUrl.indexOf('?') === -1 ? '?' : '&';
-    targetUrl = targetUrl + sep + 'v=' + encodeURIComponent(String(cacheBustTag) + '_' + Date.now());
+    const bustToken = (cacheBustTag ? String(cacheBustTag) : 'cdn') + '_' + Date.now();
+    targetUrl = targetUrl + sep + 'v=' + encodeURIComponent(bustToken);
   }
   const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
   const options = {
@@ -225,10 +231,11 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
       const lastRow = sheetCapDo.getLastRow();
       const keep = [];
       if (lastRow > 1) {
-        const old = sheetCapDo.getRange(2, 1, lastRow - 1, lastCol).getValues();
+        let old = sheetCapDo.getRange(2, 1, lastRow - 1, lastCol).getValues();
         for (let r = 0; r < old.length; r++) {
           if (String(old[r][colLesson] || '').trim() !== lessonId) keep.push(old[r]);
         }
+        old = null;
       }
 
       const addLevels = [];
@@ -268,7 +275,7 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
     const keep = [];
     const oldNames = {};
     if (lastRow > 1) {
-      const old = sheetNhomBai.getRange(2, 1, lastRow - 1, lastCol).getValues();
+      let old = sheetNhomBai.getRange(2, 1, lastRow - 1, lastCol).getValues();
       for (let r = 0; r < old.length; r++) {
         const rLesson = colLessonId !== -1 ? String(old[r][colLessonId] || '').trim() : '';
         const rLevel = colLevelId !== -1 ? String(old[r][colLevelId] || '').trim() : '';
@@ -281,6 +288,7 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
           oldNames[rSec] = rName;
         }
       }
+      old = null;
     }
 
     const addSecs = Object.keys(secMap).map((secId, idx) => {
