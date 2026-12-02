@@ -1,12 +1,11 @@
 /* File: DongBoGitHub.gs */
 /**
- * Đồng bộ toàn bộ danh sách bài học từ manifest.json trên GitHub (nhánh data-lessons) về Google Sheets,
- * đồng thời cung cấp bộ công cụ dọn tách các tab staging/backup cũ sang file Archive và chuẩn hóa
- * kiến trúc 9 tab vận hành sạch cho 75 bài Toán 2.
+ * Đồng bộ toàn bộ danh sách bài học từ manifest.json trên GitHub (nhánh data-lessons) về Google Sheets
+ * theo kiến trúc In-Memory Batch Merge (đọc 1 lần -> gộp RAM -> ghi setValues() 1 lần duy nhất mỗi tab)
+ * nhằm đạt hiệu năng cao cho toàn bộ 75 bài Toán 2 dưới giới hạn 6 phút của GAS.
  *
- * Chuẩn Enterprise GAS V8: dùng var cho hằng cấu hình toàn cục (tránh đụng độ scope giữa các file .gs),
- * LockService.waitLock(30000), 100% Batch 2D Array (getValues/setValues), phá cache CDN (?v=),
- * đối soát 1:1 trước khi xóa tab cũ và ghi Audit Log vào Log_HeThong.
+ * Chuẩn Enterprise GAS V8: var toàn cục, LockService.waitLock(30000), phá cache CDN (?v=),
+ * căn khớp tuyệt đối schema 9 tab (ACH_HEADERS_LEDGER / PH_NOTE_HEADERS) và ghi Audit Log vào Log_HeThong.
  */
 var CAU_HINH_DONG_BO_GH = {
   MANIFEST_URL: 'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/lessons/manifest.json',
@@ -22,7 +21,7 @@ var CAU_HINH_DONG_BO_GH = {
   TEN_FILE_CHINH_CHUAN: 'KIDLEARN_TOAN2_RUNTIME_DB_75_BAI',
   DOI_TEN_FILE_CHINH: true,
   TONG_SO_BAI_CHUONG_TRINH: 75,
-  MAX_BAI_MOI_LAN_RUN: 50,
+  MAX_BAI_MOI_LAN_RUN: 75,
   EP_GHI_LAI_TAT_CA: false
 };
 
@@ -39,18 +38,14 @@ var DANH_SACH_9_TAB_CHUAN = [
 ];
 
 var COT_CHUAN_01_BAI_HOC = [
-  'lesson_id', 'subject', 'grade', 'volume', 'lesson_no', 'title',
+  'lesson_id', 'subject', 'grade', 'volume', 'lesson_number', 'title',
   'levels', 'version', 'question_count', 'synced_at', 'qa_status', 'status',
-  'source_note', 'curriculum_topic', 'week_no', 'book_pages', 'owner_note',
-  'visual_renderer_policy_json'
+  'chapter_title', 'visual_renderer_policy_json'
 ];
 
 var COT_CHUAN_02_CAP_DO = [
   'level_id', 'lesson_id', 'level', 'name', 'source_role',
-  'section_count', 'question_count', 'plan_version', 'pedagogy_goal',
-  'target_accuracy', 'time_budget_sec', 'reward_stars', 'unlock_rule',
-  'hint_policy', 'retry_policy', 'review_status', 'updated_at',
-  'reviewer', 'implementation_notes'
+  'section_count', 'question_count'
 ];
 
 var COT_CHUAN_03_NHOM_BAI = [
@@ -80,18 +75,85 @@ var COT_BAT_BUOC_CAU_HOI = [
   'public_variant_json'
 ];
 
-var COT_CHUAN_05_CAU_HINH = ['key', 'value', 'description', 'updated_at'];
+var COT_CHUAN_05_CAU_HINH = ['setting', 'value', 'description'];
 var COT_CHUAN_90_LAN_LAM_BAI = [
   'attempt_id', 'at_utc', 'profile_id', 'lesson_id', 'level',
   'correct', 'total', 'answered', 'active_seconds', 'subject', 'title', 'correct_ids'
 ];
-var COT_CHUAN_91_SO_SAO = ['star_id', 'at_utc', 'profile_id', 'lesson_id', 'level', 'attempt_id', 'reason', 'stars', 'note'];
-var COT_CHUAN_92_GHI_CHU_PH = ['note_id', 'at_utc', 'profile_id', 'author', 'lesson_id', 'content', 'status'];
+var COT_CHUAN_91_SO_SAO = [
+  'event_key', 'at_utc', 'profile_id', 'event_type', 'delta',
+  'lesson_id', 'level', 'attempt_id', 'note'
+];
+var COT_CHUAN_92_GHI_CHU_PH = ['note_id', 'at_utc', 'profile_id', 'content'];
 var COT_CHUAN_LOG_HE_THONG = ['timestamp_vn', 'timestamp_utc', 'user_email', 'action', 'module', 'status', 'detail_json'];
 
+var COT_TRUNG_NGHIA_CO_THE_DON = {
+  '01_Bai_hoc': ['lesson_no', 'source_note', 'curriculum_topic', 'week_no', 'book_pages', 'owner_note'],
+  '02_Cap_do': ['pedagogy_goal', 'target_accuracy', 'time_budget_sec', 'reward_stars', 'unlock_rule', 'hint_policy', 'retry_policy', 'review_status', 'updated_at', 'reviewer'],
+  '05_Cau_hinh': ['key', 'updated_at'],
+  '91_So_sao': ['star_id', 'reason', 'stars'],
+  '92_Ghi_chu_phu_huynh': ['author', 'lesson_id', 'status']
+};
+
 /**
- * 1. CHẠY THỬ (DRY-RUN): Kiểm kê các tab hiện có, liệt kê danh sách tab staging cũ sẽ tách sang Archive
- * và kiểm tra tình trạng 9 tab vận hành chuẩn mà KHÔNG thay đổi dữ liệu.
+ * 1. DỌN CỘT THỪA TRÙNG NGHĨA TRÊN 5 TAB (CHỈ XÓA CỘT RỖNG 100% DỮ LIỆU — ZERO DATA LOSS)
+ */
+function donCotThua9TabSheet75Bai() {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000);
+  } catch (lockErr) {
+    throw new Error('Không thể khóa luồng dọn cột thừa: ' + (lockErr && lockErr.message ? lockErr.message : lockErr));
+  }
+
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const report = {};
+
+    Object.keys(COT_TRUNG_NGHIA_CO_THE_DON).forEach(sheetName => {
+      const sh = ss.getSheetByName(sheetName);
+      if (!sh || sh.getLastColumn() < 1) return;
+      const targets = COT_TRUNG_NGHIA_CO_THE_DON[sheetName];
+      const lastRow = sh.getLastRow();
+      const lastCol = sh.getLastColumn();
+      const allValues = sh.getRange(1, 1, Math.max(1, lastRow), lastCol).getValues();
+      const headers = allValues[0].map(h => String(h || '').trim());
+      const removed = [];
+      const skippedNonEmpty = [];
+
+      for (let c = lastCol - 1; c >= 0; c--) {
+        const name = headers[c];
+        if (targets.indexOf(name) === -1) continue;
+        let hasData = false;
+        for (let r = 1; r < allValues.length; r++) {
+          if (String(allValues[r][c] === undefined || allValues[r][c] === null ? '' : allValues[r][c]).trim() !== '') {
+            hasData = true;
+            break;
+          }
+        }
+        if (hasData) {
+          skippedNonEmpty.push(name);
+        } else {
+          sh.deleteColumn(c + 1);
+          removed.push(name);
+        }
+      }
+      report[sheetName] = { removed: removed.reverse(), skippedNonEmpty: skippedNonEmpty };
+    });
+
+    ghiLogHeThong_(ss, 'CLEAN_REDUNDANT_EMPTY_COLUMNS', 'DatabaseSchema', 'SUCCESS', report);
+    SpreadsheetApp.flush();
+    Logger.log('=== KẾT QUẢ DỌN CỘT THỪA RỖNG TRÊN 9 TAB ===');
+    Logger.log(JSON.stringify(report, null, 2));
+    return report;
+  } finally {
+    try { SpreadsheetApp.flush(); } catch (_) {}
+    lock.releaseLock();
+  }
+}
+
+/**
+ * 2. CHẠY THỬ (DRY-RUN) KIỂM KÊ CÁC TAB TRƯỚC KHI ARCHIVE
  */
 function xemTruocDonDepSheet75Bai() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -102,16 +164,9 @@ function xemTruocDonDepSheet75Bai() {
   for (let i = 0; i < allSheets.length; i++) {
     const sh = allSheets[i];
     const name = sh.getName();
-    const info = {
-      name: name,
-      rows: sh.getLastRow(),
-      cols: sh.getLastColumn()
-    };
-    if (DANH_SACH_9_TAB_CHUAN.indexOf(name) !== -1) {
-      giuLai.push(info);
-    } else {
-      tachArchive.push(info);
-    }
+    const info = { name: name, rows: sh.getLastRow(), cols: sh.getLastColumn() };
+    if (DANH_SACH_9_TAB_CHUAN.indexOf(name) !== -1) giuLai.push(info);
+    else tachArchive.push(info);
   }
 
   const thieuTab = DANH_SACH_9_TAB_CHUAN.filter(t => !ss.getSheetByName(t));
@@ -131,12 +186,7 @@ function xemTruocDonDepSheet75Bai() {
 }
 
 /**
- * 2. THỰC THI CHÍNH:
- * - Tạo bản sao lưu toàn bộ file gốc (BACKUP_TRUOC_CHUAN_HOA_...)
- * - Tách toàn bộ tab staging/backup cũ sang file ARCHIVE_STAGING_TOAN2_... và đối soát khớp 100% số dòng/cột
- * - Xóa an toàn các tab cũ trên file vận hành sau khi đối soát xong
- * - Chuẩn hóa cấu trúc, tiêu đề cột và thứ tự đúng 9 tab vận hành sạch cho 75 bài Toán 2
- * - Xóa sạch CacheService và ghi Audit Log vào tab Log_HeThong
+ * 3. CHUẨN HÓA 9 TAB & TÁCH ARCHIVE AN TOÀN
  */
 function chuanHoaVaArchiveSheet75Bai() {
   const startMs = Date.now();
@@ -153,12 +203,10 @@ function chuanHoaVaArchiveSheet75Bai() {
     const allSheets = ss.getSheets();
     const legacySheets = allSheets.filter(sh => DANH_SACH_9_TAB_CHUAN.indexOf(sh.getName()) === -1);
 
-    // Bước A: Tạo bản sao lưu toàn bộ file trước khi biến đổi cấu trúc
     const backupName = 'BACKUP_TRUOC_CHUAN_HOA_' + stamp;
     const backupCopy = ss.copy(backupName);
     diChuyenFileVaoThuMucCha_(ss.getId(), backupCopy.getId());
 
-    // Bước B: Tạo file Archive và sao chép + đối soát 1:1 toàn bộ tab staging/backup cũ
     let archiveUrl = '';
     let archiveName = '';
     const archivedSummary = [];
@@ -185,12 +233,8 @@ function chuanHoaVaArchiveSheet75Bai() {
         const dstRows = copied.getLastRow();
         const dstCols = copied.getLastColumn();
         if (srcRows !== dstRows || srcCols !== dstCols) {
-          throw new Error(
-            'DỪNG KHẨN CẤP (ABORT): Đối soát tab "' + origName + '" sang Archive không khớp (' +
-            srcRows + 'x' + srcCols + ' vs ' + dstRows + 'x' + dstCols + '). Chưa xóa bất kỳ tab nào!'
-          );
+          throw new Error('DỪNG KHẨN CẤP: Đối soát tab "' + origName + '" không khớp. Chưa xóa tab gốc!');
         }
-
         archivedSummary.push([i + 1, origName, srcRows, srcCols, stamp, ss.getName()]);
       }
 
@@ -202,10 +246,8 @@ function chuanHoaVaArchiveSheet75Bai() {
       SpreadsheetApp.flush();
     }
 
-    // Bước C: Chuẩn hóa đủ 9 tab vận hành trước khi xóa tab cũ (đảm bảo luôn còn >= 9 tab)
     chuanHoaTatCa9TabVanHanh_(ss);
 
-    // Bước D: Xóa an toàn các tab staging/backup cũ đã được đối soát 100% trong Archive
     for (let i = 0; i < legacySheets.length; i++) {
       const targetDel = ss.getSheetByName(legacySheets[i].getName());
       if (targetDel && DANH_SACH_9_TAB_CHUAN.indexOf(targetDel.getName()) === -1) {
@@ -213,7 +255,6 @@ function chuanHoaVaArchiveSheet75Bai() {
       }
     }
 
-    // Bước E: Sắp xếp lại đúng thứ tự 9 tab vận hành chuẩn
     for (let idx = 0; idx < DANH_SACH_9_TAB_CHUAN.length; idx++) {
       const sh = ss.getSheetByName(DANH_SACH_9_TAB_CHUAN[idx]);
       if (sh) {
@@ -228,7 +269,6 @@ function chuanHoaVaArchiveSheet75Bai() {
       ss.rename(CAU_HINH_DONG_BO_GH.TEN_FILE_CHINH_CHUAN);
     }
 
-    // Bước F: Xóa toàn bộ cache cũ & ghi Audit Log vào Log_HeThong
     xoaToanBoCacheHeThong_();
     const detail = {
       durationMs: Date.now() - startMs,
@@ -246,9 +286,7 @@ function chuanHoaVaArchiveSheet75Bai() {
     Logger.log(JSON.stringify(detail, null, 2));
     return detail;
   } finally {
-    try {
-      SpreadsheetApp.flush();
-    } catch (_) {}
+    try { SpreadsheetApp.flush(); } catch (_) {}
     lock.releaseLock();
   }
 }
@@ -256,21 +294,18 @@ function chuanHoaVaArchiveSheet75Bai() {
 function chuanHoaTatCa9TabVanHanh_(ss) {
   const shBaiHoc = damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_BAI_HOC, COT_CHUAN_01_BAI_HOC, '#dbeafe');
   boSungDu75BaiMucLuc_(shBaiHoc);
-
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAP_DO, COT_CHUAN_02_CAP_DO, '#e0e7ff');
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_NHOM_BAI, COT_CHUAN_03_NHOM_BAI, '#ede9fe');
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAU_HOI, COT_CHUAN_04_CAU_HOI_30, '#dcfce7');
 
   const shCauHinh = damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_CAU_HINH, COT_CHUAN_05_CAU_HINH, '#fef3c7');
   if (shCauHinh.getLastRow() < 2) {
-    const nowIso = new Date().toISOString();
     const defaults = [
-      ['reward_each', 2, 'Số sao thưởng cho mỗi câu trả lời đúng', nowIso],
-      ['reward_level', 10, 'Số sao thưởng khi hoàn thành cấp độ', nowIso],
-      ['pass_rule', '100%', 'Ngưỡng đạt chuẩn hoàn thành bài học', nowIso],
-      ['curriculum_total_lessons', 75, 'Tổng số bài học chương trình Toán lớp 2', nowIso]
+      ['reward_each', 2, 'Số sao thưởng cho mỗi câu trả lời đúng'],
+      ['reward_level', 10, 'Số sao thưởng khi hoàn thành cấp độ'],
+      ['pass_rule', '100%', 'Ngưỡng đạt chuẩn hoàn thành bài học']
     ];
-    shCauHinh.getRange(2, 1, defaults.length, 4).setValues(defaults);
+    shCauHinh.getRange(2, 1, defaults.length, 3).setValues(defaults);
   }
 
   damBaoTabVaTieuDe_(ss, CAU_HINH_DONG_BO_GH.SHEET_LAN_LAM_BAI, COT_CHUAN_90_LAN_LAM_BAI, '#f1f5f9');
@@ -281,9 +316,7 @@ function chuanHoaTatCa9TabVanHanh_(ss) {
 
 function damBaoTabVaTieuDe_(ss, sheetName, requiredHeaders, headerBgHex) {
   let sh = ss.getSheetByName(sheetName);
-  if (!sh) {
-    sh = ss.insertSheet(sheetName);
-  }
+  if (!sh) sh = ss.insertSheet(sheetName);
 
   const lastCol = sh.getLastColumn();
   if (lastCol < 1) {
@@ -329,7 +362,7 @@ function boSungDu75BaiMucLuc_(sheetBaiHoc) {
       subject: 'toan',
       grade: 2,
       volume: n <= 36 ? 1 : 2,
-      lesson_no: n,
+      lesson_number: n,
       title: 'Bài ' + n + '. (Chờ cập nhật tên bài)',
       levels: '',
       version: '',
@@ -352,9 +385,7 @@ function ghiLogHeThong_(ss, action, moduleName, status, detailObj) {
     const now = new Date();
     const vnTime = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
     let email = '';
-    try {
-      email = Session.getActiveUser().getEmail() || '';
-    } catch (_) {}
+    try { email = Session.getActiveUser().getEmail() || ''; } catch (_) {}
     const row = [[
       vnTime,
       now.toISOString(),
@@ -375,12 +406,10 @@ function diChuyenFileVaoThuMucCha_(sourceSpreadsheetId, newFileId) {
     const srcFile = DriveApp.getFileById(sourceSpreadsheetId);
     const parents = srcFile.getParents();
     if (parents.hasNext()) {
-      const folder = parents.next();
-      const targetFile = DriveApp.getFileById(newFileId);
-      targetFile.moveTo(folder);
+      DriveApp.getFileById(newFileId).moveTo(parents.next());
     }
   } catch (e) {
-    Logger.log('Lưu ý di chuyển file vào thư mục cha (bỏ qua nếu chỉ cấp quyền CurrentOnly): ' + e.message);
+    Logger.log('Lưu ý di chuyển file vào thư mục cha: ' + e.message);
   }
 }
 
@@ -405,15 +434,23 @@ function xoaToanBoCacheHeThong_() {
 }
 
 /**
- * 3. ĐỒNG BỘ DỮ LIỆU BÀI HỌC TỪ GITHUB (data-lessons -> 9 tab chuẩn + Log_HeThong)
+ * 4. ÉP ĐỒNG BỘ LẠI TOÀN BỘ BÀI HỌC (CHẠY 1 LẦN SAU KHI DỌN CỘT HOẶC CẬP NHẬT HÀNG LOẠT)
  */
-function dongBoBaiHocTuGitHub() {
+function epDongBoTatCaBaiHocTuGitHub() {
+  return dongBoBaiHocTuGitHub(true);
+}
+
+/**
+ * 5. ĐỒNG BỘ IN-MEMORY BATCH MERGE (1 LẦN ĐỌC + 1 LẦN GHI MỖI TAB CHO TỐI ĐA 75 BÀI)
+ */
+function dongBoBaiHocTuGitHub(epGhiLaiTatCa) {
   const startMs = Date.now();
+  const forceAll = epGhiLaiTatCa === true || CAU_HINH_DONG_BO_GH.EP_GHI_LAI_TAT_CA === true;
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(30000);
   } catch (lockErr) {
-    throw new Error('Hệ thống đang đồng bộ ở phiên khác (quá 30 giây chờ khóa). Vui lòng thử lại sau: ' + (lockErr && lockErr.message ? lockErr.message : lockErr));
+    throw new Error('Hệ thống đang đồng bộ ở phiên khác (quá 30 giây chờ khóa): ' + (lockErr && lockErr.message ? lockErr.message : lockErr));
   }
 
   try {
@@ -434,12 +471,12 @@ function dongBoBaiHocTuGitHub() {
     }
 
     const props = PropertiesService.getScriptProperties();
-    let daCapNhat = 0;
+    const allProps = props.getProperties();
+    const danhSach = manifest.lessons.slice(0, CAU_HINH_DONG_BO_GH.MAX_BAI_MOI_LAN_RUN);
+
+    const canCapNhat = [];
     let boQuaTrungPhienBan = 0;
     let loiBai = 0;
-    const danhSachDaCapNhat = [];
-
-    const danhSach = manifest.lessons.slice(0, CAU_HINH_DONG_BO_GH.MAX_BAI_MOI_LAN_RUN);
 
     for (let i = 0; i < danhSach.length; i++) {
       const item = danhSach[i];
@@ -453,9 +490,8 @@ function dongBoBaiHocTuGitHub() {
       }
 
       const propKey = 'GH_VER_' + lessonId;
-      const versionCu = props.getProperty(propKey) || '';
-
-      if (!CAU_HINH_DONG_BO_GH.EP_GHI_LAI_TAT_CA && versionMoi && versionCu === versionMoi) {
+      const versionCu = allProps[propKey] || '';
+      if (!forceAll && versionMoi && versionCu === versionMoi) {
         boQuaTrungPhienBan++;
         continue;
       }
@@ -465,32 +501,47 @@ function dongBoBaiHocTuGitHub() {
         if (!Array.isArray(questions)) {
           throw new Error('Dữ liệu bài học không phải mảng câu hỏi.');
         }
-
-        ghiCauHoiTheoTenCot_(sheetCauHoi, lessonId, questions);
-        dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions);
-        capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionMoi, questions, item);
-        SpreadsheetApp.flush();
-        xoaCacheBaiHocAnToan_(lessonId);
-
-        if (versionMoi) {
-          props.setProperty(propKey, versionMoi);
-        }
-
-        daCapNhat++;
-        danhSachDaCapNhat.push(lessonId + '@' + versionMoi);
-        Logger.log('Đã đồng bộ [' + lessonId + '] (' + questions.length + ' câu, v=' + versionMoi + ')');
+        canCapNhat.push({ lessonId: lessonId, versionMoi: versionMoi, item: item, questions: questions });
       } catch (err) {
         loiBai++;
-        Logger.log('Lỗi đồng bộ [' + lessonId + ']: ' + (err && err.message ? err.message : err));
+        Logger.log('Lỗi tải [' + lessonId + ']: ' + (err && err.message ? err.message : err));
       }
     }
 
-    const tongKet = 'Hoàn tất sau ' + (Date.now() - startMs) + 'ms | Cập nhật: ' + daCapNhat +
+    const danhSachDaCapNhat = [];
+    if (canCapNhat.length > 0) {
+      const updatedMap = {};
+      const updatedIds = {};
+      for (let i = 0; i < canCapNhat.length; i++) {
+        updatedMap[canCapNhat[i].lessonId] = canCapNhat[i];
+        updatedIds[canCapNhat[i].lessonId] = true;
+      }
+
+      ghiBatchCauHoi_(sheetCauHoi, canCapNhat, updatedIds);
+      ghiBatchCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, canCapNhat, updatedIds);
+      ghiBatchTrangThaiBaiHoc_(sheetBaiHoc, updatedMap);
+
+      SpreadsheetApp.flush();
+
+      const newProps = {};
+      for (let i = 0; i < canCapNhat.length; i++) {
+        const u = canCapNhat[i];
+        if (u.versionMoi) newProps['GH_VER_' + u.lessonId] = u.versionMoi;
+        xoaCacheBaiHocAnToan_(u.lessonId);
+        danhSachDaCapNhat.push(u.lessonId + '@' + u.versionMoi);
+        Logger.log('Đã đồng bộ [' + u.lessonId + '] (' + u.questions.length + ' câu, v=' + u.versionMoi + ')');
+      }
+      if (Object.keys(newProps).length > 0) {
+        props.setProperties(newProps);
+      }
+    }
+
+    const tongKet = 'Hoàn tất sau ' + (Date.now() - startMs) + 'ms | Cập nhật: ' + danhSachDaCapNhat.length +
       ' | Bỏ qua (trùng version): ' + boQuaTrungPhienBan +
       ' | Lỗi: ' + loiBai;
 
-    if (daCapNhat > 0 || loiBai > 0) {
-      ghiLogHeThong_(ss, 'SYNC_GITHUB_DATA_LESSONS', 'DongBoGitHub', loiBai > 0 ? 'PARTIAL_ERROR' : 'SUCCESS', {
+    if (danhSachDaCapNhat.length > 0 || loiBai > 0) {
+      ghiLogHeThong_(ss, forceAll ? 'FORCE_SYNC_BATCH' : 'SYNC_GITHUB_BATCH', 'DongBoGitHub', loiBai > 0 ? 'PARTIAL_ERROR' : 'SUCCESS', {
         durationMs: Date.now() - startMs,
         updated: danhSachDaCapNhat,
         skipped: boQuaTrungPhienBan,
@@ -501,9 +552,7 @@ function dongBoBaiHocTuGitHub() {
     Logger.log('=== ' + tongKet + ' ===');
     return tongKet;
   } finally {
-    try {
-      SpreadsheetApp.flush();
-    } catch (_) {}
+    try { SpreadsheetApp.flush(); } catch (_) {}
     lock.releaseLock();
   }
 }
@@ -533,7 +582,7 @@ function taiJsonTuGitHub_(url, cacheBustTag) {
   return JSON.parse(res.getContentText('UTF-8'));
 }
 
-function ghiCauHoiTheoTenCot_(sheet, lessonId, questions) {
+function ghiBatchCauHoi_(sheet, updates, updatedIds) {
   let lastCol = sheet.getLastColumn();
   if (lastCol < 1) throw new Error('Sheet ' + sheet.getName() + ' chưa có dòng tiêu đề cột.');
 
@@ -549,70 +598,77 @@ function ghiCauHoiTheoTenCot_(sheet, lessonId, questions) {
   }
 
   const lastRow = sheet.getLastRow();
-  const rowsGiuLai = [];
-
+  const keptRows = [];
   if (lastRow > 1) {
     let oldData = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
     for (let r = 0; r < oldData.length; r++) {
-      if (String(oldData[r][colLessonId] || '').trim() !== lessonId) {
-        rowsGiuLai.push(oldData[r]);
-      }
+      const lid = String(oldData[r][colLessonId] || '').trim();
+      if (!updatedIds[lid]) keptRows.push(oldData[r]);
     }
     oldData = null;
   }
 
-  const newRows = questions.map((q, idx) => {
-    const row = new Array(lastCol).fill('');
-    for (let c = 0; c < headers.length; c++) {
-      const colName = headers[c];
-      if (!colName) continue;
-      let val = q[colName];
-      if (colName === 'lesson_id' && (val === undefined || val === null || val === '')) val = lessonId;
-      if (colName === 'order' && (val === undefined || val === null || val === '')) val = idx + 1;
-      if (typeof val === 'object' && val !== null) val = JSON.stringify(val);
-      row[c] = val === undefined || val === null ? '' : val;
+  const addedRows = [];
+  for (let u = 0; u < updates.length; u++) {
+    const lessonId = updates[u].lessonId;
+    const questions = updates[u].questions;
+    for (let idx = 0; idx < questions.length; idx++) {
+      const q = questions[idx];
+      const row = new Array(lastCol).fill('');
+      for (let c = 0; c < headers.length; c++) {
+        const colName = headers[c];
+        if (!colName) continue;
+        let val = q[colName];
+        if (colName === 'lesson_id' && (val === undefined || val === null || val === '')) val = lessonId;
+        if (colName === 'order' && (val === undefined || val === null || val === '')) val = idx + 1;
+        if (typeof val === 'object' && val !== null) val = JSON.stringify(val);
+        row[c] = val === undefined || val === null ? '' : val;
+      }
+      addedRows.push(row);
     }
-    return row;
-  });
+  }
 
-  const finalRows = rowsGiuLai.concat(newRows);
+  let finalRows = keptRows.concat(addedRows);
   if (lastRow > 1) sheet.getRange(2, 1, lastRow - 1, lastCol).clearContent();
   if (finalRows.length > 0) sheet.getRange(2, 1, finalRows.length, lastCol).setValues(finalRows);
+  finalRows = null;
 }
 
-function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
+function ghiBatchCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, updates, updatedIds) {
   const lvMeta = {
     LV1: { name: 'Học kiến thức', source_role: 'Sách giáo khoa' },
     LV2: { name: 'Luyện tập', source_role: 'Sách bài tập' },
     LV3: { name: 'Vận dụng nâng cao', source_role: 'Sách tham khảo' }
   };
-
   const lvOrder = ['LV1', 'LV2', 'LV3'];
-  const lvCounts = { LV1: 0, LV2: 0, LV3: 0 };
-  const secMap = {};
 
-  for (let i = 0; i < questions.length; i++) {
-    const q = questions[i];
-    const lv = String(q.level || 'LV1').trim().toUpperCase();
-    const normLv = lvMeta[lv] ? lv : 'LV1';
-    lvCounts[normLv] = (lvCounts[normLv] || 0) + 1;
+  const perLessonStats = updates.map(u => {
+    const lvCounts = { LV1: 0, LV2: 0, LV3: 0 };
+    const secMap = {};
+    const questions = u.questions;
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const lv = String(q.level || 'LV1').trim().toUpperCase();
+      const normLv = lvMeta[lv] ? lv : 'LV1';
+      lvCounts[normLv] = (lvCounts[normLv] || 0) + 1;
 
-    const levelId = lessonId + '_' + normLv.toLowerCase();
-    const secId = String(q.section_id || (levelId + '_sec1')).trim();
-    if (!secMap[secId]) {
-      const cleanName = String(q.section_title || q.group || '').trim();
-      secMap[secId] = {
-        section_id: secId,
-        lesson_id: lessonId,
-        level_id: levelId,
-        level: normLv,
-        name: cleanName,
-        question_type: String(q.type || 'fill_in').trim(),
-        question_count: 0
-      };
+      const levelId = u.lessonId + '_' + normLv.toLowerCase();
+      const secId = String(q.section_id || (levelId + '_sec1')).trim();
+      if (!secMap[secId]) {
+        secMap[secId] = {
+          section_id: secId,
+          lesson_id: u.lessonId,
+          level_id: levelId,
+          level: normLv,
+          name: String(q.section_title || q.group || '').trim(),
+          question_type: String(q.type || 'fill_in').trim(),
+          question_count: 0
+        };
+      }
+      secMap[secId].question_count++;
     }
-    secMap[secId].question_count++;
-  }
+    return { lessonId: u.lessonId, lvCounts: lvCounts, secMap: secMap };
+  });
 
   if (sheetCapDo && sheetCapDo.getLastColumn() > 0) {
     const lastCol = sheetCapDo.getLastColumn();
@@ -624,32 +680,37 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
       if (lastRow > 1) {
         let old = sheetCapDo.getRange(2, 1, lastRow - 1, lastCol).getValues();
         for (let r = 0; r < old.length; r++) {
-          if (String(old[r][colLesson] || '').trim() !== lessonId) keep.push(old[r]);
+          const lid = String(old[r][colLesson] || '').trim();
+          if (!updatedIds[lid]) keep.push(old[r]);
         }
         old = null;
       }
 
       const addLevels = [];
-      for (let k = 0; k < lvOrder.length; k++) {
-        const lv = lvOrder[k];
-        if (!lvCounts[lv]) continue;
-        const levelId = lessonId + '_' + lv.toLowerCase();
-        const secCount = Object.keys(secMap).filter(s => secMap[s].level_id === levelId).length;
-        const obj = {
-          level_id: levelId,
-          lesson_id: lessonId,
-          level: lv,
-          name: lvMeta[lv].name,
-          source_role: lvMeta[lv].source_role,
-          section_count: secCount,
-          question_count: lvCounts[lv]
-        };
-        addLevels.push(headers.map(h => (obj[h] !== undefined ? obj[h] : '')));
+      for (let i = 0; i < perLessonStats.length; i++) {
+        const st = perLessonStats[i];
+        for (let k = 0; k < lvOrder.length; k++) {
+          const lv = lvOrder[k];
+          if (!st.lvCounts[lv]) continue;
+          const levelId = st.lessonId + '_' + lv.toLowerCase();
+          const secCount = Object.keys(st.secMap).filter(s => st.secMap[s].level_id === levelId).length;
+          const obj = {
+            level_id: levelId,
+            lesson_id: st.lessonId,
+            level: lv,
+            name: lvMeta[lv].name,
+            source_role: lvMeta[lv].source_role,
+            section_count: secCount,
+            question_count: st.lvCounts[lv]
+          };
+          addLevels.push(headers.map(h => (obj[h] !== undefined ? obj[h] : '')));
+        }
       }
 
-      const allLv = keep.concat(addLevels);
+      let allLv = keep.concat(addLevels);
       if (lastRow > 1) sheetCapDo.getRange(2, 1, lastRow - 1, lastCol).clearContent();
       if (allLv.length > 0) sheetCapDo.getRange(2, 1, allLv.length, lastCol).setValues(allLv);
+      allLv = null;
     }
   }
 
@@ -660,7 +721,6 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
     const colLessonId = headers.indexOf('lesson_id');
     const colSecId = headers.indexOf('section_id');
     const colName = headers.indexOf('name');
-    const prefix = lessonId + '_';
 
     const lastRow = sheetNhomBai.getLastRow();
     const keep = [];
@@ -672,47 +732,43 @@ function dongBoCapDoVaNhomBai_(sheetCapDo, sheetNhomBai, lessonId, questions) {
         const rLevel = colLevelId !== -1 ? String(old[r][colLevelId] || '').trim() : '';
         const rSec = colSecId !== -1 ? String(old[r][colSecId] || '').trim() : '';
         const rName = colName !== -1 ? String(old[r][colName] || '').trim() : '';
-        const isCurrent = (rLesson === lessonId) || (rLevel.indexOf(prefix) === 0);
-        if (!isCurrent) {
+        const inferredLesson = rLesson || (rLevel.match(/^(toan_b\d{1,3})_/) ? rLevel.match(/^(toan_b\d{1,3})_/)[1] : '');
+        if (!updatedIds[inferredLesson]) {
           keep.push(old[r]);
-        } else if (rSec && rName && !/^toan_bd+/i.test(rName)) {
+        } else if (rSec && rName && !/^toan_b\d+/i.test(rName)) {
           oldNames[rSec] = rName;
         }
       }
       old = null;
     }
 
-    const addSecs = Object.keys(secMap).map((secId, idx) => {
-      const fallbackTitle = oldNames[secId] || ('Bài ' + (idx + 1));
-      const finalName = secMap[secId].name || fallbackTitle;
-      const item = Object.assign({ order: idx + 1 }, secMap[secId], { name: finalName });
-      return headers.map(h => (item[h] !== undefined ? item[h] : ''));
-    });
+    const addSecs = [];
+    for (let i = 0; i < perLessonStats.length; i++) {
+      const secMap = perLessonStats[i].secMap;
+      Object.keys(secMap).forEach((secId, idx) => {
+        const finalName = secMap[secId].name || oldNames[secId] || ('Bài ' + (idx + 1));
+        const item = Object.assign({ order: idx + 1 }, secMap[secId], { name: finalName });
+        addSecs.push(headers.map(h => (item[h] !== undefined ? item[h] : '')));
+      });
+    }
 
-    const allSec = keep.concat(addSecs);
+    let allSec = keep.concat(addSecs);
     if (lastRow > 1) sheetNhomBai.getRange(2, 1, lastRow - 1, lastCol).clearContent();
     if (allSec.length > 0) sheetNhomBai.getRange(2, 1, allSec.length, lastCol).setValues(allSec);
+    allSec = null;
   }
 }
 
-function capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionHash, questions, manifestItem) {
+function ghiBatchTrangThaiBaiHoc_(sheetBaiHoc, updatedMap) {
   if (!sheetBaiHoc || sheetBaiHoc.getLastRow() < 2) return;
-  const soCau = Array.isArray(questions) ? questions.length : 0;
-
   const lvOrder = ['LV1', 'LV2', 'LV3'];
-  const lvPresent = {};
-  for (let i = 0; i < soCau; i++) {
-    const lv = String((questions[i] && questions[i].level) || '').trim().toUpperCase();
-    if (lvOrder.indexOf(lv) !== -1) lvPresent[lv] = true;
-  }
-  const levelsStr = lvOrder.filter(lv => lvPresent[lv]).join('/');
 
   let lastCol = sheetBaiHoc.getLastColumn();
   let headers = sheetBaiHoc.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
   const colId = headers.indexOf('lesson_id');
   if (colId === -1) return;
 
-  if (manifestItem && manifestItem.visual_renderer_policy_json && headers.indexOf('visual_renderer_policy_json') === -1) {
+  if (headers.indexOf('visual_renderer_policy_json') === -1) {
     sheetBaiHoc.getRange(1, lastCol + 1, 1, 1).setValues([['visual_renderer_policy_json']]);
     headers = headers.concat(['visual_renderer_policy_json']);
     lastCol = headers.length;
@@ -726,51 +782,61 @@ function capNhatTrangThaiBaiHoc_(sheetBaiHoc, lessonId, versionHash, questions, 
   const colStatus = headers.indexOf('status');
   const colPolicy = headers.indexOf('visual_renderer_policy_json');
 
-  const data = sheetBaiHoc.getRange(2, 1, sheetBaiHoc.getLastRow() - 1, lastCol).getValues();
+  const lastRow = sheetBaiHoc.getLastRow();
+  let data = sheetBaiHoc.getRange(2, 1, lastRow - 1, lastCol).getValues();
   const b20Row = data.find(r => String(r[colId] || '').trim() === 'toan_b20');
 
-  let activeQaStatusSample = 'Chưa đối chiếu SGK';
-  if (colQaStatus !== -1 && b20Row && String(b20Row[colQaStatus] || '').trim()) {
-    activeQaStatusSample = String(b20Row[colQaStatus]).trim();
-  }
+  const activeQaStatusSample = (colQaStatus !== -1 && b20Row && String(b20Row[colQaStatus] || '').trim())
+    ? String(b20Row[colQaStatus]).trim()
+    : 'Chưa đối chiếu SGK';
+  const activeStatusSample = (colStatus !== -1 && b20Row && String(b20Row[colStatus] || '').trim())
+    ? String(b20Row[colStatus]).trim()
+    : '';
 
-  let activeStatusSample = '';
-  if (colStatus !== -1 && b20Row && String(b20Row[colStatus] || '').trim()) {
-    activeStatusSample = String(b20Row[colStatus]).trim();
-  }
+  let changedAny = false;
+  const now = new Date();
 
   for (let i = 0; i < data.length; i++) {
-    if (String(data[i][colId] || '').trim() === lessonId) {
-      const row = data[i].slice();
-      if (colLevels !== -1 && levelsStr) row[colLevels] = levelsStr;
-      if (colVersion !== -1) row[colVersion] = versionHash;
-      if (colCount !== -1) row[colCount] = soCau;
-      if (colSynced !== -1) row[colSynced] = new Date();
-      if (colPolicy !== -1 && manifestItem && manifestItem.visual_renderer_policy_json) {
-        row[colPolicy] = typeof manifestItem.visual_renderer_policy_json === 'string'
-          ? manifestItem.visual_renderer_policy_json
-          : JSON.stringify(manifestItem.visual_renderer_policy_json);
-      }
+    const lid = String(data[i][colId] || '').trim();
+    const u = updatedMap[lid];
+    if (!u) continue;
 
-      if (colQaStatus !== -1) {
-        const curQa = String(row[colQaStatus] || '').trim();
-        if (!curQa || curQa === 'Chưa biên soạn') row[colQaStatus] = activeQaStatusSample;
-      }
-      if (colStatus !== -1 && activeStatusSample) {
-        const curSt = String(row[colStatus] || '').trim();
-        if (!curSt || curSt === 'Chưa biên soạn') row[colStatus] = activeStatusSample;
-      }
-      sheetBaiHoc.getRange(i + 2, 1, 1, lastCol).setValues([row]);
-      break;
+    const lvPresent = {};
+    for (let k = 0; k < u.questions.length; k++) {
+      const lv = String((u.questions[k] && u.questions[k].level) || '').trim().toUpperCase();
+      if (lvOrder.indexOf(lv) !== -1) lvPresent[lv] = true;
     }
+    const levelsStr = lvOrder.filter(lv => lvPresent[lv]).join('/');
+
+    if (colLevels !== -1 && levelsStr) data[i][colLevels] = levelsStr;
+    if (colVersion !== -1) data[i][colVersion] = u.versionMoi;
+    if (colCount !== -1) data[i][colCount] = u.questions.length;
+    if (colSynced !== -1) data[i][colSynced] = now;
+    if (colPolicy !== -1 && u.item && u.item.visual_renderer_policy_json) {
+      data[i][colPolicy] = typeof u.item.visual_renderer_policy_json === 'string'
+        ? u.item.visual_renderer_policy_json
+        : JSON.stringify(u.item.visual_renderer_policy_json);
+    }
+    if (colQaStatus !== -1) {
+      const curQa = String(data[i][colQaStatus] || '').trim();
+      if (!curQa || curQa === 'Chưa biên soạn') data[i][colQaStatus] = activeQaStatusSample;
+    }
+    if (colStatus !== -1 && activeStatusSample) {
+      const curSt = String(data[i][colStatus] || '').trim();
+      if (!curSt || curSt === 'Chưa biên soạn') data[i][colStatus] = activeStatusSample;
+    }
+    changedAny = true;
   }
+
+  if (changedAny) {
+    sheetBaiHoc.getRange(2, 1, data.length, lastCol).setValues(data);
+  }
+  data = null;
 }
 
 function xoaCacheBaiHocAnToan_(lessonId) {
   try {
-    if (typeof khoLamMoiBai_ === 'function') {
-      khoLamMoiBai_(lessonId);
-    }
+    if (typeof khoLamMoiBai_ === 'function') khoLamMoiBai_(lessonId);
   } catch (e) {
     Logger.log('Lưu ý khi gọi khoLamMoiBai_: ' + e.message);
   }
