@@ -108,7 +108,7 @@ function section(s,i){
   const names=[...new Set(list.map(q=>q.group||'Tính nhẩm'))];
   content='<div class="ml-mental-groups">'+names.map((n,k)=>'<div class="ml-mental-group ml-theme-'+themes[k%themes.length]+'"><h4>'+E(n)+'</h4>'+list.filter(q=>(q.group||'Tính nhẩm')===n).map(mental).join('')+'</div>').join('')+'</div>';
  }else{
-  content='<div class="ml-cards '+((type==='word_problem'||type==='matching'||type==='choice')?'ml-word-grid':'')+'">'+list.map(q=>q.type==='vertical'?vertical(q):q.type==='missing_digit'?puzzle(q):q.type==='mental'?mental(q):q.type==='word_problem'?word(q):structured(q)).join('')+'</div>';
+  content='<div class="ml-cards '+((type==='word_problem'||INTERACTIVE_VISUAL_TYPES.includes(type))?'ml-word-grid':'')+'">'+list.map(q=>q.type==='vertical'?vertical(q):q.type==='missing_digit'?puzzle(q):q.type==='mental'?mental(q):q.type==='word_problem'?word(q):structured(q)).join('')+'</div>';
  }
  return '<section class="ml-section" id="ml-section-'+E(s.id)+'"><div class="ml-section-heading"><b class="ml-step">'+(i+1)+'</b><h3>'+E(s.name||'Bài tập '+(i+1))+'</h3></div><div class="ml-section-box">'+content+'</div></section>';
 }
@@ -130,40 +130,72 @@ function keyValue(q,k){
  return el?el.value.trim():'';
 }
 function fields(q){return [...shell().querySelectorAll('[data-ml-q="'+q.id+'"]')];}
-function isInteractiveVisual(q){return (q.type==='matching'||q.type==='choice')&&!!q.visualContract;}
+const INTERACTIVE_VISUAL_TYPES=['matching','choice','geometry','drag_sort','comparison','measurement','capacity','weight','pictograph'];
+function isInteractiveVisual(q){return INTERACTIVE_VISUAL_TYPES.includes(q.type)&&!!q.visualContract;}
 function getInteractiveSlot(q){return shell().querySelector('[data-visual-slot="'+q.id+'"]');}
 function getInteractiveState(q){
  const slot=getInteractiveSlot(q);
  if(!slot||!slot.dataset||!slot.dataset.g74State)return null;
  try{return JSON.parse(slot.dataset.g74State);}catch(_){return null;}
 }
+function normalizeInteractiveAnswer(q,st){
+ if(!st||typeof st!=='object')return '';
+ if(q.type==='choice'&&Array.isArray(st.selectedOptionIds)){
+  return st.selectedOptionIds.slice().sort().join(',');
+ }
+ if(q.type==='matching'&&st.pairs&&typeof st.pairs==='object'){
+  return Object.keys(st.pairs).sort().map(k=>k+':'+st.pairs[k]).join(',');
+ }
+ if(q.type==='comparison'){
+  const raw=st.selectedSign??st.sign??st.selected??st.value??'';
+  return String(raw).trim();
+ }
+ if(q.type==='drag_sort'){
+  if(Array.isArray(st.order))return st.order.join(',');
+  if(Array.isArray(st.orderedIds))return st.orderedIds.join(',');
+  const map=st.assignments||st.buckets;
+  if(map&&typeof map==='object')return Object.keys(map).sort().map(k=>k+':'+(Array.isArray(map[k])?map[k].slice().sort().join('+'):map[k])).join(',');
+ }
+ if(q.type==='geometry'){
+  const ids=st.selectedIds||st.selectedShapeIds;
+  if(Array.isArray(ids))return ids.slice().sort().join(',');
+  if(st.placed&&typeof st.placed==='object')return Object.keys(st.placed).sort().map(k=>k+':'+st.placed[k]).join(',');
+ }
+ if(q.type==='measurement'||q.type==='capacity'||q.type==='weight'){
+  if(st.hour!==undefined&&st.minute!==undefined)return String(st.hour)+':'+String(st.minute).padStart(2,'0');
+  const val=st.value??st.reading??st.measuredValue??st.selectedValue??st.answer??'';
+  return String(val).trim();
+ }
+ if(q.type==='pictograph'){
+  if(st.answers&&typeof st.answers==='object')return Object.keys(st.answers).sort().map(k=>k+':'+String(st.answers[k]).trim()).join(',');
+  const val=st.value??st.selected??st.answer??'';
+  return String(val).trim();
+ }
+ return '';
+}
 function isInteractiveAnswered(q){
- const st=getInteractiveState(q);if(!st)return false;
- if(q.type==='choice')return Array.isArray(st.selectedOptionIds)&&st.selectedOptionIds.length>0;
- if(q.type==='matching')return st.pairs&&Object.keys(st.pairs).length>0;
- return false;
+ return normalizeInteractiveAnswer(q,getInteractiveState(q))!=='';
 }
 function gradeInteractiveVisual(q){
  const slot=getInteractiveSlot(q);
  const st=getInteractiveState(q);
- const exp=String(q.answer||'').trim();
- let ok=false;
- if(q.type==='choice'&&st&&Array.isArray(st.selectedOptionIds)){
-  const chosen=st.selectedOptionIds.slice().sort().join(',');
-  const target=exp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
-  ok=Boolean(target)&&chosen===target;
-  if(slot){
+ const chosen=normalizeInteractiveAnswer(q,st);
+ const rawExp=String(q.answer||'').trim();
+ let target=rawExp;
+ if(q.type==='choice'||q.type==='matching'||q.type==='geometry'){
+  target=rawExp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
+ }
+ const ok=Boolean(target)&&chosen===target;
+ if(slot){
+  slot.classList.toggle('ml-right',ok);
+  slot.classList.toggle('ml-wrong',!ok&&chosen!=='');
+  if(q.type==='choice'){
    slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
     const sel=btn.classList.contains('selected');
     btn.classList.toggle('ml-right',sel&&ok);
     btn.classList.toggle('ml-wrong',sel&&!ok);
    });
-  }
- }else if(q.type==='matching'&&st&&st.pairs){
-  const chosen=Object.keys(st.pairs).sort().map(k=>k+':'+st.pairs[k]).join(',');
-  const target=exp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
-  ok=Boolean(target)&&chosen===target;
-  if(slot){
+  }else if(q.type==='matching'){
    slot.querySelectorAll('[data-match-id]').forEach(btn=>{
     const paired=btn.classList.contains('paired');
     btn.classList.toggle('ml-right',paired&&ok);
@@ -171,9 +203,9 @@ function gradeInteractiveVisual(q){
    });
   }
  }
- gradingState[q.id]=ok?'correct':isInteractiveAnswered(q)?'wrong':'empty';
+ gradingState[q.id]=ok?'correct':chosen!==''?'wrong':'empty';
  const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
- if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star&&ok)star.textContent='✓';}
+ if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star)star.textContent=ok?'✓':'';}
  return ok;
 }
 function gradeQuestion(q){
@@ -204,7 +236,7 @@ function resetLevel(){
  if(!fullData||view==='THEORY')return;
  const qs=activeQuestions().filter(q=>q.level===view);
  for(const q of qs){
-  if(isInteractiveVisual(q)){const sl=getInteractiveSlot(q);if(sl&&sl._g74View&&typeof sl._g74View.clear==='function')sl._g74View.clear();}
+  if(isInteractiveVisual(q)){const sl=getInteractiveSlot(q);if(sl){if(sl._g74View&&typeof sl._g74View.clear==='function')sl._g74View.clear();if(sl.dataset)delete sl.dataset.g74State;sl.classList.remove('ml-right','ml-wrong');}}
   for(const el of fields(q)){el.value='';delete drafts[el.dataset.mlField];el.classList.remove('ml-right','ml-wrong','ml-empty');}
   delete gradingState[q.id];
  }
