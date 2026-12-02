@@ -79,7 +79,7 @@ function dongBoBaiHocTuGitHub() {
       }
 
       try {
-        const questions = taiJsonTuGitHub_(urlBai);
+        const questions = taiJsonTuGitHub_(urlBai, versionMoi);
         if (!Array.isArray(questions)) {
           throw new Error('Dữ liệu bài học không phải mảng câu hỏi.');
         }
@@ -112,7 +112,12 @@ function dongBoBaiHocTuGitHub() {
   }
 }
 
-function taiJsonTuGitHub_(url) {
+function taiJsonTuGitHub_(url, cacheBustTag) {
+  let targetUrl = String(url || '').trim();
+  if (cacheBustTag && targetUrl.indexOf('raw.githubusercontent.com') !== -1) {
+    const sep = targetUrl.indexOf('?') === -1 ? '?' : '&';
+    targetUrl = targetUrl + sep + 'v=' + encodeURIComponent(String(cacheBustTag) + '_' + Date.now());
+  }
   const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
   const options = {
     method: 'get',
@@ -123,10 +128,10 @@ function taiJsonTuGitHub_(url) {
     options.headers['Authorization'] = 'Bearer ' + token;
   }
 
-  const res = UrlFetchApp.fetch(url, options);
+  const res = UrlFetchApp.fetch(targetUrl, options);
   const code = res.getResponseCode();
   if (code < 200 || code >= 300) {
-    throw new Error('HTTP ' + code + ' khi tải ' + url);
+    throw new Error('HTTP ' + code + ' khi tải ' + targetUrl);
   }
   return JSON.parse(res.getContentText('UTF-8'));
 }
