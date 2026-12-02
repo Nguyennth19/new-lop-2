@@ -52,7 +52,9 @@ function safePublic(value,depth=0){
   if(value.length>120)return {ok:false,reason:'TOO_MANY_ITEMS'};
   const out=[];for(const v of value){const x=safePublic(v,depth+1);if(!x.ok)return x;out.push(x.value);}return {ok:true,value:out};
  }
- if(!value||typeof value!=='object'||Object.getPrototypeOf(value)!==Object.prototype)return {ok:false,reason:'INVALID_OBJECT'};
+ const proto=value&&typeof value==='object'?Object.getPrototypeOf(value):null;
+ const isPlain=proto===Object.prototype||(proto!==null&&Object.getPrototypeOf(proto)===null&&Object.prototype.toString.call(value)==='[object Object]');
+ if(!value||typeof value!=='object'||!isPlain)return {ok:false,reason:'INVALID_OBJECT'};
  const out={};for(const [k,v] of Object.entries(value)){
   if(FORBIDDEN.has(k)||/^(__proto__|constructor|prototype)$/.test(k))return {ok:false,reason:'PRIVATE_FIELD'};
   const result=safePublic(v,depth+1);if(!result.ok)return result;out[k]=result.value;
@@ -82,7 +84,7 @@ function resolve(e){
  const id=e.rendererId,type=REGISTRY[id];
  if(!type)return {ok:false,reason:'UNKNOWN_RENDERER'};
  if(!/^toan_b\d{1,4}$/.test(e.lessonId||'')||!/^[-\w]{2,90}$/.test(e.questionId||''))return {ok:false,reason:'INVALID_IDS'};
- const policy=LESSONS[e.lessonId]?.[id]||activeLessonPolicies[e.lessonId+'|'+id]||(e.trustedSheetContract&&['D3','D4'].includes(id)?{type:e.questionType,skillId:e.skillId,grade:'DISPLAY_ONLY'}:null);
+ const policy=LESSONS[e.lessonId]?.[id]||activeLessonPolicies[e.lessonId+'|'+id]||(e.trustedSheetContract&&['D3','D4','D6','D7','D8','D8A','D8B'].includes(id)?{type:e.questionType,skillId:e.skillId,grade:'DISPLAY_ONLY'}:null);
  if(!policy)return {ok:false,reason:'LESSON_POLICY_NOT_APPROVED'};
  if(e.questionType!==policy.type||e.skillId!==policy.skillId)return {ok:false,reason:'SKILL_TYPE_MISMATCH'};
  const publicOnly=safePublic(e.publicVariant);
@@ -164,7 +166,7 @@ function mountLesson(data,screen,level){
   if(!planned.ok){
    denied++;
    const slot=card.querySelector('[data-visual-slot]');
-   if(slot&&q.displayOnly)slot.textContent='Bài tập tương tác chưa sẵn sàng. Vui lòng dùng bài khác.';
+   if(slot&&q.displayOnly){if(slot.dataset)slot.dataset.g74Reason=String(planned.reason||'PLAN_FAILED');if(typeof console!=='undefined'&&console.warn)console.warn('[BE_HOC_ORCH]',q.id,planned.reason);slot.textContent='Bài tập tương tác chưa sẵn sàng. Vui lòng dùng bài khác.';}
    continue;
   }
   if(planned.intent){
@@ -178,11 +180,11 @@ function mountLesson(data,screen,level){
   if(planned.rendererId==='D2'){ignored++;continue;} // existing trusted B20 D2 host
   const host=card.querySelector('[data-visual-slot]')||card;
   const result=mountEnvelope(host,planned.envelope);
-  if(result.ok)mapped++;
+  if(result.ok){if(host.dataset){delete host.dataset.g74Reason;host.dataset.g74Mounted=planned.rendererId;}mapped++;}
   else{
    denied++;
    const slot=card.querySelector('[data-visual-slot]');
-   if(slot&&q.displayOnly)slot.textContent='Bài tập tương tác chưa sẵn sàng. Vui lòng dùng bài khác.';
+   if(slot&&q.displayOnly){if(slot.dataset)slot.dataset.g74Reason=String(result.reason||'MOUNT_FAILED');if(typeof console!=='undefined'&&console.warn)console.warn('[BE_HOC_ORCH]',q.id,result.reason);slot.textContent='Bài tập tương tác chưa sẵn sàng. Vui lòng dùng bài khác.';}
   }
  }
  return {ok:true,lessonId:data.lesson.id,mapped,ignored,denied,

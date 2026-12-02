@@ -371,6 +371,16 @@ function xoaCacheBaiHocAnToan_(lessonId) {
     Logger.log('Lưu ý khi gọi khoLamMoiBai_: ' + e.message);
   }
   try {
-    CacheService.getScriptCache().remove('BAI_HOC_' + lessonId);
-  } catch (e) {}
+    const keys = [
+      'BAI_HOC_' + lessonId,
+      'kho_bai_g6_v3_visual_display_only_' + lessonId
+    ];
+    if (typeof KHO_BAI_HOC_VERSION !== 'undefined' && KHO_BAI_HOC_VERSION) {
+      const verKey = 'kho_bai_' + KHO_BAI_HOC_VERSION + '_' + lessonId;
+      if (keys.indexOf(verKey) === -1) keys.push(verKey);
+    }
+    CacheService.getScriptCache().removeAll(keys);
+  } catch (e) {
+    Logger.log('Lưu ý khi xóa ScriptCache: ' + e.message);
+  }
 }
