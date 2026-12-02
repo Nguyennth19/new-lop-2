@@ -164,7 +164,7 @@ function mountLesson(data,screen,level){
  let mapped=0,ignored=0,denied=0;
  for(const q of data.questions){
   if(q.level!==level){ignored++;continue;}
-  /* mental-op-sync */ if(q.type==='mental'&&q.op&&q.op!=='+'){const mc=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);const opEl=mc&&[...mc.children].find(el=>el.tagName==='B'&&el.textContent.trim()==='+');if(opEl)opEl.textContent=String(q.op).trim();}
+  /* multi-op-sync-v2 */ if((q.type==='mental'||q.type==='missing_digit')&&q.op&&q.op!=='+'){const mc=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);if(mc){const opEl=q.type==='mental'?[...mc.children].find(el=>el.tagName==='B'&&el.textContent.trim()==='+'):mc.querySelector('.ml-vert-row.rule .operator');if(opEl)opEl.textContent=String(q.op).trim();}}
   if(!q.visualContract){ignored++;continue;}
   const card=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);
   if(!card){denied++;continue;}
