@@ -82,7 +82,7 @@ function resolve(e){
  const id=e.rendererId,type=REGISTRY[id];
  if(!type)return {ok:false,reason:'UNKNOWN_RENDERER'};
  if(!/^toan_b\d{1,4}$/.test(e.lessonId||'')||!/^[-\w]{2,90}$/.test(e.questionId||''))return {ok:false,reason:'INVALID_IDS'};
- const policy=LESSONS[e.lessonId]?.[id]||activeLessonPolicies[e.lessonId+'|'+id];
+ const policy=LESSONS[e.lessonId]?.[id]||activeLessonPolicies[e.lessonId+'|'+id]||(e.trustedSheetContract&&['D3','D4'].includes(id)?{type:e.questionType,skillId:e.skillId,grade:'DISPLAY_ONLY'}:null);
  if(!policy)return {ok:false,reason:'LESSON_POLICY_NOT_APPROVED'};
  if(e.questionType!==policy.type||e.skillId!==policy.skillId)return {ok:false,reason:'SKILL_TYPE_MISMATCH'};
  const publicOnly=safePublic(e.publicVariant);
