@@ -1,20 +1,53 @@
-/* G6: adapter môn Toán – dữ liệu chung qua KhoBaiHoc.gs. */
-function layBaiToan20(){return khoLayBaiHoc_('toan_b20');}
-function layBaiToanTheoId(lessonId){
- const id=String(lessonId||'toan_b20').trim();
- if(!/^toan_b\d{1,3}$/.test(id))throw Error('Mã bài học không hợp lệ: '+id);
- return khoLayBaiHoc_(id);
-}
-/** Chạy thủ công trong Apps Script Editor khi thay câu hỏi. */
-function lamMoiBoNhoToan20_(){khoLamMoiBai_('toan_b20');return 'Đã xóa cache Bài 20';}
-function lamMoiBoNhoToan_(lessonId){const id=String(lessonId||'toan_b21').trim();khoLamMoiBai_(id);return 'Đã xóa cache '+id;}
+/* File: DuLieuToanSheet.gs */
+/* G6/V2: Adapter môn Toán – tối ưu tải lộ trình 75 bài từ 01_Bai_hoc (không quét 04_Cau_hoi). */
+function layBaiToan20() { return khoLayBaiHoc_('toan_b20'); }
 
-const KHO_LO_TRINH_CACHE_KEY = 'kho_lo_trinh_v1';
+function layBaiToanTheoId(lessonId) {
+  const id = String(lessonId || 'toan_b20').trim();
+  if (!/^toan_b\d{1,3}$/.test(id)) throw Error('Mã bài học không hợp lệ: ' + id);
+  return khoLayBaiHoc_(id);
+}
+
+/** Chạy thủ công trong Apps Script Editor khi thay câu hỏi. */
+function lamMoiBoNhoToan20_() { khoLamMoiBai_('toan_b20'); return 'Đã xóa cache Bài 20'; }
+function lamMoiBoNhoToan_(lessonId) {
+  const id = String(lessonId || 'toan_b21').trim();
+  khoLamMoiBai_(id);
+  return 'Đã xóa cache ' + id;
+}
+
+var KHO_LO_TRINH_CACHE_KEY = 'kho_lo_trinh_v1';
 
 function xoaCacheLoTrinh_() {
   try {
     CacheService.getScriptCache().remove(KHO_LO_TRINH_CACHE_KEY);
   } catch (e) {}
+}
+
+function xacDinhChuDeToan2_(lessonId, row) {
+  const explicitTitle = String(row.topic_title || row.chapter_title || row.curriculum_topic || '').trim();
+  const explicitId = String(row.topic_id || '').trim();
+  if (explicitTitle) {
+    const slug = explicitId || ('toan-chu-de-' + explicitTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
+    return { topicId: slug || 'toan-chu-de-khac', topicTitle: explicitTitle };
+  }
+  const m = String(lessonId || '').match(/^toan_b(\d{1,3})$/);
+  const n = m ? Number(m[1]) : 0;
+  if (n >= 1 && n <= 6) return { topicId: 'toan-cd01-on-tap', topicTitle: 'Chủ đề 1: Ôn tập và bổ sung' };
+  if (n >= 7 && n <= 14) return { topicId: 'toan-cd02-cong-tru-20', topicTitle: 'Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20' };
+  if (n >= 15 && n <= 18) return { topicId: 'toan-cd03-kg-lit', topicTitle: 'Chủ đề 3: Làm quen với khối lượng, dung tích' };
+  if (n >= 19 && n <= 24) return { topicId: 'toan-cd04-cong-tru-100', topicTitle: 'Chủ đề 4: Phép cộng, phép trừ (có nhớ) trong phạm vi 100' };
+  if (n >= 25 && n <= 30) return { topicId: 'toan-cd05-hinh-phang', topicTitle: 'Chủ đề 5: Làm quen với hình phẳng' };
+  if (n >= 31 && n <= 34) return { topicId: 'toan-cd06-ngay-gio', topicTitle: 'Chủ đề 6: Ngày - giờ, giờ - phút, ngày - tháng' };
+  if (n >= 35 && n <= 36) return { topicId: 'toan-cd07-on-tap-hk1', topicTitle: 'Chủ đề 7: Ôn tập học kì 1' };
+  if (n >= 37 && n <= 45) return { topicId: 'toan-cd08-nhan-chia', topicTitle: 'Chủ đề 8: Phép nhân, phép chia' };
+  if (n >= 46 && n <= 47) return { topicId: 'toan-cd09-hinh-khoi', topicTitle: 'Chủ đề 9: Làm quen với hình khối' };
+  if (n >= 48 && n <= 55) return { topicId: 'toan-cd10-so-1000', topicTitle: 'Chủ đề 10: Các số trong phạm vi 1000' };
+  if (n >= 56 && n <= 60) return { topicId: 'toan-cd11-do-dai-tien', topicTitle: 'Chủ đề 11: Độ dài và đơn vị đo độ dài, tiền Việt Nam' };
+  if (n >= 61 && n <= 64) return { topicId: 'toan-cd12-cong-tru-1000', topicTitle: 'Chủ đề 12: Phép cộng, phép trừ trong phạm vi 1000' };
+  if (n >= 65 && n <= 67) return { topicId: 'toan-cd13-thong-ke', topicTitle: 'Chủ đề 13: Làm quen với yếu tố thống kê, xác suất' };
+  if (n >= 68 && n <= 75) return { topicId: 'toan-cd14-on-tap-cuoi-nam', topicTitle: 'Chủ đề 14: Ôn tập cuối năm' };
+  return { topicId: 'toan-chuong-trinh', topicTitle: 'Toán lớp 2' };
 }
 
 function layDanhSachLoTrinhTuSheet() {
@@ -24,25 +57,12 @@ function layDanhSachLoTrinhTuSheet() {
     if (cached) {
       return JSON.parse(cached);
     }
+
     const wb = SpreadsheetApp.getActiveSpreadsheet();
     const baiRows = khoDocTab_(wb, '01_Bai_hoc') || [];
-    const cauRows = khoDocTab_(wb, '04_Cau_hoi') || [];
-    const countMap = {};
-    const levelMap = {};
-    for (let i = 0; i < cauRows.length; i++) {
-      const r = cauRows[i];
-      const lid = String(r.lesson_id || '').trim();
-      if (!lid) continue;
-      countMap[lid] = (countMap[lid] || 0) + 1;
-      const lv = String(r.level || '').trim().toUpperCase();
-      if (lv) {
-        if (!levelMap[lid]) levelMap[lid] = {};
-        levelMap[lid][lv] = true;
-      }
-    }
-
     const items = [];
     const seen = {};
+
     for (let i = 0; i < baiRows.length; i++) {
       const b = baiRows[i];
       const id = String(b.lesson_id || '').trim();
@@ -57,19 +77,24 @@ function layDanhSachLoTrinhTuSheet() {
         subject = 'Tiếng Anh 2';
       }
 
-      const qCount = countMap[id] || Number(b.question_count || 0) || 0;
-      const lvCount = levelMap[id] ? Object.keys(levelMap[id]).length : 3;
+      const qCount = Number(b.question_count || 0) || 0;
+      const levelsRaw = String(b.levels || '').trim();
+      const lvCount = levelsRaw ? levelsRaw.split('/').filter(Boolean).length : 3;
       const title = String(b.title || b.lesson_title || id).trim();
-      const topicId = String(b.topic_id || (subject === 'Toán 2' ? 'toan-chuong-phep-cong' : 'chu-de-mac-dinh')).trim();
-      const topicTitle = String(b.topic_title || (subject === 'Toán 2' ? 'Phép cộng có nhớ' : 'Chương trình học')).trim();
+      const topicInfo = subject === 'Toán 2'
+        ? xacDinhChuDeToan2_(id, b)
+        : {
+            topicId: String(b.topic_id || 'chu-de-mac-dinh').trim(),
+            topicTitle: String(b.topic_title || b.chapter_title || 'Chương trình học').trim()
+          };
 
       items.push({
         id: id,
         subject: subject,
-        topicId: topicId,
-        topicTitle: topicTitle,
+        topicId: topicInfo.topicId,
+        topicTitle: topicInfo.topicTitle,
         title: title,
-        desc: 'Dữ liệu từ Google Sheets · ' + Math.max(1, lvCount) + ' cấp độ · ' + qCount + ' câu được chọn từ dữ liệu Sheet',
+        desc: 'Dữ liệu từ Google Sheets · ' + Math.max(1, lvCount) + ' cấp độ · ' + qCount + ' câu',
         questionCount: qCount
       });
     }
