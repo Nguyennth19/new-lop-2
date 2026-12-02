@@ -321,3 +321,14 @@
  #mathFullScreen .ml-structured-host .g74-match-card{padding:8px 10px;font-size:13.5px}
  #mathFullScreen .ml-structured-host .g74-match-asset{width:32px;height:32px}
 }
+
+/* Ẩn nhãn kỹ thuật (Dạng nối cặp / Trắc nghiệm) trên khung bài tương tác */
+#mathFullScreen .ml-word-structured .ml-q-label,
+#mathFullScreen .ml-word-structured .ml-q-label,
+#mathFullScreen .ml-word-structured .ml-card-label,
+#mathFullScreen .ml-word-structured .ml-label{
+ display:none!important;
+}
+#mathFullScreen .ml-word-structured .ml-q-top:not(:has(.ml-earned:not(:empty))){
+ min-height:0;margin-bottom:0;
+}

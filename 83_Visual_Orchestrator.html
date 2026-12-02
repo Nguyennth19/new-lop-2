@@ -62,6 +62,10 @@ function safePublic(value,depth=0){
 }
 function chooseAsset({assetId,visualIntent,countUnit,exactQuantity}={}){
  const role=visualIntent||'DECORATIVE';
+ if(typeof assetId==='string'&&/^KL_SVG_[a-z0-9_-]{1,60}$/.test(assetId)){
+  const id=assetId.slice(7);
+  return {ok:true,source:'CUSTOM_SVG',assetId,url:'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/data-lessons/data/assets/svg/'+id+'.svg',labelApproved:true,quantityApproved:false};
+ }
  if(typeof assetId==='string'&&assetId.startsWith('FLUENT:')){
   const id=assetId.slice(7),assets=root.BE_HOC_FLUENT_46;
   if(!assets)return {ok:false,reason:'FLUENT_NOT_LOADED'};
