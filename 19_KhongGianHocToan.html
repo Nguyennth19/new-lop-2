@@ -191,12 +191,12 @@ function gradeInteractiveVisual(q){
   slot.classList.toggle('ml-wrong',!ok&&chosen!=='');
   if(q.type==='choice'){
    slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
-    const sel=btn.classList.contains('selected');
+    const sel=btn.classList.contains('selected')||!!btn.querySelector('.g74-choice-answer.selected');
     btn.classList.toggle('ml-right',sel&&ok);
     btn.classList.toggle('ml-wrong',sel&&!ok);
    });
   }else if(q.type==='matching'){
-   slot.querySelectorAll('[data-match-id]').forEach(btn=>{
+   slot.querySelectorAll('.g74-match-card,[data-match-id]').forEach(btn=>{
     const paired=btn.classList.contains('paired');
     btn.classList.toggle('ml-right',paired&&ok);
     btn.classList.toggle('ml-wrong',paired&&!ok);
@@ -230,7 +230,7 @@ function gradeLevel(){
  const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(q=>isInteractiveVisual(q)?isInteractiveAnswered(q):fields(q).some(el=>el.value.trim()!=='')).length};
  submissions[view]=record;
  renderResults();
- if(typeof THANH_TICH_GUI!=='undefined')THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);
+ if(currentLessonId==='toan_b20'&&typeof THANH_TICH_GUI!=='undefined'){THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);}else{const syncEl=shell().querySelector('#mlRewardSync');if(syncEl){syncEl.dataset.status='ok';syncEl.textContent='Đã chấm xong ('+record.correct+'/'+record.total+' câu đúng) · Ví sao máy chủ hiện đang bật cho Bài 20.';}}
 }
 function resetLevel(){
  if(!fullData||view==='THEORY')return;
