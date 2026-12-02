@@ -58,7 +58,7 @@ function start(index, lessonId){
   google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).layBaiToanTheoId(currentLessonId);
  });
  BO_NHO_BAI_HOC.fetch(currentLessonId,load).then(data=>{
-  if(data&&Array.isArray(data.questions)){for(const _q of data.questions){const _pp=_q.pilotPrompt||_q.pilot_prompt||((_q.type==="mental"&&_q.op&&String(_q.op).trim()!==""&&String(_q.op).trim()!=="+")?(String(_q.n1??"")+" "+String(_q.op).trim()+" "+String(_q.n2??"")+" ="):"");if(_pp&&!_q.pilotPrompt)_q.pilotPrompt=_pp;}}fullData=data;boDuLieuToan=data;
+  fullData=data;boDuLieuToan=data;
   if(data?.lesson?.title)root.querySelector('#mlTitle').textContent=data.lesson.title;
   if(document.getElementById('mathFullScreen')&&!document.getElementById('mathFullScreen').hidden)render();
  }).catch(err=>{

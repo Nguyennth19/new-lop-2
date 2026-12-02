@@ -163,7 +163,9 @@ function mountLesson(data,screen,level){
  activeLessonPolicies=prepareLessonPolicies(data.lesson);
  let mapped=0,ignored=0,denied=0;
  for(const q of data.questions){
-  if(q.level!==level||!q.visualContract){ignored++;continue;}
+  if(q.level!==level){ignored++;continue;}
+  /* mental-op-sync */ if(q.type==='mental'&&q.op&&q.op!=='+'){const mc=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);const opEl=mc&&[...mc.children].find(el=>el.tagName==='B'&&el.textContent.trim()==='+');if(opEl)opEl.textContent=String(q.op).trim();}
+  if(!q.visualContract){ignored++;continue;}
   const card=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);
   if(!card){denied++;continue;}
   const planned=planQuestion(data,q);
