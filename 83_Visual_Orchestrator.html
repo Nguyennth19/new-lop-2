@@ -1,7 +1,9 @@
 /* BE-HOC-VISUAL-ORCHESTRATOR-V1
  * All pinned renderer families available; automatic lesson binding only if source
  * type + lesson + skill + QA manifest authorize. No client grading or answer keys.
- * Dot B (P2.2): Smart keypad toggle, duplicate prompt suppression, level data tag & kid-friendly labels.
+ * Dot B-Final (P2.5): Smart keypad toggle, duplicate prompt & D7 tip suppression,
+ * visual tiering (DECORATIVE vs DATA_VISUAL), 4-choice 2x2 tagging, level theme tag,
+ * kid-friendly labels & XSS-safe pedagogical rich-text parser (**bold**, ==kw==, [[rule]], \n).
  */
 (function(root){
 'use strict';
@@ -32,8 +34,178 @@ const LESSONS=Object.freeze({
 let mounted=[];
 let activeLessonPolicies=Object.create(null);
 
+const UX_RT_TOKEN_RE=/\*\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*\*|==([^\s=\n](?:[^=\n]*?[^\s=\n])?)==|\[\[([^\s\[\]\n](?:[^\[\]\n]*?[^\s\[\]\n])?)\]\]/g;
+const UX_RT_DETECT_RE=/\*\*[^\s*\n]|==[^\s=\n]|\[\[[^\s\[\]\n]|\r?\n|\\n/;
+const UX_RT_QUESTION_RE=/^(?:hỏi\b|tính\b|em\s+hãy\b|hãy\b|tìm\b)|[?？]$/i;
+
+function uxStripRichTokens_(s){
+ return String(s||'')
+  .replace(/\\n/g,' ')
+  .replace(/\r?\n/g,' ')
+  .replace(UX_RT_TOKEN_RE,(_,b,kw,rule)=>b||kw||rule||'')
+  .replace(/[\s\u00A0]+/g,' ')
+  .trim();
+}
+
 function uxNormText_(s){
- return String(s||'').toLowerCase().replace(/[\s\u00A0]+/g,' ').replace(/[:.?!…]+$/g,'').trim();
+ return uxStripRichTokens_(s).toLowerCase().replace(/[:.?!…]+$/g,'').trim();
+}
+
+function uxAppendInlineSafe_(doc,parent,lineText){
+ UX_RT_TOKEN_RE.lastIndex=0;
+ let lastIdx=0,m;
+ while((m=UX_RT_TOKEN_RE.exec(lineText))!==null){
+  if(m.index>lastIdx){
+   parent.appendChild(doc.createTextNode(lineText.slice(lastIdx,m.index)));
+  }
+  let node=null;
+  if(m[1]!==undefined){
+   node=doc.createElement('strong');
+   node.className='kl-rt-bold';
+   node.appendChild(doc.createTextNode(m[1]));
+  }else if(m[2]!==undefined){
+   node=doc.createElement('mark');
+   node.className='kl-rt-kw';
+   node.appendChild(doc.createTextNode(m[2]));
+  }else if(m[3]!==undefined){
+   node=doc.createElement('span');
+   node.className='kl-rt-rule';
+   node.appendChild(doc.createTextNode(m[3]));
+  }
+  if(node)parent.appendChild(node);
+  lastIdx=UX_RT_TOKEN_RE.lastIndex;
+ }
+ if(lastIdx<lineText.length){
+  parent.appendChild(doc.createTextNode(lineText.slice(lastIdx)));
+ }
+}
+
+function uxFormatElementRichText_(el){
+ if(!el||!el.ownerDocument)return false;
+ if(el.dataset&&el.dataset.klRtDone==='1')return false;
+ if(el.children&&el.children.length>0)return false;
+ if(typeof el.closest==='function'&&el.closest('.g74-choice-options,.g74-match-board,.g74-ds-source,.g74-ds-targets,button,input,textarea,select'))return false;
+ const raw=String(el.textContent||'');
+ if(!raw||!UX_RT_DETECT_RE.test(raw))return false;
+ const doc=el.ownerDocument;
+ if(typeof doc.createElement!=='function'||typeof doc.createTextNode!=='function')return false;
+
+ const normalized=raw.replace(/\r\n/g,'\n').replace(/\\n/g,'\n');
+ const lines=normalized.split('\n').map(s=>s.trim()).filter(Boolean);
+ if(!lines.length)return false;
+
+ const frag=typeof doc.createDocumentFragment==='function'?doc.createDocumentFragment():doc.createElement('span');
+ if(lines.length===1){
+  uxAppendInlineSafe_(doc,frag,lines[0]);
+ }else{
+  for(let i=0;i<lines.length;i++){
+   const lineEl=doc.createElement('span');
+   const isLastQuestion=(i===lines.length-1)&&UX_RT_QUESTION_RE.test(uxStripRichTokens_(lines[i]));
+   lineEl.className=isLastQuestion?'kl-rt-line kl-rt-question':'kl-rt-line';
+   uxAppendInlineSafe_(doc,lineEl,lines[i]);
+   frag.appendChild(lineEl);
+  }
+ }
+
+ if(typeof el.replaceChildren==='function'){
+  el.replaceChildren(frag);
+ }else{
+  while(el.firstChild)el.removeChild(el.firstChild);
+  el.appendChild(frag);
+ }
+ const plain=uxStripRichTokens_(raw);
+ if(el.dataset){
+  el.dataset.klRtDone='1';
+  el.dataset.klPlainText=plain;
+ }
+ if(typeof el.setAttribute==='function'&&plain){
+  el.setAttribute('aria-label',plain);
+ }
+ return true;
+}
+
+function uxApplyRichTextToScreen_(screen){
+ if(!screen||typeof screen.querySelectorAll!=='function')return;
+ try{
+  const selectors=[
+   '#mlContent .ml-structured-prompt',
+   '#mlContent .ml-word-prompt',
+   '#mlContent .ml-word-head p',
+   '#mlContent .ml-word-card > p',
+   '#mlContent .ml-card > p',
+   '#mlContent .g74-geo-prompt',
+   '#mlContent .g74-ds-v11 > h3',
+   '#mlContent .g74-cmp-prompt',
+   '#mlContent .g74-measurement-v11 > h3',
+   '#mlContent .g74-cw-v11 > h3',
+   '#mlContent .g74-picto-heading',
+   '#mlContent .g74-picto-question > span'
+  ].join(',');
+  screen.querySelectorAll(selectors).forEach(el=>{
+   uxFormatElementRichText_(el);
+  });
+ }catch(_){}
+}
+
+function uxClassifyVisuals_(screen){
+ if(!screen||typeof screen.querySelectorAll!=='function')return;
+ try{
+  const heads=screen.querySelectorAll('#mlContent .ml-word-head');
+  heads.forEach(head=>{
+   if(!head||typeof head.querySelector!=='function')return;
+   const box=head.querySelector('.ml-svg');
+   if(!box)return;
+   let isDataVisual=false;
+   const svgEl=typeof box.querySelector==='function'?box.querySelector('svg'):null;
+   const imgEl=typeof box.querySelector==='function'?box.querySelector('img'):null;
+   if(svgEl){
+    const textCount=typeof svgEl.querySelectorAll==='function'?svgEl.querySelectorAll('text').length:0;
+    const vb=typeof svgEl.getAttribute==='function'?String(svgEl.getAttribute('viewBox')||''):'';
+    const vbParts=vb.trim().split(/[\s,]+/).map(Number);
+    const vbWidth=(vbParts.length>=4&&Number.isFinite(vbParts[2]))?vbParts[2]:0;
+    const vbHeight=(vbParts.length>=4&&Number.isFinite(vbParts[3]))?vbParts[3]:0;
+    const primCount=typeof svgEl.querySelectorAll==='function'?svgEl.querySelectorAll('line,polyline,polygon,path,rect').length:0;
+    if(textCount>=1||vbWidth>=180||(vbWidth>0&&vbHeight>0&&vbWidth/vbHeight>=1.45)||primCount>=5){
+     isDataVisual=true;
+    }
+   }else if(imgEl){
+    const src=typeof imgEl.getAttribute==='function'?String(imgEl.getAttribute('src')||''):String(imgEl.src||'');
+    if(/\.svg(?:\?|$)/i.test(src)||/KL_SVG_/i.test(src)){
+     isDataVisual=true;
+    }
+   }
+   head.classList?.toggle('ml-visual-data',isDataVisual);
+   head.classList?.toggle('ml-visual-deco',!isDataVisual);
+  });
+ }catch(_){}
+}
+
+function uxTagChoiceAndTips_(screen,level){
+ if(!screen||typeof screen.querySelectorAll!=='function')return;
+ try{
+  // Gắn lớp lưới 2x2 cho các câu trắc nghiệm có từ 4 lựa chọn (tránh nhảy dòng 3+1)
+  screen.querySelectorAll('#mlContent .g74-choice-options,#mlContent .ml-choice-options,#mlContent .ml-options').forEach(box=>{
+   const cnt=box&&box.children?box.children.length:0;
+   box.classList?.toggle('ml-choice-4',cnt===4);
+   box.classList?.toggle('ml-choice-3',cnt===3);
+  });
+  // Rút giàn giáo mẹo so sánh D7 ("Cá sấu há miệng..."): chỉ hiện 1 lần ở câu đầu mỗi nhóm tại LV1
+  const lv=String(level||'').trim().toUpperCase();
+  const sections=screen.querySelectorAll('#mlContent .ml-section');
+  const scopeList=sections.length?sections:[screen];
+  scopeList.forEach(sec=>{
+   if(!sec||typeof sec.querySelectorAll!=='function')return;
+   let seenTip=false;
+   sec.querySelectorAll('.g74-cmp-tip').forEach(tip=>{
+    if(lv==='LV2'||lv==='LV3'||seenTip){
+     tip.classList?.add('ml-dup-hidden');
+    }else{
+     tip.classList?.remove('ml-dup-hidden');
+     seenTip=true;
+    }
+   });
+  });
+ }catch(_){}
 }
 
 function uxSanitizeHostCopy_(host){
@@ -60,11 +232,12 @@ function uxDedupePrompt_(card,host){
  if(!card||!host||typeof card.querySelector!=='function'||typeof host.querySelectorAll!=='function')return;
  try{
   const outerEl=card.querySelector('.ml-structured-prompt');
-  const outerNorm=uxNormText_(outerEl?.textContent||'');
+  const outerText=outerEl?.dataset?.klPlainText||outerEl?.textContent||'';
+  const outerNorm=uxNormText_(outerText);
   if(!outerNorm)return;
   const innerSelectors='.g74-choice-prompt,.g74-geo-prompt,.g74-ds-v11>h3,.g74-cmp-prompt,.g74-measurement-v11>h3,.g74-cw-v11>h3,.g74-picto-heading';
   host.querySelectorAll(innerSelectors).forEach(el=>{
-   const innerNorm=uxNormText_(el.textContent||'');
+   const innerNorm=uxNormText_(el.dataset?.klPlainText||el.textContent||'');
    if(!innerNorm)return;
    if(innerNorm===outerNorm||outerNorm.includes(innerNorm)||innerNorm.includes(outerNorm)){
     el.classList?.add('ml-dup-hidden');
@@ -171,6 +344,9 @@ function uxApplyScreenEnhancements_(screen,level){
   if(docLabel&&String(docLabel.textContent||'').trim()==='Tài liệu'){
    docLabel.textContent='Bài học';
   }
+  uxApplyRichTextToScreen_(screen);
+  uxClassifyVisuals_(screen);
+  uxTagChoiceAndTips_(screen,level);
   uxBindScreenOnce_(screen);
   uxSyncKeypadMode_(screen);
   setTimeout(()=>uxPolishResultsPanel_(screen),0);

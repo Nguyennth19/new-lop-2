@@ -69,3 +69,14 @@ Một bài học đạt chuẩn Mốc Neo Vàng khi thỏa mãn đồng thời 4
 2. **Không lặp đề bài 2 lần** và **0 chuỗi kỹ thuật** rò ra màn hình học sinh.
 3. **Số câu và `%` tiến độ khớp 100%** giữa Lộ trình ↔ Phòng học ↔ Sổ `90_Lan_lam_bai` / `91_So_sao`.
 4. **Đạt PASS 100%** toàn bộ 5 cổng kiểm duyệt của `npm run audit` và 6 cổng của `tools/xuat-ban-bai-hoc.cjs`.
+
+---
+
+## 7. Quy Chuẩn 2 Cấp Độ Hình Ảnh (Visual Tiering) & Đồng Nhất Hiển Thị (Đợt B-Final)
+
+1. **Tách rạch ròi 2 cấp độ hình ảnh (Visual Tiering):**
+   * **Cấp độ 1 — Ảnh minh họa ngữ cảnh (`DECORATIVE` / `ml-visual-deco`):** Ảnh kho 288 WebP minh họa cho bài toán lời văn giữ khung gọn `96×84px` bên trái đề bài để không chiếm chiều dọc trang.
+   * **Cấp độ 2 — Hình toán học mang dữ liệu (`DATA_VISUAL` / `ml-visual-data`):** Sơ đồ đường đi, sơ đồ mực nước, hình học (`D5`), thước/đồng hồ (`D8`), cân/ca đong (`D8A/B`) và biểu đồ tranh (`D9`) bắt buộc hiển thị **rộng 100% khung thẻ (cao 170–260px) đặt phía trên đề bài** để học sinh đọc rõ từng con số và chi tiết.
+2. **Đồng nhất số phương án trắc nghiệm (`D4`):** Mặc định chuẩn toàn hệ thống là **3 phương án** dàn 1 hàng; trường hợp bắt buộc 4 phương án tự động khóa lưới **`2×2`** (`ml-choice-4`), cấm nhảy dòng lẻ `3+1`.
+3. **Đồng nhất 1 màu mực toán học & 1 mẫu khung TÓM TẮT:** Toàn bộ chữ số và dấu phép tính (`+ - × : =`) dùng duy nhất màu mực xanh than đậm (`#1b2a41`); khung `TÓM TẮT` dùng nền sáng dịu, thanh nhấn trái theo màu trạm và chỉ in đậm số liệu (không tô nền vàng chồng nền vàng).
+4. **Quy tắc đặt tên nhóm bài (`section_title`):** Cấm lặp tiền tố `Bài 1:`, `Bài 2:`, `Bài 3:` trong `section_title` vì giao diện đã tự đánh số tròn thứ tự nhóm.
