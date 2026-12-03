@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KidLearn P2 Visual & Geometry Harness</title>
+  <style>
+    :root {
+      --bg-card: #ffffff;
+      --ink-main: #111827;
+      --ink-muted: #374151;
+      --op-ink: #0f172a;
+      --touch-min: 52px;
+      --gap-min: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-main);
+      background: #f8fafc;
+    }
+    .p2-card {
+      background: var(--bg-card);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 960px;
+      margin: 0 auto 16px;
+    }
+    .p2-prompt {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+    }
+    .p2-op {
+      color: var(--op-ink);
+      font-weight: 700;
+      padding: 0 4px;
+    }
+    .p2-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-min);
+      margin-top: 12px;
+    }
+    .p2-btn {
+      min-height: var(--touch-min);
+      min-width: var(--touch-min);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ml-vertical-matrix {
+      display: inline-grid;
+      gap: 6px;
+      padding: 12px;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+    }
+    .ml-visual-data .ml-svg {
+      display: block;
+      width: 100%;
+      min-height: 150px;
+    }
+  </style>
+</head>
+<body>
+  <main id="p2-harness-root" class="p2-card">
+    <div id="p2-prompt" class="p2-prompt">Tính hiệu rồi chọn đáp án đúng <span class="p2-op">-</span> <span class="p2-op">=</span></div>
+    <div id="p2-workspace" class="ml-visual-data">
+      <div class="ml-vertical-matrix" data-testid="d2-matrix">
+        <div>52</div>
+        <div><span class="p2-op">-</span> 7</div>
+        <div data-testid="d2-ans">45</div>
+      </div>
+      <svg class="ml-svg" viewBox="0 0 400 160" aria-label="Sơ đồ minh họa toán học">
+        <rect x="10" y="10" width="380" height="140" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
+      </svg>
+    </div>
+    <div class="p2-actions">
+      <button type="button" class="p2-btn">✓ Đáp án A: 45</button>
+      <button type="button" class="p2-btn">↺ Làm lại</button>
+    </div>
+  </main>
+</body>
+</html>
