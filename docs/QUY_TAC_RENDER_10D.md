@@ -1,6 +1,6 @@
-# BỘ QUY TẮC RENDER 10D & 6 CẤU TRÚC ĐÁP ÁN GỐC (P2.0 CONTRACT)
+# BỘ QUY TẮC RENDER 10D, ĐỊNH MỨC BÀI HỌC & 6 CẤU TRÚC ĐÁP ÁN GỐC (P2.1)
 
-Tài liệu này khóa chặt hợp đồng giữa **Dữ liệu bài học (30 cột `A:AD`)**, **Lớp hiển thị 10D (`D1`–`D10`)** và **Bộ chấm máy chủ 6 Cấu trúc Đáp án Gốc (`TienDoHocTap.gs`)** cho toàn bộ lộ trình 75 bài Toán lớp 2 (*Kết nối tri thức với cuộc sống*).
+Tài liệu này khóa chặt hợp đồng giữa **Dữ liệu bài học (30 cột `A:AD`)**, **Lớp hiển thị 10D (`D1`–`D10`)**, **Định mức tải sư phạm** và **Bộ chấm máy chủ 6 Cấu trúc Đáp án Gốc (`TienDoHocTap.gs`)** cho toàn bộ lộ trình 75 bài Toán lớp 2 (*Kết nối tri thức với cuộc sống*).
 
 ---
 
@@ -13,7 +13,7 @@ Tài liệu này khóa chặt hợp đồng giữa **Dữ liệu bài học (30 
 | **D2** | Đặt tính dọc cộng (2–3 chữ số có nhớ) | `vertical` | `SLOT_MAP` | Số kết quả (`"62"`, `"514"`) + `n1, op="+", n2` | Bắt buộc có ô nhớ `carry` (`0`/`1`) |
 | **D2-** | Đặt tính dọc trừ có nhớ & tìm chữ số bị giấu (`+ / -`) | `missing_digit` | `SLOT_MAP` | Chấm qua `puzzle_json` (với `op` hiển thị động qua `83_Visual_Orchestrator.html`) | Không dùng `type="vertical"` với dấu `-` để bảo toàn `41_HienThiCauHoiToan.html` khóa hash |
 | **D3** | Nối cặp kết quả, cân bằng hai vế biểu thức, ghép hình–số | `matching` | `PAIR_MAP` | `L1:R1,L2:R2,L3:R3` (máy chủ tự sắp khóa) | 3–4 cặp/câu; nhãn ngắn <= 28 ký tự |
-| **D4** | Trắc nghiệm 1/nhiều đáp án, chọn dấu phép tính, xác suất trực quan | `choice` | `CHOICE_SET` | `A` hoặc `A,C` (máy chủ tự sắp ID) | 3–4 phương án/câu; không ghi spoiler trong `public_variant_json` |
+| **D4** | Trắc nghiệm 1/nhiều đáp án, chọn dấu phép tính, xác suất trực quan | `choice` | `CHOICE_SET` | `A` hoặc `A,C` (máy chủ tự sắp ID) | 2–3 phương án/câu; không ghi spoiler trong `public_variant_json` |
 | **D5** | Hình phẳng & hình khối (điểm, đoạn thẳng, đường gấp khúc, tứ giác, hình trụ, khối cầu) | `geometry` | `CHOICE_SET` hoặc `PAIR_MAP` | Danh sách ID hình đúng hoặc ánh xạ vị trí | Yêu cầu `e04Approved: true` trong `visual_renderer_policy_json` |
 | **D6** | Kéo thả sắp xếp thứ tự (tăng/giảm) hoặc phân loại nhóm | `drag_sort` | `SEQUENCE_BUCKET` | Thứ tự: `i2,i1,i3` (giữ đúng thứ tự) · Phân nhóm: `nhom1:i1+i3,nhom2:i2` | 3–5 thẻ kéo/câu; 2–3 rổ phân loại tối đa |
 | **D7** | So sánh số / so sánh biểu thức (`<`, `>`, `=`) | `comparison` | `ROW_MAP` | 1 dòng: `<` · Nhiều dòng: `r1:<,r2:=` | Tối đa 4 dòng so sánh/thẻ |
@@ -24,12 +24,48 @@ Tài liệu này khóa chặt hợp đồng giữa **Dữ liệu bài học (30 
 
 ---
 
-## 2. Quy Tắc Bắt Buộc Về Hình Ảnh, Zero-Leak & Tinh Chỉnh CSS
+## 2. Quy Tắc Hình Ảnh 3 Tầng, Zero-Leak & Ranh Giới CSS
 
 1. **Ưu tiên 3 tầng hình ảnh:**
    * **Tầng 1 (Bắt buộc ưu tiên):** 288 ảnh WebP kho `KL_SH*` / `KL_M*` và 46 biểu tượng `FLUENT:*` khai báo qua `asset_id` + `visual_intent`.
    * **Tầng 2 (Toán học thuần):** SVG sinh bởi `tools/svg-asset-engine.cjs` cho thước kẻ, đồng hồ, cân, hình học, biểu đồ tranh.
-   * **Tầng 3 (Tuyệt đối cấm):** Không dùng SVG tròn/vuông giữ chỗ (placeholder).
+   * **Tầng 3 (Tuyệt đối cấm):** Không dùng SVG tròn/vuông giữ chỗ (placeholder). Không gắn ảnh minh họa thừa vào câu tính nhẩm thuần (`D1`) và đặt tính dọc (`D2`).
 2. **Chống lộ đáp án (Zero-Leak Public Variant):** `public_variant_json` tuyệt đối không chứa bất kỳ khóa đáp án nào bị `KhoBaiHoc.gs` chặn (`answer`, `answerKey`, `correct`, `solution`, `expectedResult`...).
-3. **Định dạng Toán lời văn (`D10`):** Cột `summary` bắt buộc phân cách dòng bằng dấu `|` (khớp `ml-word-summary-line`), không gắn nhãn nguồn `(SGK)` / `(VBT)` trong đề bài.
-4. **Ranh giới tinh chỉnh CSS (Visual Polish):** Giữ nguyên hợp đồng DOM và tên class (`ml-*`, `g74-*`) trong Đợt 2; tinh chỉnh thẩm mỹ (bảng màu, khoảng cách, cỡ chữ) thực hiện tập trung 1 lần sau khi có đủ 3–4 bài mẫu phủ trọn 10 dạng `D1`–`D10`.
+3. **Định dạng Toán lời văn (`D10`):** Cột `summary` bắt buộc phân cách dòng bằng dấu `|` (khớp `ml-word-summary-line`).
+4. **Ranh giới tinh chỉnh CSS & DOM:** Không sửa 21 file khóa hash CI; mọi biến giao diện (Design Tokens) đặt tập trung tại `82_CSS_OrchestratorModules.html` và hành vi hiển thị bổ sung đặt tại `83_Visual_Orchestrator.html`.
+
+---
+
+## 3. Quy Chế Định Mức Bài Học & Nhịp Sư Phạm (Lesson Budget Spec)
+
+Áp dụng đồng nhất cho 3 bài mốc neo (`B20, B21, B22`) và toàn bộ 72 bài tiếp theo (tổng mục tiêu **22–28 câu/bài**):
+
+| Cấp độ | Vai trò sư phạm | Số nhóm bài (Section) | Số câu con mục tiêu | Trần cứng QA |
+| :--- | :--- | :---: | :---: | :---: |
+| **LV1** | Học kiến thức nền | 2–3 nhóm | **8–10 câu** | Tối đa 12 câu |
+| **LV2** | Luyện tập đa dạng | 2–3 nhóm | **8–10 câu** | Tối đa 12 câu |
+| **LV3** | Vận dụng nâng cao | 2–3 nhóm | **6–8 câu** | Tối đa 12 câu |
+
+* **Nguyên tắc đồng nhất số liệu (100% Displayed = 100% Stored):** Mọi bài mới xuất bản đều hiển thị đủ 100% câu lưu trên `04_Cau_hoi` (không dùng cơ chế cắt ẩn làm lệch số câu giữa Lộ trình và Phòng học). Riêng `toan_b20` tuân thủ 4 dạng gốc và 8 `section_id` khóa hash của `ThanhTichMayChu.gs`.
+* **Nhịp sư phạm chuẩn trong từng LV:** Khởi động nhẹ (`D1` / `D4`) → Trọng tâm kỹ năng (`D2` hoặc dạng chính của bài) → Tương tác vận dụng (`D3` / `D6` / `D7` / `D5` / `D8` / `D9`) → Chốt bằng Toán lời văn (`D10`).
+* **Quy đổi trọng số câu tương tác:** 1 câu `D3` (3–4 cặp) hoặc `D7` (3 dòng so sánh) tương đương sức làm của 3–4 câu tính nhẩm `D1`, nên mỗi nhóm tương tác chỉ bố trí 1–2 câu lớn để giữ thời lượng mỗi LV gọn trong 5–10 phút.
+
+---
+
+## 4. Quy Chuẩn Ngôn Ngữ Học Sinh (UI Copy Guard) & Chống Lặp Đề Bài
+
+* **Chặn tuyệt đối ngôn ngữ kỹ thuật/nguồn in ra màn hình học sinh:** Cấm các chuỗi `Google Sheets`, `chưa chấm`, `mô phỏng`, `(SGK)`, `(VBT)`, `[SGK]`, `[VBT]`, `Chờ cập nhật tên bài` trong giao diện và dữ liệu câu hỏi đã xuất bản.
+* **Chống lặp đề bài (Duplicate Prompt Gate):**
+  * Vỏ thẻ (`.ml-structured-prompt`) hiển thị đề bài chính của câu.
+  * Với `D4` (`choice`), `choice_prompt` bên trong chỉ dùng lời nhắc ngắn (ví dụ: `"Chọn đáp án đúng:"`), **cấm lặp nguyên văn đề bài chính**.
+  * Không lặp nguyên câu hai lần liên tiếp trong cùng trường `prompt`.
+
+---
+
+## 5. Tiêu Chuẩn Nghiệm Thu Mốc Neo Vàng (Desktop 1366px & Mobile 390px)
+
+Một bài học đạt chuẩn Mốc Neo Vàng khi thỏa mãn đồng thời 4 điều kiện:
+1. **Không tràn ngang, không vỡ nút chạm** ở cả khung Desktop 1366px và Mobile 390px (nút chạm >= 44px, cỡ chữ phép tính >= 18px).
+2. **Không lặp đề bài 2 lần** và **0 chuỗi kỹ thuật** rò ra màn hình học sinh.
+3. **Số câu và `%` tiến độ khớp 100%** giữa Lộ trình ↔ Phòng học ↔ Sổ `90_Lan_lam_bai` / `91_So_sao`.
+4. **Đạt PASS 100%** toàn bộ 5 cổng kiểm duyệt của `npm run audit` và 6 cổng của `tools/xuat-ban-bai-hoc.cjs`.
