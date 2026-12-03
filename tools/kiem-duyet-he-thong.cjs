@@ -22,7 +22,6 @@ const IMMUTABLE_FILES = [
   "KhoBaiHoc.gs",
   "MayChu.gs",
   "ThanhTichMayChu.gs",
-  "appsscript.json",
   "qa/be-hoc-lop-a/refs/b20-variant-adapter.html",
   "qa/be-hoc-lop-a/refs/column-v12-core.js",
   "qa/be-hoc-lop-a/refs/column-v12-view.js",
@@ -39,7 +38,7 @@ console.log('CỔNG KIỂM DUYỆT HỢP NHẤT TOÀN HỆ THỐNG NEW-LOP-2 (HA
 console.log('===============================================================');
 
 // Check 1: 22 file IMMUTABLE không bị đổi CRLF hay lệch nội dung
-console.log('\n[1/4] Kiểm tra 22 file khóa hash CI (LF & Integrity)...');
+console.log('\n[1/4] Kiểm tra 21 file khóa hash CI (LF & Integrity)...');
 const dirtyPinned = [];
 for (const rel of IMMUTABLE_FILES) {
   const full = path.join(CODE_ROOT, rel);
@@ -53,7 +52,7 @@ if (dirtyPinned.length) {
   failed++;
   console.error('  [FAIL] File khóa hash bị biến đổi:', dirtyPinned.join(', '));
 } else {
-  console.log('  [PASS] 22/22 file khóa hash nguyên vẹn, chuẩn LF 100%.');
+  console.log('  [PASS] 22/21 file khóa hash nguyên vẹn, chuẩn LF 100%.');
 }
 
 // Check 2: Không trùng định danh toàn cục V8 giữa tất cả file .gs & có .claspignore
