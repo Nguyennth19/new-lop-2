@@ -13,6 +13,8 @@ const ARCHETYPE_MAP = Object.freeze({
   drag_sort: { type: 'drag_sort', rendererId: 'D6', legacy: false },
   comparison_sign: { type: 'comparison', rendererId: 'D7', legacy: false },
   measure_ruler_clock: { type: 'measurement', rendererId: 'D8', legacy: false },
+  capacity_liter: { type: 'capacity', rendererId: 'D8A', legacy: false },
+  weight_scale: { type: 'weight', rendererId: 'D8B', legacy: false },
   capacity_weight: { type: 'capacity', rendererId: 'D8A', legacy: false },
   pictograph_count: { type: 'pictograph', rendererId: 'D9', legacy: false },
   word_problem: { type: 'word_problem', rendererId: 'D10', legacy: true }
@@ -34,6 +36,21 @@ function assertNoSpoiler(text, fieldName) {
     }
   }
   return str;
+}
+
+function resolveRouteInfo(q) {
+  const base = ARCHETYPE_MAP[q.archetype];
+  if (!base) {
+    throw new Error(`Archetype chưa hỗ trợ tại ${q.question_id}: ${q.archetype}`);
+  }
+  if (q.archetype === 'capacity_weight') {
+    const mode = String(q.mode || (Array.isArray(q.pans) ? 'WEIGHT' : 'LITER')).trim().toUpperCase();
+    if (mode === 'WEIGHT') {
+      return { type: 'weight', rendererId: 'D8B', legacy: false };
+    }
+    return { type: 'capacity', rendererId: 'D8A', legacy: false };
+  }
+  return base;
 }
 
 function skillIdFor(lessonId, rendererId, type) {
@@ -82,11 +99,43 @@ function buildVerticalPuzzleMatrix(q) {
   return [row0, row1, row2];
 }
 
+function cleanGeometryShape(g, qid, itemId) {
+  const allowed = new Set(['polygon', 'rect', 'circle', 'polyline', 'triangle', 'square']);
+  if (!g || typeof g !== 'object' || !allowed.has(g.type)) {
+    throw new Error(`Câu hình học ${qid} (${itemId}): geometry.type không hợp lệ.`);
+  }
+  if (['polygon', 'polyline', 'triangle'].includes(g.type)) {
+    if (!Array.isArray(g.points) || g.points.length < 3 || g.points.length > 24) {
+      throw new Error(`Câu hình học ${qid} (${itemId}): ${g.type} cần 3-24 điểm tọa độ.`);
+    }
+    return {
+      type: g.type,
+      points: g.points.map(p => [Number(p[0]), Number(p[1])])
+    };
+  }
+  if (g.type === 'rect' || g.type === 'square') {
+    return {
+      type: g.type,
+      x: Number(g.x),
+      y: Number(g.y),
+      width: Number(g.width),
+      height: Number(g.height)
+    };
+  }
+  return {
+    type: 'circle',
+    cx: Number(g.cx),
+    cy: Number(g.cy),
+    r: Number(g.r)
+  };
+}
+
 function buildPublicVariant(q, routeInfo) {
   if (routeInfo.legacy) {
     return null;
   }
 
+  // D3: Matching pairs
   if (routeInfo.type === 'matching') {
     const leftItems = (Array.isArray(q.left) ? q.left : []).map(it => {
       const text = assertNoSpoiler(it.text || '', `${q.question_id}.left.text`);
@@ -116,13 +165,15 @@ function buildPublicVariant(q, routeInfo) {
     };
   }
 
+  // D4: Multiple choice
   if (routeInfo.type === 'choice') {
     const opts = Array.isArray(q.options) ? q.options : [];
     if (opts.length < 2 || opts.length > 3) {
       throw new Error(`Câu trắc nghiệm ${q.question_id} phải có từ 2 đến 3 lựa chọn (hiện có ${opts.length})`);
     }
     const optIds = opts.map(o => String(o.id));
-    if (!optIds.includes(String(q.answer ?? ''))) {
+    const ansParts = String(q.answer ?? '').split(',').map(s => s.trim()).filter(Boolean);
+    if (!ansParts.length || !ansParts.every(a => optIds.includes(a))) {
       throw new Error(`Đáp án "${q.answer}" của ${q.question_id} không khớp danh sách options [${optIds.join(', ')}]`);
     }
     return {
@@ -143,6 +194,53 @@ function buildPublicVariant(q, routeInfo) {
     };
   }
 
+  // D5: Geometry / Tangram (KLGeometryTangramV11)
+  if (routeInfo.type === 'geometry') {
+    const mode = String(q.mode || 'SHAPE_SELECT').trim().toUpperCase();
+    if (!['SHAPE_SELECT', 'TANGRAM'].includes(mode)) {
+      throw new Error(`Câu hình học ${q.question_id}: mode phải là SHAPE_SELECT hoặc TANGRAM.`);
+    }
+    const out = {
+      exerciseId: String(q.question_id),
+      mode,
+      prompt: assertNoSpoiler(q.prompt || '', `${q.question_id}.prompt`).slice(0, 600)
+    };
+    if (mode === 'SHAPE_SELECT') {
+      const rawShapes = Array.isArray(q.shapes) ? q.shapes : [];
+      if (rawShapes.length < 2 || rawShapes.length > 12) {
+        throw new Error(`Câu hình học ${q.question_id} (SHAPE_SELECT) cần 2-12 hình.`);
+      }
+      out.shapes = rawShapes.map(it => ({
+        id: String(it.id),
+        label: assertNoSpoiler(it.label || '', `${q.question_id}.shapes.label`).slice(0, 140),
+        geometry: cleanGeometryShape(it.geometry, q.question_id, it.id)
+      }));
+    } else {
+      const rawPieces = Array.isArray(q.pieces) ? q.pieces : [];
+      const rawTargets = Array.isArray(q.targets) ? q.targets : [];
+      if (rawPieces.length < 2 || rawPieces.length > 12) {
+        throw new Error(`Câu ghép hình ${q.question_id} (TANGRAM) cần 2-12 mảnh ghép.`);
+      }
+      if (rawTargets.length < 1 || rawTargets.length > 12) {
+        throw new Error(`Câu ghép hình ${q.question_id} (TANGRAM) cần 1-12 vùng đích (targets).`);
+      }
+      out.pieces = rawPieces.map(it => ({
+        id: String(it.id),
+        label: assertNoSpoiler(it.label || '', `${q.question_id}.pieces.label`).slice(0, 140),
+        geometry: cleanGeometryShape(it.geometry, q.question_id, it.id),
+        start: [Number(it.start[0]), Number(it.start[1])],
+        startRotation: Number(it.startRotation ?? 0)
+      }));
+      out.targets = rawTargets.map(t => ({
+        id: String(t.id),
+        label: assertNoSpoiler(t.label || '', `${q.question_id}.targets.label`).slice(0, 140),
+        geometry: cleanGeometryShape(t.geometry, q.question_id, t.id)
+      }));
+    }
+    return out;
+  }
+
+  // D6: Drag & Sort (KLDragSortV11)
   if (routeInfo.type === 'drag_sort') {
     const mode = String(q.mode || 'ORDER').trim().toUpperCase();
     const rawItems = Array.isArray(q.items) ? q.items : [];
@@ -179,6 +277,7 @@ function buildPublicVariant(q, routeInfo) {
     return out;
   }
 
+  // D7: Comparison (KLComparisonV11)
   if (routeInfo.type === 'comparison') {
     const rawRows = Array.isArray(q.rows) ? q.rows : [];
     if (rawRows.length < 1 || rawRows.length > 12) {
@@ -207,6 +306,131 @@ function buildPublicVariant(q, routeInfo) {
         right: cleanSide(r.right, 'right')
       }))
     };
+  }
+
+  // D8: Measurement — Ruler & Clock (KLMeasurementV11)
+  if (routeInfo.type === 'measurement') {
+    const mode = String(q.mode || 'RULER').trim().toUpperCase();
+    if (!['RULER', 'CLOCK'].includes(mode)) {
+      throw new Error(`Câu đo lường ${q.question_id}: mode phải là RULER hoặc CLOCK.`);
+    }
+    const m = q.model || {};
+    if (mode === 'RULER') {
+      const unit = String(m.unit || q.unit || 'cm').trim();
+      if (!['cm', 'dm', 'm'].includes(unit)) {
+        throw new Error(`Câu thước đo ${q.question_id}: đơn vị "${unit}" phải là cm, dm hoặc m.`);
+      }
+      return {
+        exerciseId: String(q.question_id),
+        mode: 'RULER',
+        prompt: assertNoSpoiler(q.prompt || '', `${q.question_id}.prompt`).slice(0, 400),
+        model: {
+          segmentStart: Number(m.segmentStart ?? 40),
+          segmentEnd: Number(m.segmentEnd ?? 200),
+          pixelsPerUnit: Number(m.pixelsPerUnit ?? 20),
+          rulerUnits: Number(m.rulerUnits ?? 12),
+          initialZero: Number(m.initialZero ?? 20),
+          unit
+        }
+      };
+    }
+    return {
+      exerciseId: String(q.question_id),
+      mode: 'CLOCK',
+      prompt: assertNoSpoiler(q.prompt || '', `${q.question_id}.prompt`).slice(0, 400),
+      model: {
+        initialHour: Number(m.initialHour ?? 12),
+        initialMinute: Number(m.initialMinute ?? 0),
+        minuteStep: Number(m.minuteStep ?? 15)
+      }
+    };
+  }
+
+  // D8A & D8B: Capacity (LITER) & Weight (WEIGHT) (KLCapacityWeightV11)
+  if (routeInfo.type === 'capacity' || routeInfo.type === 'weight') {
+    const isLiter = routeInfo.type === 'capacity';
+    const rawEntries = isLiter ? q.containers : q.pans;
+    if (!Array.isArray(rawEntries) || rawEntries.length !== 2) {
+      throw new Error(`Câu ${routeInfo.rendererId} (${q.question_id}) bắt buộc có đúng 2 ${isLiter ? 'containers' : 'pans'}.`);
+    }
+    const entries = rawEntries.map(item => {
+      const clean = {
+        id: String(item.id),
+        label: assertNoSpoiler(item.label || '', `${q.question_id}.item.label`).slice(0, 120)
+      };
+      const aid = String(item.assetId || item.asset_id || '').trim();
+      if (aid) clean.assetId = aid;
+      if (item.alt) clean.alt = assertNoSpoiler(item.alt, `${q.question_id}.item.alt`).slice(0, 160);
+      if (isLiter) {
+        clean.capacityLiters = Number(item.capacityLiters);
+        clean.currentLiters = Number(item.currentLiters);
+      } else {
+        clean.massKg = Number(item.massKg);
+      }
+      return clean;
+    });
+    return {
+      exerciseId: String(q.question_id),
+      mode: isLiter ? 'LITER' : 'WEIGHT',
+      prompt: assertNoSpoiler(q.prompt || '', `${q.question_id}.prompt`).slice(0, 500),
+      ...(isLiter ? { containers: entries } : { pans: entries })
+    };
+  }
+
+  // D9: Pictograph (KLPictographV11)
+  if (routeInfo.type === 'pictograph') {
+    const mode = String(q.mode || 'ASSESSMENT').trim().toUpperCase();
+    if (!['PRACTICE', 'ASSESSMENT'].includes(mode)) {
+      throw new Error(`Câu biểu đồ tranh ${q.question_id}: mode phải là PRACTICE hoặc ASSESSMENT.`);
+    }
+    const rawRows = Array.isArray(q.rows) ? q.rows : [];
+    const rawQuestions = Array.isArray(q.questions) ? q.questions : [];
+    if (rawRows.length < 1 || rawRows.length > 12) {
+      throw new Error(`Câu biểu đồ tranh ${q.question_id} cần 1-12 hàng biểu đồ.`);
+    }
+    if (rawQuestions.length < 1 || rawQuestions.length > 12) {
+      throw new Error(`Câu biểu đồ tranh ${q.question_id} cần 1-12 câu hỏi con.`);
+    }
+    const rows = rawRows.map(r => {
+      const contentType = String(r.contentType || (r.assetId || r.asset_id ? 'ASSET' : 'EMOJI')).trim().toUpperCase();
+      const rowObj = {
+        id: String(r.id),
+        label: assertNoSpoiler(r.label || '', `${q.question_id}.rows.label`).slice(0, 120),
+        contentType,
+        itemCount: Number(r.itemCount)
+      };
+      if (contentType === 'ASSET') {
+        rowObj.assetId = String(r.assetId || r.asset_id || '').trim();
+      } else {
+        rowObj.symbol = String(r.symbol || '').trim();
+      }
+      if (r.alt) rowObj.alt = assertNoSpoiler(r.alt, `${q.question_id}.rows.alt`).slice(0, 160);
+      return rowObj;
+    });
+    const questions = rawQuestions.map(sq => {
+      const qType = String(sq.type || 'COUNT').trim().toUpperCase();
+      const sqObj = {
+        id: String(sq.id),
+        type: qType,
+        prompt: assertNoSpoiler(sq.prompt || '', `${q.question_id}.questions.prompt`).slice(0, 350),
+        rowId: String(sq.rowId)
+      };
+      if (qType === 'COMPARE_DIFFERENCE') {
+        sqObj.otherRowId = String(sq.otherRowId);
+        sqObj.relation = String(sq.relation || 'MORE_THAN').trim().toUpperCase();
+      }
+      return sqObj;
+    });
+    const out = {
+      exerciseId: String(q.question_id),
+      mode,
+      rows,
+      questions
+    };
+    if (mode === 'PRACTICE' && q.demoRowId) {
+      out.demoRowId = String(q.demoRowId);
+    }
+    return out;
   }
 
   const base = {
@@ -245,10 +469,7 @@ function compileLesson(authoring) {
   const cleanLesson = lessonId.toUpperCase().replace(/[^A-Z0-9]+/g, '-');
 
   const rows = questions.map((q, idx) => {
-    const routeInfo = ARCHETYPE_MAP[q.archetype];
-    if (!routeInfo) {
-      throw new Error(`Archetype chưa hỗ trợ tại ${q.question_id}: ${q.archetype}`);
-    }
+    const routeInfo = resolveRouteInfo(q);
     const secId = String(q.section_id || '').trim();
     if (!secId || !sectionMap.has(secId)) {
       throw new Error(`Câu ${q.question_id} dùng section_id "${secId}" chưa khai báo trong mảng sections`);

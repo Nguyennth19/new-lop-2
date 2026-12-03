@@ -25,8 +25,12 @@ const LEGACY_PLUS_ONLY_ARCHETYPES = new Set([
 ]);
 
 const FORBIDDEN_PUBLIC_KEYS = new Set([
-  'answer', 'answers', 'correctChoice', 'correctOptionId', 'answerKey',
-  'solution', 'correctOrder', 'correctGroup', 'leftValue', 'rightValue'
+  'answer', 'answers', 'answerKey', 'correct', 'isCorrect', 'correctAnswer',
+  'correctChoice', 'correctOptionId', 'correctIds', 'correctCount', 'correctDifference',
+  'correctLength', 'correctTime', 'correctOrder', 'correctGroup', 'expectedAnswer',
+  'expectedResult', 'expectedValue', 'expectedLength', 'expectedTime', 'gradingKey',
+  'solution', 'solutionPrompt', 'leftValue', 'rightValue', 'isQuad', 'targetRot',
+  'targetX', 'targetY', 'targetHour', 'targetMinute', 'targetLength'
 ]);
 
 function readLF(filePath) {
@@ -208,18 +212,27 @@ function scanLeakedKeys(obj, trail = '') {
 function validateCompiledGate4(rows, policies) {
   const D3Core = loadCoreApi('66_D3_Core.html', 'KLMatchingV11');
   const D4Core = loadCoreApi('68_D4_Core.html', 'KLChoiceV11');
+  const D5Core = loadCoreApi('53_Geometry_Core.html', 'KLGeometryTangramV11');
   const D6Core = loadCoreApi('71_D6_Core.html', 'KLDragSortV11');
   const D7Core = loadCoreApi('73_D7_Core.html', 'KLComparisonV11');
+  const D8Core = loadCoreApi('75_D8_Core.html', 'KLMeasurementV11');
+  const D8ACore = loadCoreApi('77_D8A_Core.html', 'KLCapacityWeightV11');
+  const D9Core = loadCoreApi('55_Pictograph_Core.html', 'KLPictographV11');
 
   const coreByType = {
     matching: D3Core,
     choice: D4Core,
+    geometry: D5Core,
     drag_sort: D6Core,
-    comparison: D7Core
+    comparison: D7Core,
+    measurement: D8Core,
+    capacity: D8ACore,
+    weight: D8ACore,
+    pictograph: D9Core
   };
 
-  const policyPairs = new Set(
-    (Array.isArray(policies) ? policies : []).map(p => `${p.rendererId}|${p.skillId}`)
+  const policyMap = new Map(
+    (Array.isArray(policies) ? policies : []).map(p => [`${p.rendererId}|${p.skillId}`, p])
   );
 
   for (const row of rows) {
@@ -249,8 +262,12 @@ function validateCompiledGate4(rows, policies) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): ${row.type} compile lỗi: ${JSON.stringify(res)}`);
       }
       const pair = `${row.renderer_id}|${row.skill_id}`;
-      if (!policyPairs.has(pair)) {
+      const policy = policyMap.get(pair);
+      if (!policy) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): cặp ${pair} thiếu trong renderer_policies.`);
+      }
+      if ((row.renderer_id === 'D5' || row.renderer_id === 'D9') && policy.e04Approved !== true) {
+        throw new Error(`GATE 4 THẤT BẠI (${qid}): ${row.renderer_id} bắt buộc có e04Approved: true trong renderer_policies.`);
       }
     }
   }
@@ -302,9 +319,9 @@ function main() {
   const policies = Array.isArray(compiled.renderer_policies) ? compiled.renderer_policies : [];
   console.log(`PASS Gate 2 & 3: ${cleanRows.length} câu | ${policies.length} renderer policies`);
 
-  console.log('=== [GATE 4] KIỂM ĐỊNH THẬT D3 / D4 / D6 / D7 & CHỐNG LỘ ĐÁP ÁN ===');
+  console.log('=== [GATE 4] KIỂM ĐỊNH THẬT D3 / D4 / D5 / D6 / D7 / D8 / D8A-B / D9 & CHỐNG LỘ ĐÁP ÁN ===');
   validateCompiledGate4(cleanRows, policies);
-  console.log('PASS Gate 4: 100% câu tương tác và câu thường đạt chuẩn.');
+  console.log('PASS Gate 4: 100% câu tương tác (D3-D9) và câu thường đạt chuẩn.');
 
   console.log('=== [GATE 5] GHI FILE DATA & CẬP NHẬT MANIFEST (TỰ SỬA LỆCH COUNT) ===');
   const lessonRel = `data/lessons/${meta.lessonId}.json`;
@@ -374,4 +391,8 @@ function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+} else {
+  module.exports = { validateAuthoringGate1, validateCompiledGate4, projectTo30Columns };
+}
