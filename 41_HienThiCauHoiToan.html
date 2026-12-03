@@ -1,39 +1,78 @@
 /* G6 – Renderer câu Toán thuần HTML, tách khỏi điều hướng và chấm điểm. */
 function taoHienThiCauToan({E,input,baseCard}){
+function normOp(rawOp){
+ const s=String(rawOp===undefined||rawOp===null?'':rawOp).trim();
+ if(s==='-'||s==='−')return '-';
+ if(s==='×'||s==='*'||s.toLowerCase()==='x')return '×';
+ if(s===':'||s==='/')return ':';
+ return s||'+';
+}
+function evalOp(n1,n2,op){
+ const a=Number(n1),b=Number(n2);
+ if(!isFinite(a)||!isFinite(b))return '';
+ if(op==='-')return String(a-b);
+ if(op==='×')return String(a*b);
+ if(op===':')return b!==0?String(a/b):'';
+ return String(a+b);
+}
 function formatSummaryLine(line){
  return E(line).replace(/\*\*([^*]+)\*\*/g,'<strong class="ml-summary-key">$1</strong>');
 }
 function vertical(q){
  if(!q.valid)return invalid(q);
- const a=String(q.n1).padStart(2,'0'),b=String(q.n2).padStart(2,'0');
- const answer=String(q.answer).padStart(2,'0');
- const inside='<div class="ml-vert-note">ĐV → Nhớ → Chục</div><div class="ml-vertical-matrix">'+
- '<div class="ml-vert-row"><span></span><small>CHỤC</small><small>ĐV</small></div>'+
- '<div class="ml-vert-row"><span class="ml-remember-label">nhớ</span>'+input(q,q.id+':carry',1,'data-ml-carry="1"')+'<span></span></div>'+
- '<div class="ml-vert-row numbers"><span></span><b>'+E(a[0])+'</b><b>'+E(a[1])+'</b></div>'+
- '<div class="ml-vert-row numbers rule"><span class="operator">+</span><b>'+E(b[0])+'</b><b>'+E(b[1])+'</b></div>'+
- '<div class="ml-vert-row answers"><span></span>'+input(q,q.id+':tens',1)+input(q,q.id+':ones',1)+'</div></div>';
- return baseCard(q,inside,'ml-vertical-card ml-vertical-paper');
+ const op=normOp(q.op);
+ const n1Num=Number(q.n1),n2Num=Number(q.n2),ansNum=Number(q.answer);
+ const is3Digit=(q.is3Digit===true)||(Number(q.digits)===3)||
+  Math.max(Math.abs(isFinite(n1Num)?n1Num:0),Math.abs(isFinite(n2Num)?n2Num:0),Math.abs(isFinite(ansNum)?ansNum:0))>=100;
+ const padLen=is3Digit?3:2;
+ const a=String(Math.abs(Math.round(isFinite(n1Num)?n1Num:0))).padStart(padLen,'0');
+ const b=String(Math.abs(Math.round(isFinite(n2Num)?n2Num:0))).padStart(padLen,'0');
+ const answer=String(Math.abs(Math.round(isFinite(ansNum)?ansNum:0))).padStart(padLen,'0');
+ void answer;
+ const noteText=is3Digit?'ĐV → Nhớ → Chục/Trăm':'ĐV → Nhớ → Chục';
+ const headerRow=is3Digit
+  ?'<div class="ml-vert-row"><span></span><small>TRĂM</small><small>CHỤC</small><small>ĐV</small></div>'
+  :'<div class="ml-vert-row"><span></span><small>CHỤC</small><small>ĐV</small></div>';
+ const carryRow=is3Digit
+  ?'<div class="ml-vert-row"><span class="ml-remember-label">nhớ</span>'+input(q,q.id+':carry',1,'data-ml-carry="1"')+'<span></span><span></span></div>'
+  :'<div class="ml-vert-row"><span class="ml-remember-label">nhớ</span>'+input(q,q.id+':carry',1,'data-ml-carry="1"')+'<span></span></div>';
+ const aRow=is3Digit
+  ?'<div class="ml-vert-row numbers"><b>'+E(a[0])+'</b><b>'+E(a[1])+'</b><b>'+E(a[2])+'</b></div>'
+  :'<div class="ml-vert-row numbers"><span></span><b>'+E(a[0])+'</b><b>'+E(a[1])+'</b></div>';
+ const bRow=is3Digit
+  ?'<div class="ml-vert-row numbers rule"><span class="operator">'+E(op)+'</span><b>'+E(b[0])+'</b><b>'+E(b[1])+'</b><b>'+E(b[2])+'</b></div>'
+  :'<div class="ml-vert-row numbers rule"><span class="operator">'+E(op)+'</span><b>'+E(b[0])+'</b><b>'+E(b[1])+'</b></div>';
+ const ansRow=is3Digit
+  ?'<div class="ml-vert-row answers">'+input(q,q.id+':hundreds',1)+input(q,q.id+':tens',1)+input(q,q.id+':ones',1)+'</div>'
+  :'<div class="ml-vert-row answers"><span></span>'+input(q,q.id+':tens',1)+input(q,q.id+':ones',1)+'</div>';
+ const inside='<div class="ml-vert-note">'+E(noteText)+'</div><div class="ml-vertical-matrix">'+
+  headerRow+carryRow+aRow+bRow+ansRow+'</div>';
+ return baseCard(q,inside,'ml-vertical-card ml-vertical-paper'+(is3Digit?' ml-3digit':''));
 }
 function mental(q){
  const row='ml-mental-row',first='ml-mental-first';
+ const op=normOp(q.op);
  // Sử dụng grid năm cột có sẵn của test-theo-main; không đưa câu dài vào ô số.
  if(q.variantType==='carry'){
-   const a=Number(q.n1)%10,b=Number(q.n2)%10;
-   return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(a+'+'+b+'='+(a+b))+'</span><b>→</b><span>nhớ</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
+  const a=Number(q.n1)%10,b=Number(q.n2)%10;
+  const calcCarry=evalOp(a,b,op);
+  return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(a+op+b+'='+calcCarry)+'</span><b>→</b><span>nhớ</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
  }
  if(q.variantType==='reverse'){
-   return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'">'+input(q,q.id+':answer',3)+'<b>+</b><span>'+E(q.n2)+'</span><b>=</b><span>'+E(Number(q.n1)+Number(q.n2))+'</span></div>';
+  const total=evalOp(q.n1,q.n2,op);
+  return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'">'+input(q,q.id+':answer',3)+'<b>'+E(op)+'</b><span>'+E(q.n2)+'</span><b>=</b><span>'+E(total)+'</span></div>';
  }
  if(q.variantType==='three'){
-   return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(q.n1+'+'+q.n2)+'</span><b>+</b><span>'+E(q.n3)+'</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
+  const op2=normOp(q.op2||q.op);
+  return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(q.n1+op+q.n2)+'</span><b>'+E(op2)+'</b><span>'+E(q.n3)+'</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
  }
  if(q.pilotPrompt)return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(q.pilotPrompt)+'</span>'+input(q,q.id+':answer',3)+(q.unit?' <span>'+E(q.unit)+'</span>':'')+'</div>';
- return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(q.n1)+'</span><b>+</b><span>'+E(q.n2)+'</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
+ return '<div class="'+row+'" data-ml-q-card="'+E(q.id)+'"><span class="'+first+'">'+E(q.n1)+'</span><b>'+E(op)+'</b><span>'+E(q.n2)+'</span><b>=</b>'+input(q,q.id+':answer',3)+'</div>';
 }
 function puzzle(q){
  if(!q.valid)return invalid(q);
- const inside='<div class="ml-puzzle">'+q.puzzle.map((row,ri)=>'<div class="ml-vert-row '+(ri===1?'rule ':'')+'numbers"><span class="operator">'+(ri===1?'+':'')+'</span>'+row.map((v,ci)=>v&&typeof v==='object'?input(q,q.id+':p'+ri+ci,1):'<b>'+E(v==null?'':v)+'</b>').join('')+'</div>').join('')+'</div>';
+ const op=normOp(q.op);
+ const inside='<div class="ml-puzzle">'+q.puzzle.map((row,ri)=>'<div class="ml-vert-row '+(ri===1?'rule ':'')+'numbers"><span class="operator">'+(ri===1?E(op):'')+'</span>'+row.map((v,ci)=>v&&typeof v==='object'?input(q,q.id+':p'+ri+ci,1):'<b>'+E(v==null?'':v)+'</b>').join('')+'</div>').join('')+'</div>';
  return baseCard(q,inside,'ml-puzzle-card ml-puzzle-paper');
 }
 function word(q){
