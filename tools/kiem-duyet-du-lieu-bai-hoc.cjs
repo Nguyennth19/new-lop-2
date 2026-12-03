@@ -203,6 +203,55 @@ if (lvStats.LV3.total > 0 && lvStats.LV3.nonWord / lvStats.LV3.total < 0.65) {
 }
 
 console.log('\n=== HARD GATE V2.0: ' + path.basename(targetPath) + ' (' + questions.length + ' câu) ===');
+/* HARD_GATE_V3_GRID_AND_DEDUPE_START */
+{
+  const v3LessonId = String((questions[0] && questions[0].lesson_id) || '').trim();
+  const v3IsLegacy = v3LessonId === 'toan_b20' || v3LessonId === 'toan_b21';
+  const v3SingleBlockTypes = new Set(['matching', 'comparison', 'drag_sort']);
+  const v3ByLvType = new Map();
+  const v3BySec = new Map();
+
+  for (const q of questions) {
+    const lv = String(q.level || '').trim();
+    const t = String(q.type || '').trim();
+    const sid = String(q.section_id || '').trim();
+    if (v3SingleBlockTypes.has(t)) {
+      const k = lv + '|' + t;
+      v3ByLvType.set(k, (v3ByLvType.get(k) || 0) + 1);
+    }
+    if (!v3BySec.has(sid)) v3BySec.set(sid, []);
+    v3BySec.get(sid).push(q);
+  }
+
+  for (const [k, cnt] of v3ByLvType.entries()) {
+    if (cnt > 1) {
+      const [lv, t] = k.split('|');
+      const msg = 'V3.0 ANTI-DUP: ' + lv + ' có ' + cnt + ' khối lớn dạng "' + t + '" (quy chuẩn tối đa 1 khối/LV; hãy gộp tăng bài con vào cùng 1 khối).';
+      if (v3IsLegacy) console.log('  [INFO V3.0 Legacy] ' + msg);
+      else addIssue(majors, 'V3_RULE', 'DUP_INTERACTIVE_BLOCK', msg);
+    }
+  }
+
+  for (const [sid, list] of v3BySec.entries()) {
+    const types = new Set(list.map(x => x.type));
+    if (types.size === 1 && (types.has('vertical') || types.has('missing_digit'))) {
+      if (list.length === 4 || list.length === 5) {
+        const msg = 'V3.0 GRID: Nhóm "' + sid + '" có ' + list.length + ' câu đặt tính (lưới 3 cột bị rớt thẻ lẻ; chuẩn là 3 hoặc 6 câu).';
+        if (v3IsLegacy) console.log('  [INFO V3.0 Legacy] ' + msg);
+        else addIssue(majors, 'V3_GRID', 'ORPHAN_VERTICAL_GRID', msg);
+      }
+    }
+    if (types.size === 1 && types.has('mental')) {
+      const groups = new Set(list.map(x => String(x.group || '').trim()).filter(Boolean));
+      if (groups.size === 3) {
+        const msg = 'V3.0 GRID: Nhóm "' + sid + '" có 3 nhóm tính nhẩm (lưới 2 cột bị rớt hộp lẻ; chuẩn là 2 hoặc 4 nhóm).';
+        if (v3IsLegacy) console.log('  [INFO V3.0 Legacy] ' + msg);
+        else addIssue(majors, 'V3_GRID', 'ORPHAN_MENTAL_GRID', msg);
+      }
+    }
+  }
+}
+/* HARD_GATE_V3_GRID_AND_DEDUPE_END */
 console.log('LV1=' + lvStats.LV1.total + ' | LV2=' + lvStats.LV2.total + ' | LV3=' + lvStats.LV3.total + ' (tính/tương tác=' + lvStats.LV3.nonWord + ')');
 console.log('CRITICAL: ' + criticals.length + ' | MAJOR: ' + majors.length);
 criticals.forEach(x => console.log('  [CRITICAL] ' + x.qid + ': ' + x.msg));

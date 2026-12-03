@@ -80,3 +80,27 @@ Một bài học đạt chuẩn Mốc Neo Vàng khi thỏa mãn đồng thời 4
 2. **Đồng nhất số phương án trắc nghiệm (`D4`):** Mặc định chuẩn toàn hệ thống là **3 phương án** dàn 1 hàng; trường hợp bắt buộc 4 phương án tự động khóa lưới **`2×2`** (`ml-choice-4`), cấm nhảy dòng lẻ `3+1`.
 3. **Đồng nhất 1 màu mực toán học & 1 mẫu khung TÓM TẮT:** Toàn bộ chữ số và dấu phép tính (`+ - × : =`) dùng duy nhất màu mực xanh than đậm (`#1b2a41`); khung `TÓM TẮT` dùng nền sáng dịu, thanh nhấn trái theo màu trạm và chỉ in đậm số liệu (không tô nền vàng chồng nền vàng).
 4. **Quy tắc đặt tên nhóm bài (`section_title`):** Cấm lặp tiền tố `Bài 1:`, `Bài 2:`, `Bài 3:` trong `section_title` vì giao diện đã tự đánh số tròn thứ tự nhóm.
+
+---
+
+## 8. Bộ Quy Chuẩn V3.0: Tạo Bài, Định Xếp Bài, Lọc Bài, Khít Lưới & Chống Lặp Dạng
+
+1. **Quy định lọc bài (1:1 từ B21–B75):**
+   * Hàm lọc giới hạn cũ (`23_ChonCauHoiToan.html` & `ThanhTichMayChu.gs`) chỉ áp dụng cho mã nhóm legacy của `toan_b20`.
+   * Toàn bộ bài từ `toan_b21` trở đi hiển thị **1:1** với file JSON trên `data-lessons` — không cắt ngầm ở tầng giao diện.
+2. **Quy định chống lặp bài lớn cùng dạng trong 1 LV:**
+   * Các dạng tương tác khối lớn (`matching` D3, `comparison` D7, `drag_sort` D6) xuất hiện **tối đa 1 khối / LV**.
+   * Muốn tăng độ luyện tập, tăng số bài con bên trong cùng 1 khối (`D3`: 3–4 cặp nối; `D7`: 3–4 dòng so sánh; `D6`: 4 thẻ), tuyệt đối không xếp 2 khối cùng dạng nối tiếp nhau.
+3. **Quy định khít lưới hiển thị (Grid Symmetry):**
+   * **Đặt tính dọc / Tìm chữ số ẩn** (lưới 3 cột): bắt buộc **3 câu** (`1×3`) hoặc **6 câu** (`2×3`); cấm 4 hoặc 5 câu gây rớt thẻ lẻ.
+   * **Tính nhẩm theo nhóm** (lưới 2 cột): bắt buộc **2 nhóm** (`1×2`) hoặc **4 nhóm** (`2×2`); cấm 3 nhóm gây rớt hộp lẻ.
+   * **Trắc nghiệm D4:** chuẩn **3 lựa chọn** dàn 1 hàng cân đối.
+4. **Quy định định xếp bài chuẩn & định mức (6–12 câu / LV):**
+   * **LV1 (Học kiến thức):** Đặt tính dọc (`6 câu = 2×3`) → Tính nhẩm (`2 nhóm = 4 câu` hoặc `4 nhóm = 8 câu`) → Giải toán lời văn (`1–2 bài`).
+   * **LV2 (Luyện tập):** Tính nhẩm/Đặt tính nâng cao (khít lưới) → Nối cặp (`1 khối D3 × 4 cặp`) → So sánh (`1 khối D7 × 3 dòng`) → Giải toán lời văn (`2 bài`).
+   * **LV3 (Vận dụng nâng cao):** Tìm chữ số bị giấu (`3 câu = 1×3`) → Kéo thả (`1 khối D6 × 4 thẻ`) → Trắc nghiệm (`1 khối D4 × 3 chọn`) → Giải toán thực tế (`1–2 bài`).
+5. **Quy định nhãn hiển thị:**
+   * `section_title`: cấm tiền tố `Bài 1:`, `Bài 2:`…
+   * Đặt tính / Tìm chữ số ẩn: dùng `a), b), c), d), e), g)`.
+   * Lời văn (nhóm >= 2 bài): dùng `Bài 1`, `Bài 2`.
+   * Thẻ tương tác (`D3–D9`): ẩn hoàn toàn nhãn kỹ thuật thừa (`Câu X`, `Dạng nối cặp`, `Trắc nghiệm`).
