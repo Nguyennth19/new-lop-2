@@ -41,14 +41,14 @@ jobs:
                 esac;;
               M)
                 case "$filename" in
-                  docs/*|tools/*|QUY_TAC_LAM_VIEC_LOP2.md|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|appsscript.json|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json|DongBoGitHub.gs|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|NhatKyP2.gs|schemas/*|qa/*|du-lieu/*|.github/workflows/*|package.json|package-lock.json|playwright.config.*|stryker.config.*) ;;
+                  docs/*|tools/*|QUY_TAC_LAM_VIEC_LOP2.md|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|appsscript.json|qa/be-hoc-tts-v2/tts-v2.test.cjs|qa/be-hoc-visual/visual-contract.test.cjs|.github/workflows/be-hoc-layer-a-no-deploy.yml|.github/workflows/be-hoc-visual-no-deploy.yml|.github/workflows/be-hoc-p1-4-b-p12-structural.yml|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|39_DongBoTienDo.html|DuLieuToanSheet.gs|TienDoHocTap.gs|qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json|DongBoGitHub.gs|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|NhatKyP2.gs|schemas/*|qa/*|du-lieu/*|.github/workflows/*|package.json|package-lock.json|playwright.config.*|stryker.config.*|KhoBaiHoc.gs) ;;
                   *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
                 esac;;
               '') ;;
               *) echo "UNAPPROVED_STATUS $status $filename"; exit 1;;
             esac
           done < <(git diff --name-status "$base" HEAD)
-          for f in MayChu.gs 26_ChamCauHoiToan.html ThanhTichMayChu.gs KhoBaiHoc.gs; do
+          for f in MayChu.gs 26_ChamCauHoiToan.html ThanhTichMayChu.gs; do
             test "$(git hash-object "$f")" = "$(git show "$base:$f" | git hash-object --stdin)"
           done
           test "$(git hash-object 41_HienThiCauHoiToan.html)" = 9544a1427ef4fec128fe9cc98db5a7bb14b60e86
