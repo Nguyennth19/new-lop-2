@@ -627,3 +627,15 @@
  #mathFullScreen .ml-structured-host .g74-match-board{gap:18px}
  #mathFullScreen .ml-structured-host .g74-cmp-row{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:6px;padding:8px}
 }
+
+/* === V3.0: ẨN NHÃN KỸ THUẬT THỪA (Câu X / Dạng nối cặp / Trắc nghiệm) TRÊN THẺ TƯƠNG TÁC === */
+#mathFullScreen .ml-structured-card .ml-card-top > b,
+#mathFullScreen .ml-structured-card .ml-q-label,
+#mathFullScreen .ml-structured-card .ml-card-label{
+ display:none!important;
+}
+#mathFullScreen .ml-structured-card .ml-card-top:not(:has(.ml-earned:not(:empty))){
+ display:none!important;
+ margin:0!important;
+ min-height:0!important;
+}
