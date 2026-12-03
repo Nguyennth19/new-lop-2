@@ -1,5 +1,5 @@
 /* File: DuLieuToanSheet.gs */
-/* G6/V2: Adapter môn Toán – tối ưu tải lộ trình 75 bài từ 01_Bai_hoc (không quét 04_Cau_hoi). */
+/* G6/P2.1: Adapter môn Toán – chỉ hiển thị bài đã có câu hỏi, sắp xếp chuẩn & ngôn ngữ thân thiện. */
 function layBaiToan20() { return khoLayBaiHoc_('toan_b20'); }
 
 function layBaiToanTheoId(lessonId) {
@@ -50,6 +50,13 @@ function xacDinhChuDeToan2_(lessonId, row) {
   return { topicId: 'toan-chuong-trinh', topicTitle: 'Toán lớp 2' };
 }
 
+function soThuTuBaiHoc_(lessonId, row) {
+  const explicitNo = Number(row && row.lesson_number);
+  if (isFinite(explicitNo) && explicitNo > 0) return explicitNo;
+  const m = String(lessonId || '').match(/_b(\d{1,3})$/);
+  return m ? Number(m[1]) : 9999;
+}
+
 function layDanhSachLoTrinhTuSheet() {
   try {
     const cache = CacheService.getScriptCache();
@@ -69,6 +76,12 @@ function layDanhSachLoTrinhTuSheet() {
       if (!id || seen[id]) continue;
       seen[id] = true;
 
+      const qCount = Number(b.question_count || 0) || 0;
+      const title = String(b.title || b.lesson_title || id).trim();
+      // Chỉ hiển thị trên màn hình học sinh các bài đã biên soạn có câu hỏi thật
+      if (qCount <= 0) continue;
+      if (/chờ cập nhật/i.test(title)) continue;
+
       const rawSub = String(b.subject || '').trim().toLowerCase();
       let subject = 'Toán 2';
       if (id.indexOf('tv_') === 0 || rawSub.indexOf('việt') >= 0 || rawSub === 'tv') {
@@ -77,10 +90,9 @@ function layDanhSachLoTrinhTuSheet() {
         subject = 'Tiếng Anh 2';
       }
 
-      const qCount = Number(b.question_count || 0) || 0;
       const levelsRaw = String(b.levels || '').trim();
       const lvCount = levelsRaw ? levelsRaw.split('/').filter(Boolean).length : 3;
-      const title = String(b.title || b.lesson_title || id).trim();
+      const stageCount = Math.max(1, lvCount);
       const topicInfo = subject === 'Toán 2'
         ? xacDinhChuDeToan2_(id, b)
         : {
@@ -90,21 +102,27 @@ function layDanhSachLoTrinhTuSheet() {
 
       items.push({
         id: id,
+        orderNo: soThuTuBaiHoc_(id, b),
         subject: subject,
         topicId: topicInfo.topicId,
         topicTitle: topicInfo.topicTitle,
         title: title,
-        desc: 'Dữ liệu từ Google Sheets · ' + Math.max(1, lvCount) + ' cấp độ · ' + qCount + ' câu',
+        desc: stageCount + ' chặng luyện tập · ' + qCount + ' câu',
         questionCount: qCount
       });
     }
 
-    const payload = { ok: true, items: items };
+    items.sort((a, b) => (a.orderNo - b.orderNo) || a.id.localeCompare(b.id));
+    for (let i = 0; i < items.length; i++) {
+      delete items[i].orderNo;
+    }
+
+    const payload = { ok: true, items: items, publishedCount: items.length };
     try {
       cache.put(KHO_LO_TRINH_CACHE_KEY, JSON.stringify(payload), 300);
     } catch (e) {}
     return payload;
   } catch (err) {
-    return { ok: false, items: [], message: String(err && err.message ? err.message : err) };
+    return { ok: false, items: [], publishedCount: 0, message: String(err && err.message ? err.message : err) };
   }
 }

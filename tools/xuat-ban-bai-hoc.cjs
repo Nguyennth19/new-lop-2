@@ -33,6 +33,17 @@ const FORBIDDEN_PUBLIC_KEYS = new Set([
   'targetX', 'targetY', 'targetHour', 'targetMinute', 'targetLength'
 ]);
 
+const FORBIDDEN_UI_COPY_RULES = [
+  { name: 'GOOGLE_SHEETS', re: /\bGoogle\s+Sheets?\b/i },
+  { name: 'CHUA_CHAM', re: /chưa\s+chấm/i },
+  { name: 'MO_PHONG', re: /mô\s+phỏng/i },
+  { name: 'SOURCE_TAG', re: /[\(\[]\s*(?:SGK|VBT)\s*[\)\]]/i },
+  { name: 'PLACEHOLDER_TITLE', re: /chờ\s+cập\s+nhật\s+tên\s+bài/i }
+];
+
+const PLACEHOLDER_CIRCLE_SVG_RE = /<circle[^>]*cx="38"[^>]*cy="40"[^>]*r="14"[^>]*fill="#fde68a"/i;
+const REPEAT_SENTENCE_RE = /^(.{12,}?)\s+\1$/i;
+
 function readLF(filePath) {
   return fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 }
@@ -40,6 +51,23 @@ function readLF(filePath) {
 function writeLF(filePath, content) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, String(content).replace(/\r\n/g, '\n'), 'utf8');
+}
+
+function normPromptText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[\s\u00A0]+/g, ' ')
+    .replace(/[:.?!…]+$/g, '')
+    .trim();
+}
+
+function findForbiddenUiCopy(text) {
+  const s = String(text || '');
+  const hits = [];
+  for (const rule of FORBIDDEN_UI_COPY_RULES) {
+    if (rule.re.test(s)) hits.push(rule.name);
+  }
+  return hits;
 }
 
 function loadCoreApi(htmlFilename, globalName) {
@@ -65,11 +93,14 @@ function parseArgs(argv) {
   const opts = {
     inputPath: '',
     push: false,
+    allowLegacyBalance: false,
     versionPrefix: 'v3.0'
   };
   for (const arg of argv) {
     if (arg === '--push') {
       opts.push = true;
+    } else if (arg === '--allow-legacy-balance') {
+      opts.allowLegacyBalance = true;
     } else if (arg.startsWith('--version-prefix=')) {
       opts.versionPrefix = arg.slice('--version-prefix='.length).trim() || 'v3.0';
     } else if (!arg.startsWith('--') && !opts.inputPath) {
@@ -79,8 +110,9 @@ function parseArgs(argv) {
   return opts;
 }
 
-function validateAuthoringGate1(authoring) {
+function validateAuthoringGate1(authoring, opts = {}) {
   const errors = [];
+  const warnings = [];
   if (!authoring || typeof authoring !== 'object') {
     throw new Error('File authoring phải là JSON object hợp lệ.');
   }
@@ -91,11 +123,21 @@ function validateAuthoringGate1(authoring) {
   }
   if (!title) {
     errors.push('Thiếu title cho bài học.');
+  } else {
+    const titleHits = findForbiddenUiCopy(title);
+    if (titleHits.length) errors.push(`UI COPY GUARD (title): chứa chuỗi cấm [${titleHits.join(', ')}] -> "${title}"`);
   }
+
   const sections = Array.isArray(authoring.sections) ? authoring.sections : [];
   const questions = Array.isArray(authoring.questions) ? authoring.questions : [];
   if (sections.length === 0) errors.push('Danh sách sections đang rỗng.');
   if (questions.length === 0) errors.push('Danh sách questions đang rỗng.');
+
+  for (const s of sections) {
+    const st = String(s && s.section_title || '').trim();
+    const hits = findForbiddenUiCopy(st);
+    if (hits.length) errors.push(`UI COPY GUARD (section ${s.section_id}): chứa chuỗi cấm [${hits.join(', ')}] -> "${st}"`);
+  }
 
   const declaredSections = new Set(sections.map(s => String(s.section_id || '').trim()).filter(Boolean));
   const seenQIds = new Set();
@@ -135,6 +177,33 @@ function validateAuthoringGate1(authoring) {
       sectionToLevel.set(sec, lv);
     }
 
+    // UI Copy Guard trên các trường hiển thị cho học sinh
+    for (const [fname, fval] of [['prompt', q.prompt], ['summary', q.summary], ['label', q.label], ['choice_prompt', q.choice_prompt]]) {
+      const hits = findForbiddenUiCopy(fval);
+      if (hits.length) {
+        errors.push(`UI COPY GUARD (${qid}.${fname}): chứa chuỗi cấm [${hits.join(', ')}].`);
+      }
+    }
+
+    // Chặn lặp câu liên tiếp ngay trong prompt
+    const normP = normPromptText(q.prompt);
+    if (normP && REPEAT_SENTENCE_RE.test(normP)) {
+      errors.push(`DUPLICATE PROMPT GATE (${qid}): trường prompt bị lặp câu hai lần liên tiếp.`);
+    }
+
+    // Chặn lặp đề bài vỏ–ruột ở câu trắc nghiệm D4
+    if (arch === 'multiple_choice' && q.choice_prompt && normPromptText(q.choice_prompt) === normP && normP.length > 0) {
+      errors.push(`DUPLICATE PROMPT GATE (${qid}): choice_prompt trùng nguyên văn prompt vỏ thẻ. Hãy dùng câu nhắc ngắn như "Chọn đáp án đúng:".`);
+    }
+
+    // Chặn SVG giữ chỗ hình tròn cũ
+    if (q.svg && PLACEHOLDER_CIRCLE_SVG_RE.test(String(q.svg))) {
+      errors.push(`LEVEL BALANCE / VISUAL GATE (${qid}): phát hiện SVG tròn giữ chỗ (placeholder) bị cấm. Hãy dùng asset_id kho 288 WebP.`);
+    }
+    if (arch === 'word_problem' && q.svg && !q.asset_id && !q.visual_asset_id) {
+      warnings.push(`[WARN Visual] ${qid}: câu word_problem còn dùng SVG inline thay vì asset_id kho 288 WebP.`);
+    }
+
     if (LEGACY_PLUS_ONLY_ARCHETYPES.has(arch) && op && op !== '+') {
       errors.push(
         `CHẶN CỨNG HASH-LOCK (${qid}): archetype "${arch}" đang dùng op="${op}". Hãy dùng vertical_puzzle cho đặt tính dọc phép trừ/đa chữ số.`
@@ -167,16 +236,21 @@ function validateAuthoringGate1(authoring) {
     }
   }
 
+  // Level Balance Gate (LV1: 8-10, LV2: 8-10, LV3: 6-8; cảnh báo > 12; chặn > 20)
   for (const lv of ['LV1', 'LV2', 'LV3']) {
     if (levelCounts[lv] === 0) {
       errors.push(`Thiếu câu hỏi ở cấp độ ${lv} (bài học chuẩn cần đủ cả LV1, LV2, LV3).`);
+    } else if (levelCounts[lv] > 20 && !opts.allowLegacyBalance) {
+      errors.push(`LEVEL BALANCE GATE: ${lv} có ${levelCounts[lv]} câu (vượt trần cứng 20 câu/LV; định mức chuẩn là 6-10 câu/LV).`);
+    } else if (levelCounts[lv] > 12) {
+      warnings.push(`[WARN Level Balance] ${lv} có ${levelCounts[lv]} câu (vượt định mức khuyến nghị <= 12 câu/LV).`);
     }
   }
 
   if (errors.length > 0) {
     throw new Error('GATE 1 THẤT BẠI:\n- ' + errors.join('\n- '));
   }
-  return { lessonId, title, levelCounts };
+  return { lessonId, title, levelCounts, warnings };
 }
 
 function projectTo30Columns(rows) {
@@ -235,6 +309,8 @@ function validateCompiledGate4(rows, policies) {
     (Array.isArray(policies) ? policies : []).map(p => [`${p.rendererId}|${p.skillId}`, p])
   );
 
+  const duplicatePromptWarnings = [];
+
   for (const row of rows) {
     const qid = row.question_id;
     const keys = Object.keys(row);
@@ -247,16 +323,46 @@ function validateCompiledGate4(rows, policies) {
       throw new Error(`GATE 4 THẤT BẠI (${qid}): câu vertical có op="${row.op}" xung đột khóa dấu "+".`);
     }
 
+    if (row.svg && PLACEHOLDER_CIRCLE_SVG_RE.test(String(row.svg))) {
+      throw new Error(`GATE 4 THẤT BẠI (${qid}): chứa SVG tròn giữ chỗ (placeholder) bị cấm.`);
+    }
+
+    // UI Copy Guard sau biên dịch
+    for (const [fname, fval] of [['prompt', row.prompt], ['section_title', row.section_title], ['summary', row.summary]]) {
+      const hits = findForbiddenUiCopy(fval);
+      if (hits.length) {
+        throw new Error(`GATE 4 THẤT BẠI (${qid}.${fname}): vi phạm UI Copy Guard [${hits.join(', ')}].`);
+      }
+    }
+
     const core = coreByType[row.type];
     if (core) {
       if (!row.public_variant_json) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): thiếu public_variant_json.`);
+      }
+      const pvHits = findForbiddenUiCopy(row.public_variant_json);
+      if (pvHits.length) {
+        throw new Error(`GATE 4 THẤT BẠI (${qid}): public_variant_json vi phạm UI Copy Guard [${pvHits.join(', ')}].`);
       }
       const pv = JSON.parse(row.public_variant_json);
       const leaks = scanLeakedKeys(pv);
       if (leaks.length > 0) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): lộ khóa đáp án trong public_variant_json (${leaks.join(', ')}).`);
       }
+
+      // Duplicate Prompt Gate sau biên dịch
+      const outerNorm = normPromptText(row.prompt);
+      const innerPromptText = typeof pv.prompt === 'string'
+        ? pv.prompt
+        : (pv.prompt && typeof pv.prompt.text === 'string' ? pv.prompt.text : '');
+      const innerNorm = normPromptText(innerPromptText);
+      if (outerNorm && innerNorm && outerNorm === innerNorm) {
+        if (row.type === 'choice') {
+          throw new Error(`GATE 4 THẤT BẠI (${qid}): Duplicate Prompt Gate — nội dung choice_prompt trùng nguyên văn prompt vỏ thẻ.`);
+        }
+        duplicatePromptWarnings.push(qid);
+      }
+
       const res = core.compile(pv);
       if (!res || res.ok !== true) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): ${row.type} compile lỗi: ${JSON.stringify(res)}`);
@@ -271,6 +377,8 @@ function validateCompiledGate4(rows, policies) {
       }
     }
   }
+
+  return { duplicatePromptWarnings };
 }
 
 function healAllManifestCounts(manifest) {
@@ -298,7 +406,7 @@ function main() {
   process.chdir(CODE_ROOT);
   const opts = parseArgs(process.argv.slice(2));
   if (!opts.inputPath) {
-    console.error('Cách dùng: node tools/xuat-ban-bai-hoc.cjs <duong-dan-file.authoring.json> [--push] [--version-prefix=v3.0]');
+    console.error('Cách dùng: node tools/xuat-ban-bai-hoc.cjs <duong-dan-file.authoring.json> [--push] [--version-prefix=v3.0] [--allow-legacy-balance]');
     process.exit(1);
   }
 
@@ -309,9 +417,10 @@ function main() {
 
   const authoring = JSON.parse(readLF(resolvedInput));
 
-  console.log('=== [GATE 1] KIỂM TRA AUTHORING & CHỐNG XUNG ĐỘT HASH-LOCK ===');
-  const meta = validateAuthoringGate1(authoring);
+  console.log('=== [GATE 1] KIỂM TRA AUTHORING, UI COPY GUARD, LEVEL BALANCE & HASH-LOCK ===');
+  const meta = validateAuthoringGate1(authoring, opts);
   console.log(`PASS Gate 1: ${meta.lessonId} | LV1=${meta.levelCounts.LV1}, LV2=${meta.levelCounts.LV2}, LV3=${meta.levelCounts.LV3}`);
+  for (const w of meta.warnings) console.log('  ' + w);
 
   console.log('=== [GATE 2 & 3] BIÊN DỊCH & CHUẨN HÓA ĐÚNG 30 CỘT A:AD ===');
   const compiled = compileLesson(authoring);
@@ -319,8 +428,11 @@ function main() {
   const policies = Array.isArray(compiled.renderer_policies) ? compiled.renderer_policies : [];
   console.log(`PASS Gate 2 & 3: ${cleanRows.length} câu | ${policies.length} renderer policies`);
 
-  console.log('=== [GATE 4] KIỂM ĐỊNH THẬT D3 / D4 / D5 / D6 / D7 / D8 / D8A-B / D9 & CHỐNG LỘ ĐÁP ÁN ===');
-  validateCompiledGate4(cleanRows, policies);
+  console.log('=== [GATE 4] KIỂM ĐỊNH THẬT D3-D9, ZERO-LEAK & DUPLICATE PROMPT GATE ===');
+  const g4 = validateCompiledGate4(cleanRows, policies);
+  if (g4.duplicatePromptWarnings.length > 0) {
+    console.log(`  [INFO Duplicate Prompt] ${g4.duplicatePromptWarnings.length} câu tương tác có prompt vỏ/ruột giống nhau (sẽ được 83_Visual_Orchestrator tự ẩn dòng lặp).`);
+  }
   console.log('PASS Gate 4: 100% câu tương tác (D3-D9) và câu thường đạt chuẩn.');
 
   console.log('=== [GATE 5] GHI FILE DATA & CẬP NHẬT MANIFEST (TỰ SỬA LỆCH COUNT) ===');
@@ -394,5 +506,5 @@ function main() {
 if (require.main === module) {
   main();
 } else {
-  module.exports = { validateAuthoringGate1, validateCompiledGate4, projectTo30Columns };
+  module.exports = { validateAuthoringGate1, validateCompiledGate4, projectTo30Columns, findForbiddenUiCopy, normPromptText };
 }
