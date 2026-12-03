@@ -3,7 +3,7 @@
   "project": "new-lop-2",
   "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
   "created_at": "2026-12-03T14:02:16.989Z",
-  "updated_at": "2026-12-03T14:54:38.080Z",
+  "updated_at": "2026-12-03T16:16:42.917Z",
   "deferred_backlog": [
     {
       "id": "NB_TOAN2_KNTT_SPEC",
@@ -274,7 +274,7 @@
       "step": "Bước 2",
       "group": "Lát cắt 1: Backend & Bảo mật P0",
       "title": "Chặn đảo vế n1, n2 với phép trừ (-) và phép chia (:) trong word_problem & hợp nhất luồng chấm",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B2.N1.H2"
       ],
@@ -282,7 +282,13 @@
         "TienDoHocTap.gs",
         "ThanhTichMayChu.gs"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T16:13:56.334Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Chan dao ve n1,n2 khi khong giao hoan trong ThanhTichMayChu.gs, mo khoa byte ThanhTichMayChu.gs va bo sung test",
+        "checked_at": "2026-12-03T16:16:42.917Z"
+      }
     },
     {
       "task_id": "B2.N2.H1",

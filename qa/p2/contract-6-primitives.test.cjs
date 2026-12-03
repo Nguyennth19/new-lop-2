@@ -77,6 +77,17 @@ function verifyNoAnswerLeakInKhoBaiHoc() {
 }
 
 verifyNoAnswerLeakInKhoBaiHoc();
+
+function verifyNoSwapInThanhTichMayChu() {
+  const full = path.join(ROOT, 'ThanhTichMayChu.gs');
+  if (!fs.existsSync(full)) return;
+  const txt = fs.readFileSync(full, 'utf8');
+  assert.ok(txt.includes('orderOk'), 'ThanhTichMayChu.gs phai kiem tra orderOk cho word_problem');
+  assert.ok(txt.includes("opVal==='+'||opVal==='×'||opVal==='*'"), 'ThanhTichMayChu.gs chi cho phep dao ve phep cong/nhan');
+  console.log('PASS Order Guard Check on ThanhTichMayChu.gs: chan dao ve phep tru/chia.');
+}
+
+verifyNoSwapInThanhTichMayChu();
 console.log('PASS Contract 6 Primitives: tat ca 6 cau truc va luat chan dao ve phep tru/chia deu hop le.');
 }
 

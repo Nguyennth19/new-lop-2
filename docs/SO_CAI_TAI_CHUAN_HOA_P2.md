@@ -2,8 +2,8 @@
 
 > Tệp sinh tự động từ `docs/p2-ledger.json` — không chỉnh sửa tay trực tiếp.
 
-- **Cập nhật lần cuối:** 2026-12-03T14:54:38.080Z
-- **Tiến độ hoàn thành:** **12 / 17** hạng mục
+- **Cập nhật lần cuối:** 2026-12-03T16:16:42.917Z
+- **Tiến độ hoàn thành:** **13 / 17** hạng mục
 - **Đang thực hiện (`IN_PROGRESS`):** Không có
 - **Đang vướng (`BLOCKED`):** Không có
 
@@ -27,7 +27,7 @@
 | **B1.N3.H1** | Bước 1 / Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG | Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux | `DONE` | Tao visual-harness.html, playwright-geometry-a11y.spec.cjs v |
 | **B2.N1.H1** | Bước 2 / Lát cắt 1: Backend & Bảo mật P0 | Đối chứng song song kết quả chấm toan_b20 giữa ThanhTichMayChu.gs và TienDoHocTap.gs (6 cấu trúc) | `DONE` | Doi chung ThanhTichMayChu.gs va TienDoHocTap.gs (6 cau truc) |
 | **B2.N1.H2** | Bước 2 / Lát cắt 1: Backend & Bảo mật P0 | Loại bỏ hoàn toàn answer, solutionPrompt và khóa chấm khỏi payload trả về Client tại KhoBaiHoc.gs | `DONE` | Go answer va solutionPrompt khoi payload Client tai KhoBaiHo |
-| **B2.N1.H3** | Bước 2 / Lát cắt 1: Backend & Bảo mật P0 | Chặn đảo vế n1, n2 với phép trừ (-) và phép chia (:) trong word_problem & hợp nhất luồng chấm | `TODO` | - |
+| **B2.N1.H3** | Bước 2 / Lát cắt 1: Backend & Bảo mật P0 | Chặn đảo vế n1, n2 với phép trừ (-) và phép chia (:) trong word_problem & hợp nhất luồng chấm | `DONE` | Chan dao ve n1,n2 khi khong giao hoan trong ThanhTichMayChu. |
 | **B2.N2.H1** | Bước 2 / Lát cắt 2: Lõi Hiển thị & Đa toán tử | Hỗ trợ đa toán tử (+ - x :), đặt tính 3 chữ số và Rich-Text chống XSS trực tiếp tại 41_HienThiCauHoiToan.html | `TODO` | - |
 | **B2.N2.H2** | Bước 2 / Lát cắt 2: Lõi Hiển thị & Đa toán tử | Chuẩn hóa giao tiếp mount/getUserInput/destroy tại 19_KhongGianHocToan.html và dọn vá vòng trùng lặp | `TODO` | - |
 | **B2.N3.H1** | Bước 2 / Lát cắt 3: Hợp nhất CSS, Vỏ HTML & Chốt P2.0 | Hợp nhất CSS chuẩn vào 43_CSS_ThanhPhanBaiToan.html, dọn !important thừa và gỡ thành phần TEST/Lab ở GiaoDien.html | `TODO` | - |
