@@ -47,6 +47,17 @@ function gradeSample(primitive, key, submission) {
   }
 }
 
+
+function verifyWorkspace19B2N2H2() {
+  const s19 = fs.readFileSync(path.join(ROOT, '19_KhongGianHocToan.html'), 'utf8');
+  const s83 = fs.readFileSync(path.join(ROOT, '83_Visual_Orchestrator.html'), 'utf8');
+  assert.ok(s19.includes('function getUserInput(q)') && s19.includes('function destroyInteractiveWidgets'), '19_KhongGianHocToan.html phai co getUserInput va destroyInteractiveWidgets');
+  assert.ok(s19.includes('function isQuestionAnswered(q)'), '19_KhongGianHocToan.html phai gom isQuestionAnswered tranh trung lap');
+  assert.ok(s83.includes('function getUserInput(target)') && s83.includes('function destroy(target)'), '83_Visual_Orchestrator.html phai co getUserInput va destroy');
+  assert.ok(s83.includes('mount:mountEnvelope') && s83.includes('getUserInput,destroy,cleanup'), '83_Visual_Orchestrator.html phai export mount/getUserInput/destroy');
+  console.log('PASS Workspace 19 & Orchestrator 83 Lifecycle Check (B2.N2.H2).');
+}
+
 function runContractTests() {
   assert.equal(ALLOWED_PRIMITIVES.length, 6, 'Phai co du 6 cau truc dap an goc');
 

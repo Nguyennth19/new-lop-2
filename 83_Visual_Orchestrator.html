@@ -365,6 +365,41 @@ function prepareLessonPolicies(lesson){
  return next;
 }
 function cleanup(){for(const entry of mounted){try{entry.destroy?.();}catch(_){} }mounted=[];}
+function getUserInput(target){
+ const host=(target&&typeof target==='object')?target:(typeof document!=='undefined'&&target?document.querySelector('[data-visual-slot="'+String(target)+'"]'):null);
+ if(!host)return null;
+ if(host._mlInteractiveHandle&&typeof host._mlInteractiveHandle.getUserInput==='function'){
+  try{return host._mlInteractiveHandle.getUserInput();}catch(_){}
+ }
+ if(host._g74View&&typeof host._g74View.getUserInput==='function'){
+  try{return host._g74View.getUserInput();}catch(_){}
+ }
+ if(host._g74View&&typeof host._g74View.getState==='function'){
+  try{return host._g74View.getState();}catch(_){}
+ }
+ if(host.dataset&&host.dataset.g74State){
+  try{return JSON.parse(host.dataset.g74State);}catch(_){return null;}
+ }
+ return null;
+}
+function destroy(target){
+ if(!target){cleanup();return {ok:true,scope:'all'};}
+ const host=(typeof target==='object')?target:(typeof document!=='undefined'?document.querySelector('[data-visual-slot="'+String(target)+'"]'):null);
+ if(!host)return {ok:false,reason:'HOST_NOT_FOUND'};
+ if(host._mlInteractiveHandle&&typeof host._mlInteractiveHandle.destroy==='function'){
+  try{host._mlInteractiveHandle.destroy();}catch(_){}
+ }
+ if(host._g74View){
+  try{if(typeof host._g74View.destroy==='function')host._g74View.destroy();else if(typeof host._g74View.clear==='function')host._g74View.clear();}catch(_){}
+ }
+ if(host.dataset)delete host.dataset.g74State;
+ delete host._mlInteractiveHandle;
+ mounted=mounted.filter(entry=>{
+  if(entry&&entry._host===host){try{entry.destroy?.();}catch(_){} return false;}
+  return true;
+ });
+ return {ok:true,scope:'host'};
+}
 function safePublic(value,depth=0){
  if(depth>12)return {ok:false,reason:'DEPTH_LIMIT'};
  if(value===null||typeof value==='string'||typeof value==='boolean'||typeof value==='number'){
@@ -422,6 +457,7 @@ function resolve(e){
 }
 function mountEnvelope(host,envelope){
  if(!host?.ownerDocument)return {ok:false,reason:'MISSING_HOST'};
+ destroy(host);
  const r=resolve(envelope);if(!r.ok)return r;
  // D2 is already mounted via 49_D2V12_BaiHoc, with the approved manual-carry
  // contract and trusted read-only grading; never duplicate another D2.
@@ -531,7 +567,7 @@ function mountLesson(data,screen,level){
 }
 root.BE_HOC_VISUAL_ORCHESTRATOR=Object.freeze({
  schemaVersion:'BE-HOC-VISUAL-ORCHESTRATOR-V1',allRendererIds:ALL,registry:REGISTRY,
- resolve,chooseAsset,mountEnvelope,mountLesson,planQuestion,cleanup,safePublic,
+ resolve,chooseAsset,mount:mountEnvelope,mountEnvelope,mountLesson,planQuestion,getUserInput,destroy,cleanup,safePublic,
  semanticPlan:(intent)=>root.BE_HOC_VISUAL_SEMANTIC?.plan(intent)||{ok:false,reason:'SEMANTIC_ROUTER_MISSING'},
  coverage:(data)=>root.BE_HOC_VISUAL_SEMANTIC?.coverage(data)||{ok:false,reason:'SEMANTIC_ROUTER_MISSING'},
  release:'SOURCE_TEST_ONLY',studentWrites:false,autoGrade:false
