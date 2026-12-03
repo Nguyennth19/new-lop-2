@@ -66,7 +66,18 @@ function runContractTests() {
   assert.equal(gradeSample('PAIR_MAP', { p1: 'r1', p2: 'r2' }, { p2: 'r2', p1: 'r1' }), true);
   assert.equal(gradeSample('SEQUENCE_BUCKET_ROW_MAP', { r1: '>', r2: '=' }, { r1: '>', r2: '=' }), true);
 
-  console.log('PASS Contract 6 Primitives: tat ca 6 cau truc va luat chan dao ve phep tru/chia deu hop le.');
+  
+function verifyNoAnswerLeakInKhoBaiHoc() {
+  const full = path.join(ROOT, 'KhoBaiHoc.gs');
+  if (!fs.existsSync(full)) return;
+  const txt = fs.readFileSync(full, 'utf8');
+  assert.ok(!/\banswer\s*:/i.test(txt), 'KhoBaiHoc.gs khong duoc tra truong answer trong payload Client');
+  assert.ok(!/\bsolutionPrompt\s*:/i.test(txt), 'KhoBaiHoc.gs khong duoc tra truong solutionPrompt trong payload Client');
+  console.log('PASS Zero-Leak Check on KhoBaiHoc.gs: khong con tra answer/solutionPrompt cho Client.');
+}
+
+verifyNoAnswerLeakInKhoBaiHoc();
+console.log('PASS Contract 6 Primitives: tat ca 6 cau truc va luat chan dao ve phep tru/chia deu hop le.');
 }
 
 runContractTests();

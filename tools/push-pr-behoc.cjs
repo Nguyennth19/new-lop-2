@@ -116,6 +116,32 @@ try {
   }
 /* PREFLIGHT_CI_ALLOWLIST_GUARD_END */
 
+  /* VISUAL_LOCK_GUARD_START */
+  {
+    const visWfFile = path.join(WT_DIR, '.github/workflows/be-hoc-visual-no-deploy.yml');
+    if (fs.existsSync(visWfFile)) {
+      const visText = fs.readFileSync(visWfFile, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+      const visRe = /test "\$\(git hash-object ([^)]+)\)" = ([0-9a-f]{40})/g;
+      let vmMatch;
+      const visErrs = [];
+      while ((vmMatch = visRe.exec(visText)) !== null) {
+        const fTarget = vmMatch[1].trim();
+        const expected = vmMatch[2].trim();
+        const actual = runGit(WT_DIR, ['hash-object', fTarget]);
+        if (actual !== expected) {
+          visErrs.push('VISUAL_HASH_MISMATCH ' + fTarget + ' (expected ' + expected + ', got ' + actual + ')');
+        }
+      }
+      if (visErrs.length > 0) {
+        console.error('[CHẶN PRE-FLIGHT VISUAL LOCK] PR sẽ đỏ trên be-hoc-visual-no-deploy.yml:');
+        visErrs.forEach(e => console.error('  - ' + e));
+        process.exit(1);
+      }
+      console.log('      -> Pre-flight Visual Workflow Hash-Lock: PASS');
+    }
+  }
+/* VISUAL_LOCK_GUARD_END */
+
   console.log('[5/5] Đẩy lên nhánh PR origin/' + prBranch + '...');
   runGit(WT_DIR, ['push', '-u', 'origin', 'HEAD:refs/heads/' + prBranch]);
 
