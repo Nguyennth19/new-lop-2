@@ -58,6 +58,24 @@ function verifyWorkspace19B2N2H2() {
   console.log('PASS Workspace 19 & Orchestrator 83 Lifecycle Check (B2.N2.H2).');
 }
 
+
+function verifyCssAndShellB2N3H1() {
+  const css43 = fs.readFileSync(path.join(ROOT, '43_CSS_ThanhPhanBaiToan.html'), 'utf8');
+  const css82 = fs.readFileSync(path.join(ROOT, '82_CSS_OrchestratorModules.html'), 'utf8');
+  const gd = fs.readFileSync(path.join(ROOT, 'GiaoDien.html'), 'utf8');
+  assert.strictEqual((css43.match(/!important/gi) || []).length, 0, '43_CSS_ThanhPhanBaiToan.html khong duoc con !important');
+  assert.strictEqual((css82.match(/!important/gi) || []).length, 0, '82_CSS_OrchestratorModules.html khong duoc con !important thua');
+  assert.ok(css43.includes('.ml-3digit'), '43_CSS_ThanhPhanBaiToan.html phai co quy tac .ml-3digit');
+  const gateIdx = gd.indexOf('<? if (p13C2GASTestEnabled_()) { ?>');
+  const gateEnd = gd.indexOf('<? } ?>', gateIdx);
+  assert.ok(gateIdx > 0 && gateEnd > gateIdx, 'GiaoDien.html phai co lap TEST/Lab trong cong p13C2GASTestEnabled_()');
+  const outsideGate = gd.slice(0, gateIdx) + gd.slice(gateEnd + 7);
+  for (const lab of ['58_CSS_Visual_Lab', '60_Geometry_Fixtures', '61_Pictograph_Fixtures', '57_Visual_Lab_Host', '89_Asset_Unified_Resolver_TEST', '90_C2_Test_Integration_Bridge']) {
+    assert.ok(!outsideGate.includes(lab), 'Khong duoc nap ' + lab + ' ngoai cong TEST/Lab');
+  }
+  console.log('PASS CSS 43/82 & GiaoDien TEST/Lab Isolation Check (B2.N3.H1).');
+}
+
 function runContractTests() {
   assert.equal(ALLOWED_PRIMITIVES.length, 6, 'Phai co du 6 cau truc dap an goc');
 
