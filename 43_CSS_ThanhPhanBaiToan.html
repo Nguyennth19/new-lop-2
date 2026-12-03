@@ -71,7 +71,7 @@
 #mathFullScreen .ml-word-structured .ml-word-result .ml-input{
  border:0;border-bottom:2px dashed #63b9e8;border-radius:5px 5px 0 0;
  height:39px;background:transparent;box-shadow:none;
- color:#1d4ed8;font-family:Inter,Arial,sans-serif!important;
+ color:#1d4ed8;font-family:Inter,Arial,sans-serif;
 }
 #mathFullScreen .ml-word-structured .ml-word-calc .ml-input:focus,
 #mathFullScreen .ml-word-structured .ml-word-result .ml-input:focus{
@@ -98,4 +98,24 @@
  #mathFullScreen .ml-word-structured .ml-graph-paper{padding:12px 10px}
  #mathFullScreen .ml-word-structured .ml-word-calc .ml-input{width:43px}
  #mathFullScreen .ml-word-structured .ml-word-result .ml-input{width:67px}
+}
+
+/* P2-B2.N3.H1: 3-digit vertical layout & unified interactive spacing (scoped #mathFullScreen) */
+#mathFullScreen .ml-vertical-paper.ml-3digit .ml-vertical-matrix{
+ max-width:296px;
+}
+#mathFullScreen .ml-vertical-paper.ml-3digit .ml-vert-row{
+ display:grid;grid-template-columns:28px repeat(3,minmax(52px,1fr));
+ align-items:center;justify-items:center;gap:12px;
+}
+#mathFullScreen .ml-vertical-paper.ml-3digit .ml-vert-row.answers{
+ padding:6px 8px;min-height:58px;
+}
+#mathFullScreen .ml-vertical-paper.ml-3digit .ml-input{
+ min-width:52px;min-height:52px;
+}
+@media(max-width:760px){
+ #mathFullScreen .ml-vertical-paper.ml-3digit .ml-vert-row{
+  grid-template-columns:24px repeat(3,minmax(48px,1fr));gap:8px;
+ }
 }

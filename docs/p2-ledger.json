@@ -3,7 +3,7 @@
   "project": "new-lop-2",
   "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
   "created_at": "2026-12-03T14:02:16.989Z",
-  "updated_at": "2026-12-03T17:22:50.223Z",
+  "updated_at": "2026-12-03T17:33:13.467Z",
   "deferred_backlog": [
     {
       "id": "NB_TOAN2_KNTT_SPEC",
@@ -336,7 +336,7 @@
       "step": "Bước 2",
       "group": "Lát cắt 3: Hợp nhất CSS, Vỏ HTML & Chốt P2.0",
       "title": "Hợp nhất CSS chuẩn vào 43_CSS_ThanhPhanBaiToan.html, dọn !important thừa và gỡ thành phần TEST/Lab ở GiaoDien.html",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B2.N2.H2"
       ],
@@ -346,7 +346,12 @@
         "82_CSS_OrchestratorModules.html",
         ".github/workflows/be-hoc-layer-a-no-deploy.yml"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "verification_result": {
+        "pass": true,
+        "summary": "Hợp nhất CSS chuẩn (.ml-3digit) vào 43_CSS_ThanhPhanBaiToan.html, dọn sạch 56 !important thừa trên 43/82 và xác nhận cô lập cổng TEST/Lab ở GiaoDien.html",
+        "checked_at": "2026-12-03T17:33:13.466Z"
+      }
     },
     {
       "task_id": "B2.GATE",
