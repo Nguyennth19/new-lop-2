@@ -1,0 +1,927 @@
+{
+  "schema_version": "1.0.0",
+  "project": "new-lop-2",
+  "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
+  "created_at": "2026-12-03T13:27:57.033Z",
+  "updated_at": "2026-12-03T13:37:38.896Z",
+  "hash_audit_b0": {
+    "scanned_at": "2026-12-03T13:27:57.033Z",
+    "total_hits": 92,
+    "mapped_files": [
+      {
+        "target_file": "11_TrangChuDieuHuong.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "12_DuLieuLoTrinh.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "13_HienThiLoTrinh.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "19_KhongGianHocToan.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "34_HinhAnhDungChung.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "39_DongBoTienDo.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "41_HienThiCauHoiToan.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:54"
+        ]
+      },
+      {
+        "target_file": "43_CSS_ThanhPhanBaiToan.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:55"
+        ]
+      },
+      {
+        "target_file": "44_G75_NormalizerToanV2.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-tts-v2-no-deploy.yml:34"
+        ]
+      },
+      {
+        "target_file": "47_D2V12_Core.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-d2-auto-no-deploy.yml:31",
+          ".github/workflows/be-hoc-d2-v12-no-deploy.yml:36"
+        ]
+      },
+      {
+        "target_file": "48_D2V12_View.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-d2-auto-no-deploy.yml:32",
+          ".github/workflows/be-hoc-d2-v12-no-deploy.yml:37"
+        ]
+      },
+      {
+        "target_file": "53_Geometry_Core.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-visual-no-deploy.yml:40"
+        ]
+      },
+      {
+        "target_file": "54_Tangram_V12.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-visual-no-deploy.yml:41"
+        ]
+      },
+      {
+        "target_file": "55_Pictograph_Core.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-visual-no-deploy.yml:42"
+        ]
+      },
+      {
+        "target_file": "56_Pictograph_View.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-visual-no-deploy.yml:43"
+        ]
+      },
+      {
+        "target_file": "82_CSS_OrchestratorModules.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "83_Visual_Orchestrator.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "89_Asset_Unified_Resolver_TEST.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39"
+        ]
+      },
+      {
+        "target_file": "90_C2_Test_Integration_Bridge.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39"
+        ]
+      },
+      {
+        "target_file": "appsscript.js",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "DongBoGitHub.gs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "DuLieuToanSheet.gs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "GiaoDien.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "KhoBaiHoc.gs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-visual-no-deploy.yml:37"
+        ]
+      },
+      {
+        "target_file": "manifest.js",
+        "referenced_by": [
+          "tools/dong-bo-sha256-manifest.cjs:26",
+          "tools/dong-bo-sha256-manifest.cjs:28"
+        ]
+      },
+      {
+        "target_file": "P13_C2_CauHinhTEST.gs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-lop-a/refs/b20-variant-adapter.html",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:64"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-lop-a/refs/column-v12-core.js",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:60"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-lop-a/refs/column-v12-view.js",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:61"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-lop-a/refs/structured-diagram-core.cjs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:62"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-lop-a/refs/tts-math-normalizer-v2.js",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:63"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-tts-v2/tts-v2.test.cjs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "qa/be-hoc-visual/visual-contract.test.cjs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "qa/p1-3/drive-source-sha256-root.v1.js",
+        "referenced_by": [
+          "qa/p1-3/test_png_master_288.cjs:24"
+        ]
+      },
+      {
+        "target_file": "qa/p1-3/output/p1-3-b-character-github-sha256.js",
+        "referenced_by": [
+          ".github/workflows/p1-3-b-character-qa.yml:39",
+          "qa/p1-3/test_p1_3_b_characters.cjs:52"
+        ]
+      },
+      {
+        "target_file": "qa/p1-3/output/png-master-github-sha256.js",
+        "referenced_by": [
+          ".github/workflows/p1-3-assets-qa.yml:32",
+          "qa/p1-3/test_png_master_288.cjs:30"
+        ]
+      },
+      {
+        "target_file": "qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.js",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44",
+          "qa/p1-4/test_p1_4_b_final_source_lock.cjs:5",
+          "tools/deep-audit-toan-du-an.cjs:94"
+        ]
+      },
+      {
+        "target_file": "qa/p1-4/test_p1_4_b_final_source_lock.cjs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-p1-4-b-final-source-lock.yml:25"
+        ]
+      },
+      {
+        "target_file": "QUY_TAC_LAM_VIEC_LOP2.md",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:39",
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "TienDoHocTap.gs",
+        "referenced_by": [
+          ".github/workflows/be-hoc-layer-a-no-deploy.yml:44"
+        ]
+      },
+      {
+        "target_file": "tools/dong-bo-sha256-manifest.cjs",
+        "referenced_by": [
+          "tools/dong-bo-sha256-manifest.cjs:1"
+        ]
+      }
+    ],
+    "sample_hits": [
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-auto-no-deploy.yml",
+        "line": 31,
+        "snippet": "test \"$(git hash-object 47_D2V12_Core.html)\" = 16ae440618bcb3cf90706cdad2ccd11cbadc222a"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-auto-no-deploy.yml",
+        "line": 32,
+        "snippet": "test \"$(git hash-object 48_D2V12_View.html)\" = 214b615d0c595dfd76695c75e5443cefc36a921d"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-auto-no-deploy.yml",
+        "line": 34,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show 72d52c32aa81e37e989629c11c7f892b65d612a2:\"$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-gas.yml",
+        "line": 30,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show 16960959f8fff9b2f1a444c69d6e9a0edda179e6:\"$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-v12-no-deploy.yml",
+        "line": 36,
+        "snippet": "test \"$(git hash-object 47_D2V12_Core.html)\" = 16ae440618bcb3cf90706cdad2ccd11cbadc222a"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-v12-no-deploy.yml",
+        "line": 37,
+        "snippet": "test \"$(git hash-object 48_D2V12_View.html)\" = 214b615d0c595dfd76695c75e5443cefc36a921d"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-d2-v12-no-deploy.yml",
+        "line": 39,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show a69cb2153590645b1f9ee7119011cfbd7a324eae:\"$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 39,
+        "snippet": "docs/*|tools/*|hinh-anh/nguon-drive/v1/png-master/*|du-lieu/bai-hoc/toan/*|qa/p1-2/*|qa/p1-2-b/*|qa/p1-3/*|qa/p1-4/*|qa/be-hoc-ui/*|.github/workflows/p1-3-*|.gi"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 44,
+        "snippet": "docs/*|tools/*|QUY_TAC_LAM_VIEC_LOP2.md|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|GiaoDien.html|a"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 52,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show \"$base:$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 54,
+        "snippet": "test \"$(git hash-object 41_HienThiCauHoiToan.html)\" = 9544a1427ef4fec128fe9cc98db5a7bb14b60e86"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 55,
+        "snippet": "test \"$(git hash-object 43_CSS_ThanhPhanBaiToan.html)\" = db735dca32959b63feb2c99fc3812fb4b07edf47"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 60,
+        "snippet": "test \"$(git hash-object qa/be-hoc-lop-a/refs/column-v12-core.js)\" = 16ae440618bcb3cf90706cdad2ccd11cbadc222a"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 61,
+        "snippet": "test \"$(git hash-object qa/be-hoc-lop-a/refs/column-v12-view.js)\" = 214b615d0c595dfd76695c75e5443cefc36a921d"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 62,
+        "snippet": "test \"$(git hash-object qa/be-hoc-lop-a/refs/structured-diagram-core.cjs)\" = b6a1712cd2051ba417f011b653ff8184ce9f6f9e"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 63,
+        "snippet": "test \"$(git hash-object qa/be-hoc-lop-a/refs/tts-math-normalizer-v2.js)\" = 605a8ed9b335526af82c8870dca4753bd511b913"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-layer-a-no-deploy.yml",
+        "line": 64,
+        "snippet": "test \"$(git hash-object qa/be-hoc-lop-a/refs/b20-variant-adapter.html)\" = e14a0c831837a91125a59dd5ce2d65288d056038"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-p1-4-b-final-source-lock.yml",
+        "line": 1,
+        "snippet": "name: P1.4-B Final Be-Hoc Canonical Source Lock (no deploy)"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-p1-4-b-final-source-lock.yml",
+        "line": 13,
+        "snippet": "final-lock:"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-p1-4-b-final-source-lock.yml",
+        "line": 25,
+        "snippet": "run: node qa/p1-4/test_p1_4_b_final_source_lock.cjs"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-p1-4-b-p12-structural.yml",
+        "line": 22,
+        "snippet": "- name: Source-locked archive bytes from P1.2-B (read only)"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-p1-4-b-p12-structural.yml",
+        "line": 31,
+        "snippet": "current=$(git hash-object \"$f\")"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-tts-v2-no-deploy.yml",
+        "line": 34,
+        "snippet": "test \"$(git hash-object 44_G75_NormalizerToanV2.html)\" = 605a8ed9b335526af82c8870dca4753bd511b913"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-tts-v2-no-deploy.yml",
+        "line": 36,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show 40bac7e3452492fad74c8b1982206c96a6797f7d:\"$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 33,
+        "snippet": "test \"$(git hash-object \"$f\")\" = \"$(git show 0c576042d1c47b6f8b55e05a0f3616576629cb38:\"$f\" | git hash-object --stdin)\""
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 37,
+        "snippet": "test \"$(git hash-object KhoBaiHoc.gs)\" = ddace8952fca2f090294dce0f0ac358ae3c3c1c5"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 40,
+        "snippet": "test \"$(git hash-object 53_Geometry_Core.html)\" = fb920f24f506895a560829cb44b963536d249c48"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 41,
+        "snippet": "test \"$(git hash-object 54_Tangram_V12.html)\" = 2c768bbe3b1f271cbf7a9dcb799994e5995ceb5e"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 42,
+        "snippet": "test \"$(git hash-object 55_Pictograph_Core.html)\" = 722e286d6253d4d959336298a6a2e5af73b2a0e8"
+      },
+      {
+        "scanner_file": ".github/workflows/be-hoc-visual-no-deploy.yml",
+        "line": 43,
+        "snippet": "test \"$(git hash-object 56_Pictograph_View.html)\" = 9dca5884eb05d3010b823daf1fdd71bf9e287148"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-assets-qa.yml",
+        "line": 31,
+        "snippet": "name: p1-3-github-png-sha256"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-assets-qa.yml",
+        "line": 32,
+        "snippet": "path: qa/p1-3/output/png-master-github-sha256.json"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-b-character-qa.yml",
+        "line": 25,
+        "snippet": "- name: Revalidate P1.3-A PNG master SHA256 source pin"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-b-character-qa.yml",
+        "line": 35,
+        "snippet": "- name: Upload P1.3-B GitHub character SHA256 manifest"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-b-character-qa.yml",
+        "line": 38,
+        "snippet": "name: p1-3-b-character-github-sha256"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-b-character-qa.yml",
+        "line": 39,
+        "snippet": "path: qa/p1-3/output/p1-3-b-character-github-sha256.json"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-c-unified-qa.yml",
+        "line": 28,
+        "snippet": "- name: P1.3-B 35 character source SHA256 regression"
+      },
+      {
+        "scanner_file": ".github/workflows/p1-3-c3-readiness-qa.yml",
+        "line": 23,
+        "snippet": "- name: Source P1.3-A PNG SHA256 integrity"
+      },
+      {
+        "scanner_file": "qa/be-hoc-orchestrator/drive-png-master-pins.test.cjs",
+        "line": 12,
+        "snippet": "const gitBlob=crypto.createHash('sha1').update(Buffer.from('blob '+data.length+'\\0')).update(data).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/be-hoc-orchestrator/fluent-46.test.cjs",
+        "line": 14,
+        "snippet": "eq(crypto.createHash('sha256').update(data).digest('hex'),item.sha256);"
+      },
+      {
+        "scanner_file": "qa/p1-2/build_layered_packages.cjs",
+        "line": 17,
+        "snippet": "function gitBlob(bytes){return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'),bytes])).digest('hex');}"
+      },
+      {
+        "scanner_file": "qa/p1-2/test_layered_packages.cjs",
+        "line": 14,
+        "snippet": "const gitBlob=(bytes)=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'),bytes])).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-2-b/test_primary_pdf_evidence_and_visual_semantics.cjs",
+        "line": 17,
+        "snippet": "assert.equal(evidence.checks.matchingOriginalPdfByteSha256,79);"
+      },
+      {
+        "scanner_file": "qa/p1-2-b/test_primary_pdf_evidence_and_visual_semantics.cjs",
+        "line": 30,
+        "snippet": "assert.equal(sgk.sha256,'cb8cb303294edc0be2f36a9507965b59345c0d53c296d610858e7454dfa8321e');"
+      },
+      {
+        "scanner_file": "qa/p1-2-b/test_primary_pdf_evidence_and_visual_semantics.cjs",
+        "line": 31,
+        "snippet": "assert.equal(vbt.sha256,'7c77820bb52a9f59b790180a16adc8231993768f59a16bb86084bb2f65f171cf');"
+      },
+      {
+        "scanner_file": "qa/p1-2-b/test_primary_pdf_evidence_and_visual_semantics.cjs",
+        "line": 39,
+        "snippet": "assert.equal(e.sourcePdfSha256,file.sha256);"
+      },
+      {
+        "scanner_file": "qa/p1-2-b/test_primary_pdf_evidence_and_visual_semantics.cjs",
+        "line": 41,
+        "snippet": "assert.equal(q.source.sourceSHA256Recorded,file.sha256);"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_characters_30.cjs",
+        "line": 4,
+        "snippet": "const shaBlob=d=>crypto.createHash('sha1').update(Buffer.from('blob '+d.length+'\\0')).update(d).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b2_governance.cjs",
+        "line": 13,
+        "snippet": "assert.equal(m.provenance.sourceRootSha256,pins.sourceRootSha256);"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b2_governance.cjs",
+        "line": 26,
+        "snippet": "const shaBlob=b=>crypto.createHash('sha1').update(Buffer.from('blob '+b.length+'\\0')).update(b).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 14,
+        "snippet": "const sha1blob=b=>crypto.createHash('sha1').update(Buffer.from('blob '+b.length+'\\0')).update(b).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 24,
+        "snippet": "output.push({path:x.path,bytes:b.length,gitBlobSha1:x.blob,githubSha256:crypto.createHash('sha256').update(b).digest('hex'),driveIndependentSha256:null,driveSou"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 41,
+        "snippet": "const sourceRoot=crypto.createHash('sha256').update(output.slice().sort((a,b)=>{"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 43,
+        "snippet": "}).map(x=>x.path.split('/').pop()+String.fromCharCode(9)+x.githubSha256+String.fromCharCode(10)).join('')).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 44,
+        "snippet": "assert.equal(sourceRoot,provenance.sourceRootSha256,'Independent Drive SHA256 root mismatch');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_b_characters.cjs",
+        "line": 52,
+        "snippet": "fs.writeFileSync('qa/p1-3/output/p1-3-b-character-github-sha256.json',JSON.stringify({schemaVersion:'P1_3_B_CHARACTER_GITHUB_HASH_V1',webp:30,pngSourceSheets:5,"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_c3_rollback_drill.cjs",
+        "line": 21,
+        "snippet": "const digest=s=>crypto.createHash('sha256').update(s).digest('hex');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_p1_3_c3_rollback_drill.cjs",
+        "line": 45,
+        "snippet": "baselineSha256:baselineHash,mode:'SIMULATED_SCRIPT_PROPERTIES_NOT_LIVE_DEPLOYMENT'}));"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 19,
+        "snippet": "inventory.push({name:r.name,group:r.group,driveFileId:r.fileId,bytes:buf.length,gitBlobSha1:gitSha,sha256:crypto.createHash('sha256').update(buf).digest('hex'),"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 24,
+        "snippet": "const drivePin=JSON.parse(fs.readFileSync('qa/p1-3/drive-source-sha256-root.v1.json','utf8'));"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 27,
+        "snippet": "const sourceRoot=crypto.createHash('sha256').update(inventory.slice().sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).map(r=>r.name+'\\t'+r.sha256+'\\n').join('')"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 28,
+        "snippet": "assert.equal(sourceRoot,drivePin.sourceRootSha256,'INDEPENDENT_DRIVE_SHA256_ROOT_MISMATCH');"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 30,
+        "snippet": "fs.writeFileSync('qa/p1-3/output/png-master-github-sha256.json',JSON.stringify({schemaVersion:'P1_3_GITHUB_PNG_SHA256_V1',total:288,sourceSha256Verified:true,dr"
+      },
+      {
+        "scanner_file": "qa/p1-3/test_png_master_288.cjs",
+        "line": 31,
+        "snippet": "console.log('P1_3_288_PNG_GIT_BINARY_QA_PASS',JSON.stringify({total:288,pinnedOriginal:205,unPinnedPreExisting:24,newAssets:59,sha256Computed:288,driveSha256Mat"
+      },
+      {
+        "scanner_file": "qa/p1-4/test_p1_4_b_final_source_lock.cjs",
+        "line": 5,
+        "snippet": "const lock=JSON.parse(read('qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json'));"
+      },
+      {
+        "scanner_file": "qa/p1-4/test_p1_4_b_final_source_lock.cjs",
+        "line": 6,
+        "snippet": "const gitBlob=p=>execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim();"
+      },
+      {
+        "scanner_file": "qa/p1-4/test_p1_4_b_final_source_lock.cjs",
+        "line": 53,
+        "snippet": "console.log('P1_4_B_SOURCE_LOCK_PASS: WebP 332 original bytes, 288 PNG MASTER, 24+24 layered index nonplayable, learner UX and TEST default-OFF bridge.');"
+      },
+      {
+        "scanner_file": "tools/deep-audit-toan-du-an.cjs",
+        "line": 94,
+        "snippet": "const lockJsonPath = path.join(CODE_ROOT, 'qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json');"
+      },
+      {
+        "scanner_file": "tools/deep-audit-toan-du-an.cjs",
+        "line": 97,
+        "snippet": "for (const k of Object.keys(lockObj.pinnedCurrentBlobs || {})) pinnedFiles.add(k);"
+      },
+      {
+        "scanner_file": "tools/deep-audit-toan-du-an.cjs",
+        "line": 103,
+        "snippet": "for (const m of src.matchAll(/git\\s+hash-object\\s+([A-Za-z0-9_./-]+\\.(?:gs|html|json|js|cjs))/g)) {"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 1,
+        "snippet": "/* File: tools/dong-bo-sha256-manifest.cjs */"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 16,
+        "snippet": "const realSha = crypto.createHash('sha256').update(fs.readFileSync(fpath)).digest('hex');"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 17,
+        "snippet": "if (l.sha256 !== realSha) {"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 18,
+        "snippet": "console.log(`[FIX SHA] ${l.lesson_id}: ${String(l.sha256 || '').slice(0, 10)} -> ${realSha.slice(0, 10)}`);"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 19,
+        "snippet": "l.sha256 = realSha;"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 26,
+        "snippet": "console.log(`[UPDATED OK] Đã chuẩn hóa sha256 cho ${updated} bài trong manifest.json`);"
+      },
+      {
+        "scanner_file": "tools/dong-bo-sha256-manifest.cjs",
+        "line": 28,
+        "snippet": "console.log('[OK] Tất cả sha256 trong manifest.json đã khớp.');"
+      },
+      {
+        "scanner_file": "tools/hard-check-sheet-pipeline.cjs",
+        "line": 119,
+        "snippet": "const actualSha = crypto.createHash('sha256').update(buf).digest('hex');"
+      },
+      {
+        "scanner_file": "tools/hard-check-sheet-pipeline.cjs",
+        "line": 120,
+        "snippet": "if (entry.sha256 !== actualSha) {"
+      },
+      {
+        "scanner_file": "tools/hard-check-sheet-pipeline.cjs",
+        "line": 121,
+        "snippet": "addFinding('CRITICAL', lessonId, 'SHA256_MISMATCH', `Lệch sha256 giữa manifest (${entry.sha256}) và file thực tế (${actualSha}).`);"
+      }
+    ]
+  },
+  "deferred_backlog": [
+    {
+      "id": "NB_TOAN2_KNTT_SPEC",
+      "title": "Dựng sổ Gemini Notebook chuyên biệt cho Bộ Chuẩn & Đặc Tả Toán 2 KNTT",
+      "status": "DEFERRED_FOR_LATER",
+      "trigger_when": "Sau khi hoàn tất nền tảng Sổ Cái / rào kiểm thử và chuẩn bị lập đặc tả bài/cụm bài mới",
+      "notes": "Chỉ nạp nguồn chuẩn đã chốt, quy ước 3 nhịp đọc, quy tắc khít lưới và bảng đặc tả từng bài; tách biệt tài liệu nháp cũ."
+    }
+  ],
+  "items": [
+    {
+      "task_id": "B0.N1.H1",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Khởi tạo docs/p2-ledger.json với cây phụ thuộc và 14 trường chuẩn",
+      "status": "DONE",
+      "depends_on": [],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:27:57.033Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Khởi tạo thành công p2-ledger.json",
+        "checked_at": "2026-12-03T13:27:57.033Z"
+      }
+    },
+    {
+      "task_id": "B0.N1.H2",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Tạo công cụ dòng lệnh tools/ledger-cli.cjs và tự sinh docs/SO_CAI_TAI_CHUAN_HOA_P2.md",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H1"
+      ],
+      "target_files": [
+        "tools/ledger-cli.cjs",
+        "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:27:57.033Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tạo ledger-cli.cjs và sinh bảng Markdown thành công",
+        "checked_at": "2026-12-03T13:27:57.033Z"
+      }
+    },
+    {
+      "task_id": "B0.N1.H3",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Chuẩn bị hàm ghi nhật ký đồng bộ vào Tab 99_Nhat_Ky_P2 trên Google Sheets",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H2"
+      ],
+      "target_files": [
+        "NhatKyP2.gs"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:37:38.896Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tạo tệp độc lập NhatKyP2.gs (LockService + 2D batch ghi 99_Nhat_Ky_P2)",
+        "checked_at": "2026-12-03T13:37:38.896Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H1",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Quét chỉ đọc toàn bộ .github/workflows và qa/ để lập bản đồ file khóa hash",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:27:57.033Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Quét được 92 dòng liên quan hash/sha256, 41 tệp được tham chiếu",
+        "checked_at": "2026-12-03T13:27:57.033Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H2",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Phân loại 21 tệp khóa hash vào 3 Lát cắt mở khóa (Backend, Renderer, CSS/Vỏ) và nhóm giữ khóa bất biến",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N2.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json",
+        "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:32:40.103Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Phân loại 5 tệp khóa: Lát 1=1, Lát 2=2, Lát 3=2, Giữ khóa=0",
+        "checked_at": "2026-12-03T13:32:40.103Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H3",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Kiểm kê nhánh Git và thư mục tools/ (Giữ lõi / Lưu trữ / Dọn rác)",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N2.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:32:40.103Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Nhánh local=2, remote=202 | tools/ lõi=7, cũ/tạm=9",
+        "checked_at": "2026-12-03T13:32:40.103Z"
+      }
+    },
+    {
+      "task_id": "B0.GATE",
+      "step": "Bước 0",
+      "group": "Chốt Cổng Bước 0",
+      "title": "Xác nhận Sổ Cái và bản đồ 21 file khóa hash trước khi xây hàng rào Bước 1",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H3",
+        "B0.N2.H2",
+        "B0.N2.H3"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T13:37:38.896Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Hoàn tất 6/6 hạng mục Bước 0 — sẵn sàng mở Bước 1 (Schema + Tests + Playwright)",
+        "checked_at": "2026-12-03T13:37:38.896Z"
+      }
+    },
+    {
+      "task_id": "B1.N1.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.1: JSON Schema Draft 2020-12",
+      "title": "Tạo bộ lược đồ schemas/ (authoring, 30-col lesson row, manifest, grading contract)",
+      "status": "TODO",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "schemas/authoring.schema.json",
+        "schemas/lesson-row-30col.schema.json",
+        "schemas/manifest.schema.json",
+        "schemas/grading-contract.schema.json"
+      ],
+      "branch": "be-hoc"
+    },
+    {
+      "task_id": "B1.N2.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.2: Characterization & Contract Tests",
+      "title": "Viết Characterization Test cho B20, B21, B22 và Contract Test 6 cấu trúc chấm",
+      "status": "TODO",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "qa/p2/characterization-b20-b22.test.cjs",
+        "qa/p2/contract-6-primitives.test.cjs"
+      ],
+      "branch": "be-hoc"
+    },
+    {
+      "task_id": "B1.N3.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG",
+      "title": "Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux",
+      "status": "TODO",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "qa/p2/visual-harness.html",
+        "qa/p2/playwright-geometry-a11y.spec.cjs",
+        ".github/workflows/p2-quality-gate.yml"
+      ],
+      "branch": "be-hoc"
+    }
+  ],
+  "lock_classification_b0": {
+    "audited_at": "2026-12-03T13:32:40.103Z",
+    "lock_source": "qa/p1-4/P1_4_B_BE_HOC_TECHNICAL_SOURCE_LOCK_20261119.json",
+    "total_locked_files": 5,
+    "dong_bo_github_gs_locked": false,
+    "slices": {
+      "slice_1_backend_security": [
+        "KhoBaiHoc.gs"
+      ],
+      "slice_2_renderer_client_logic": [
+        "19_KhongGianHocToan.html",
+        "41_HienThiCauHoiToan.html"
+      ],
+      "slice_3_css_shell_cleanup": [
+        "43_CSS_ThanhPhanBaiToan.html",
+        "GiaoDien.html"
+      ],
+      "keep_locked_immutable": []
+    }
+  },
+  "repo_hygiene_b0": {
+    "audited_at": "2026-12-03T13:32:40.103Z",
+    "local_branch_count": 2,
+    "remote_branch_count": 202,
+    "tools_total": 16,
+    "tools_core": [
+      "deep-audit-toan-du-an.cjs",
+      "dong-bo-sha256-manifest.cjs",
+      "kiem-duyet-du-lieu-bai-hoc.cjs",
+      "kiem-duyet-he-thong.cjs",
+      "ledger-cli.cjs",
+      "lesson-compiler.cjs",
+      "xuat-ban-bai-hoc.cjs"
+    ],
+    "tools_legacy_or_one_off_count": 9,
+    "tools_legacy_or_one_off_sample": [
+      "content-factory-studio.html",
+      "content-factory-studio.js",
+      "don-dep-workspace-ngoai.cjs",
+      "hard-check-sheet-pipeline.cjs",
+      "hard-gate-v2-gia-lap-giaodien.cjs",
+      "kiem-duyet-lo-trinh-dong.cjs",
+      "preflight-check.cjs",
+      "push-pr-behoc.cjs",
+      "svg-asset-engine.cjs"
+    ]
+  }
+}
