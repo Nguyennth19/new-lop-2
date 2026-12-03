@@ -1,6 +1,7 @@
 /* BE-HOC-VISUAL-ORCHESTRATOR-V1
  * All pinned renderer families available; automatic lesson binding only if source
  * type + lesson + skill + QA manifest authorize. No client grading or answer keys.
+ * Dot B (P2.2): Smart keypad toggle, duplicate prompt suppression, level data tag & kid-friendly labels.
  */
 (function(root){
 'use strict';
@@ -30,6 +31,152 @@ const LESSONS=Object.freeze({
 });
 let mounted=[];
 let activeLessonPolicies=Object.create(null);
+
+function uxNormText_(s){
+ return String(s||'').toLowerCase().replace(/[\s\u00A0]+/g,' ').replace(/[:.?!…]+$/g,'').trim();
+}
+
+function uxSanitizeHostCopy_(host){
+ if(!host||typeof host.querySelectorAll!=='function')return;
+ try{
+  const nodes=host.querySelectorAll('.g74-measure-status,.g74-cw-status,.g74-geo-status,.g74-ds-status,.g74-cmp-status,.g74-picto-status,.g74-match-status');
+  nodes.forEach(el=>{
+   const txt=String(el.textContent||'').trim();
+   if(!txt)return;
+   if(/mô\s+phỏng\s+cân\s+đĩa|chưa\s+chấm/i.test(txt)){
+    if(/cân\s+đĩa|độ\s+chênh/i.test(txt)){
+     el.textContent=txt.replace(/\s*Đây là mô phỏng cân đĩa[^.]*\.?/i,'').replace(/\s*Chưa chấm[^.]*\.?/i,'').trim()||'Bé điều chỉnh cân cho đúng yêu cầu nhé!';
+    }else if(/vạch\s*0|tọa\s+độ/i.test(txt)){
+     el.textContent='Bé kéo thước căn vạch 0 rồi điền số đo vào ô nhé!';
+    }else{
+     el.textContent=txt.replace(/\s*Chưa\s+chấm[^.]*\.?/i,'').trim();
+    }
+   }
+  });
+ }catch(_){}
+}
+
+function uxDedupePrompt_(card,host){
+ if(!card||!host||typeof card.querySelector!=='function'||typeof host.querySelectorAll!=='function')return;
+ try{
+  const outerEl=card.querySelector('.ml-structured-prompt');
+  const outerNorm=uxNormText_(outerEl?.textContent||'');
+  if(!outerNorm)return;
+  const innerSelectors='.g74-choice-prompt,.g74-geo-prompt,.g74-ds-v11>h3,.g74-cmp-prompt,.g74-measurement-v11>h3,.g74-cw-v11>h3,.g74-picto-heading';
+  host.querySelectorAll(innerSelectors).forEach(el=>{
+   const innerNorm=uxNormText_(el.textContent||'');
+   if(!innerNorm)return;
+   if(innerNorm===outerNorm||outerNorm.includes(innerNorm)||innerNorm.includes(outerNorm)){
+    el.classList?.add('ml-dup-hidden');
+    const head=typeof el.closest==='function'?el.closest('.g74-choice-head,.g74-cmp-header'):null;
+    if(head&&!head.querySelector('.g74-choice-speak,.g74-cmp-hints,.g74-cmp-tip')){
+     head.classList?.add('ml-dup-hidden');
+    }
+   }
+  });
+ }catch(_){}
+}
+
+function uxPolishResultsPanel_(screen){
+ if(!screen||typeof screen.querySelector!=='function')return;
+ try{
+  const panel=screen.querySelector('#mlResults');
+  if(!panel)return;
+  const chips=typeof panel.querySelectorAll==='function'?[...panel.querySelectorAll('.ml-answer-chip')]:[];
+  const hasGraded=chips.some(c=>c.classList&&(c.classList.contains('correct')||c.classList.contains('wrong')||c.classList.contains('empty')));
+  panel.classList?.toggle('ml-results-unsubmitted',chips.length>0&&!hasGraded);
+  const syncEl=panel.querySelector('#mlRewardSync');
+  if(syncEl&&/máy chủ xác minh bài nộp/i.test(String(syncEl.textContent||''))){
+   syncEl.textContent='Làm xong bé bấm Nộp & chấm bài để nhận sao nhé ★';
+  }
+ }catch(_){}
+}
+
+function uxSyncKeypadMode_(screen,forceMode){
+ if(!screen||typeof screen.querySelector!=='function')return;
+ try{
+  const content=screen.querySelector('#mlContent');
+  const dock=screen.querySelector('#mlDock');
+  const showBtn=screen.querySelector('#mlShowKeyboard');
+  if(!content||!dock)return;
+  const hasInputs=typeof content.querySelector==='function'&&Boolean(content.querySelector('[data-ml-field]'));
+  const hasInteractive=typeof content.querySelector==='function'&&Boolean(content.querySelector('[data-visual-slot]'));
+  screen.classList?.toggle('ml-no-keypad',!hasInputs);
+  if(!hasInputs){
+   dock.hidden=true;
+   if(showBtn)showBtn.hidden=true;
+   return;
+  }
+  if(forceMode==='open'){
+   dock.hidden=false;
+   if(showBtn)showBtn.hidden=true;
+   return;
+  }
+  if(forceMode==='collapse'){
+   dock.hidden=true;
+   if(showBtn){
+    showBtn.hidden=false;
+    showBtn.textContent='⌨ Mở bàn phím số';
+   }
+   return;
+  }
+  if(hasInteractive){
+   dock.hidden=true;
+   if(showBtn){
+    showBtn.hidden=false;
+    showBtn.textContent='⌨ Mở bàn phím số';
+   }
+  }else{
+   dock.hidden=false;
+   if(showBtn)showBtn.hidden=true;
+  }
+ }catch(_){}
+}
+
+function uxBindScreenOnce_(screen){
+ if(!screen||screen._uxDotBBound||typeof screen.addEventListener!=='function')return;
+ try{
+  screen._uxDotBBound=true;
+  screen.addEventListener('focusin',e=>{
+   const t=e&&e.target;
+   if(t&&typeof t.matches==='function'&&t.matches('#mlContent [data-ml-field]')){
+    uxSyncKeypadMode_(screen,'open');
+   }
+  });
+  screen.addEventListener('click',e=>{
+   const t=e&&e.target;
+   if(!t||typeof t.closest!=='function')return;
+   if(t.closest('#mlContent [data-visual-slot]')){
+    const innerInput=t.closest('input,textarea,select');
+    if(!innerInput)uxSyncKeypadMode_(screen,'collapse');
+   }else if(t.closest('#mlContent [data-ml-field]')){
+    uxSyncKeypadMode_(screen,'open');
+   }else if(t.closest('[data-ml-submit],[data-ml-reset-level]')){
+    setTimeout(()=>uxPolishResultsPanel_(screen),20);
+   }
+  });
+  screen.addEventListener('g74:change',()=>{
+   setTimeout(()=>uxPolishResultsPanel_(screen),0);
+  });
+ }catch(_){}
+}
+
+function uxApplyScreenEnhancements_(screen,level){
+ if(!screen)return;
+ try{
+  if(screen.dataset&&/^LV[123]$/.test(String(level||''))){
+   screen.dataset.mlLevel=String(level);
+  }
+  const docLabel=typeof screen.querySelector==='function'?screen.querySelector('.ml-doc-label'):null;
+  if(docLabel&&String(docLabel.textContent||'').trim()==='Tài liệu'){
+   docLabel.textContent='Bài học';
+  }
+  uxBindScreenOnce_(screen);
+  uxSyncKeypadMode_(screen);
+  setTimeout(()=>uxPolishResultsPanel_(screen),0);
+ }catch(_){}
+}
+
 function prepareLessonPolicies(lesson){
  const next=Object.create(null);
  if(!lesson||!/^toan_b\d{1,4}$/.test(lesson.id||'')||!Array.isArray(lesson.rendererPolicies))return next;
@@ -122,12 +269,17 @@ function mountEnvelope(host,envelope){
   resolveAsset(id){return id?chooseAsset({assetId:id,visualIntent:'DECORATIVE'}):null;},
   onChange(st){
    if(host.dataset)host.dataset.g74State=JSON.stringify(st);
+   uxSanitizeHostCopy_(host);
    if(typeof host.dispatchEvent==='function'&&typeof CustomEvent==='function'){
     host.dispatchEvent(new CustomEvent('g74:change',{bubbles:true,detail:st}));
    }
   }
  });
- if(result?.ok){host._g74View=result;mounted.push(result);}
+ if(result?.ok){
+  host._g74View=result;
+  mounted.push(result);
+  uxSanitizeHostCopy_(host);
+ }
  return result||{ok:false,reason:'VIEW_FAILED'};
 }
 function planQuestion(data,q){
@@ -186,13 +338,18 @@ function mountLesson(data,screen,level){
   if(planned.rendererId==='D2'){ignored++;continue;} // existing trusted B20 D2 host
   const host=card.querySelector('[data-visual-slot]')||card;
   const result=mountEnvelope(host,planned.envelope);
-  if(result.ok){if(host.dataset){delete host.dataset.g74Reason;host.dataset.g74Mounted=planned.rendererId;}mapped++;}
-  else{
+  if(result.ok){
+   if(host.dataset){delete host.dataset.g74Reason;host.dataset.g74Mounted=planned.rendererId;}
+   uxDedupePrompt_(card,host);
+   uxSanitizeHostCopy_(host);
+   mapped++;
+  }else{
    denied++;
    const slot=card.querySelector('[data-visual-slot]');
    if(slot&&q.displayOnly){if(slot.dataset)slot.dataset.g74Reason=String(result.reason||'MOUNT_FAILED');if(typeof console!=='undefined'&&console.warn)console.warn('[BE_HOC_ORCH]',q.id,result.reason);slot.textContent='Bài tập tương tác chưa sẵn sàng. Vui lòng dùng bài khác.';}
   }
  }
+ uxApplyScreenEnhancements_(screen,level);
  return {ok:true,lessonId:data.lesson.id,mapped,ignored,denied,
   noClientGrading:true,assetLibraryCount:root.BE_HOC_ASSETS_288?.count||0};
 }
