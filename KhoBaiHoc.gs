@@ -64,8 +64,8 @@ function khoChuyenCauHoi_(x){
  const puzzleValid=Array.isArray(puzzle)&&puzzle.length>0&&puzzle.some(row=>Array.isArray(row)&&row.some(cell=>cell&&typeof cell==='object'&&cell.ans!==undefined));
  const valid=(allowed.includes(x.type)&&(x.type==='missing_digit'?puzzleValid:Boolean(x.prompt&&x.answer)))||structuredValid;
  return {id:x.question_id,level:x.level,sectionId:x.section_id,order:Number(x.order)||0,
-  label:x.label,type:x.type,prompt:x.prompt,n1:x.n1,op:x.op,n2:x.n2,answer:String(x.answer||''),
-  unit:x.unit,group:x.group,theme:x.theme,summary:x.summary,solutionPrompt:x.solution_prompt,
+  label:x.label,type:x.type,prompt:x.prompt,n1:x.n1,op:x.op,n2:x.n2,
+  unit:x.unit,group:x.group,theme:x.theme,summary:x.summary,
   svg:x.svg||'',puzzle,visualContract,displayOnly:structuredValid,valid,issue:valid?'':'Thiếu đề bài hoặc dữ liệu ô số trong Google Sheet'};
 }
 /**
