@@ -3,7 +3,7 @@
   "project": "new-lop-2",
   "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
   "created_at": "2026-12-03T14:02:16.989Z",
-  "updated_at": "2026-12-03T14:02:16.989Z",
+  "updated_at": "2026-12-03T14:15:01.408Z",
   "deferred_backlog": [
     {
       "id": "NB_TOAN2_KNTT_SPEC",
@@ -166,7 +166,7 @@
       "step": "Bước 1",
       "group": "Nhóm 1.1: JSON Schema Draft 2020-12",
       "title": "Tạo bộ lược đồ schemas/ (authoring, 30-col lesson row, manifest, grading contract)",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B0.GATE"
       ],
@@ -176,14 +176,20 @@
         "schemas/manifest.schema.json",
         "schemas/grading-contract.schema.json"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:13:36.038Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tao 4 JSON Schema Draft 2020-12 trong schemas/ va kiem tra cu phap JSON thanh cong",
+        "checked_at": "2026-12-03T14:14:24.618Z"
+      }
     },
     {
       "task_id": "B1.N2.H1",
       "step": "Bước 1",
       "group": "Nhóm 1.2: Characterization & Contract Tests",
       "title": "Viết Characterization Test cho B20, B21, B22 và Contract Test 6 cấu trúc chấm",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B0.GATE"
       ],
@@ -191,14 +197,20 @@
         "qa/p2/characterization-b20-b22.test.cjs",
         "qa/p2/contract-6-primitives.test.cjs"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:14:24.676Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Characterization toan_b22 (27 cau) va Contract 6 Primitives PASS 100%",
+        "checked_at": "2026-12-03T14:15:01.245Z"
+      }
     },
     {
       "task_id": "B1.N3.H1",
       "step": "Bước 1",
       "group": "Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG",
       "title": "Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B0.GATE"
       ],
@@ -207,7 +219,13 @@
         "qa/p2/playwright-geometry-a11y.spec.cjs",
         ".github/workflows/p2-quality-gate.yml"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:15:01.301Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tao visual-harness.html, playwright-geometry-a11y.spec.cjs va workflow p2-quality-gate.yml tren Linux runner",
+        "checked_at": "2026-12-03T14:15:01.408Z"
+      }
     }
   ]
 }

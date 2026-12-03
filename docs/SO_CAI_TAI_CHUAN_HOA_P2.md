@@ -2,8 +2,8 @@
 
 > Tệp sinh tự động từ `docs/p2-ledger.json` — không chỉnh sửa tay trực tiếp.
 
-- **Cập nhật lần cuối:** 2026-12-03T14:02:16.989Z
-- **Tiến độ hoàn thành:** **7 / 10** hạng mục
+- **Cập nhật lần cuối:** 2026-12-03T14:15:01.408Z
+- **Tiến độ hoàn thành:** **10 / 10** hạng mục
 - **Đang thực hiện (`IN_PROGRESS`):** Không có
 - **Đang vướng (`BLOCKED`):** Không có
 
@@ -22,6 +22,6 @@
 | **B0.N2.H2** | Bước 0 / Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã | Phân loại các tệp khóa hash vào 3 Lát cắt mở khóa (Backend, Renderer, CSS/Vỏ) | `DONE` | Đã phân loại rõ 3 lát cắt Backend / Renderer / CSS |
 | **B0.N2.H3** | Bước 0 / Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã | Kiểm kê nhánh Git và thư mục tools/ (Giữ lõi / Lưu trữ / Dọn rác) | `DONE` | Ghi nhận 204 nhánh remote & 7 script lõi tools/ |
 | **B0.GATE** | Bước 0 / Chốt Cổng Bước 0 | Chốt Cổng Bước 0 — sẵn sàng mở Bước 1 (Schema + Tests + Playwright) | `DONE` | Hoàn tất Bước 0 — sẵn sàng sang Bước 1 |
-| **B1.N1.H1** | Bước 1 / Nhóm 1.1: JSON Schema Draft 2020-12 | Tạo bộ lược đồ schemas/ (authoring, 30-col lesson row, manifest, grading contract) | `TODO` | - |
-| **B1.N2.H1** | Bước 1 / Nhóm 1.2: Characterization & Contract Tests | Viết Characterization Test cho B20, B21, B22 và Contract Test 6 cấu trúc chấm | `TODO` | - |
-| **B1.N3.H1** | Bước 1 / Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG | Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux | `TODO` | - |
+| **B1.N1.H1** | Bước 1 / Nhóm 1.1: JSON Schema Draft 2020-12 | Tạo bộ lược đồ schemas/ (authoring, 30-col lesson row, manifest, grading contract) | `DONE` | Tao 4 JSON Schema Draft 2020-12 trong schemas/ va kiem tra c |
+| **B1.N2.H1** | Bước 1 / Nhóm 1.2: Characterization & Contract Tests | Viết Characterization Test cho B20, B21, B22 và Contract Test 6 cấu trúc chấm | `DONE` | Characterization toan_b22 (27 cau) va Contract 6 Primitives  |
+| **B1.N3.H1** | Bước 1 / Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG | Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux | `DONE` | Tao visual-harness.html, playwright-geometry-a11y.spec.cjs v |
