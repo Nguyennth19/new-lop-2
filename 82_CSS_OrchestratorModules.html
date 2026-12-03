@@ -216,315 +216,66 @@
 }
 
 /* ============================================================================
- * ĐỢT B-FINAL (P2.5): EXPLORER WARM PAPER + 7 TINH CHỈNH TỪ ẢNH CHỤP THỰC TẾ
- * - Nền giấy ấm (#faf7f0), chữ xanh than (#1b2a41), 3 trạm LV1/LV2/LV3, font Andika/Nunito.
- * - Đưa tiêu đề nhóm ra nền, bỏ khấc gãy góc thẻ, trả ô đặt tính D2 về hình gần vuông.
- * - Khóa 1 màu mực toán học cho dấu + - × : =, thống nhất khung TÓM TẮT.
- * - Visual Tiering: DECORATIVE gọn 96px vs DATA_VISUAL rộng 100% (180-260px), lưới 2x2 cho 4 chọn.
+ * ĐỢT B-CLEAN (P2.6): GIỮ NỀN & CẦU VỒNG GỐC — CHỈ SỬA ĐÚNG CÁC ĐIỂM CỐ HỮU
+ * - Trả về gốc: màu cầu vồng 6 màu, nền trang, khung section (không dính mép) & ô đặt tính D2.
+ * - Giữ trọn: font Andika/Nunito, dấu tính nhẩm 1 màu mực đậm, khung TÓM TẮT sạch,
+ *   Visual Tiering (sơ đồ rộng 100% vs ảnh minh họa 96px), nút 3D 52px cho D3-D9 & Rich-Text.
  * ============================================================================ */
 #mathFullScreen{
  --kl-font-ui:'Andika','Nunito','Quicksand','SF Pro Rounded','Segoe UI',Roboto,Arial,sans-serif;
- --kl-bg-page:#faf7f0;
- --kl-surface:#fffdf9;
- --kl-surface-soft:#f5f0e4;
- --kl-border:#e2d8c5;
- --kl-border-bottom:#c9bba3;
- --kl-border-strong:#93b7e8;
+ --kl-surface:#ffffff;
+ --kl-surface-soft:#f8fafc;
+ --kl-border:#d7e2ee;
+ --kl-border-bottom:#bdcde0;
+ --kl-border-strong:#60a5fa;
  --kl-text:#1b2a41;
- --kl-text-muted:#51627a;
  --kl-primary:#1d63dc;
  --kl-primary-dark:#1449a8;
- --kl-primary-soft:#eaf2ff;
+ --kl-primary-soft:#eff6ff;
  --kl-selected:#d97706;
  --kl-selected-dark:#b45309;
  --kl-selected-bg:#fef7e0;
  --kl-selected-ring:rgba(217,119,6,.24);
  --kl-correct:#157347;
- --kl-correct-dark:#0f5132;
  --kl-correct-bg:#e6f7ee;
  --kl-correct-border:#20a464;
  --kl-wrong:#c2410c;
- --kl-wrong-dark:#9a3412;
  --kl-wrong-bg:#fff0e5;
  --kl-wrong-border:#f97316;
- --kl-lv-accent:#1d63dc;
- --kl-lv-accent-dark:#1449a8;
- --kl-lv-soft:#eaf2ff;
- --kl-lv-border:#b8d3fb;
- --kl-radius-card:13px;
  --kl-radius-btn:12px;
- --kl-gap-card:18px;
  --kl-touch-min:52px;
- --kl-math-size:23px;
- --kl-prompt-size:17.5px;
- --kl-shadow-card:0 2px 8px rgba(27,42,65,.05);
  font-family:var(--kl-font-ui);
- background:var(--kl-bg-page);
- color:var(--kl-text);
  overflow-x:hidden;
 }
-#mathFullScreen[data-ml-level="LV1"]{
- --kl-lv-accent:#1d63dc;
- --kl-lv-accent-dark:#1449a8;
- --kl-lv-soft:#eaf2ff;
- --kl-lv-border:#b8d3fb;
-}
-#mathFullScreen[data-ml-level="LV2"]{
- --kl-lv-accent:#0f766e;
- --kl-lv-accent-dark:#115e59;
- --kl-lv-soft:#e6f7f5;
- --kl-lv-border:#99e2d8;
-}
-#mathFullScreen[data-ml-level="LV3"]{
- --kl-lv-accent:#4338ca;
- --kl-lv-accent-dark:#312e81;
- --kl-lv-soft:#eef0ff;
- --kl-lv-border:#c5cafb;
-}
 
-/* Ẩn đề bài & mẹo lặp lần 2 */
+/* Ẩn đề bài lặp & mẹo D7 đã rút giàn giáo */
 #mathFullScreen .ml-dup-hidden{
  display:none!important;
 }
 
-/* Thanh tiêu đề & Sidebar hòa hợp nền giấy ấm */
-#mathFullScreen .ml-top{
- background:var(--kl-surface);
- border-bottom:1.5px solid var(--kl-border);
- color:var(--kl-text);
+/* B.3: Giữ nguyên khung & padding gốc của .ml-page / .ml-section, chỉ giãn nhẹ khoảng cách cho thoáng */
+#mathFullScreen .ml-section + .ml-section{
+ margin-top:20px;
 }
-#mathFullScreen .ml-sidebar{
- background:var(--kl-surface-soft);
- border-right:1.5px solid var(--kl-border);
-}
-#mathFullScreen .ml-navigation button{
- min-height:48px;
- border-radius:var(--kl-radius-btn);
- font-family:var(--kl-font-ui);
- font-weight:800;
-}
-#mathFullScreen .ml-navigation button.active{
- background:var(--kl-lv-accent);
- color:#fff;
- border-color:var(--kl-lv-accent-dark);
- box-shadow:0 3px 0 var(--kl-lv-accent-dark);
-}
-
-/* 1. Đưa tiêu đề nhóm ra thẳng nền giấy ấm — Bỏ hoàn toàn kiểu lồng hộp 2 lớp */
-#mathFullScreen .ml-page{
- display:grid;
- gap:26px;
- background:transparent!important;
- border:0!important;
- box-shadow:none!important;
- padding:0!important;
-}
-#mathFullScreen .ml-section{
- background:transparent!important;
- border:0!important;
- box-shadow:none!important;
- padding:0!important;
-}
-#mathFullScreen .ml-section-heading{
- display:flex;
- align-items:center;
- gap:11px;
- margin:0 0 14px;
- padding:4px 2px 10px;
- border-radius:0;
- background:transparent!important;
- border:0!important;
- border-bottom:2px solid var(--kl-lv-border)!important;
- box-shadow:none!important;
-}
-#mathFullScreen .ml-section-heading .ml-step{
- background:var(--kl-lv-accent);
- color:#fff;
- min-width:30px;
- height:30px;
- border-radius:999px;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- font-weight:800;
- font-size:14.5px;
- flex:none;
-}
-#mathFullScreen .ml-section-heading h3{
- margin:0;
- color:var(--kl-text);
- font-size:17.5px;
- font-weight:800;
- line-height:1.4;
- font-family:var(--kl-font-ui);
-}
-#mathFullScreen .ml-section-box{
- background:transparent!important;
- border:0!important;
- padding:0!important;
- box-shadow:none!important;
-}
-
-/* 2. Bỏ khấc gãy góc thẻ — Bo góc 13px gọn, viền đều 1.5px + thanh nhấn chìm mượt */
 #mathFullScreen .ml-cards{
- gap:var(--kl-gap-card);
-}
-#mathFullScreen .ml-card,
-#mathFullScreen .ml-card.ml-theme-pink,
-#mathFullScreen .ml-card.ml-theme-blue,
-#mathFullScreen .ml-card.ml-theme-yellow,
-#mathFullScreen .ml-card.ml-theme-green,
-#mathFullScreen .ml-card.ml-theme-purple,
-#mathFullScreen .ml-card.ml-theme-orange{
- background:var(--kl-surface);
- border:1.5px solid var(--kl-border);
- border-top:1.5px solid var(--kl-border);
- border-radius:var(--kl-radius-card);
- box-shadow:inset 0 3px 0 var(--kl-lv-accent),var(--kl-shadow-card);
- overflow:hidden;
- padding:16px 18px;
- min-width:0;
- font-family:var(--kl-font-ui);
-}
-#mathFullScreen .ml-card.ml-correct{
- border-color:var(--kl-correct-border);
- box-shadow:inset 0 3px 0 var(--kl-correct),var(--kl-shadow-card);
- background:#f4fbf7;
-}
-#mathFullScreen .ml-card-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- margin-bottom:10px;
-}
-#mathFullScreen .ml-card-top b{
- color:var(--kl-text-muted);
- font-size:13px;
- font-weight:800;
-}
-#mathFullScreen .ml-card-top .ml-earned{
- color:var(--kl-correct);
- font-weight:900;
- font-size:15px;
+ gap:16px;
 }
 
-/* 3. D1 Tính nhẩm: Khóa 1 màu mực toán học đậm rõ nét — triệt tiêu dấu màu vàng chìm nền */
-#mathFullScreen .ml-mental-groups{
- gap:var(--kl-gap-card);
-}
-#mathFullScreen .ml-mental-group,
-#mathFullScreen .ml-mental-group.ml-theme-pink,
-#mathFullScreen .ml-mental-group.ml-theme-blue,
-#mathFullScreen .ml-mental-group.ml-theme-yellow,
-#mathFullScreen .ml-mental-group.ml-theme-green,
-#mathFullScreen .ml-mental-group.ml-theme-purple,
-#mathFullScreen .ml-mental-group.ml-theme-orange{
- background:var(--kl-surface);
- border:1.5px solid var(--kl-border);
- border-top:1.5px solid var(--kl-border);
- border-radius:var(--kl-radius-card);
- box-shadow:inset 0 3px 0 var(--kl-lv-accent),var(--kl-shadow-card);
- overflow:hidden;
- padding:16px 18px;
- font-family:var(--kl-font-ui);
-}
-#mathFullScreen .ml-mental-group h4{
- color:var(--kl-lv-accent)!important;
- border-bottom:1.5px solid var(--kl-border)!important;
- padding-bottom:8px;
- font-size:14.5px;
- font-weight:800;
- margin:0 0 12px;
-}
-#mathFullScreen .ml-mental-row{
- font-size:var(--kl-math-size);
- font-weight:800;
- letter-spacing:.02em;
- font-variant-numeric:tabular-nums;
- color:var(--kl-text)!important;
-}
+/* B.5: Khóa 1 màu mực toán học đậm rõ nét cho dấu + - × : = trong Tính nhẩm (D1), chống chìm nền */
+#mathFullScreen .ml-mental-row,
 #mathFullScreen .ml-mental-row b,
 #mathFullScreen .ml-mental-row span,
 #mathFullScreen .ml-mental-row strong{
  color:var(--kl-text)!important;
+ font-variant-numeric:tabular-nums;
 }
 
-/* 4. Trả đúng tỷ lệ vở ô ly cho D2 Đặt tính dọc (ô gần vuông 44px, ô nhớ 34px, viền gọn) */
-#mathFullScreen .ml-vertical-matrix{
- font-size:var(--kl-math-size);
- font-weight:800;
- font-variant-numeric:tabular-nums;
- color:var(--kl-text);
-}
-#mathFullScreen .ml-input{
- min-height:46px;
- height:46px;
- font-size:var(--kl-math-size);
- font-weight:800;
- font-family:var(--kl-font-ui);
- font-variant-numeric:tabular-nums;
- border-radius:10px;
- border:1.5px solid var(--kl-border-strong);
- border-bottom-width:2.5px;
- background:#fff;
- color:var(--kl-text);
- transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
-}
-#mathFullScreen .ml-vertical-matrix .ml-input,
-#mathFullScreen .ml-vert-cell .ml-input,
-#mathFullScreen input[data-ml-field$=":ones"],
-#mathFullScreen input[data-ml-field$=":tens"],
-#mathFullScreen input[data-ml-field$=":hundreds"]{
- width:44px!important;
- min-width:44px!important;
- height:44px!important;
- min-height:44px!important;
- padding:0!important;
- border-radius:8px!important;
- border:1.5px solid #8fb3df!important;
- border-bottom-width:2px!important;
- font-size:22px!important;
- line-height:1!important;
-}
-#mathFullScreen input[data-ml-field$=":carry"],
-#mathFullScreen .ml-vertical-matrix .ml-carry-input{
- width:34px!important;
- min-width:34px!important;
- height:34px!important;
- min-height:34px!important;
- padding:0!important;
- border-radius:7px!important;
- border:1.5px solid #b6c8de!important;
- border-bottom-width:1.5px!important;
- font-size:15px!important;
- line-height:1!important;
- background:var(--kl-surface-soft)!important;
-}
-#mathFullScreen .ml-input:focus{
- outline:none;
- border-color:var(--kl-primary)!important;
- box-shadow:0 0 0 3px rgba(29,99,220,.18);
-}
-#mathFullScreen .ml-input.ml-right{
- border-color:var(--kl-correct-border)!important;
- border-bottom-color:var(--kl-correct)!important;
- background:var(--kl-correct-bg)!important;
- color:var(--kl-correct)!important;
-}
-#mathFullScreen .ml-input.ml-wrong{
- border-color:var(--kl-wrong-border)!important;
- border-style:dashed!important;
- background:var(--kl-wrong-bg)!important;
- color:var(--kl-wrong)!important;
-}
-
-/* 5. Thống nhất 1 mẫu khung TÓM TẮT trên cả 75 bài — Bỏ vàng chồng vàng, chỉ in đậm mực xanh than */
+/* B.6: Thống nhất 1 mẫu khung TÓM TẮT sáng sạch trên cả 75 bài — bỏ vàng chồng vàng */
 #mathFullScreen .ml-word-summary,
 #mathFullScreen .ml-word-card .ml-summary{
- background:var(--kl-surface-soft)!important;
- border:1.5px solid var(--kl-border)!important;
- border-left:4px solid var(--kl-lv-accent)!important;
+ background:#f8fafc!important;
+ border:1.5px solid #dbe5f1!important;
+ border-left:4px solid var(--kl-primary)!important;
  border-radius:12px!important;
  padding:12px 16px!important;
  color:var(--kl-text)!important;
@@ -532,7 +283,7 @@
 #mathFullScreen .ml-word-summary-title,
 #mathFullScreen .ml-word-summary > strong:first-child,
 #mathFullScreen .ml-word-summary > b:first-child{
- color:var(--kl-lv-accent)!important;
+ color:var(--kl-primary)!important;
  font-weight:800!important;
 }
 #mathFullScreen .ml-word-summary-line{
@@ -556,7 +307,7 @@
  border-radius:0!important;
 }
 
-/* 6. Visual Tiering — DECORATIVE gọn 96px vs DATA_VISUAL rộng 100% rõ nét (180-260px) */
+/* Visual Tiering (A.4): Ảnh minh họa gọn 96px vs Sơ đồ dữ liệu rộng 100% (170-260px) */
 #mathFullScreen .ml-word-head{
  display:flex;
  align-items:flex-start;
@@ -609,20 +360,14 @@
  max-height:260px!important;
  object-fit:contain;
 }
-#mathFullScreen .ml-word-prompt{
- font-size:var(--kl-prompt-size);
- line-height:1.7;
- color:var(--kl-text);
-}
 
-/* Đề bài thẻ tương tác & Đồng nhất font/màu cho tất cả module D3-D9 */
+/* B.7: Nút nổi 3D mềm 52px & tín hiệu kép ✓ / ↺ chỉ áp cho các module tương tác D3-D9 */
 #mathFullScreen .ml-structured-card .ml-structured-prompt{
- font-size:var(--kl-prompt-size);
+ font-size:17px;
  font-weight:800;
  color:var(--kl-text);
  line-height:1.7;
  margin:0 0 14px;
- max-width:64ch;
 }
 #mathFullScreen .ml-structured-host .g74-match-v11,
 #mathFullScreen .ml-structured-host .g74-choice-v11,
@@ -639,25 +384,25 @@
  font-family:var(--kl-font-ui);
 }
 
-/* D3 Matching: Nút nổi 3D mềm 56px, tín hiệu kép */
+/* D3 Matching */
 #mathFullScreen .ml-structured-host .g74-match-status{
  display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px;
- border-radius:999px;background:var(--kl-lv-soft);color:var(--kl-lv-accent);
- font-size:13px;font-weight:800;border:1px solid var(--kl-lv-border);
+ border-radius:999px;background:var(--kl-primary-soft);color:var(--kl-primary);
+ font-size:13px;font-weight:800;
 }
 #mathFullScreen .ml-structured-host .g74-match-board{
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
  gap:clamp(48px,9vw,120px);align-items:stretch;padding:6px 0;
 }
 #mathFullScreen .ml-structured-host .g74-match-column{
- display:grid;grid-auto-rows:1fr;align-content:stretch;gap:14px;
+ display:grid;grid-auto-rows:1fr;align-content:stretch;gap:12px;
 }
 #mathFullScreen .ml-structured-host .g74-match-card{
  min-height:58px;height:100%;padding:12px 16px;
  border:2px solid var(--kl-border);border-bottom:4px solid var(--kl-border-bottom);
  border-radius:var(--kl-radius-btn);background:var(--kl-surface);color:var(--kl-text);
- font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
- transition:transform .1s ease,border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+ font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;
+ transition:transform .1s ease,border-color .15s ease,background-color .15s ease;
 }
 #mathFullScreen .ml-structured-host .g74-match-card:hover{
  border-color:var(--kl-border-strong);border-bottom-color:var(--kl-primary);background:var(--kl-primary-soft);
@@ -671,8 +416,8 @@
  box-shadow:0 0 0 3px var(--kl-selected-ring);
 }
 #mathFullScreen .ml-structured-host .g74-match-card.paired{
- border-color:var(--kl-lv-accent);border-bottom-color:var(--kl-lv-accent-dark);
- background:var(--kl-lv-soft);color:var(--kl-lv-accent-dark);
+ border-color:var(--kl-primary);border-bottom-color:var(--kl-primary-dark);
+ background:var(--kl-primary-soft);color:var(--kl-primary-dark);
 }
 #mathFullScreen .ml-structured-host .g74-match-card.ml-right{
  border-color:var(--kl-correct-border)!important;border-bottom-color:var(--kl-correct)!important;
@@ -689,11 +434,11 @@
  justify-content:flex-end;
 }
 #mathFullScreen .ml-structured-host .g74-match-asset{
- order:-1;width:46px;height:46px;max-height:46px;flex:none;object-fit:contain;
- background:#fff;border-radius:10px;padding:3px;border:1px solid var(--kl-border);
+ order:-1;width:44px;height:44px;max-height:44px;flex:none;object-fit:contain;
+ background:#fff;border-radius:10px;padding:2px;
 }
 
-/* D4 Choice: 3 phương án 1 hàng cân đối; 4 phương án tự chia lưới 2x2 không nhảy 3+1 */
+/* D4 Choice: 3 phương án 1 hàng, 4 phương án lưới 2x2 */
 #mathFullScreen .ml-structured-host .g74-choice-head:not(:has(.g74-choice-speak)){
  display:none;
 }
@@ -721,7 +466,7 @@
  position:relative;display:flex;align-items:stretch;padding:0;gap:0;overflow:hidden;
  border:2px solid var(--kl-border);border-bottom:4px solid var(--kl-border-bottom);
  border-radius:var(--kl-radius-btn);background:var(--kl-surface);
- transition:transform .1s ease,border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+ transition:transform .1s ease,border-color .15s ease,background-color .15s ease;
 }
 #mathFullScreen .ml-structured-host .g74-choice-option:hover{
  border-color:var(--kl-border-strong);border-bottom-color:var(--kl-primary);background:var(--kl-primary-soft);
@@ -735,7 +480,7 @@
 }
 #mathFullScreen .ml-structured-host .g74-choice-answer{
  flex:1;min-height:54px;padding:12px 16px;border-radius:0;background:transparent;
- color:var(--kl-text);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
+ color:var(--kl-text);font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;
 }
 #mathFullScreen .ml-structured-host .g74-choice-answer.selected{
  background:transparent;color:#92400e;box-shadow:none;border-radius:0;
@@ -763,7 +508,7 @@
  color:var(--kl-wrong);font-size:19px;font-weight:900;
 }
 
-/* D5, D6, D7, D8, D8A/B, D9: Nút 3D mềm >= 52px, con số 23px */
+/* D5, D6, D7, D8, D8A/B, D9 */
 #mathFullScreen .ml-structured-host .g74-ds-card,
 #mathFullScreen .ml-structured-host .g74-cmp-row,
 #mathFullScreen .ml-structured-host .g74-geo-shape,
@@ -778,7 +523,7 @@
 #mathFullScreen .ml-structured-host .g74-ds-card{
  min-height:var(--kl-touch-min);
  padding:12px 16px;
- font-size:19px;
+ font-size:18.5px;
  font-weight:800;
 }
 #mathFullScreen .ml-structured-host .g74-ds-card:active,
@@ -797,42 +542,19 @@
  background:var(--kl-selected-bg);
  box-shadow:0 0 0 3px var(--kl-selected-ring);
 }
-#mathFullScreen .ml-structured-host .g74-cmp-value{
- font-size:clamp(18px,3.6vw,24px);
- font-weight:800;
- font-variant-numeric:tabular-nums;
-}
-#mathFullScreen .ml-structured-host .g74-cmp-symbol{
- min-height:48px;
- font-size:23px;
- border-color:var(--kl-selected);
- border-radius:10px;
- background:var(--kl-surface);
-}
 #mathFullScreen .ml-structured-host .g74-cmp-sign,
 #mathFullScreen .ml-structured-host .g74-measure-btn,
 #mathFullScreen .ml-structured-host .g74-cw-btn{
  min-height:var(--kl-touch-min);
- border:2px solid var(--kl-lv-border);
- border-bottom:4px solid var(--kl-lv-accent);
- background:var(--kl-lv-soft);
- color:var(--kl-lv-accent-dark);
+ border:2px solid #bfdbfe;
+ border-bottom:4px solid var(--kl-primary);
+ background:var(--kl-primary-soft);
+ color:var(--kl-primary-dark);
  border-radius:var(--kl-radius-btn);
  font-size:16px;
  font-weight:800;
  font-family:var(--kl-font-ui);
 }
-#mathFullScreen .ml-structured-host .g74-choice-asset,
-#mathFullScreen .ml-structured-host .g74-ds-asset,
-#mathFullScreen .ml-structured-host .g74-cmp-asset,
-#mathFullScreen .ml-structured-host .g74-picto-art img{
- background:#fff;
- border-radius:10px;
- padding:2px;
- object-fit:contain;
-}
-
-/* Khung tương tác tổng khi chấm đúng / cần sửa */
 #mathFullScreen .ml-structured-host.ml-right{
  border-radius:var(--kl-radius-btn);
  box-shadow:0 0 0 2.5px var(--kl-correct-border);
@@ -846,119 +568,13 @@
  background:var(--kl-wrong-bg);
 }
 
-/* 7. Cột phải #mlResults: Siết ưu tiên đồng bộ màu trạm LV1-LV3, bỏ nút xanh lá / hồng cũ */
+/* Thu gọn bảng chú giải trước khi nộp bài & giải phóng đáy khi ẩn bàn phím */
 #mathFullScreen #mlResults.ml-results-unsubmitted .ml-legend{
  display:none;
-}
-#mathFullScreen #mlResults .ml-result-card{
- border:1.5px solid var(--kl-border);
- border-radius:var(--kl-radius-card);
- background:var(--kl-surface);
- box-shadow:var(--kl-shadow-card);
- font-family:var(--kl-font-ui);
-}
-#mathFullScreen #mlResults .ml-result-meta{
- color:var(--kl-text-muted);
- font-size:13.5px;
-}
-#mathFullScreen #mlResults .ml-result-score{
- background:var(--kl-surface-soft);
- border-radius:12px;
- padding:8px 12px;
- border:1px solid var(--kl-border);
-}
-#mathFullScreen #mlResults button[data-ml-submit],
-#mathFullScreen #mlResults .ml-submit-btn{
- min-height:var(--kl-touch-min)!important;
- border-radius:var(--kl-radius-btn)!important;
- border:0!important;
- border-bottom:4px solid var(--kl-lv-accent-dark)!important;
- background:var(--kl-lv-accent)!important;
- color:#fff!important;
- font-family:var(--kl-font-ui)!important;
- font-size:15.5px!important;
- font-weight:800!important;
- cursor:pointer;
- transition:transform .1s ease,filter .15s ease;
-}
-#mathFullScreen #mlResults button[data-ml-submit]:hover,
-#mathFullScreen #mlResults .ml-submit-btn:hover{
- filter:brightness(1.06);
-}
-#mathFullScreen #mlResults button[data-ml-submit]:active,
-#mathFullScreen #mlResults .ml-submit-btn:active{
- transform:translateY(2px);
- border-bottom-width:2px!important;
-}
-#mathFullScreen #mlResults button[data-ml-reset-level],
-#mathFullScreen #mlResults .ml-reset-btn{
- min-height:var(--kl-touch-min)!important;
- border-radius:var(--kl-radius-btn)!important;
- border:1.5px solid var(--kl-border)!important;
- border-bottom:3px solid var(--kl-border-bottom)!important;
- background:var(--kl-surface-soft)!important;
- color:var(--kl-text)!important;
- font-family:var(--kl-font-ui)!important;
- font-weight:800!important;
- cursor:pointer;
-}
-#mathFullScreen #mlResults .ml-answer-chip.wrong{
- background:var(--kl-wrong-bg);
- color:var(--kl-wrong);
- border:1.5px dashed var(--kl-wrong-border);
- font-weight:800;
-}
-#mathFullScreen #mlResults .ml-answer-chip.correct{
- background:var(--kl-correct-bg);
- color:var(--kl-correct);
- border:1.5px solid var(--kl-correct-border);
- font-weight:800;
-}
-#mathFullScreen #mlRewardSync{
- background:var(--kl-selected-bg);
- border:1.5px solid #f5d380;
- color:#8a4f06;
- border-radius:12px;
- padding:10px 12px;
- font-size:13.5px;
- font-weight:800;
- line-height:1.5;
-}
-
-/* Bàn phím số nổi 3D mềm & Giải phóng đáy khi ẩn bàn phím */
-#mathFullScreen .ml-dock{
- background:var(--kl-surface);
- border-top:2px solid var(--kl-border);
-}
-#mathFullScreen .ml-key{
- min-height:46px;
- border-radius:10px;
- border:1.5px solid var(--kl-border);
- border-bottom:3px solid var(--kl-border-bottom);
- font-family:var(--kl-font-ui);
- font-size:19px;
- font-weight:800;
-}
-#mathFullScreen .ml-key:active{
- transform:translateY(2px);
- border-bottom-width:1.5px;
 }
 #mathFullScreen.ml-no-keypad .ml-content,
 #mathFullScreen:has(#mlDock[hidden]) .ml-content{
  padding-bottom:28px;
-}
-#mathFullScreen #mlShowKeyboard{
- min-height:var(--kl-touch-min);
- border-radius:999px;
- background:var(--kl-lv-accent);
- color:#fff;
- font-family:var(--kl-font-ui);
- font-size:15px;
- font-weight:800;
- border:0;
- border-bottom:4px solid var(--kl-lv-accent-dark);
- padding:10px 20px;
- box-shadow:0 6px 18px rgba(27,42,65,.2);
 }
 
 /* Ẩn nhãn kỹ thuật thừa trên khung bài tương tác */
@@ -971,109 +587,43 @@
  min-height:0;margin-bottom:0;
 }
 
-/* === ĐỢT B++ (P2.4): PEDAGOGICAL RICH-TEXT TOKENS === */
-#mathFullScreen .kl-rt-line{
- display:block;
-}
-#mathFullScreen .kl-rt-line + .kl-rt-line{
- margin-top:5px;
-}
-#mathFullScreen .kl-rt-line.kl-rt-question{
- margin-top:9px;
- color:var(--kl-text,#1b2a41);
- font-weight:800;
-}
-#mathFullScreen .kl-rt-bold{
- font-weight:900;
- color:#0f1d33;
- font-variant-numeric:tabular-nums;
-}
+/* === PEDAGOGICAL RICH-TEXT TOKENS (A.3) === */
+#mathFullScreen .kl-rt-line{display:block}
+#mathFullScreen .kl-rt-line + .kl-rt-line{margin-top:5px}
+#mathFullScreen .kl-rt-line.kl-rt-question{margin-top:9px;color:var(--kl-text);font-weight:800}
+#mathFullScreen .kl-rt-bold{font-weight:900;color:#0f1d33;font-variant-numeric:tabular-nums}
 #mathFullScreen .kl-rt-kw{
- background:#fef0c7;
- color:#854d0e;
- font-weight:900;
- padding:1px 6px;
- border-radius:6px;
- border-bottom:2px solid #f59e0b;
- box-decoration-break:clone;
- -webkit-box-decoration-break:clone;
+ background:#fef0c7;color:#854d0e;font-weight:900;padding:1px 6px;
+ border-radius:6px;border-bottom:2px solid #f59e0b;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 #mathFullScreen[data-ml-level="LV2"] .kl-rt-kw{
- background:transparent;
- color:#0f1d33;
- padding:0;
- border-radius:0;
- border-bottom:0;
- font-weight:900;
+ background:transparent;color:#0f1d33;padding:0;border-radius:0;border-bottom:0;font-weight:900;
 }
 #mathFullScreen[data-ml-level="LV3"] .kl-rt-kw{
- background:transparent;
- color:inherit;
- padding:0;
- border-radius:0;
- border-bottom:0;
- font-weight:inherit;
+ background:transparent;color:inherit;padding:0;border-radius:0;border-bottom:0;font-weight:inherit;
 }
 #mathFullScreen .kl-rt-rule{
- background:#e0efff;
- color:#1449a8;
- font-weight:900;
- padding:1px 6px;
- border-radius:6px;
- border-bottom:2px solid #3b82f6;
- box-decoration-break:clone;
- -webkit-box-decoration-break:clone;
+ background:#e0efff;color:#1449a8;font-weight:900;padding:1px 6px;
+ border-radius:6px;border-bottom:2px solid #3b82f6;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 
-/* Tối ưu Mobile 390px — Chống tràn ngang tuyệt đối, giữ nút chạm 50-52px */
+/* Tối ưu Mobile 390px */
 @media(max-width:640px){
- #mathFullScreen{
-  --kl-math-size:21px;
-  --kl-prompt-size:16.5px;
- }
- #mathFullScreen .ml-card{
-  padding:14px 12px;
- }
- #mathFullScreen .ml-word-head{
-  flex-direction:column;
-  gap:10px;
- }
- #mathFullScreen .ml-word-head.ml-visual-deco .ml-svg{
-  width:84px;
-  height:74px;
-  min-width:84px;
- }
- #mathFullScreen .ml-word-head.ml-visual-data .ml-svg{
-  min-height:150px;
-  padding:10px;
- }
- #mathFullScreen .ml-structured-host .g74-match-board{
-  gap:26px;
- }
- #mathFullScreen .ml-structured-host .g74-match-card{
-  padding:10px 10px;
-  min-height:54px;
-  font-size:15px;
- }
- #mathFullScreen .ml-structured-host .g74-match-asset{
-  width:36px;
-  height:36px;
- }
+ #mathFullScreen .ml-word-head{flex-direction:column;gap:10px}
+ #mathFullScreen .ml-word-head.ml-visual-deco .ml-svg{width:84px;height:74px;min-width:84px}
+ #mathFullScreen .ml-word-head.ml-visual-data .ml-svg{min-height:150px;padding:10px}
+ #mathFullScreen .ml-structured-host .g74-match-board{gap:26px}
+ #mathFullScreen .ml-structured-host .g74-match-card{padding:10px;min-height:54px;font-size:15px}
+ #mathFullScreen .ml-structured-host .g74-match-asset{width:36px;height:36px}
  #mathFullScreen .ml-structured-host .g74-choice-options,
  #mathFullScreen .ml-structured-host .g74-choice-options.ml-choice-3,
  #mathFullScreen .ml-structured-host .g74-choice-options.ml-choice-4,
  #mathFullScreen .ml-choice-options.ml-choice-4,
- #mathFullScreen .ml-options.ml-choice-4{
-  grid-template-columns:1fr!important;
- }
+ #mathFullScreen .ml-options.ml-choice-4{grid-template-columns:1fr!important}
 }
 @media(max-width:420px){
- #mathFullScreen .ml-structured-host .g74-match-board{
-  gap:18px;
- }
- #mathFullScreen .ml-structured-host .g74-cmp-row{
-  grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);
-  gap:6px;
-  padding:8px;
- }
+ #mathFullScreen .ml-structured-host .g74-match-board{gap:18px}
+ #mathFullScreen .ml-structured-host .g74-cmp-row{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:6px;padding:8px}
 }
