@@ -88,6 +88,18 @@ function verifyNoSwapInThanhTichMayChu() {
 }
 
 verifyNoSwapInThanhTichMayChu();
+
+function verifyRenderer41B2N2H1() {
+  const full = path.join(ROOT, '41_HienThiCauHoiToan.html');
+  if (!fs.existsSync(full)) return;
+  const txt = fs.readFileSync(full, 'utf8');
+  assert.ok(txt.includes('normOp') || txt.includes('normOpView'), '41_HienThiCauHoiToan.html phai co chuan hoa toan tu normOp');
+  assert.ok(txt.includes('hundreds') && txt.includes('is3Digit'), '41_HienThiCauHoiToan.html phai ho tro dat tinh 3 chu so');
+  assert.ok(txt.includes('formatSummaryLine') && txt.includes('ml-summary-key'), '41_HienThiCauHoiToan.html phai giu dinh dang Rich-Text an toan');
+  console.log('PASS Renderer 41_HienThiCauHoiToan.html Check (B2.N2.H1).');
+}
+
+verifyRenderer41B2N2H1();
 console.log('PASS Contract 6 Primitives: tat ca 6 cau truc va luat chan dao ve phep tru/chia deu hop le.');
 }
 
