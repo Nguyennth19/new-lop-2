@@ -2,8 +2,8 @@
 
 > Tệp sinh tự động từ `docs/p2-ledger.json` — không chỉnh sửa tay trực tiếp.
 
-- **Cập nhật lần cuối:** 2026-12-03T17:33:13.467Z
-- **Tiến độ hoàn thành:** **16 / 17** hạng mục
+- **Cập nhật lần cuối:** 2026-12-03T17:42:33.543Z
+- **Tiến độ hoàn thành:** **17 / 17** hạng mục
 - **Đang thực hiện (`IN_PROGRESS`):** Không có
 - **Đang vướng (`BLOCKED`):** Không có
 
@@ -31,4 +31,4 @@
 | **B2.N2.H1** | Bước 2 / Lát cắt 2: Lõi Hiển thị & Đa toán tử | Hỗ trợ đa toán tử (+ - x :), đặt tính 3 chữ số và Rich-Text chống XSS trực tiếp tại 41_HienThiCauHoiToan.html | `DONE` | Giữ taoHienThiCauToan, hỗ trợ đa toán tử (+ - x :), đặt tính |
 | **B2.N2.H2** | Bước 2 / Lát cắt 2: Lõi Hiển thị & Đa toán tử | Chuẩn hóa giao tiếp mount/getUserInput/destroy tại 19_KhongGianHocToan.html và dọn vá vòng trùng lặp | `DONE` | Chuẩn hóa giao tiếp mount/getUserInput/destroy tại 19_KhongG |
 | **B2.N3.H1** | Bước 2 / Lát cắt 3: Hợp nhất CSS, Vỏ HTML & Chốt P2.0 | Hợp nhất CSS chuẩn vào 43_CSS_ThanhPhanBaiToan.html, dọn !important thừa và gỡ thành phần TEST/Lab ở GiaoDien.html | `DONE` | Hợp nhất CSS chuẩn (.ml-3digit) vào 43_CSS_ThanhPhanBaiToan. |
-| **B2.GATE** | Bước 2 / Chốt Cổng Bước 2 (Mốc P2.0) | Chốt Mốc P2.0 — toàn bộ test Schema, Contract, Characterization và DOM/A11y vượt qua sau mở khóa lát cắt | `TODO` | - |
+| **B2.GATE** | Bước 2 / Chốt Cổng Bước 2 (Mốc P2.0) | Chốt Mốc P2.0 — toàn bộ test Schema, Contract, Characterization và DOM/A11y vượt qua sau mở khóa lát cắt | `DONE` | Chốt Mốc P2.0 — 12/12 bộ test Schema, Contract, Characteriza |

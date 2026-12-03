@@ -31,37 +31,34 @@ jobs:
           set -euo pipefail
           base=59187c6fe0e1faadaeaf6f9aa5cacb76861b51ff
           git merge-base --is-ancestor "$base" HEAD
-          while IFS=
-          for f in MayChu.gs 26_ChamCauHoiToan.html; do
-          done
-          grep -q 'data-ml-speak-theory' 19_KhongGianHocToan.html
-      - name: Pinned Layer A reference module bytes
-        run: |
-      - name: Accepted math UX and original Layer A contract
-        run: |
-          node qa/be-hoc-lop-a/layer-a.test.cjs
-          node qa/be-hoc-ui/test_p1_4_ux_regression.cjs
-          node qa/p1-3/test_p1_3_c2_gas_gate.cjs
-      - name: Archive no-deploy source evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: BE-HOC-LAYER-A-SCOPED-QA-NO-GAS-DEPLOY
-          path: |
-            qa/be-hoc-lop-a/*.json
-            docs/kiem-dinh/BE_HOC_LAYER_A_INTEGRATION_20261116.md
-          retention-days: 30\t' read -r status filename; do
+          while IFS=$'\t' read -r status filename; do
             case "$status" in
-              A|M|R*|C*) : ;;
+              A)
+                case "$filename" in
+                  .github/workflows/*|89_Asset_Unified_Resolver_TEST.html|90_C2_Test_Integration_Bridge.html|DongBoGitHub.gs|NhatKyP2.gs|P13_C2_CauHinhTEST.gs|QUY_TAC_LAM_VIEC_LOP2.md|docs/*|du-lieu/*|hinh-anh/*|qa/*|schemas/*|tools/*) ;;
+                  *) echo "UNAPPROVED_ADD $filename"; exit 1;;
+                esac;;
+              M)
+                case "$filename" in
+                  .github/workflows/*|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|39_DongBoTienDo.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|DuLieuToanSheet.gs|GiaoDien.html|KhoBaiHoc.gs|ThanhTichMayChu.gs|TienDoHocTap.gs|appsscript.json|qa/*) ;;
+                  *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
+                esac;;
               '') ;;
               *) echo "UNAPPROVED_STATUS $status $filename"; exit 1;;
             esac
           done < <(git diff --name-status "$base" HEAD)
           for f in MayChu.gs 26_ChamCauHoiToan.html; do
+            test "$(git hash-object "$f")" = "$(git show "$base:$f" | git hash-object --stdin)"
           done
+          test "$(git hash-object 43_CSS_ThanhPhanBaiToan.html)" = 5e73d579a8f17ac70a832bd14681ac70bc70dea7
           grep -q 'data-ml-speak-theory' 19_KhongGianHocToan.html
       - name: Pinned Layer A reference module bytes
         run: |
+          test "$(git hash-object qa/be-hoc-lop-a/refs/column-v12-core.js)" = 16ae440618bcb3cf90706cdad2ccd11cbadc222a
+          test "$(git hash-object qa/be-hoc-lop-a/refs/column-v12-view.js)" = 214b615d0c595dfd76695c75e5443cefc36a921d
+          test "$(git hash-object qa/be-hoc-lop-a/refs/structured-diagram-core.cjs)" = b6a1712cd2051ba417f011b653ff8184ce9f6f9e
+          test "$(git hash-object qa/be-hoc-lop-a/refs/tts-math-normalizer-v2.js)" = 605a8ed9b335526af82c8870dca4753bd511b913
+          test "$(git hash-object qa/be-hoc-lop-a/refs/b20-variant-adapter.html)" = e14a0c831837a91125a59dd5ce2d65288d056038
       - name: Accepted math UX and original Layer A contract
         run: |
           node qa/be-hoc-lop-a/layer-a.test.cjs
