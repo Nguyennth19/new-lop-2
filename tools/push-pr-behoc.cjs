@@ -57,6 +57,65 @@ try {
   }
   console.log('      -> Đã kiểm tra ' + changed.length + ' file thay đổi: OK');
 
+  /* PREFLIGHT_CI_ALLOWLIST_GUARD_START */
+  // Đối chiếu trực tiếp allowlist A/M và hash-object từ .github/workflows/be-hoc-layer-a-no-deploy.yml trước khi push
+  {
+    const wfFile = path.join(WT_DIR, '.github/workflows/be-hoc-layer-a-no-deploy.yml');
+    if (fs.existsSync(wfFile)) {
+      const wfText = fs.readFileSync(wfFile, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+      const baseMatch = wfText.match(/^\s*base=([0-9a-f]{40})\s*$/m);
+      const addMatch = wfText.match(/A\)\n\s+case "\$filename" in\n\s+([^\n]+?)\)\s*;;/m);
+      const modMatch = wfText.match(/M\)\n\s+case "\$filename" in\n\s+([^\n]+?)\)\s*;;/m);
+
+      const globToRegExp = (pat) => {
+        const escaped = pat.replace(/[.+^$()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.');
+        return new RegExp('^' + escaped + '$');
+      };
+
+      if (baseMatch && addMatch && modMatch) {
+        const baseSha = baseMatch[1];
+        const addRes = addMatch[1].split('|').map(s => s.trim()).filter(Boolean).map(globToRegExp);
+        const modRes = modMatch[1].split('|').map(s => s.trim()).filter(Boolean).map(globToRegExp);
+        const diffLines = runGit(WT_DIR, ['diff', '--name-status', baseSha, 'HEAD']).split(/\r?\n/).filter(Boolean);
+        const violations = [];
+
+        for (const line of diffLines) {
+          const parts = line.split('\t');
+          const st = parts[0];
+          const fn = parts[1];
+          if (!fn) continue;
+          if (st === 'A') {
+            if (!addRes.some(r => r.test(fn))) violations.push('UNAPPROVED_ADD ' + fn);
+          } else if (st === 'M') {
+            if (!modRes.some(r => r.test(fn))) violations.push('UNAPPROVED_MODIFY ' + fn);
+          } else {
+            violations.push('UNAPPROVED_STATUS ' + st + ' ' + fn);
+          }
+        }
+
+        // Kiểm tra các dòng khóa git hash-object cố định trong workflow
+        const pinnedRe = /test "\$\(git hash-object ([^)]+)\)" = ([0-9a-f]{40})/g;
+        let pm;
+        while ((pm = pinnedRe.exec(wfText)) !== null) {
+          const fTarget = pm[1].trim();
+          const expectedHash = pm[2].trim();
+          const actualHash = runGit(WT_DIR, ['hash-object', fTarget]);
+          if (actualHash !== expectedHash) {
+            violations.push('HASH_LOCK_MISMATCH ' + fTarget + ' (expected ' + expectedHash + ', got ' + actualHash + ')');
+          }
+        }
+
+        if (violations.length > 0) {
+          console.error('[CHẶN PRE-FLIGHT CI] PR sẽ đỏ trên be-hoc-layer-a-no-deploy.yml:');
+          violations.forEach(v => console.error('  - ' + v));
+          process.exit(1);
+        }
+        console.log('      -> Pre-flight CI Allowlist & Hash-Lock: PASS (0 vi phạm)');
+      }
+    }
+  }
+/* PREFLIGHT_CI_ALLOWLIST_GUARD_END */
+
   console.log('[5/5] Đẩy lên nhánh PR origin/' + prBranch + '...');
   runGit(WT_DIR, ['push', '-u', 'origin', 'HEAD:refs/heads/' + prBranch]);
 
