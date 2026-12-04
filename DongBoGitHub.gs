@@ -346,16 +346,25 @@ function boSungDu75BaiMucLuc_(sheetBaiHoc) {
   const existingIds = {};
   const lastRow = sheetBaiHoc.getLastRow();
   if (lastRow > 1) {
-    const vals = sheetBaiHoc.getRange(2, colId + 1, lastRow - 1, 1).getValues();
+    const idRange = sheetBaiHoc.getRange(2, colId + 1, lastRow - 1, 1);
+    const vals = idRange.getValues();
+    let normalizedAny = false;
     for (let i = 0; i < vals.length; i++) {
-      const id = String(vals[i][0] || '').trim();
+      let id = String(vals[i][0] || '').trim();
+      const mShort = id.match(/^toan_b([1-9])$/);
+      if (mShort) {
+        id = 'toan_b0' + mShort[1];
+        vals[i][0] = id;
+        normalizedAny = true;
+      }
       if (id) existingIds[id] = true;
     }
+    if (normalizedAny) idRange.setValues(vals);
   }
 
   const rowsToAppend = [];
   for (let n = 1; n <= CAU_HINH_DONG_BO_GH.TONG_SO_BAI_CHUONG_TRINH; n++) {
-    const lid = 'toan_b' + n;
+    const lid = 'toan_b' + (n < 10 ? '0' + n : String(n));
     if (existingIds[lid]) continue;
     const obj = {
       lesson_id: lid,
@@ -774,6 +783,7 @@ function ghiBatchTrangThaiBaiHoc_(sheetBaiHoc, updatedMap) {
     lastCol = headers.length;
   }
 
+  const colTitle = headers.indexOf('title');
   const colLevels = headers.indexOf('levels');
   const colVersion = headers.indexOf('version');
   const colCount = headers.indexOf('question_count');
@@ -797,9 +807,21 @@ function ghiBatchTrangThaiBaiHoc_(sheetBaiHoc, updatedMap) {
   const now = new Date();
 
   for (let i = 0; i < data.length; i++) {
-    const lid = String(data[i][colId] || '').trim();
+    let lid = String(data[i][colId] || '').trim();
+    const mShort = lid.match(/^toan_b([1-9])$/);
+    if (mShort) {
+      lid = 'toan_b0' + mShort[1];
+      data[i][colId] = lid;
+      changedAny = true;
+    }
     const u = updatedMap[lid];
     if (!u) continue;
+    if (colTitle !== -1 && u.item && u.item.title) {
+      const curTitle = String(data[i][colTitle] || '').trim();
+      if (!curTitle || /chờ cập nhật/i.test(curTitle)) {
+        data[i][colTitle] = String(u.item.title).trim();
+      }
+    }
 
     const lvPresent = {};
     for (let k = 0; k < u.questions.length; k++) {
