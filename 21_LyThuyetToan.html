@@ -47,6 +47,7 @@ function damBaoCssLyThuyetTrucQuan_(){
  '#mathFullScreen .ml-tv-jug.full .ml-tv-water{height:82%}'+
  '#mathFullScreen .ml-tv-jug.half .ml-tv-water{height:40%}'+
  '#mathFullScreen .ml-tv-jug b{position:relative;z-index:2;display:block;margin-top:34px;font-size:15px;color:#0f172a}'+
+ '#mathFullScreen .ml-tv-pic{display:inline-block;object-fit:contain;vertical-align:middle;user-select:none}'+
  '#mathFullScreen .ml-tv-fan{font-size:44px;display:inline-block;transition:transform .4s ease}'+
  '#mathFullScreen .ml-tv-fan.spin{animation:mlTvSpin 1s linear infinite}'+
  '@keyframes mlTvSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'+
@@ -54,10 +55,18 @@ function damBaoCssLyThuyetTrucQuan_(){
  document.head.appendChild(st);
 }
 
+const TV_REPO_ASSETS=Object.freeze({"STICK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-01.webp","BUNDLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-02.webp","HEN":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-04.webp","DUCK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-05.webp","BIRD":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-06.webp","FISH":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-07.webp","DOG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-02.webp","RABBIT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-03.webp","EGG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-07.webp","MILK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-12.webp","FLOWER_RED":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH10/KL-SH10-02.webp","FLOWER_PINK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH07/KL-SH07-09.webp","PIG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M09/KL-M09-07.webp","BOTTLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH12/KL-SH12-08.webp","WEIGHT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M04/KL-M04-04.webp","GIRL_MI":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/girl/home/KL2_GIRL_HOME_01_STAND_v1.webp"});
+function tvImg_(key,fallbackEmoji,size,alt){
+ const u=TV_REPO_ASSETS[key];
+ const px=Number(size)||36;
+ if(!u)return '<span style="font-size:'+Math.round(px*0.72)+'px">'+fallbackEmoji+'</span>';
+ return '<img class="ml-tv-pic" src="'+u+'" alt="'+(alt||'')+'" width="'+px+'" height="'+px+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(\''+fallbackEmoji+'\'))">';
+}
 function tvBundle_(n){
- return Array.from({length:n},()=>'<span class="ml-tv-bundle" title="1 chục (10 que)"><i></i><i></i><i></i><i></i><i></i></span>').join('');
+ return Array.from({length:n},()=>TV_REPO_ASSETS.BUNDLE?tvImg_('BUNDLE','🧱',46,'1 bó chục'):'<span class="ml-tv-bundle"><i></i><i></i><i></i><i></i><i></i></span>').join('');
 }
 function tvSticks_(n,cls){
+ if(!cls&&TV_REPO_ASSETS.STICK)return Array.from({length:n},()=>tvImg_('STICK','|',32,'Que tính')).join('');
  return Array.from({length:n},()=>'<span class="ml-tv-stick '+(cls||'')+'"></span>').join('');
 }
 function tvRod_(color){
@@ -141,7 +150,7 @@ const KHO_LY_THUYET_TOAN_2 = {
    '</div>'+
    '<div class="ml-tv-stage">'+
     '<div id="mlTvB03SceneAdd" class="ml-tv-row" style="flex-direction:column">'+
-     '<div style="font-size:15px;font-weight:700;color:#0369a1">🐠🐠🐠🐠🐠🐠 (6 con cá)  +  🐠🐠🐠 (3 con cá)</div>'+
+     '<div style="font-size:15px;font-weight:700;color:#0369a1">'+Array.from({length:6},()=>tvImg_('FISH','🐠',30,'Cá vàng')).join('')+' (6 con cá) + '+Array.from({length:3},()=>tvImg_('FISH','🐠',30,'Cá vàng')).join('')+' (3 con cá)</div>'+
      '<div class="ml-tv-row" style="gap:10px">'+
       '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">6</button><span class="ml-tv-tag">Số hạng</span></div>'+
       '<strong style="font-size:28px;color:#e11d48">+</strong>'+
@@ -151,7 +160,7 @@ const KHO_LY_THUYET_TOAN_2 = {
      '</div>'+
     '</div>'+
     '<div id="mlTvB03SceneSub" class="ml-tv-row" style="flex-direction:column" hidden>'+
-     '<div style="font-size:15px;font-weight:700;color:#15803d">🐦 12 con chim trên cành, 2 con bay đi</div>'+
+     '<div style="font-size:15px;font-weight:700;color:#15803d">'+tvImg_('BIRD','🐦',34,'Chim sẻ')+' 12 con chim trên cành, 2 con bay đi</div>'+
      '<div class="ml-tv-row" style="gap:10px">'+
       '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">12</button><span class="ml-tv-tag">Số bị trừ</span></div>'+
       '<strong style="font-size:28px;color:#e11d48">−</strong>'+
@@ -240,13 +249,13 @@ const KHO_LY_THUYET_TOAN_2 = {
   initStatus:'Khung 10 đang có 9 bông hoa đỏ (trống 1 ô), bên ngoài có 5 bông hoa vàng. Bấm "Gộp cho tròn 10" để xem điều kỳ diệu nhé!',
   renderVisual:()=>{
    let cells='';
-   for(let i=0;i<9;i++)cells+='<div class="ml-tv-cell filled">🌺</div>';
+   for(let i=0;i<9;i++)cells+='<div class="ml-tv-cell filled">'+tvImg_('FLOWER_RED','🌺',32,'Hoa đỏ')+'</div>';
    cells+='<div class="ml-tv-cell" id="mlTvB07Slot"></div>';
    return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b07-toggle">'+muiIcon('sparkles')+' Gộp cho tròn 10</button></div>'+
     '<div class="ml-tv-stage">'+
      '<div class="ml-tv-row">'+
       '<div><div style="text-align:center;font-weight:800;font-size:13px;color:#b45309;margin-bottom:6px">KHUNG 10 Ô</div><div class="ml-tv-tenframe">'+cells+'</div></div>'+
-      '<div class="ml-tv-card orange" style="max-width:210px"><h3>HOA VÀNG BÊN NGOÀI</h3><div id="mlTvB07Out" style="font-size:26px;letter-spacing:4px">🌼🌼🌼🌼🌼</div><p id="mlTvB07Note" style="margin:8px 0 0;font-size:13px;font-weight:700">9 + 5 = ?</p></div>'+
+      '<div class="ml-tv-card orange" style="max-width:210px"><h3>HOA VÀNG BÊN NGOÀI</h3><div id="mlTvB07Out" style="font-size:26px;letter-spacing:4px">'+Array.from({length:5},()=>tvImg_('FLOWER_PINK','🌼',32,'Hoa')).join('')+'</div><p id="mlTvB07Note" style="margin:8px 0 0;font-size:13px;font-weight:700">9 + 5 = ?</p></div>'+
      '</div>'+
     '</div>';
   }
@@ -286,13 +295,13 @@ const KHO_LY_THUYET_TOAN_2 = {
   initStatus:'Khay trứng đang có sẵn 8 quả, bên ngoài có thêm 2 quả trứng. Em hãy bấm nút "Thêm vào khay" nhé!',
   renderVisual:()=>{
    let cells='';
-   for(let i=0;i<8;i++)cells+='<div class="ml-tv-cell filled">🥚</div>';
+   for(let i=0;i<8;i++)cells+='<div class="ml-tv-cell filled">'+tvImg_('EGG','🥚',30,'Quả trứng')+'</div>';
    cells+='<div class="ml-tv-cell" id="mlTvB09E1"></div><div class="ml-tv-cell" id="mlTvB09E2"></div>';
    return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b09-toggle">'+muiIcon('sparkles')+' Thêm vào khay</button></div>'+
     '<div class="ml-tv-stage">'+
      '<div class="ml-tv-row">'+
       '<div><div style="text-align:center;font-weight:800;font-size:13px;color:#b45309;margin-bottom:6px">KHAY TRỨNG</div><div class="ml-tv-tenframe">'+cells+'</div></div>'+
-      '<div class="ml-tv-card" style="max-width:220px"><h3>TRỨNG THÊM VÀO</h3><div id="mlTvB09Out" style="font-size:28px">🥚 🥚</div><p id="mlTvB09Eq" style="margin:8px 0 0;font-weight:800;color:#0369a1">Có: 8 quả · Thêm: 2 quả</p></div>'+
+      '<div class="ml-tv-card" style="max-width:220px"><h3>TRỨNG THÊM VÀO</h3><div id="mlTvB09Out" style="font-size:28px">'+tvImg_('EGG','🥚',32,'Quả trứng')+tvImg_('EGG','🥚',32,'Quả trứng')+'</div><p id="mlTvB09Eq" style="margin:8px 0 0;font-weight:800;color:#0369a1">Có: 8 quả · Thêm: 2 quả</p></div>'+
      '</div>'+
     '</div>';
   }
@@ -373,11 +382,11 @@ const KHO_LY_THUYET_TOAN_2 = {
   renderVisual:()=>
    '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b13-toggle">'+muiIcon('sparkles')+' Thêm 3 bông nhiều hơn</button></div>'+
    '<div class="ml-tv-stage" style="align-items:flex-start">'+
-    '<div class="ml-tv-row" style="justify-content:flex-start"><strong style="min-width:92px">Hoa đỏ (6):</strong><div style="font-size:26px;letter-spacing:4px">🌺🌺🌺🌺🌺🌺</div></div>'+
+    '<div class="ml-tv-row" style="justify-content:flex-start"><strong style="min-width:92px">Hoa đỏ (6):</strong><div style="font-size:26px;letter-spacing:4px">'+Array.from({length:6},()=>tvImg_('FLOWER_RED','🌺',32,'Hoa đỏ')).join('')+'</div></div>'+
     '<div class="ml-tv-row" style="justify-content:flex-start"><strong style="min-width:92px">Hoa vàng:</strong>'+
      '<div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">'+
-      '<span style="font-size:26px;letter-spacing:4px;opacity:.45;border:2px dashed #94a3b8;padding:2px 8px;border-radius:10px" title="Phần bằng hoa đỏ">🌼🌼🌼🌼🌼🌼</span>'+
-      '<span id="mlTvB13More" style="font-size:26px;letter-spacing:4px;border:2px solid #f59e0b;background:#fef3c7;padding:2px 8px;border-radius:10px" hidden>🌼🌼🌼 <b style="font-size:14px;color:#b45309">(+3)</b></span>'+
+      '<span style="font-size:26px;letter-spacing:4px;opacity:.45;border:2px dashed #94a3b8;padding:2px 8px;border-radius:10px" title="Phần bằng hoa đỏ">'+Array.from({length:6},()=>tvImg_('FLOWER_PINK','🌼',32,'Hoa')).join('')+'</span>'+
+      '<span id="mlTvB13More" style="font-size:26px;letter-spacing:4px;border:2px solid #f59e0b;background:#fef3c7;padding:2px 8px;border-radius:10px" hidden>'+Array.from({length:3},()=>tvImg_('FLOWER_PINK','🌼',32,'Hoa')).join('')+' <b style="font-size:14px;color:#b45309">(+3)</b></span>'+
      '</div>'+
     '</div>'+
     '<div id="mlTvB13Res" style="align-self:center" hidden><span class="ml-tv-badge">6 + 3 = 9 (bông hoa vàng)</span></div>'+
@@ -394,7 +403,7 @@ const KHO_LY_THUYET_TOAN_2 = {
   initStatus:'Chú chim bồ câu đang mang phép tính 14 − 5. Em hãy bấm chọn chiếc chuồng có số đúng nhé!',
   renderVisual:()=>
    '<div class="ml-tv-stage">'+
-    '<div id="mlTvB14Bird" style="font-size:24px;font-weight:900;background:#e0f2fe;padding:10px 20px;border-radius:999px;border:2px solid #0284c7">🕊️ Bồ câu mang thư: 14 − 5 = ?</div>'+
+    '<div id="mlTvB14Bird" style="font-size:24px;font-weight:900;background:#e0f2fe;padding:10px 20px;border-radius:999px;border:2px solid #0284c7">'+tvImg_('BIRD','🕊️',34,'Chim')+' Bồ câu mang thư: 14 − 5 = ?</div>'+
     '<div class="ml-tv-row" style="gap:14px">'+
      [9,13,15].map(n=>'<button type="button" class="ml-tv-btn" data-ml-tv-act="b14-coop" data-val="'+n+'">🏠 Chuồng số '+n+'</button>').join('')+
     '</div>'+
@@ -419,7 +428,7 @@ const KHO_LY_THUYET_TOAN_2 = {
      '<g id="mlTvB15Beam" style="transform-origin:210px 76px;transform:rotate(-11deg);transition:transform .5s ease">'+
       '<line x1="80" y1="76" x2="340" y2="76" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>'+
       '<rect x="46" y="79" width="76" height="10" rx="5" fill="#0284c7"/>'+
-      '<text x="84" y="68" text-anchor="middle" font-size="30">🥛</text>'+
+      ''+(TV_REPO_ASSETS.MILK?'<image href="'+TV_REPO_ASSETS.MILK+'" x="64" y="34" width="40" height="42"/>':'<text x="84" y="68" text-anchor="middle" font-size="30">🥛</text>')+''+
       '<rect x="298" y="79" width="76" height="10" rx="5" fill="#0284c7"/>'+
       '<g id="mlTvB15Weight" style="display:none"><rect x="316" y="38" width="40" height="38" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><text x="336" y="63" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">1 kg</text></g>'+
      '</g>'+
@@ -463,7 +472,7 @@ const KHO_LY_THUYET_TOAN_2 = {
    '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b17-toggle">'+muiIcon('sparkles')+' Xem cân nặng</button></div>'+
    '<div class="ml-tv-stage">'+
     '<svg viewBox="0 0 260 190" style="width:100%;max-width:260px;height:auto">'+
-     '<text x="130" y="34" text-anchor="middle" font-size="28">👧 Bạn Mi</text>'+
+     ''+(TV_REPO_ASSETS.GIRL_MI?'<image href="'+TV_REPO_ASSETS.GIRL_MI+'" x="76" y="2" width="44" height="44"/><text x="152" y="32" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Bạn Mi</text>':'<text x="130" y="34" text-anchor="middle" font-size="28">👧 Bạn Mi</text>')+''+
      '<circle cx="130" cy="115" r="64" fill="#fffbeb" stroke="#0284c7" stroke-width="5"/>'+
      '<text x="130" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>'+
      '<text x="178" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">5</text>'+
@@ -491,8 +500,8 @@ const KHO_LY_THUYET_TOAN_2 = {
   renderVisual:()=>
    '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b18-toggle">'+muiIcon('sparkles')+' Đổi 2 thỏ thành 4 gà</button></div>'+
    '<div class="ml-tv-stage">'+
-    '<div class="ml-tv-card" style="width:100%;max-width:460px"><h3>CẦU 1 (ĐÃ BIẾT)</h3><div style="font-size:26px">🐇  ⚖️  🐔 🐔</div><small style="font-weight:700">1 con thỏ nặng bằng 2 con gà</small></div>'+
-    '<div class="ml-tv-card hl" style="width:100%;max-width:460px"><h3>CẦU 2 (SUY LUẬN)</h3><div style="font-size:26px">🐕  ⚖️  <span id="mlTvB18Right">🐇 🐇</span></div><small id="mlTvB18Sub" style="font-weight:700">1 con chó nặng bằng 2 con thỏ</small></div>'+
+    '<div class="ml-tv-card" style="width:100%;max-width:460px"><h3>CẦU 1 (ĐÃ BIẾT)</h3><div style="font-size:26px">'+tvImg_('RABBIT','🐇',38,'Thỏ')+' ⚖️ '+tvImg_('HEN','🐔',34,'Gà')+tvImg_('HEN','🐔',34,'Gà')+'</div><small style="font-weight:700">1 con thỏ nặng bằng 2 con gà</small></div>'+
+    '<div class="ml-tv-card hl" style="width:100%;max-width:460px"><h3>CẦU 2 (SUY LUẬN)</h3><div style="font-size:26px">'+tvImg_('DOG','🐕',40,'Chó')+' ⚖️ <span id="mlTvB18Right">'+tvImg_('RABBIT','🐇',36,'Thỏ')+tvImg_('RABBIT','🐇',36,'Thỏ')+'</span></div><small id="mlTvB18Sub" style="font-weight:700">1 con chó nặng bằng 2 con thỏ</small></div>'+
    '</div>'
  },
  toan_b19:{
@@ -532,8 +541,8 @@ const KHO_LY_THUYET_TOAN_2 = {
    '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b21-toggle">'+muiIcon('sparkles')+' Gộp đĩa cân bên phải</button></div>'+
    '<div class="ml-tv-stage">'+
     '<div class="ml-tv-grid2">'+
-     '<div class="ml-tv-card hl"><h3>ĐĨA CÂN TRÁI</h3><div style="font-size:38px">🐷</div><div style="margin-top:6px"><span class="ml-tv-badge" id="mlTvB21Pig">? kg</span></div></div>'+
-     '<div class="ml-tv-card orange"><h3>ĐĨA CÂN PHẢI</h3><div style="font-size:34px">🐐 (28 kg) + 🦆 (5 kg)</div><p id="mlTvB21Sum" style="margin:8px 0 0;font-weight:800;color:#b45309">28 + 5 = ?</p></div>'+
+     '<div class="ml-tv-card hl"><h3>ĐĨA CÂN TRÁI</h3><div>'+tvImg_('PIG','🐷',52,'Chú lợn')+'</div><div style="margin-top:6px"><span class="ml-tv-badge" id="mlTvB21Pig">? kg</span></div></div>'+
+     '<div class="ml-tv-card orange"><h3>ĐĨA CÂN PHẢI</h3><div style="font-size:34px">🐐 (28 kg) + '+tvImg_('DUCK','🦆',38,'Chú vịt')+' (5 kg)</div><p id="mlTvB21Sum" style="margin:8px 0 0;font-weight:800;color:#b45309">28 + 5 = ?</p></div>'+
     '</div>'+
    '</div>'
  },
@@ -730,9 +739,9 @@ function xuLyTuongTacLyThuyet_(btn){
   setSt(on?'✅ Số 27 gồm 2 chục và 7 đơn vị, viết là 27 = 20 + 7.':'💡 Bấm "Tách số" để tách 27 thành tổng các chục và đơn vị nhé!');
  }else if(act==='b07-toggle'){
   const slot=document.getElementById('mlTvB07Slot'),out=document.getElementById('mlTvB07Out'),note=document.getElementById('mlTvB07Note');
-  const on=slot&&!slot.textContent;
-  if(slot){slot.textContent=on?'🌼':'';slot.classList.toggle('filled',on);}
-  if(out)out.textContent=on?'🌼🌼🌼🌼':'🌼🌼🌼🌼🌼';
+  const on=slot&&!slot.innerHTML;
+  if(slot){slot.innerHTML=on?tvImg_('FLOWER_PINK','🌼',32,'Hoa'):'';slot.classList.toggle('filled',on);}
+  if(out)out.innerHTML=Array.from({length:on?4:5},()=>tvImg_('FLOWER_PINK','🌼',32,'Hoa')).join('');
   if(note)note.textContent=on?'10 + 4 = 14':'9 + 5 = ?';
   btn.innerHTML=on?muiIcon('refresh')+' Xem lại trước khi gộp':muiIcon('sparkles')+' Gộp cho tròn 10';
   setSt(on?'✅ 9 gộp 1 được 10; 10 cộng 4 bằng 14 (9 + 5 = 14).':'💡 Bấm "Gộp cho tròn 10" để chuyển 1 bông hoa vàng vào lấp đầy khung 10 nhé!');
@@ -744,9 +753,9 @@ function xuLyTuongTacLyThuyet_(btn){
   setSt(on?'✅ 8 que đỏ gộp 2 que xanh thành 1 bó chục (10), còn 4 que xanh → 8 + 6 = 14.':'💡 Bấm nút để gộp 2 que xanh sang cùng 8 que đỏ cho tròn 1 chục nhé!');
  }else if(act==='b09-toggle'){
   const e1=document.getElementById('mlTvB09E1'),e2=document.getElementById('mlTvB09E2'),out=document.getElementById('mlTvB09Out'),eq=document.getElementById('mlTvB09Eq');
-  const on=e1&&!e1.textContent;
-  [e1,e2].forEach(el=>{if(el){el.textContent=on?'🥚':'';el.classList.toggle('filled',on);}});
-  if(out)out.textContent=on?'✅ Đã đặt vào khay!':'🥚 🥚';
+  const on=e1&&!e1.innerHTML;
+  [e1,e2].forEach(el=>{if(el){el.innerHTML=on?tvImg_('EGG','🥚',30,'Quả trứng'):'';el.classList.toggle('filled',on);}});
+  if(out)out.innerHTML=on?'✅ Đã đặt vào khay!':(tvImg_('EGG','🥚',32,'Quả trứng')+tvImg_('EGG','🥚',32,'Quả trứng'));
   if(eq)eq.textContent=on?'8 + 2 = 10 (quả trứng)':'Có: 8 quả · Thêm: 2 quả';
   btn.innerHTML=on?muiIcon('refresh')+' Lấy ra xem lại':muiIcon('sparkles')+' Thêm vào khay';
   setSt(on?'✅ Thêm vào thì làm phép tính cộng: 8 + 2 = 10 quả trứng.':'💡 Bấm "Thêm vào khay" để đặt 2 quả trứng vào khay nhé!');
@@ -817,8 +826,8 @@ function xuLyTuongTacLyThuyet_(btn){
   setSt(on?'✅ Kim đồng hồ dừng chính xác ở vạch số 18 → Bạn Mi cân nặng 18 kg.':'💡 Bấm "Xem cân nặng" để xem kim đồng hồ chỉ vạch số mấy nhé!');
  }else if(act==='b18-toggle'){
   const r=document.getElementById('mlTvB18Right'),sub=document.getElementById('mlTvB18Sub');
-  const on=r&&r.textContent.includes('🐇');
-  if(r)r.textContent=on?'🐔 🐔 🐔 🐔':'🐇 🐇';
+  const on=r&&r.dataset.swapped!=='1';
+  if(r){r.dataset.swapped=on?'1':'0';r.innerHTML=on?Array.from({length:4},()=>tvImg_('HEN','🐔',34,'Gà')).join(''):(tvImg_('RABBIT','🐇',36,'Thỏ')+tvImg_('RABBIT','🐇',36,'Thỏ'));}
   if(sub)sub.textContent=on?'1 con chó nặng bằng 4 con gà (vẫn thăng bằng!)':'1 con chó nặng bằng 2 con thỏ';
   btn.innerHTML=on?muiIcon('refresh')+' Xem lại 2 con thỏ':muiIcon('sparkles')+' Đổi 2 thỏ thành 4 gà';
   setSt(on?'✅ Thay mỗi con thỏ bằng 2 con gà → 1 con chó cân nặng bằng 4 con gà!':'💡 Bấm nút để thay 2 con thỏ bằng 4 con gà xem cầu có thăng bằng không nhé!');
