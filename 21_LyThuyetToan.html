@@ -1,366 +1,606 @@
-/* Lý thuyết động Toán lớp 2 (KNTT) theo từng bài học.
+/* Lý thuyết trực quan & tương tác Toán lớp 2 (KNTT) theo từng bài học (toan_b01 -> toan_b24).
  * Không chấm điểm, không tính tiến độ, không ghi vào lịch sử làm bài. */
+function damBaoCssLyThuyetTrucQuan_(){
+ if(typeof document==='undefined'||document.getElementById('mlTheoryVisualCss'))return;
+ const st=document.createElement('style');
+ st.id='mlTheoryVisualCss';
+ st.textContent=
+ '#mathFullScreen .ml-tv-stage{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:18px;margin-top:14px;display:flex;flex-direction:column;gap:14px;align-items:center}'+
+ '#mathFullScreen .ml-tv-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;width:100%}'+
+ '#mathFullScreen .ml-tv-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}'+
+ '#mathFullScreen .ml-tv-card{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;text-align:center;flex:1;min-width:190px;transition:all .25s ease}'+
+ '#mathFullScreen .ml-tv-card.hl{background:#fef3c7;border-color:#f59e0b;box-shadow:0 4px 12px rgba(245,158,11,.18)}'+
+ '#mathFullScreen .ml-tv-card h3{margin:0 0 10px;font-size:13px;font-weight:800;color:#0369a1;background:#e0f2fe;padding:6px 10px;border-radius:10px}'+
+ '#mathFullScreen .ml-tv-card.orange h3{color:#b45309;background:#ffedd5}'+
+ '#mathFullScreen .ml-tv-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'+
+ '#mathFullScreen .ml-tv-btn{font-size:13px;border:1.5px solid #38bdf8;border-radius:12px;background:#e0f2fe;padding:8px 14px;color:#075985;font-weight:800;cursor:pointer;transition:all .18s ease}'+
+ '#mathFullScreen .ml-tv-btn:hover{background:#bae6fd;transform:translateY(-1px)}'+
+ '#mathFullScreen .ml-tv-btn.active{background:#0284c7;color:#fff;border-color:#0369a1}'+
+ '#mathFullScreen .ml-tv-btn.ok{background:#16a34a;color:#fff;border-color:#15803d}'+
+ '#mathFullScreen .ml-tv-btn.warn{background:#fef2f2;color:#dc2626;border-color:#fca5a5}'+
+ '#mathFullScreen .ml-tv-badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border-radius:999px;font-weight:900;font-size:18px;background:#fce7f3;color:#be185d;border:2px solid #f472b6}'+
+ '#mathFullScreen .ml-tv-bundle{display:inline-flex;gap:2px;padding:5px 7px;background:#e0f2fe;border:2px solid #0284c7;border-radius:8px;position:relative;margin:3px}'+
+ '#mathFullScreen .ml-tv-bundle::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:5px;background:#f43f5e;transform:translateY(-50%);border-radius:3px}'+
+ '#mathFullScreen .ml-tv-bundle i{width:4px;height:40px;background:#0284c7;border-radius:2px;display:block}'+
+ '#mathFullScreen .ml-tv-stick{display:inline-block;width:6px;height:40px;background:#f59e0b;border:1px solid #b45309;border-radius:3px;margin:2px 3px}'+
+ '#mathFullScreen .ml-tv-stick.red{background:#ef4444;border-color:#b91c1c}'+
+ '#mathFullScreen .ml-tv-stick.blue{background:#0ea5e9;border-color:#0369a1}'+
+ '#mathFullScreen .ml-tv-tenframe{display:grid;grid-template-columns:repeat(5,44px);gap:6px;padding:10px;background:#fff7ed;border:2.5px solid #f97316;border-radius:14px;justify-content:center}'+
+ '#mathFullScreen .ml-tv-cell{width:44px;height:44px;border-radius:10px;border:1.5px dashed #fdba74;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative;transition:all .25s ease}'+
+ '#mathFullScreen .ml-tv-cell.filled{border-style:solid;border-color:#fb923c;background:#fffbeb}'+
+ '#mathFullScreen .ml-tv-cell.crossed{opacity:.32;background:#f1f5f9}'+
+ '#mathFullScreen .ml-tv-cell.crossed::after{content:"✕";position:absolute;color:#dc2626;font-weight:900;font-size:26px}'+
+ '#mathFullScreen .ml-tv-pair-grid{display:grid;grid-template-columns:repeat(10,minmax(26px,1fr));gap:6px;width:100%;max-width:620px;align-items:center;justify-items:center}'+
+ '#mathFullScreen .ml-tv-animal{font-size:26px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid transparent;transition:all .25s ease}'+
+ '#mathFullScreen .ml-tv-animal.extra{border-color:#ef4444;background:#fef2f2;box-shadow:0 0 0 3px rgba(239,68,68,.2)}'+
+ '#mathFullScreen .ml-tv-link{width:3px;height:22px;background:repeating-linear-gradient(to bottom,#0284c7 0 4px,transparent 4px 8px);opacity:0;transition:opacity .25s ease}'+
+ '#mathFullScreen .ml-tv-link.on{opacity:1}'+
+ '#mathFullScreen .ml-tv-part-box{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:86px}'+
+ '#mathFullScreen .ml-tv-num-btn{font-size:28px;font-weight:900;width:62px;height:56px;border-radius:14px;border:2px solid #38bdf8;background:#f0f9ff;color:#0f172a;cursor:pointer;transition:all .2s ease}'+
+ '#mathFullScreen .ml-tv-num-btn.revealed{background:#fef3c7;border-color:#f59e0b;color:#b45309}'+
+ '#mathFullScreen .ml-tv-tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;opacity:0;transform:translateY(-6px);transition:all .25s ease}'+
+ '#mathFullScreen .ml-tv-tag.on{opacity:1;transform:translateY(0)}'+
+ '#mathFullScreen .ml-tv-dot{width:28px;height:28px;border-radius:50%;background:#fb923c;border:2px solid #c2410c;display:inline-flex;align-items:center;justify-content:center;transition:all .25s ease}'+
+ '#mathFullScreen .ml-tv-dot.off{opacity:.22;transform:scale(.85);background:#cbd5e1;border-color:#94a3b8}'+
+ '#mathFullScreen .ml-tv-jug{width:76px;height:96px;border:3px solid #0284c7;border-top:none;border-radius:0 0 14px 14px;position:relative;overflow:hidden;background:#f8fafc}'+
+ '#mathFullScreen .ml-tv-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#38bdf8,#0284c7);transition:height .5s ease}'+
+ '#mathFullScreen .ml-tv-jug.full .ml-tv-water{height:82%}'+
+ '#mathFullScreen .ml-tv-jug.half .ml-tv-water{height:40%}'+
+ '#mathFullScreen .ml-tv-jug b{position:relative;z-index:2;display:block;margin-top:34px;font-size:15px;color:#0f172a}'+
+ '#mathFullScreen .ml-tv-fan{font-size:44px;display:inline-block;transition:transform .4s ease}'+
+ '#mathFullScreen .ml-tv-fan.spin{animation:mlTvSpin 1s linear infinite}'+
+ '@keyframes mlTvSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'+
+ '@media(max-width:680px){#mathFullScreen .ml-tv-grid2{grid-template-columns:1fr}#mathFullScreen .ml-tv-tenframe{grid-template-columns:repeat(5,36px)}#mathFullScreen .ml-tv-cell{width:36px;height:36px;font-size:19px}#mathFullScreen .ml-tv-pair-grid{grid-template-columns:repeat(5,1fr)}}';
+ document.head.appendChild(st);
+}
+
+function tvBundle_(n){
+ return Array.from({length:n},()=>'<span class="ml-tv-bundle" title="1 chục (10 que)"><i></i><i></i><i></i><i></i><i></i></span>').join('');
+}
+function tvSticks_(n,cls){
+ return Array.from({length:n},()=>'<span class="ml-tv-stick '+(cls||'')+'"></span>').join('');
+}
+function tvRod_(color){
+ return '<div class="ml-ten-rod" style="--rod-color:'+(color||'#0284c7')+'">'+Array.from({length:10},()=>'<i></i>').join('')+'</div>';
+}
+function tvCube_(color,crossed){
+ return '<span class="ml-unit-cube" style="background:'+(color||'#facc15')+(crossed?';opacity:.25;outline:2px solid #dc2626':'')+'"></span>';
+}
+
 const KHO_LY_THUYET_TOAN_2 = {
- toan_b01: {
-  title: 'Bài 1: Ôn tập các số đến 100',
-  subtitle: 'Chủ đề 1 · Đọc, viết, cấu tạo chục – đơn vị và so sánh số đến 100',
-  points: [
-   '<strong>Cấu tạo số có hai chữ số:</strong> Gồm hàng <strong>chục</strong> (bên trái) và hàng <strong>đơn vị</strong> (bên phải).',
-   '<strong>Đọc và viết số:</strong> Đọc từ hàng chục sang hàng đơn vị (chú ý các cách đọc <em>mốt</em>, <em>tư</em>, <em>lăm</em>).',
-   '<strong>So sánh hai số:</strong> So sánh hàng chục trước; nếu hàng chục bằng nhau thì so sánh tiếp hàng đơn vị.'
+ toan_b01:{
+  title:'Bài 1. Ôn tập các số đến 100',
+  subtitle:'Chủ đề 1 · Bó chục, que tính rời và cấu tạo số Chục – Đơn vị',
+  points:[
+   'Số có hai chữ số gồm <strong>số chục</strong> và <strong>số đơn vị</strong>.',
+   'Đọc và viết số từ <strong>hàng chục</strong> rồi đến <strong>hàng đơn vị</strong>.',
+   'So sánh chữ số <strong>hàng chục</strong> trước, rồi đến <strong>hàng đơn vị</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Phân tích và so sánh 47 và 42',
-  steps: [
-   '<strong>Phân tích:</strong> 47 gồm 4 chục và 7 đơn vị (47 = 40 + 7).',
-   '<strong>So sánh:</strong> 47 và 42 đều có 4 chục, vì 7 > 2 nên <strong>47 > 42</strong>.',
-   '<strong>Sắp xếp:</strong> Từ bé đến lớn: 42, 47.'
-  ],
-  tip: 'Số có 2 chữ số luôn lớn hơn số có 1 chữ số; 100 là số bé nhất có 3 chữ số.'
+  visualTitle:'Mô hình bó chục và que tính rời (Số 34)',
+  initStatus:'Có 3 bó chục và 4 que rời nằm ngoài bảng. Hãy bấm nút "Gom que tính" để xếp vào bảng Chục – Đơn vị nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b01-toggle">'+muiIcon('sparkles')+' Gom que tính</button></div>'+
+   '<div class="ml-tv-stage" id="mlTvB01">'+
+    '<div class="ml-tv-row" id="mlTvB01Loose"><div class="ml-tv-card"><h3>QUE TÍNH ĐANG CÓ</h3><div>'+tvBundle_(3)+'<span style="display:inline-block;width:14px"></span>'+tvSticks_(4)+'</div><p style="margin:8px 0 0;font-size:13px">3 bó chục và 4 que tính rời</p></div></div>'+
+    '<div class="ml-tv-grid2" id="mlTvB01Table" hidden>'+
+     '<div class="ml-tv-card hl"><h3>CỘT CHỤC</h3><div>'+tvBundle_(3)+'</div><div style="font-size:28px;font-weight:900;color:#0284c7;margin-top:6px">3</div></div>'+
+     '<div class="ml-tv-card orange hl"><h3>CỘT ĐƠN VỊ</h3><div>'+tvSticks_(4)+'</div><div style="font-size:28px;font-weight:900;color:#d97706;margin-top:6px">4</div></div>'+
+    '</div>'+
+    '<div id="mlTvB01Res" hidden><span class="ml-tv-badge">Viết số: 34 · Đọc là: Ba mươi tư</span></div>'+
+   '</div>'
  },
- toan_b02: {
-  title: 'Bài 2: Tia số. Số liền trước, số liền sau',
-  subtitle: 'Chủ đề 1 · Vị trí các số trên tia số',
-  points: [
-   '<strong>Tia số:</strong> Bắt đầu từ số <strong>0</strong>, các vạch cách đều nhau và tăng dần từ trái sang phải.',
-   '<strong>Số liền sau</strong> của một số là số lớn hơn số đó <strong>1 đơn vị</strong> (cộng thêm 1).',
-   '<strong>Số liền trước</strong> của một số (khác 0) là số bé hơn số đó <strong>1 đơn vị</strong> (trừ đi 1).'
+ toan_b02:{
+  title:'Bài 2. Tia số. Số liền trước, số liền sau',
+  subtitle:'Chủ đề 1 · Quan sát tia số từ 0 đến 10 cùng Rô-bốt',
+  points:[
+   '<strong>Số 0</strong> ở vạch đầu tiên, là số bé nhất trên tia số.',
+   '<strong>Số liền trước</strong> nằm ngay <strong>bên trái</strong>, bé hơn 1 đơn vị.',
+   '<strong>Số liền sau</strong> nằm ngay <strong>bên phải</strong>, lớn hơn 1 đơn vị.'
   ],
-  exampleTitle: 'Ví dụ: Tìm số liền trước và liền sau của 35',
-  steps: [
-   '<strong>Số liền trước của 35:</strong> 35 − 1 = <strong>34</strong>.',
-   '<strong>Số liền sau của 35:</strong> 35 + 1 = <strong>36</strong>.',
-   '<strong>Trên tia số:</strong> 34 nằm bên trái 35, còn 36 nằm bên phải 35.'
-  ],
-  tip: 'Trên tia số, số ở bên phải luôn lớn hơn số ở bên trái.'
+  visualTitle:'Tia số tương tác (Xét số 4)',
+  initStatus:'Vạch số 4 trên tia số đang phát sáng màu vàng. Em hãy bấm "Sang trái" hoặc "Sang phải" để tìm số liền trước và số liền sau nhé!',
+  renderVisual:()=>{
+   let ticks='';
+   for(let i=0;i<=10;i++){
+    const x=40+i*56;
+    ticks+='<line x1="'+x+'" y1="82" x2="'+x+'" y2="98" stroke="#0f172a" stroke-width="2.5"/>'+
+     '<circle id="mlTvB02Node'+i+'" cx="'+x+'" cy="90" r="'+(i===4?15:9)+'" fill="'+(i===4?'#facc15':'#e0f2fe')+'" stroke="'+(i===4?'#b45309':'#0284c7')+'" stroke-width="2.5"/>'+
+     '<text x="'+x+'" y="122" text-anchor="middle" font-size="'+(i===4?19:15)+'" font-weight="800" fill="'+(i===4?'#b45309':'#1e293b')+'">'+i+'</text>';
+   }
+   return '<div class="ml-tv-actions">'+
+     '<button type="button" class="ml-tv-btn" data-ml-tv-act="b02-left">⬅ Sang trái (Liền trước)</button>'+
+     '<button type="button" class="ml-tv-btn" data-ml-tv-act="b02-right">Sang phải (Liền sau) ➡</button>'+
+     '<button type="button" class="ml-tv-btn" data-ml-tv-act="b02-reset">'+muiIcon('refresh')+' Về số 4</button>'+
+    '</div>'+
+    '<div class="ml-tv-stage">'+
+     '<svg viewBox="0 0 650 142" style="width:100%;max-width:650px;height:auto" aria-label="Tia số từ 0 đến 10">'+
+      '<defs><marker id="mlArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker></defs>'+
+      '<line x1="40" y1="90" x2="626" y2="90" stroke="#0f172a" stroke-width="3" marker-end="url(#mlArrR)"/>'+
+      ticks+
+      '<g id="mlTvB02ArcL" style="display:none"><path d="M264 74 Q236 28 208 74" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-dasharray="5 3"/><polygon points="208,74 218,65 212,78" fill="#ea580c"/><rect x="166" y="10" width="96" height="26" rx="13" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="214" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">Liền trước (-1)</text></g>'+
+      '<g id="mlTvB02ArcR" style="display:none"><path d="M264 74 Q292 28 320 74" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="5 3"/><polygon points="320,74 316,62 310,73" fill="#16a34a"/><rect x="276" y="10" width="92" height="26" rx="13" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="322" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">Liền sau (+1)</text></g>'+
+     '</svg>'+
+    '</div>';
+  }
  },
- toan_b03: {
-  title: 'Bài 3: Các thành phần của phép cộng, phép trừ',
-  subtitle: 'Chủ đề 1 · Số hạng, tổng, số bị trừ, số trừ và hiệu',
-  points: [
-   '<strong>Trong phép cộng:</strong> Các số đem cộng gọi là <strong>Số hạng</strong>, kết quả gọi là <strong>Tổng</strong>.',
-   '<strong>Trong phép trừ:</strong> Số đứng trước dấu trừ là <strong>Số bị trừ</strong>, số đứng sau dấu trừ là <strong>Số trừ</strong>, kết quả là <strong>Hiệu</strong>.',
-   '<strong>Lưu ý:</strong> Biểu thức 24 + 5 cũng gọi là một tổng; biểu thức 48 − 6 cũng gọi là một hiệu.'
+ toan_b03:{
+  title:'Bài 3. Các thành phần của phép cộng, phép trừ',
+  subtitle:'Chủ đề 1 · Bể cá (6 + 3 = 9) và đàn chim trên cành (12 − 2 = 10)',
+  points:[
+   '<strong>Phép cộng:</strong> Số hạng + Số hạng = Tổng.',
+   '<strong>Phép trừ:</strong> Số bị trừ − Số trừ = Hiệu.',
+   'Kết quả phép tính cũng gọi là <strong>Tổng</strong> hoặc <strong>Hiệu</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Gọi tên thành phần phép tính',
-  steps: [
-   '<strong>Phép cộng 24 + 5 = 29:</strong> 24 và 5 là <em>số hạng</em>; 29 là <em>tổng</em>.',
-   '<strong>Phép trừ 48 − 6 = 42:</strong> 48 là <em>số bị trừ</em>; 6 là <em>số trừ</em>; 42 là <em>hiệu</em>.'
-  ],
-  tip: 'Muốn tìm tổng ta làm phép cộng; muốn tìm hiệu ta làm phép trừ.'
+  visualTitle:'Chạm vào từng số để mở thẻ tên thành phần',
+  initStatus:'Em hãy chạm vào từng ô số 6, 3, 9 (hoặc chuyển sang Phép trừ) để xem tên gọi rơi xuống nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn active" id="mlTvB03TabAdd" data-ml-tv-act="b03-mode-add">🐠 Phép cộng (6 + 3 = 9)</button>'+
+    '<button type="button" class="ml-tv-btn" id="mlTvB03TabSub" data-ml-tv-act="b03-mode-sub">🐦 Phép trừ (12 − 2 = 10)</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b03-all">'+muiIcon('sparkles')+' Mở tất cả tên</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB03SceneAdd" class="ml-tv-row" style="flex-direction:column">'+
+     '<div style="font-size:15px;font-weight:700;color:#0369a1">🐠🐠🐠🐠🐠🐠 (6 con cá)  +  🐠🐠🐠 (3 con cá)</div>'+
+     '<div class="ml-tv-row" style="gap:10px">'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">6</button><span class="ml-tv-tag">Số hạng</span></div>'+
+      '<strong style="font-size:28px;color:#e11d48">+</strong>'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">3</button><span class="ml-tv-tag">Số hạng</span></div>'+
+      '<strong style="font-size:28px;color:#0f172a">=</strong>'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">9</button><span class="ml-tv-tag" style="background:#fce7f3;color:#be185d">Tổng</span></div>'+
+     '</div>'+
+    '</div>'+
+    '<div id="mlTvB03SceneSub" class="ml-tv-row" style="flex-direction:column" hidden>'+
+     '<div style="font-size:15px;font-weight:700;color:#15803d">🐦 12 con chim trên cành, 2 con bay đi</div>'+
+     '<div class="ml-tv-row" style="gap:10px">'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">12</button><span class="ml-tv-tag">Số bị trừ</span></div>'+
+      '<strong style="font-size:28px;color:#e11d48">−</strong>'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">2</button><span class="ml-tv-tag">Số trừ</span></div>'+
+      '<strong style="font-size:28px;color:#0f172a">=</strong>'+
+      '<div class="ml-tv-part-box"><button type="button" class="ml-tv-num-btn" data-ml-tv-act="b03-part">10</button><span class="ml-tv-tag" style="background:#fce7f3;color:#be185d">Hiệu</span></div>'+
+     '</div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b04: {
-  title: 'Bài 4: Hơn, kém nhau bao nhiêu',
-  subtitle: 'Chủ đề 1 · So sánh hai số lượng bằng phép trừ',
-  points: [
-   '<strong>Tìm phần hơn:</strong> Muốn biết nhóm nhiều hơn nhóm kia bao nhiêu, ta lấy <strong>số lớn trừ số bé</strong>.',
-   '<strong>Tìm phần kém:</strong> Muốn biết nhóm ít hơn nhóm kia bao nhiêu, ta cũng lấy <strong>số lớn trừ số bé</strong>.',
-   '<strong>Trình bày bài giải:</strong> Viết câu lời giải rõ ràng, phép tính kèm đơn vị trong ngoặc và đáp số.'
+ toan_b04:{
+  title:'Bài 4. Hơn, kém nhau bao nhiêu',
+  subtitle:'Chủ đề 1 · So sánh 10 con gà và 7 con vịt bằng sơ đồ ghép cặp 1-1',
+  points:[
+   'Muốn tìm <strong>hơn, kém nhau bao nhiêu</strong>, ta lấy <strong>số lớn trừ số bé</strong>.',
+   'Số lớn <strong>hơn</strong> bao nhiêu thì số bé <strong>kém</strong> bấy nhiêu.'
   ],
-  exampleTitle: 'Ví dụ: Lan có 15 nhãn vở, Minh có 11 nhãn vở',
-  steps: [
-   '<strong>Câu hỏi:</strong> Lan có nhiều hơn Minh mấy nhãn vở?',
-   '<strong>Phép tính:</strong> 15 − 11 = <strong>4</strong> (nhãn vở).',
-   '<strong>Kết luận:</strong> Lan nhiều hơn Minh 4 nhãn vở (Minh ít hơn Lan 4 nhãn vở).'
-  ],
-  tip: 'Hỏi "nhiều hơn bao nhiêu" hay "ít hơn bao nhiêu" đều làm phép trừ: Số lớn − Số bé.'
+  visualTitle:'Sơ đồ ghép cặp 1-1: 10 con gà và 7 con vịt',
+  initStatus:'Có 10 con gà và 7 con vịt đứng ở hai hàng rời nhau. Hãy bấm nút "Nối đôi bạn" để tìm xem gà hơn vịt mấy con nhé!',
+  renderVisual:()=>{
+   let rowTop='',rowMid='',rowBot='';
+   for(let i=0;i<10;i++){
+    rowTop+='<div class="ml-tv-animal" data-ml-b04-extra="'+(i>=7?'1':'0')+'">🐔</div>';
+    rowMid+='<div class="ml-tv-link" data-ml-b04-link="'+(i<7?'1':'0')+'"></div>';
+    rowBot+=i<7?'<div class="ml-tv-animal">🦆</div>':'<div class="ml-tv-animal" style="font-size:13px;color:#dc2626;font-weight:800" data-ml-b04-label></div>';
+   }
+   return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b04-toggle">'+muiIcon('sparkles')+' Nối đôi bạn</button></div>'+
+    '<div class="ml-tv-stage">'+
+     '<div class="ml-tv-pair-grid">'+rowTop+rowMid+rowBot+'</div>'+
+     '<div id="mlTvB04Res" hidden><span class="ml-tv-badge">10 − 7 = 3 (con gà)</span></div>'+
+    '</div>';
+  }
  },
- toan_b05: {
-  title: 'Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100',
-  subtitle: 'Chủ đề 1 · Đặt tính thẳng cột và tính nhẩm tròn chục',
-  points: [
-   '<strong>Đặt tính dọc:</strong> Viết hàng đơn vị thẳng hàng đơn vị, hàng chục thẳng hàng chục.',
-   '<strong>Thứ tự tính:</strong> Luôn tính từ <strong>phải sang trái</strong> (hàng đơn vị trước, hàng chục sau).',
-   '<strong>Tính nhẩm:</strong> Có thể cộng hoặc trừ các số tròn chục nhanh theo số chục.'
+ toan_b05:{
+  title:'Bài 5. Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100',
+  subtitle:'Chủ đề 1 · Đặt tính thẳng cột và tính từ phải sang trái',
+  points:[
+   'Cộng trừ số tròn chục: <strong>nhẩm theo các số chục</strong> (6 chục + 4 chục = 10 chục = 100).',
+   '<strong>Đặt tính thẳng cột:</strong> đơn vị thẳng đơn vị, chục thẳng chục.',
+   'Thực hiện tính lần lượt từ <strong>phải sang trái</strong>.'
   ],
-  exampleTitle: 'Ví dụ: 52 + 34 và 68 − 25',
-  steps: [
-   '<strong>52 + 34:</strong> ĐV: 2 + 4 = 6; Chục: 5 + 3 = 8 → Kết quả <strong>86</strong>.',
-   '<strong>68 − 25:</strong> ĐV: 8 − 5 = 3; Chục: 6 − 2 = 4 → Kết quả <strong>43</strong>.'
-  ],
-  tip: 'Khi đặt tính với số có 1 chữ số, nhớ viết thẳng cột hàng đơn vị.'
+  visualTitle:'Đặt tính dọc phép cộng 52 + 37',
+  initStatus:'Phép tính 52 + 37 đang viết theo hàng ngang. Em hãy bấm nút "Xếp cột dọc" để xem cách đặt tính và cộng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b05-toggle">'+muiIcon('sparkles')+' Xếp cột dọc</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB05Horiz" style="font-size:32px;font-weight:900;color:#0f172a;letter-spacing:2px">52 + 37 = ?</div>'+
+    '<div id="mlTvB05Vert" class="ml-theory-demo" style="width:100%;max-width:520px" hidden>'+
+     '<div class="ml-theory-calculation"><b>Đặt tính thẳng cột</b><div class="ml-theory-vertical"><div class="ml-theory-twocol muted"><span>CHỤC</span><span>ĐV</span></div><div class="ml-theory-twocol"><span>5</span><span>2</span></div><div class="ml-theory-twocol border"><span>3</span><span>7</span><em>+</em></div><div class="ml-theory-twocol result"><span>8</span><span>9</span></div></div></div>'+
+     '<div class="ml-theory-steps"><p><strong>Bước 1 (ĐV):</strong> 2 + 7 = <strong>9</strong>, viết 9.</p><p><strong>Bước 2 (Chục):</strong> 5 + 3 = <strong>8</strong>, viết 8.</p><p><strong>Kết quả:</strong> 52 + 37 = <strong>89</strong>.</p></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b06: {
-  title: 'Bài 6: Luyện tập chung',
-  subtitle: 'Chủ đề 1 · Tổng hợp kiến thức Ôn tập và bổ sung',
-  points: [
-   '<strong>Cấu tạo & thứ tự số:</strong> Xác định nhanh số liền trước, số liền sau và so sánh các số trong phạm vi 100.',
-   '<strong>Thành phần phép tính:</strong> Ghi nhớ đúng số hạng – tổng và số bị trừ – số trừ – hiệu.',
-   '<strong>Giải toán có lời văn:</strong> Đọc kĩ đề để chọn đúng phép cộng hoặc phép trừ (hơn, kém bao nhiêu).'
+ toan_b06:{
+  title:'Bài 6. Luyện tập chung',
+  subtitle:'Chủ đề 1 · Bóc tách số thành tổng các chục và đơn vị (27 = 20 + 7)',
+  points:[
+   'Nắm vững thứ tự các số từ bé đến lớn trên <strong>tia số</strong>.',
+   'Viết số có hai chữ số thành <strong>tổng các chục và đơn vị</strong>.',
+   'Tính thành thạo cộng trừ không nhớ trong phạm vi 100.'
   ],
-  exampleTitle: 'Ví dụ: Tổng hợp nhanh Chủ đề 1',
-  steps: [
-   '<strong>Bước 1:</strong> Tìm số lớn nhất, số bé nhất trong dãy số cho trước.',
-   '<strong>Bước 2:</strong> Đặt tính thẳng cột với phép cộng, trừ không nhớ.',
-   '<strong>Bước 3:</strong> Kiểm tra lại kết quả và đơn vị trước khi nộp bài.'
-  ],
-  tip: 'Đọc thật kĩ câu hỏi xem đề yêu cầu tìm tổng, tìm hiệu hay so sánh hơn kém.'
+  visualTitle:'Thẻ bóc tách số 27 thành Chục và Đơn vị',
+  initStatus:'Thẻ số 27 đang hiển thị nguyên khối. Em hãy bấm nút "Tách số" để xem 27 gồm mấy chục và mấy đơn vị nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b06-toggle">'+muiIcon('sparkles')+' Tách số</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB06Whole" class="ml-tv-badge" style="font-size:34px;padding:12px 28px">27</div>'+
+    '<div id="mlTvB06Split" class="ml-tv-row" hidden>'+
+     '<div class="ml-tv-card hl" style="max-width:160px"><h3>2 CHỤC</h3><div style="font-size:32px;font-weight:900;color:#0284c7">20</div></div>'+
+     '<strong style="font-size:32px;color:#e11d48">+</strong>'+
+     '<div class="ml-tv-card orange hl" style="max-width:160px"><h3>7 ĐƠN VỊ</h3><div style="font-size:32px;font-weight:900;color:#d97706">7</div></div>'+
+     '<strong style="font-size:32px;color:#0f172a">=</strong>'+
+     '<span class="ml-tv-badge" style="font-size:26px">27</span>'+
+    '</div>'+
+   '</div>'
  },
- toan_b07: {
-  title: 'Bài 7: Phép cộng (qua 10) trong phạm vi 20',
-  subtitle: 'Chủ đề 2 · Kĩ thuật tách số để gộp cho đủ 10',
-  points: [
-   '<strong>Cách 1 (Đếm tiếp):</strong> Giữ nguyên số lớn rồi đếm thêm số đơn vị của số còn lại.',
-   '<strong>Cách 2 (Tách số làm tròn 10):</strong> Tách số thứ hai để gộp với số thứ nhất thành <strong>10</strong>, rồi lấy 10 cộng phần còn lại.',
-   '<strong>Ghi nhớ cặp số tạo thành 10:</strong> 9+1, 8+2, 7+3, 6+4, 5+5.'
+ toan_b07:{
+  title:'Bài 7. Phép cộng (qua 10) trong phạm vi 20',
+  subtitle:'Chủ đề 2 · Khung 10 ô với 9 bông hoa đỏ và 5 bông hoa vàng (9 + 5)',
+  points:[
+   '<strong>Tách số sau</strong> để gộp với số trước cho <strong>tròn 10</strong>.',
+   'Lấy <strong>10 cộng</strong> với phần còn lại.',
+   'Có thể <strong>đếm tiếp</strong> từ số lớn hơn.'
   ],
-  exampleTitle: 'Ví dụ: Tính nhẩm 8 + 5',
-  steps: [
-   '<strong>Bước 1 (Tách):</strong> Tách 5 thành <strong>2 và 3</strong> (vì 8 cần thêm 2 để đủ 10).',
-   '<strong>Bước 2 (Gộp 10):</strong> 8 + 2 = <strong>10</strong>.',
-   '<strong>Bước 3 (Cộng nốt):</strong> 10 + 3 = <strong>13</strong>. Vậy 8 + 5 = 13.'
-  ],
-  tip: 'Luôn nghĩ "cần thêm mấy để đủ 10" sẽ giúp em nhẩm phép cộng qua 10 cực nhanh!'
+  visualTitle:'Khung 10 ô cắm hoa (9 + 5 = ?)',
+  initStatus:'Khung 10 đang có 9 bông hoa đỏ (trống 1 ô), bên ngoài có 5 bông hoa vàng. Bấm "Gộp cho tròn 10" để xem điều kỳ diệu nhé!',
+  renderVisual:()=>{
+   let cells='';
+   for(let i=0;i<9;i++)cells+='<div class="ml-tv-cell filled">🌺</div>';
+   cells+='<div class="ml-tv-cell" id="mlTvB07Slot"></div>';
+   return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b07-toggle">'+muiIcon('sparkles')+' Gộp cho tròn 10</button></div>'+
+    '<div class="ml-tv-stage">'+
+     '<div class="ml-tv-row">'+
+      '<div><div style="text-align:center;font-weight:800;font-size:13px;color:#b45309;margin-bottom:6px">KHUNG 10 Ô</div><div class="ml-tv-tenframe">'+cells+'</div></div>'+
+      '<div class="ml-tv-card orange" style="max-width:210px"><h3>HOA VÀNG BÊN NGOÀI</h3><div id="mlTvB07Out" style="font-size:26px;letter-spacing:4px">🌼🌼🌼🌼🌼</div><p id="mlTvB07Note" style="margin:8px 0 0;font-size:13px;font-weight:700">9 + 5 = ?</p></div>'+
+     '</div>'+
+    '</div>';
+  }
  },
- toan_b08: {
-  title: 'Bài 8: Bảng cộng (qua 10)',
-  subtitle: 'Chủ đề 2 · Ghi nhớ và vận dụng bảng cộng trong phạm vi 20',
-  points: [
-   '<strong>Cấu trúc bảng cộng:</strong> Gồm các cột 9 cộng với một số, 8 cộng với một số, ..., đến 2 cộng với một số.',
-   '<strong>Tính chất giao hoán:</strong> Khi đổi chỗ hai số hạng thì tổng không thay đổi (ví dụ: 4 + 9 = 9 + 4 = 13).',
-   '<strong>Quy luật từng hàng:</strong> Các phép tính có cùng tổng nằm trên cùng một hàng ngang.'
+ toan_b08:{
+  title:'Bài 8. Bảng cộng (qua 10)',
+  subtitle:'Chủ đề 2 · Gộp que tính hai màu đỏ – xanh (8 + 6 = 14)',
+  points:[
+   'Thuộc lòng các phép tính trong <strong>bảng cộng qua 10</strong>.',
+   'Khi <strong>đổi chỗ hai số hạng</strong>, tổng không thay đổi.'
   ],
-  exampleTitle: 'Ví dụ: Vận dụng đổi chỗ để tính nhanh 3 + 9',
-  steps: [
-   '<strong>Bước 1:</strong> Đổi chỗ hai số hạng: 3 + 9 = <strong>9 + 3</strong>.',
-   '<strong>Bước 2:</strong> Nhớ bảng 9 cộng với một số: 9 + 3 = <strong>12</strong>.',
-   '<strong>Kết quả:</strong> 3 + 9 = 12.'
-  ],
-  tip: 'Thuộc bảng cộng 9, 8, 7, 6 rồi đổi chỗ số hạng là em làm được cả bảng cộng!'
+  visualTitle:'Mô hình que tính hai màu (8 + 6 = ?)',
+  initStatus:'Có 8 que đỏ và 6 que xanh. Hãy bấm nút "Gộp 2 que xanh cho tròn 10" để tạo thành 1 bó chục nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b08-toggle">'+muiIcon('sparkles')+' Gộp 2 que xanh cho tròn 10</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB08Before" class="ml-tv-grid2">'+
+     '<div class="ml-tv-card"><h3>8 QUE ĐỎ</h3><div>'+tvSticks_(8,'red')+'</div></div>'+
+     '<div class="ml-tv-card orange"><h3>6 QUE XANH</h3><div>'+tvSticks_(6,'blue')+'</div></div>'+
+    '</div>'+
+    '<div id="mlTvB08After" class="ml-tv-grid2" hidden>'+
+     '<div class="ml-tv-card hl"><h3>1 BÓ CHỤC (8 + 2 = 10)</h3><div>'+tvBundle_(1)+'</div></div>'+
+     '<div class="ml-tv-card orange hl"><h3>4 QUE XANH RỜI</h3><div>'+tvSticks_(4,'blue')+'</div></div>'+
+    '</div>'+
+    '<div id="mlTvB08Res" hidden><span class="ml-tv-badge">10 + 4 = 14 · Vậy 8 + 6 = 14</span></div>'+
+   '</div>'
  },
- toan_b09: {
-  title: 'Bài 9: Bài toán về thêm, bớt một số đơn vị',
-  subtitle: 'Chủ đề 2 · Giải toán có lời văn một bước',
-  points: [
-   '<strong>Bài toán về thêm:</strong> Có các từ khóa <em>thêm</em>, <em>mua thêm</em>, <em>bay đến thêm</em> → làm <strong>phép cộng</strong>.',
-   '<strong>Bài toán về bớt:</strong> Có các từ khóa <em>bớt đi</em>, <em>cho đi</em>, <em>bay đi</em>, <em>bán đi</em> → làm <strong>phép trừ</strong>.',
-   '<strong>3 bước giải chuẩn:</strong> Viết câu lời giải → Viết phép tính và đơn vị → Viết Đáp số.'
+ toan_b09:{
+  title:'Bài 9. Bài toán về thêm, bớt một số đơn vị',
+  subtitle:'Chủ đề 2 · Khay trứng của bạn Mai (8 quả, thêm 2 quả)',
+  points:[
+   'Bài toán <strong>cho thêm</strong>: thực hiện <strong>phép tính cộng</strong>.',
+   'Bài toán <strong>bớt đi</strong>: thực hiện <strong>phép tính trừ</strong>.',
+   'Lời giải phải có đủ: <strong>câu trả lời, phép tính và đáp số</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Trên cành có 9 con chim, bay đến thêm 5 con',
-  steps: [
-   '<strong>Tóm tắt:</strong> Có: 9 con chim; Thêm: 5 con chim; Hỏi có tất cả bao nhiêu con?',
-   '<strong>Phép tính:</strong> 9 + 5 = <strong>14</strong> (con chim).',
-   '<strong>Đáp số:</strong> 14 con chim.'
-  ],
-  tip: 'Gặp từ "thêm" nghĩ ngay phép cộng; gặp từ "bớt / còn lại" nghĩ ngay phép trừ.'
+  visualTitle:'Khay trứng trực quan của bạn Mai (8 + 2)',
+  initStatus:'Khay trứng đang có sẵn 8 quả, bên ngoài có thêm 2 quả trứng. Em hãy bấm nút "Thêm vào khay" nhé!',
+  renderVisual:()=>{
+   let cells='';
+   for(let i=0;i<8;i++)cells+='<div class="ml-tv-cell filled">🥚</div>';
+   cells+='<div class="ml-tv-cell" id="mlTvB09E1"></div><div class="ml-tv-cell" id="mlTvB09E2"></div>';
+   return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b09-toggle">'+muiIcon('sparkles')+' Thêm vào khay</button></div>'+
+    '<div class="ml-tv-stage">'+
+     '<div class="ml-tv-row">'+
+      '<div><div style="text-align:center;font-weight:800;font-size:13px;color:#b45309;margin-bottom:6px">KHAY TRỨNG</div><div class="ml-tv-tenframe">'+cells+'</div></div>'+
+      '<div class="ml-tv-card" style="max-width:220px"><h3>TRỨNG THÊM VÀO</h3><div id="mlTvB09Out" style="font-size:28px">🥚 🥚</div><p id="mlTvB09Eq" style="margin:8px 0 0;font-weight:800;color:#0369a1">Có: 8 quả · Thêm: 2 quả</p></div>'+
+     '</div>'+
+    '</div>';
+  }
  },
- toan_b10: {
-  title: 'Bài 10: Luyện tập chung',
-  subtitle: 'Chủ đề 2 · Củng cố phép cộng qua 10 và bài toán thêm, bớt',
-  points: [
-   '<strong>Tính nhẩm nhanh:</strong> Áp dụng bảng cộng qua 10 và kĩ thuật gộp cho đủ 10.',
-   '<strong>Tính giá trị biểu thức 2 bước:</strong> Thực hiện lần lượt từ <strong>trái sang phải</strong> (ví dụ: 6 + 7 − 3).',
-   '<strong>Giải toán có lời văn:</strong> Xác định đúng dạng thêm hay bớt trước khi viết phép tính.'
+ toan_b10:{
+  title:'Bài 10. Luyện tập chung',
+  subtitle:'Chủ đề 2 · Thử tài cắm dây quạt vào đúng ổ điện kết quả',
+  points:[
+   'Tính nhẩm nhanh <strong>bảng cộng qua 10</strong>.',
+   'Vận dụng tính tổng vào <strong>giải bài toán thực tế</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Tính 7 + 6 − 3',
-  steps: [
-   '<strong>Bước 1:</strong> Tính phép tính bên trái trước: 7 + 6 = <strong>13</strong>.',
-   '<strong>Bước 2:</strong> Lấy kết quả trừ tiếp: 13 − 3 = <strong>10</strong>.',
-   '<strong>Kết quả:</strong> 7 + 6 − 3 = 10.'
-  ],
-  tip: 'Với dãy có 2 phép tính cộng trừ, luôn tính theo thứ tự từ trái sang phải.'
+  visualTitle:'Trò chơi cắm quạt vào ổ điện (7 + 5 = ?)',
+  initStatus:'Chiếc quạt ghi phép tính 7 + 5. Em hãy bấm chọn đúng ổ cắm mang kết quả để quạt quay nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:20px">'+
+     '<div class="ml-tv-card" style="max-width:200px"><h3>CHIẾC QUẠT</h3><div class="ml-tv-fan" id="mlTvB10Fan">🌀</div><div style="margin-top:8px"><span class="ml-tv-badge">7 + 5 = ?</span></div></div>'+
+     '<div class="ml-tv-card orange"><h3>CHỌN Ổ CẮM ĐÚNG</h3><div class="ml-tv-row" style="gap:10px">'+
+      [11,12,13,14].map(n=>'<button type="button" class="ml-tv-btn" data-ml-tv-act="b10-plug" data-val="'+n+'">🔌 Ổ số '+n+'</button>').join('')+
+     '</div></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b11: {
-  title: 'Bài 11: Phép trừ (qua 10) trong phạm vi 20',
-  subtitle: 'Chủ đề 2 · Kĩ thuật tách số để trừ về 10',
-  points: [
-   '<strong>Cách 1 (Đếm lùi):</strong> Bắt đầu từ số bị trừ rồi đếm lùi đi số đơn vị của số trừ.',
-   '<strong>Cách 2 (Tách số để trừ về 10):</strong> Tách số trừ để trừ phần lẻ của số bị trừ về đúng <strong>10</strong>, rồi lấy 10 trừ phần còn lại.',
-   '<strong>Cách 3 (Nhẩm theo bảng cộng):</strong> Ví dụ biết 8 + 5 = 13 thì suy ra ngay 13 − 5 = 8.'
+ toan_b11:{
+  title:'Bài 11. Phép trừ (qua 10) trong phạm vi 20',
+  subtitle:'Chủ đề 2 · 11 viên bi của bạn Việt cho Mai 5 viên (11 − 5)',
+  points:[
+   '<strong>Trừ để được 10</strong> rồi trừ số còn lại.',
+   'Có thể lấy <strong>10 trừ đi số trừ</strong> rồi gộp phần lẻ.',
+   'Có thể <strong>đếm lùi</strong> từ số bị trừ.'
   ],
-  exampleTitle: 'Ví dụ: Tính nhẩm 13 − 5',
-  steps: [
-   '<strong>Bước 1 (Tách):</strong> Tách 5 thành <strong>3 và 2</strong> (để 13 trừ 3 về tròn 10).',
-   '<strong>Bước 2 (Trừ về 10):</strong> 13 − 3 = <strong>10</strong>.',
-   '<strong>Bước 3 (Trừ nốt):</strong> 10 − 2 = <strong>8</strong>. Vậy 13 − 5 = 8.'
-  ],
-  tip: 'Luôn trừ cho hết phần đơn vị để về tròn 10, rồi lấy 10 trừ phần còn lại!'
+  visualTitle:'Mô hình 11 viên bi (10 viên trong khung + 1 viên lẻ)',
+  initStatus:'Có 10 viên bi trong khung và 1 viên lẻ bên ngoài (11 − 5 = ?). Hãy bấm nút "Trừ từ nhóm 10" để xem cách bạn Mai tính nhanh nhé!',
+  renderVisual:()=>{
+   let cells='';
+   for(let i=0;i<10;i++)cells+='<div class="ml-tv-cell filled" data-ml-b11-cut="'+(i>=5?'1':'0')+'">🔵</div>';
+   return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b11-toggle">'+muiIcon('sparkles')+' Trừ từ nhóm 10</button></div>'+
+    '<div class="ml-tv-stage">'+
+     '<div class="ml-tv-row">'+
+      '<div><div style="text-align:center;font-weight:800;font-size:13px;color:#0369a1;margin-bottom:6px">NHÓM 10 VIÊN BI</div><div class="ml-tv-tenframe">'+cells+'</div></div>'+
+      '<div class="ml-tv-card orange" style="max-width:200px"><h3>VIÊN BI LẺ</h3><div style="font-size:28px">🔵</div><p id="mlTvB11Eq" style="margin:8px 0 0;font-weight:800">11 − 5 = ?</p></div>'+
+     '</div>'+
+    '</div>';
+  }
  },
- toan_b12: {
-  title: 'Bài 12: Bảng trừ (qua 10)',
-  subtitle: 'Chủ đề 2 · Ghi nhớ bảng trừ trong phạm vi 20 và quan hệ cộng – trừ',
-  points: [
-   '<strong>Cấu trúc bảng trừ:</strong> Gồm các cột 11 trừ đi một số, 12 trừ đi một số, ..., đến 18 trừ đi một số.',
-   '<strong>Mối quan hệ cộng – trừ:</strong> Từ một phép cộng qua 10 (ví dụ 7 + 8 = 15) ta lập được hai phép trừ: 15 − 7 = 8 và 15 − 8 = 7.',
-   '<strong>Kiểm tra kết quả:</strong> Lấy hiệu cộng lại với số trừ; nếu bằng số bị trừ là em làm đúng.'
+ toan_b12:{
+  title:'Bài 12. Bảng trừ (qua 10)',
+  subtitle:'Chủ đề 2 · Hàng 13 chấm tròn bớt 5 chấm (13 − 5 = 8)',
+  points:[
+   'Học thuộc lòng các công thức trong <strong>bảng trừ qua 10</strong>.',
+   'Dựa vào <strong>phép cộng tương ứng</strong> để tìm nhanh hiệu.'
   ],
-  exampleTitle: 'Ví dụ: Tính và thử lại 15 − 8',
-  steps: [
-   '<strong>Bước 1:</strong> Tách 8 = 5 + 3 → 15 − 5 = 10 → 10 − 3 = <strong>7</strong>.',
-   '<strong>Bước 2 (Thử lại):</strong> 7 + 8 = 15 (đúng bằng số bị trừ).',
-   '<strong>Kết quả:</strong> 15 − 8 = 7.'
-  ],
-  tip: 'Thử lại phép trừ bằng phép cộng giúp em tránh nhầm lẫn gần như tuyệt đối!'
+  visualTitle:'Hàng 13 chấm tròn cam (13 − 5 = ?)',
+  initStatus:'Có 13 chấm tròn (10 chấm bên trái + 3 chấm lẻ bên phải). Em hãy bấm nút "Bớt 5" để xem cách trừ qua 10 nhé!',
+  renderVisual:()=>{
+   let g10='',g3='';
+   for(let i=0;i<10;i++)g10+='<span class="ml-tv-dot" data-ml-b12-off="'+(i>=8?'1':'0')+'"></span>';
+   for(let i=0;i<3;i++)g3+='<span class="ml-tv-dot" data-ml-b12-off="1"></span>';
+   return '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b12-toggle">'+muiIcon('sparkles')+' Bớt 5</button></div>'+
+    '<div class="ml-tv-stage">'+
+     '<div class="ml-tv-row" style="gap:16px">'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px">'+g10+'</div>'+
+      '<div style="display:flex;gap:6px;padding:10px 14px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:12px">'+g3+'</div>'+
+     '</div>'+
+     '<div id="mlTvB12Res" hidden><span class="ml-tv-badge">13 − 3 = 10 · 10 − 2 = 8 → 13 − 5 = 8</span></div>'+
+    '</div>';
+  }
  },
- toan_b13: {
-  title: 'Bài 13: Bài toán về nhiều hơn, ít hơn một số đơn vị',
-  subtitle: 'Chủ đề 2 · Tìm số lớn hoặc số bé khi biết phần hơn, phần kém',
-  points: [
-   '<strong>Tìm số lớn (bài toán nhiều hơn):</strong> Lấy <strong>số bé cộng với phần nhiều hơn</strong>.',
-   '<strong>Tìm số bé (bài toán ít hơn):</strong> Lấy <strong>số lớn trừ đi phần ít hơn</strong>.',
-   '<strong>Cẩn thận bẫy đọc đề:</strong> Đọc kĩ xem đối tượng cần tìm là <em>nhiều hơn</em> hay <em>ít hơn</em> đối tượng đã biết.'
+ toan_b13:{
+  title:'Bài 13. Bài toán về nhiều hơn, ít hơn một số đơn vị',
+  subtitle:'Chủ đề 2 · Sơ đồ 6 bông hoa đỏ và hoa vàng nhiều hơn 3 bông',
+  points:[
+   'Tìm <strong>phần nhiều hơn</strong>: lấy <strong>số bé cộng phần nhiều hơn</strong>.',
+   'Tìm <strong>phần ít hơn</strong>: lấy <strong>số lớn trừ phần ít hơn</strong>.'
   ],
-  exampleTitle: 'Ví dụ: An có 8 quyển vở, Bình có nhiều hơn An 5 quyển',
-  steps: [
-   '<strong>Phân tích:</strong> Đề hỏi số vở của Bình, mà Bình <em>nhiều hơn</em> An 5 quyển.',
-   '<strong>Phép tính:</strong> 8 + 5 = <strong>13</strong> (quyển vở).',
-   '<strong>Đáp số:</strong> 13 quyển vở.'
-  ],
-  tip: 'Đừng chỉ nhìn từ "nhiều hơn / ít hơn" — hãy xem người cần tìm có NHIỀU hơn hay ÍT hơn!'
+  visualTitle:'Sơ đồ gióng hàng: Hoa vàng nhiều hơn hoa đỏ 3 bông',
+  initStatus:'Hàng trên có 6 bông hoa đỏ, hàng dưới có phần bằng nhau (6 bông). Hãy bấm "Thêm 3 bông nhiều hơn" để tìm số hoa vàng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b13-toggle">'+muiIcon('sparkles')+' Thêm 3 bông nhiều hơn</button></div>'+
+   '<div class="ml-tv-stage" style="align-items:flex-start">'+
+    '<div class="ml-tv-row" style="justify-content:flex-start"><strong style="min-width:92px">Hoa đỏ (6):</strong><div style="font-size:26px;letter-spacing:4px">🌺🌺🌺🌺🌺🌺</div></div>'+
+    '<div class="ml-tv-row" style="justify-content:flex-start"><strong style="min-width:92px">Hoa vàng:</strong>'+
+     '<div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">'+
+      '<span style="font-size:26px;letter-spacing:4px;opacity:.45;border:2px dashed #94a3b8;padding:2px 8px;border-radius:10px" title="Phần bằng hoa đỏ">🌼🌼🌼🌼🌼🌼</span>'+
+      '<span id="mlTvB13More" style="font-size:26px;letter-spacing:4px;border:2px solid #f59e0b;background:#fef3c7;padding:2px 8px;border-radius:10px" hidden>🌼🌼🌼 <b style="font-size:14px;color:#b45309">(+3)</b></span>'+
+     '</div>'+
+    '</div>'+
+    '<div id="mlTvB13Res" style="align-self:center" hidden><span class="ml-tv-badge">6 + 3 = 9 (bông hoa vàng)</span></div>'+
+   '</div>'
  },
- toan_b14: {
-  title: 'Bài 14: Luyện tập chung',
-  subtitle: 'Chủ đề 2 · Tổng hợp bảng cộng, bảng trừ qua 10 và giải toán',
-  points: [
-   '<strong>Tính nhẩm thành thạo:</strong> Phối hợp bảng cộng và bảng trừ qua 10 trong phạm vi 20.',
-   '<strong>So sánh biểu thức:</strong> Tính kết quả từng vế trước rồi mới điền dấu >, < hoặc =.',
-   '<strong>Giải toán có lời văn:</strong> Phân biệt rõ dạng <em>thêm/bớt</em> và dạng <em>nhiều hơn/ít hơn</em>.'
+ toan_b14:{
+  title:'Bài 14. Luyện tập chung',
+  subtitle:'Chủ đề 2 · Trò chơi chim bồ câu đưa thư về đúng chuồng',
+  points:[
+   'Tính nhẩm thành thạo cả <strong>cộng và trừ qua 10</strong>.',
+   'Xác định đúng phép tính <strong>cộng hoặc trừ</strong> cho bài toán.'
   ],
-  exampleTitle: 'Ví dụ: So sánh 14 − 6 và 5 + 4',
-  steps: [
-   '<strong>Vế trái:</strong> 14 − 6 = <strong>8</strong>.',
-   '<strong>Vế phải:</strong> 5 + 4 = <strong>9</strong>.',
-   '<strong>So sánh:</strong> Vì 8 < 9 nên <strong>14 − 6 < 5 + 4</strong>.'
-  ],
-  tip: 'Khi so sánh hai phép tính, luôn tính rõ kết quả hai bên ra nháp rồi mới điền dấu.'
+  visualTitle:'Giúp bồ câu mang phép tính 14 − 5 về đúng chuồng',
+  initStatus:'Chú chim bồ câu đang mang phép tính 14 − 5. Em hãy bấm chọn chiếc chuồng có số đúng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB14Bird" style="font-size:24px;font-weight:900;background:#e0f2fe;padding:10px 20px;border-radius:999px;border:2px solid #0284c7">🕊️ Bồ câu mang thư: 14 − 5 = ?</div>'+
+    '<div class="ml-tv-row" style="gap:14px">'+
+     [9,13,15].map(n=>'<button type="button" class="ml-tv-btn" data-ml-tv-act="b14-coop" data-val="'+n+'">🏠 Chuồng số '+n+'</button>').join('')+
+    '</div>'+
+   '</div>'
  },
- toan_b15: {
-  title: 'Bài 15: Ki-lô-gam',
-  subtitle: 'Chủ đề 3 · Đơn vị đo khối lượng (viết tắt là kg)',
-  points: [
-   '<strong>Ki-lô-gam</strong> là đơn vị đo khối lượng (độ nặng nhẹ của vật), viết tắt là <strong>kg</strong>.',
-   '<strong>Cân đĩa thăng bằng:</strong> Khi hai đĩa cân ngang bằng nhau, khối lượng ở hai bên bằng nhau.',
-   '<strong>Tính toán với kg:</strong> Cộng, trừ các số đo cùng đơn vị kg rồi viết kèm đơn vị <strong>kg</strong> sau kết quả.'
+ toan_b15:{
+  title:'Bài 15. Ki-lô-gam',
+  subtitle:'Chủ đề 3 · Cân đĩa thăng bằng và quả cân 1 kg',
+  points:[
+   'Đĩa cân <strong>nghiêng xuống bên nào</strong> thì bên đó <strong>nặng hơn</strong>.',
+   'Hai đĩa cân <strong>thăng bằng</strong>: hai vật <strong>nặng bằng nhau</strong>.',
+   '<strong>Ki-lô-gam</strong> là đơn vị đo khối lượng, viết tắt là <strong>kg</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Tính 12 kg + 7 kg và 25 kg − 8 kg',
-  steps: [
-   '<strong>Phép cộng:</strong> 12 + 7 = 19 → viết <strong>19 kg</strong>.',
-   '<strong>Phép trừ:</strong> 25 − 8 = 17 → viết <strong>17 kg</strong>.'
-  ],
-  tip: 'Đừng quên viết đơn vị "kg" ở cuối kết quả khi tính toán khối lượng nhé!'
+  visualTitle:'Cân đĩa thăng bằng: Cân hộp sữa bằng quả cân 1 kg',
+  initStatus:'Đĩa cân bên trái có hộp sữa, đĩa bên phải trống nên cân đang nghiêng. Bấm "Đặt quả cân 1 kg" để cân hộp sữa nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b15-toggle">'+muiIcon('sparkles')+' Đặt quả cân 1 kg</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto">'+
+     '<polygon points="210,70 185,165 235,165" fill="#94a3b8"/>'+
+     '<rect x="155" y="160" width="110" height="12" rx="6" fill="#475569"/>'+
+     '<g id="mlTvB15Beam" style="transform-origin:210px 76px;transform:rotate(-11deg);transition:transform .5s ease">'+
+      '<line x1="80" y1="76" x2="340" y2="76" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>'+
+      '<rect x="46" y="79" width="76" height="10" rx="5" fill="#0284c7"/>'+
+      '<text x="84" y="68" text-anchor="middle" font-size="30">🥛</text>'+
+      '<rect x="298" y="79" width="76" height="10" rx="5" fill="#0284c7"/>'+
+      '<g id="mlTvB15Weight" style="display:none"><rect x="316" y="38" width="40" height="38" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><text x="336" y="63" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">1 kg</text></g>'+
+     '</g>'+
+     '<circle cx="210" cy="76" r="7" fill="#ef4444"/>'+
+    '</svg>'+
+   '</div>'
  },
- toan_b16: {
-  title: 'Bài 16: Lít',
-  subtitle: 'Chủ đề 3 · Đơn vị đo dung tích chất lỏng (viết tắt là l)',
-  points: [
-   '<strong>Lít</strong> là đơn vị dùng để đo sức chứa (dung tích) chất lỏng như nước, sữa, dầu..., viết tắt là <strong>l</strong>.',
-   '<strong>So sánh dung tích:</strong> Đồ vật chứa được nhiều lít hơn thì có sức chứa lớn hơn.',
-   '<strong>Tính toán với lít:</strong> Thực hiện cộng, trừ các số rồi ghi kèm đơn vị <strong>l</strong>.'
+ toan_b16:{
+  title:'Bài 16. Lít',
+  subtitle:'Chủ đề 3 · Rót nước từ can đầy vào 2 chiếc ca 1 l',
+  points:[
+   '<strong>Lít</strong> là đơn vị đo sức chứa của chất lỏng.',
+   'Lít được viết tắt là chữ <strong>l</strong>.',
+   'Rót đầy các ca <strong>1 l</strong> để biết lượng nước.'
   ],
-  exampleTitle: 'Ví dụ: Can to có 15 l nước, rót ra 6 l. Hỏi còn lại mấy lít?',
-  steps: [
-   '<strong>Phép tính:</strong> 15 − 6 = <strong>9</strong> (l).',
-   '<strong>Đáp số:</strong> 9 l nước.'
-  ],
-  tip: 'Khối lượng đo bằng kg (nặng bao nhiêu), còn chất lỏng đo bằng l (chứa bao nhiêu).'
+  visualTitle:'Đong nước từ can đầy sang 2 ca loại 1 l',
+  initStatus:'Can nước đang đầy và 2 chiếc ca 1 l đang trống. Em hãy bấm nút "Rót nước" để xem can chứa được mấy lít nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b16-toggle">'+muiIcon('sparkles')+' Rót nước</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:24px">'+
+     '<div style="text-align:center"><div class="ml-tv-jug full" id="mlTvB16Can" style="width:94px"><b>Can nước</b><div class="ml-tv-water"></div></div><small style="font-weight:700;color:#475569">Can ban đầu</small></div>'+
+     '<strong style="font-size:28px;color:#0284c7">➡</strong>'+
+     '<div style="text-align:center"><div class="ml-tv-jug" id="mlTvB16C1"><b>Ca 1 l</b><div class="ml-tv-water"></div></div></div>'+
+     '<div style="text-align:center"><div class="ml-tv-jug" id="mlTvB16C2"><b>Ca 1 l</b><div class="ml-tv-water"></div></div></div>'+
+    '</div>'+
+    '<div id="mlTvB16Res" hidden><span class="ml-tv-badge">1 l + 1 l = 2 l</span></div>'+
+   '</div>'
  },
- toan_b17: {
-  title: 'Bài 17: Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít',
-  subtitle: 'Chủ đề 3 · Đọc cân đồng hồ, cân đĩa và ước lượng thực tế',
-  points: [
-   '<strong>Đọc cân đồng hồ:</strong> Quan sát mũi kim chỉ đúng vạch số nào thì vật nặng bấy nhiêu ki-lô-gam.',
-   '<strong>Đọc cân đĩa:</strong> Tổng khối lượng các quả cân trên đĩa cân bằng đúng khối lượng vật cần cân.',
-   '<strong>Ước lượng thực tế:</strong> Chọn đơn vị hợp lí (gói đường, bao gạo dùng <strong>kg</strong>; chai sữa, can nước dùng <strong>l</strong>).'
+ toan_b17:{
+  title:'Bài 17. Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít',
+  subtitle:'Chủ đề 3 · Đọc kim cân bàn đồng hồ (Bạn Mi cân nặng 18 kg)',
+  points:[
+   'Đọc đúng <strong>số chỉ trên vạch</strong> cân đồng hồ.',
+   'Quan sát <strong>kim chỉ cân bàn</strong> để biết cân nặng.',
+   'Dùng <strong>ca 1 l</strong> để đong và đo lượng nước.'
   ],
-  exampleTitle: 'Ví dụ: Trên đĩa cân có quả cân 2 kg và quả cân 5 kg',
-  steps: [
-   '<strong>Bước 1:</strong> Cộng khối lượng các quả cân: 2 kg + 5 kg = <strong>7 kg</strong>.',
-   '<strong>Bước 2:</strong> Khi cân thăng bằng, vật ở đĩa bên kia nặng đúng <strong>7 kg</strong>.'
-  ],
-  tip: 'Luôn kiểm tra xem đề bài hỏi tổng khối lượng/dung tích hay chỉ hỏi phần còn lại.'
+  visualTitle:'Cân bàn đồng hồ: Xem cân nặng của bạn Mi',
+  initStatus:'Bạn Mi đứng lên mặt cân bàn đồng hồ, kim đang ở số 0. Em hãy bấm nút "Xem cân nặng" để đọc số chỉ của kim nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b17-toggle">'+muiIcon('sparkles')+' Xem cân nặng</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 260 190" style="width:100%;max-width:260px;height:auto">'+
+     '<text x="130" y="34" text-anchor="middle" font-size="28">👧 Bạn Mi</text>'+
+     '<circle cx="130" cy="115" r="64" fill="#fffbeb" stroke="#0284c7" stroke-width="5"/>'+
+     '<text x="130" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>'+
+     '<text x="178" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">5</text>'+
+     '<text x="130" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">10</text>'+
+     '<text x="82" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">15</text>'+
+     '<text x="100" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">18</text>'+
+     '<g id="mlTvB17Needle" style="transform-origin:130px 115px;transform:rotate(0deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.1)">'+
+      '<line x1="130" y1="115" x2="130" y2="66" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>'+
+     '</g>'+
+     '<circle cx="130" cy="115" r="6" fill="#0f172a"/>'+
+    '</svg>'+
+    '<div id="mlTvB17Res" hidden><span class="ml-tv-badge">Kim chỉ vạch 18 → Bạn Mi cân nặng 18 kg</span></div>'+
+   '</div>'
  },
- toan_b18: {
-  title: 'Bài 18: Luyện tập chung',
-  subtitle: 'Chủ đề 3 · Ôn tập tổng hợp về Ki-lô-gam và Lít',
-  points: [
-   '<strong>Phân biệt đơn vị:</strong> Dùng <strong>kg</strong> cho khối lượng (cân nặng) và <strong>l</strong> cho dung tích (chất lỏng).',
-   '<strong>Cộng, trừ số đo:</strong> Thực hiện phép tính như số tự nhiên rồi ghi đúng đơn vị <strong>kg</strong> hoặc <strong>l</strong>.',
-   '<strong>Giải toán thực tế:</strong> Kết hợp các dạng toán thêm, bớt, nhiều hơn, ít hơn với đơn vị đo.'
+ toan_b18:{
+  title:'Bài 18. Luyện tập chung',
+  subtitle:'Chủ đề 3 · Câu đố bập bênh thăng bằng (Thỏ – Gà – Chó)',
+  points:[
+   'Thực hiện phép tính <strong>kèm theo tên đơn vị đo</strong>.',
+   '<strong>Cân thăng bằng</strong> giúp so sánh khối lượng đồ vật.',
+   'Viết kết quả luôn kèm đơn vị <strong>kg</strong> hoặc <strong>l</strong>.'
   ],
-  exampleTitle: 'Ví dụ: Bao gạo nặng 18 kg, bao ngô nhẹ hơn 5 kg',
-  steps: [
-   '<strong>Phân tích:</strong> "Nhẹ hơn" nghĩa là có khối lượng ít hơn → làm phép trừ.',
-   '<strong>Phép tính:</strong> 18 − 5 = <strong>13</strong> (kg).',
-   '<strong>Đáp số:</strong> 13 kg.'
-  ],
-  tip: '"Nặng hơn / nhiều hơn" dùng phép cộng; "nhẹ hơn / ít hơn" dùng phép trừ.'
+  visualTitle:'Bập bênh thăng bằng: 1 con chó nặng bằng mấy con gà?',
+  initStatus:'Cầu trên: 1 thỏ = 2 gà. Cầu dưới: 1 chó = 2 thỏ. Bấm nút "Đổi 2 thỏ thành 4 gà" để thấy cầu dưới vẫn thăng bằng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b18-toggle">'+muiIcon('sparkles')+' Đổi 2 thỏ thành 4 gà</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-card" style="width:100%;max-width:460px"><h3>CẦU 1 (ĐÃ BIẾT)</h3><div style="font-size:26px">🐇  ⚖️  🐔 🐔</div><small style="font-weight:700">1 con thỏ nặng bằng 2 con gà</small></div>'+
+    '<div class="ml-tv-card hl" style="width:100%;max-width:460px"><h3>CẦU 2 (SUY LUẬN)</h3><div style="font-size:26px">🐕  ⚖️  <span id="mlTvB18Right">🐇 🐇</span></div><small id="mlTvB18Sub" style="font-weight:700">1 con chó nặng bằng 2 con thỏ</small></div>'+
+   '</div>'
  },
- toan_b19: {
-  title: 'Bài 19: Phép cộng (có nhớ) số có hai chữ số với số có một chữ số',
-  subtitle: 'Chủ đề 4 · Đặt tính thẳng cột hàng đơn vị và nhớ 1 sang hàng chục',
-  points: [
-   '<strong>Đặt tính dọc:</strong> Viết số có một chữ số thẳng cột với <strong>hàng đơn vị</strong> của số có hai chữ số.',
-   '<strong>Cộng hàng đơn vị trước:</strong> Nếu tổng từ 10 trở lên, viết chữ số hàng đơn vị và <strong>nhớ 1</strong> sang hàng chục.',
-   '<strong>Cộng hàng chục:</strong> Lấy chữ số hàng chục <strong>thêm 1</strong> (số nhớ) rồi viết kết quả.'
+ toan_b19:{
+  title:'Bài 19. Phép cộng (có nhớ) số có hai chữ số với số có một chữ số',
+  subtitle:'Chủ đề 4 · Bạn Kiến có 35 hạt gạo, thêm 7 hạt gạo (35 + 7 = 42)',
+  points:[
+   '<strong>Đặt tính thẳng cột:</strong> đơn vị thẳng hàng đơn vị.',
+   '<strong>Cộng đơn vị trước:</strong> nếu từ 10 trở lên thì <strong>nhớ 1</strong>.',
+   '<strong>Cộng sang hàng chục:</strong> luôn <strong>thêm 1</strong> vừa nhớ.'
   ],
-  exampleTitle: 'Ví dụ: Đặt tính rồi tính 47 + 6',
-  steps: [
-   '<strong>Bước 1 (ĐV):</strong> 7 + 6 = 13, viết <strong>3</strong>, <strong>nhớ 1</strong>.',
-   '<strong>Bước 2 (Chục):</strong> 4 thêm 1 bằng <strong>5</strong>, viết 5.',
-   '<strong>Kết quả:</strong> 47 + 6 = <strong>53</strong>.'
-  ],
-  tip: 'Rất hay quên cộng thêm 1 nhớ ở hàng chục — em nhớ đánh dấu hoặc nhẩm "thêm 1" nhé!'
+  visualTitle:'Mô hình bó que tính & Đặt tính dọc (35 + 7 = 42)',
+  initStatus:'Cột đơn vị có 5 + 7 = 12 que rời. Bấm nút "Gộp 10 que rời" để tạo thêm 1 bó chục chuyển sang cột Chục nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b19-toggle">'+muiIcon('sparkles')+' Gộp 10 que rời</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-theory-demo" style="width:100%;max-width:520px">'+
+     '<div class="ml-theory-calculation"><b>Đặt tính: 35 + 7 = 42</b><div class="ml-theory-vertical"><div class="ml-theory-twocol muted"><span>CHỤC</span><span>ĐV</span></div><div class="ml-theory-twocol"><span id="mlTvB19Carry" style="font-size:15px;color:#d97706"> </span><span></span></div><div class="ml-theory-twocol"><span>3</span><span>5</span></div><div class="ml-theory-twocol border"><span></span><span>7</span><em>+</em></div><div class="ml-theory-twocol result"><span>4</span><span>2</span></div></div></div>'+
+     '<div class="ml-theory-steps"><p><strong>Bước 1 (ĐV):</strong> 5 + 7 = 12, viết <strong>2</strong>, nhớ <strong>1</strong>.</p><p><strong>Bước 2 (Chục):</strong> 3 thêm 1 bằng <strong>4</strong>, viết 4.</p><p><strong>Kết quả:</strong> 35 + 7 = <strong>42</strong>.</p></div>'+
+    '</div>'+
+    '<div class="ml-tv-grid2">'+
+     '<div class="ml-tv-card"><h3>CỘT CHỤC</h3><div>'+tvBundle_(3)+'<span id="mlTvB19Extra" hidden>'+tvBundle_(1)+'</span></div><p style="margin:6px 0 0;font-size:13px">3 bó chục (+ 1 bó nhớ)</p></div>'+
+     '<div class="ml-tv-card orange"><h3>CỘT ĐƠN VỊ</h3><div id="mlTvB19Units">'+tvSticks_(5)+tvSticks_(7,'red')+'</div><p id="mlTvB19UnitNote" style="margin:6px 0 0;font-size:13px">5 + 7 = 12 que rời</p></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b21: {
-  title: 'Bài 21: Luyện tập chung',
-  subtitle: 'Chủ đề 4 · Củng cố phép cộng (có nhớ) trong phạm vi 100',
-  points: [
-   '<strong>Đặt tính chuẩn:</strong> Luôn căn thẳng cột hàng đơn vị và hàng chục, kể cả khi cộng với số có 1 chữ số.',
-   '<strong>Tính từ phải sang trái:</strong> Cộng hàng đơn vị trước; đủ 10 đơn vị thì gộp thành 1 chục và nhớ sang cột chục.',
-   '<strong>Vận dụng giải toán:</strong> Đọc kĩ đề bài có lời văn để viết đúng phép cộng có nhớ và kiểm tra lại kết quả.'
+ toan_b21:{
+  title:'Bài 21. Luyện tập chung',
+  subtitle:'Chủ đề 4 · Cân đĩa thăng bằng tìm cân nặng chú lợn (28 kg + 5 kg)',
+  points:[
+   '<strong>Cộng có nhớ:</strong> nhớ cộng thêm 1 vào hàng chục.',
+   'Tính toán đại lượng thực tế phải <strong>kèm đơn vị đo</strong>.',
+   'Tìm phần nhiều hơn: áp dụng phép tính chính xác.'
   ],
-  exampleTitle: 'Ví dụ: Tính 28 + 35 và 56 + 9',
-  steps: [
-   '<strong>28 + 35:</strong> 8 + 5 = 13 (viết 3 nhớ 1); 2 + 3 + 1 = 6 → <strong>63</strong>.',
-   '<strong>56 + 9:</strong> 6 + 9 = 15 (viết 5 nhớ 1); 5 + 1 = 6 → <strong>65</strong>.'
-  ],
-  tip: 'Kiểm tra lại hàng đơn vị xem tổng có lớn hơn hoặc bằng 10 không để biết có cần nhớ 1.'
+  visualTitle:'Cân đĩa thăng bằng: Chú lợn nặng bao nhiêu kg?',
+  initStatus:'Cân đang thăng bằng: bên trái có chú lợn (? kg), bên phải có chú vịt (5 kg) và chú dê (28 kg). Bấm nút để tính cân nặng chú lợn nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b21-toggle">'+muiIcon('sparkles')+' Gộp đĩa cân bên phải</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-grid2">'+
+     '<div class="ml-tv-card hl"><h3>ĐĨA CÂN TRÁI</h3><div style="font-size:38px">🐷</div><div style="margin-top:6px"><span class="ml-tv-badge" id="mlTvB21Pig">? kg</span></div></div>'+
+     '<div class="ml-tv-card orange"><h3>ĐĨA CÂN PHẢI</h3><div style="font-size:34px">🐐 (28 kg) + 🦆 (5 kg)</div><p id="mlTvB21Sum" style="margin:8px 0 0;font-weight:800;color:#b45309">28 + 5 = ?</p></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b22: {
-  title: 'Bài 22: Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số',
-  subtitle: 'Chủ đề 4 · Mượn 1 chục khi hàng đơn vị không đủ trừ',
-  points: [
-   '<strong>Đặt tính dọc:</strong> Viết số có một chữ số thẳng cột với <strong>hàng đơn vị</strong> của số bị trừ.',
-   '<strong>Trừ hàng đơn vị trước:</strong> Khi chữ số đơn vị nhỏ hơn số trừ, ta <strong>mượn 1 chục</strong> (gộp thành 10 + đơn vị) để trừ, rồi <strong>nhớ 1</strong> sang hàng chục.',
-   '<strong>Trừ hàng chục:</strong> Lấy chữ số hàng chục <strong>trừ đi 1</strong> (vừa mượn) rồi viết kết quả.'
+ toan_b22:{
+  title:'Bài 22. Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số',
+  subtitle:'Chủ đề 4 · Tách 1 thanh chục thành 10 khối lẻ để trừ (42 − 7 = 35)',
+  points:[
+   '<strong>Đặt tính thẳng cột:</strong> đơn vị thẳng hàng đơn vị.',
+   '<strong>Trừ đơn vị trước:</strong> 2 không trừ được 7, <strong>mượn 1 chục</strong> lấy 12 − 7 = 5, viết 5, <strong>nhớ 1</strong>.',
+   '<strong>Trừ hàng chục:</strong> 4 trừ 1 bằng 3, viết 3.'
   ],
-  exampleTitle: 'Ví dụ: Đặt tính rồi tính 42 − 7',
-  steps: [
-   '<strong>Bước 1 (ĐV):</strong> 2 không trừ được 7, lấy <strong>12 − 7 = 5</strong>, viết 5, <strong>nhớ 1</strong>.',
-   '<strong>Bước 2 (Chục):</strong> 4 trừ 1 bằng <strong>3</strong>, viết 3.',
-   '<strong>Kết quả:</strong> 42 − 7 = <strong>35</strong>.'
-  ],
-  tip: 'Thử lại bằng phép cộng: 35 + 7 = 42 — đúng bằng số bị trừ!'
+  visualTitle:'Mô hình khối lập phương: Tách 1 chục để trừ (42 − 7)',
+  initStatus:'Cột đơn vị chỉ có 2 khối lẻ, không đủ trừ 7. Bấm "Tách 1 chục thành 10 đơn vị" để xem cách mượn chục nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b22-toggle">'+muiIcon('sparkles')+' Tách 1 chục thành 10 đơn vị</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-theory-demo" style="width:100%;max-width:520px">'+
+     '<div class="ml-theory-calculation"><b>Đặt tính: 42 − 7 = 35</b><div class="ml-theory-vertical"><div class="ml-theory-twocol muted"><span>CHỤC</span><span>ĐV</span></div><div class="ml-theory-twocol"><span>4</span><span>2</span></div><div class="ml-theory-twocol border"><span></span><span>7</span><em>−</em></div><div class="ml-theory-twocol result"><span>3</span><span>5</span></div></div></div>'+
+     '<div class="ml-theory-steps"><p><strong>Bước 1 (ĐV):</strong> 12 − 7 = <strong>5</strong>, viết 5, nhớ 1.</p><p><strong>Bước 2 (Chục):</strong> 4 − 1 = <strong>3</strong>, viết 3.</p><p><strong>Thử lại:</strong> 35 + 7 = <strong>42</strong>.</p></div>'+
+    '</div>'+
+    '<div class="ml-tv-grid2">'+
+     '<div class="ml-tv-card"><h3>CỘT CHỤC</h3><div class="ml-base-rods" id="mlTvB22Rods">'+tvRod_()+tvRod_()+tvRod_()+tvRod_('#0ea5e9')+'</div><p id="mlTvB22RodTxt" style="margin:6px 0 0;font-size:13px">4 thanh chục</p></div>'+
+     '<div class="ml-tv-card orange"><h3>CỘT ĐƠN VỊ</h3><div id="mlTvB22Cubes" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center">'+tvCube_()+tvCube_()+'</div><p id="mlTvB22CubeTxt" style="margin:6px 0 0;font-size:13px">2 khối lẻ (chưa đủ trừ 7)</p></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b23: {
-  title: 'Bài 23: Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số',
-  subtitle: 'Chủ đề 4 · Đặt tính trừ hai số có hai chữ số có nhớ',
-  points: [
-   '<strong>Đặt tính dọc:</strong> Viết hàng đơn vị thẳng hàng đơn vị, hàng chục thẳng hàng chục.',
-   '<strong>Trừ hàng đơn vị trước:</strong> Nếu không trừ được thì lấy <strong>10 + đơn vị</strong> để trừ, viết kết quả và <strong>nhớ 1</strong> vào hàng chục của số trừ.',
-   '<strong>Trừ hàng chục:</strong> Lấy hàng chục số trừ <strong>thêm 1 nhớ</strong>, rồi lấy hàng chục số bị trừ trừ đi số đó.'
+ toan_b23:{
+  title:'Bài 23. Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số',
+  subtitle:'Chủ đề 4 · Tách 1 thanh chục và trừ hai hàng (52 − 28 = 24)',
+  points:[
+   '<strong>Đặt tính thẳng cột:</strong> chục thẳng chục, đơn vị thẳng đơn vị.',
+   '<strong>Trừ đơn vị trước:</strong> lấy 12 − 8 = 4, viết 4, <strong>nhớ 1</strong> vào hàng chục số trừ.',
+   '<strong>Trừ hàng chục:</strong> 2 thêm 1 bằng 3; 5 − 3 = 2, viết 2.'
   ],
-  exampleTitle: 'Ví dụ: Đặt tính rồi tính 52 − 28',
-  steps: [
-   '<strong>Bước 1 (ĐV):</strong> 2 không trừ được 8, lấy <strong>12 − 8 = 4</strong>, viết 4, <strong>nhớ 1</strong>.',
-   '<strong>Bước 2 (Chục):</strong> 2 thêm 1 bằng 3; <strong>5 − 3 = 2</strong>, viết 2.',
-   '<strong>Kết quả:</strong> 52 − 28 = <strong>24</strong>.'
-  ],
-  tip: 'Luôn thử lại phép trừ có nhớ bằng cách cộng ngược: 24 + 28 = 52!'
+  visualTitle:'Mô hình khối lập phương: Mượn 1 chục trừ 28 (52 − 28)',
+  initStatus:'Có 5 thanh chục và 2 khối lẻ. Bấm nút "Mượn 1 chục để trừ 28" để xem từng phần được gạch bỏ nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b23-toggle">'+muiIcon('sparkles')+' Mượn 1 chục để trừ 28</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-theory-demo" style="width:100%;max-width:520px">'+
+     '<div class="ml-theory-calculation"><b>Đặt tính: 52 − 28 = 24</b><div class="ml-theory-vertical"><div class="ml-theory-twocol muted"><span>CHỤC</span><span>ĐV</span></div><div class="ml-theory-twocol"><span>5</span><span>2</span></div><div class="ml-theory-twocol border"><span>2</span><span>8</span><em>−</em></div><div class="ml-theory-twocol result"><span>2</span><span>4</span></div></div></div>'+
+     '<div class="ml-theory-steps"><p><strong>Bước 1 (ĐV):</strong> 12 − 8 = <strong>4</strong>, viết 4, nhớ 1.</p><p><strong>Bước 2 (Chục):</strong> 2 + 1 = 3; 5 − 3 = <strong>2</strong>, viết 2.</p><p><strong>Thử lại:</strong> 24 + 28 = <strong>52</strong>.</p></div>'+
+    '</div>'+
+    '<div class="ml-tv-grid2">'+
+     '<div class="ml-tv-card"><h3>CỘT CHỤC</h3><div class="ml-base-rods" id="mlTvB23Rods">'+tvRod_()+tvRod_()+tvRod_()+tvRod_()+tvRod_('#0ea5e9')+'</div><p id="mlTvB23RodTxt" style="margin:6px 0 0;font-size:13px">5 thanh chục</p></div>'+
+     '<div class="ml-tv-card orange"><h3>CỘT ĐƠN VỊ</h3><div id="mlTvB23Cubes" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center">'+tvCube_()+tvCube_()+'</div><p id="mlTvB23CubeTxt" style="margin:6px 0 0;font-size:13px">2 khối lẻ (chưa đủ trừ 8)</p></div>'+
+    '</div>'+
+   '</div>'
  },
- toan_b24: {
-  title: 'Bài 24: Luyện tập chung',
-  subtitle: 'Chủ đề 4 · Tổng hợp phép cộng, phép trừ (có nhớ) trong phạm vi 100',
-  points: [
-   '<strong>Phân biệt cộng và trừ có nhớ:</strong> Phép cộng đủ 10 thì <em>nhớ 1 thêm vào chục</em>; phép trừ không đủ thì <em>mượn 1 chục và trả 1 vào chục</em>.',
-   '<strong>Biểu thức nhiều bước:</strong> Thực hiện lần lượt từ <strong>trái sang phải</strong>, cẩn thận từng bước đặt tính.',
-   '<strong>Giải toán có lời văn:</strong> Xác định đúng phép tính (cộng hay trừ) và kiểm tra lại kết quả bằng phép tính ngược.'
+ toan_b24:{
+  title:'Bài 24. Luyện tập chung',
+  subtitle:'Chủ đề 4 · Đối chiếu cặp đôi Cộng có nhớ và Trừ có nhớ',
+  points:[
+   '<strong>Cộng có nhớ:</strong> đủ 10 đơn vị thì <strong>gộp thành 1 chục</strong> và nhớ sang cột chục.',
+   '<strong>Trừ có nhớ:</strong> không đủ trừ thì <strong>mượn 1 chục</strong> rồi trả 1 vào cột chục.',
+   'Dùng <strong>phép tính ngược</strong> để kiểm tra kết quả ngay sau khi làm.'
   ],
-  exampleTitle: 'Ví dụ: So sánh cách làm 36 + 17 và 53 − 17',
-  steps: [
-   '<strong>Cộng có nhớ 36 + 17:</strong> 6 + 7 = 13 (viết 3 nhớ 1); 3 + 1 + 1 = 5 → <strong>53</strong>.',
-   '<strong>Trừ có nhớ 53 − 17:</strong> 13 − 7 = 6 (viết 6 nhớ 1); 5 − (1 + 1) = 3 → <strong>36</strong>.'
-  ],
-  tip: 'Phép cộng và phép trừ là cặp đôi ngược nhau — dùng phép này để kiểm tra phép kia cực chuẩn!'
+  visualTitle:'Cặp đôi kiểm tra ngược: 36 + 17 = 53 ↔ 53 − 17 = 36',
+  initStatus:'Bấm nút "Kiểm tra ngược bằng phép trừ" để thấy cách dùng phép trừ thử lại phép cộng có nhớ nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions"><button type="button" class="ml-tv-btn" data-ml-tv-act="b24-toggle">'+muiIcon('sparkles')+' Kiểm tra ngược bằng phép trừ</button></div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-grid2">'+
+     '<div class="ml-tv-card hl" id="mlTvB24Add"><h3>PHÉP CỘNG CÓ NHỚ</h3><div style="font-size:28px;font-weight:900;color:#0284c7">36 + 17 = 53</div><p style="margin:6px 0 0;font-size:13px">6 + 7 = 13 (nhớ 1) · 3 + 1 + 1 = 5</p></div>'+
+     '<div class="ml-tv-card orange" id="mlTvB24Sub"><h3>THỬ LẠI BẰNG PHÉP TRỪ</h3><div style="font-size:28px;font-weight:900;color:#d97706">53 − 17 = 36</div><p style="margin:6px 0 0;font-size:13px">13 − 7 = 6 (nhớ 1) · 5 − 2 = 3</p></div>'+
+    '</div>'+
+   '</div>'
  }
 };
 
@@ -398,6 +638,7 @@ function renderLyThuyetBai20_(){
 }
 
 function renderLyThuyetToan(){
+ damBaoCssLyThuyetTrucQuan_();
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const lid=layMaBaiHienTaiChoLyThuyet_();
  if(lid==='toan_b20')return renderLyThuyetBai20_();
@@ -406,17 +647,17 @@ function renderLyThuyetToan(){
  if(!info){
   return '<div class="ml-page ml-theory-page"><div class="ml-theory-head"><span>📘 TOÁN LỚP 2</span><h1>'+esc(fallbackTitle)+'</h1><p>Tóm tắt kiến thức trọng tâm của bài học</p></div>'+
   '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('book-open')+' A. LÝ THUYẾT (Tóm tắt)</h2></div>'+
-  '<ol><li>Đọc kĩ yêu cầu của từng bài tập ở các chặng <strong>LV1 – Học kiến thức</strong>, <strong>LV2 – Luyện tập</strong> và <strong>LV3 – Vận dụng nâng cao</strong>.</li><li>Làm bài cẩn thận từng bước và kiểm tra lại kết quả trước khi nộp bài.</li></ol>'+
-  '<div class="ml-theory-status">'+muiIcon('star')+' Nội dung tóm tắt chi tiết cho bài học này đang được cập nhật. Em hãy bắt đầu ngay ở chặng LV1 nhé!</div></section>'+
+  '<ol><li>Đọc kĩ yêu cầu ở các chặng <strong>LV1 – Học kiến thức</strong>, <strong>LV2 – Luyện tập</strong> và <strong>LV3 – Vận dụng nâng cao</strong>.</li><li>Làm bài cẩn thận từng bước và kiểm tra lại kết quả trước khi nộp bài.</li></ol>'+
+  '<div class="ml-theory-status">'+muiIcon('star')+' Mô hình trực quan cho bài học này đang được cập nhật. Em hãy bắt đầu ngay ở chặng LV1 nhé!</div></section>'+
   '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
  }
  return '<div class="ml-page ml-theory-page"><div class="ml-theory-head"><span>📘 TOÁN LỚP 2</span><h1>'+esc(info.title)+'</h1><p>'+esc(info.subtitle)+'</p></div>'+
  '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('book-open')+' A. LÝ THUYẾT (Tóm tắt)</h2></div>'+
  '<ol>'+info.points.map(p=>'<li>'+p+'</li>').join('')+'</ol></section>'+
- '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('calculator')+' B. '+esc(info.exampleTitle)+'</h2></div>'+
- '<div class="ml-theory-steps">'+info.steps.map(s=>'<p>'+s+'</p>').join('')+'</div>'+
- '<div class="ml-theory-status" style="margin-top:12px">'+muiIcon('star')+' <strong>Mẹo ghi nhớ:</strong> '+esc(info.tip)+'</div></section>'+
- '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức và ví dụ minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
+ '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('calculator')+' B. '+esc(info.visualTitle)+'</h2></div>'+
+ info.renderVisual()+
+ '<div class="ml-theory-status" id="mlTheoryStatus" style="margin-top:12px">'+muiIcon('star')+' '+esc(info.initStatus)+'</div></section>'+
+ '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức và mô hình minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
 }
 
 function toggleNhomChucToan(){
@@ -429,6 +670,202 @@ function toggleNhomChucToan(){
  btn.innerHTML=active?muiIcon('refresh')+' Xem lại trước khi gộp':muiIcon('sparkles')+' Gộp 10 đơn vị thành 1 chục';
  note.textContent=active?'✅ 10 đơn vị đã gộp thành 1 chục nhớ. Còn 3 đơn vị, kết quả là 53.':'💡 Cột đơn vị có 6 + 7 = 13 khối lẻ. Hãy bấm nút để gộp 10 khối lẻ thành 1 thanh chục nhé!';
 }
+
+function xuLyTuongTacLyThuyet_(btn){
+ const act=btn.getAttribute('data-ml-tv-act')||'';
+ const st=document.getElementById('mlTheoryStatus');
+ const setSt=msg=>{if(st)st.textContent=msg;};
+ if(act==='b01-toggle'){
+  const loose=document.getElementById('mlTvB01Loose'),tbl=document.getElementById('mlTvB01Table'),res=document.getElementById('mlTvB01Res');
+  const on=tbl&&tbl.hidden;
+  if(loose)loose.hidden=on;if(tbl)tbl.hidden=!on;if(res)res.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại que tính rời':muiIcon('sparkles')+' Gom que tính';
+  setSt(on?'✅ 3 chục và 4 đơn vị tạo thành số 34 (đọc là ba mươi tư).':'💡 Có 3 bó chục và 4 que rời nằm ngoài bảng. Bấm "Gom que tính" để xếp vào bảng nhé!');
+ }else if(act==='b02-left'||act==='b02-right'||act==='b02-reset'){
+  const arcL=document.getElementById('mlTvB02ArcL'),arcR=document.getElementById('mlTvB02ArcR');
+  const n3=document.getElementById('mlTvB02Node3'),n5=document.getElementById('mlTvB02Node5');
+  if(arcL)arcL.style.display=act==='b02-left'?'block':'none';
+  if(arcR)arcR.style.display=act==='b02-right'?'block':'none';
+  if(n3)n3.setAttribute('fill',act==='b02-left'?'#fb923c':'#e0f2fe');
+  if(n5)n5.setAttribute('fill',act==='b02-right'?'#4ade80':'#e0f2fe');
+  if(act==='b02-left')setSt('✅ Nhảy sang trái 1 vạch: Số liền trước của 4 là 3 (4 − 1 = 3).');
+  else if(act==='b02-right')setSt('✅ Nhảy sang phải 1 vạch: Số liền sau của 4 là 5 (4 + 1 = 5).');
+  else setSt('💡 Vạch số 4 đang phát sáng. Bấm "Sang trái" hoặc "Sang phải" để xem số liền trước, liền sau!');
+ }else if(act==='b03-mode-add'||act==='b03-mode-sub'){
+  const isAdd=act==='b03-mode-add';
+  const sA=document.getElementById('mlTvB03SceneAdd'),sS=document.getElementById('mlTvB03SceneSub');
+  const tA=document.getElementById('mlTvB03TabAdd'),tS=document.getElementById('mlTvB03TabSub');
+  if(sA)sA.hidden=!isAdd;if(sS)sS.hidden=isAdd;
+  if(tA)tA.classList.toggle('active',isAdd);if(tS)tS.classList.toggle('active',!isAdd);
+  setSt(isAdd?'💡 Phép cộng 6 + 3 = 9: Chạm vào từng số 6, 3, 9 để xem tên gọi nhé!':'💡 Phép trừ 12 − 2 = 10: Chạm vào từng số 12, 2, 10 để xem tên gọi nhé!');
+ }else if(act==='b03-part'){
+  btn.classList.toggle('revealed');
+  const tag=btn.parentElement&&btn.parentElement.querySelector('.ml-tv-tag');
+  if(tag)tag.classList.toggle('on',btn.classList.contains('revealed'));
+  setSt('✅ Số '+btn.textContent+' gọi là: '+(tag?tag.textContent:'')+'!');
+ }else if(act==='b03-all'){
+  document.querySelectorAll('#mathFullScreen .ml-tv-num-btn').forEach(b=>b.classList.add('revealed'));
+  document.querySelectorAll('#mathFullScreen .ml-tv-tag').forEach(t=>t.classList.add('on'));
+  setSt('✅ Phép cộng: Số hạng + Số hạng = Tổng · Phép trừ: Số bị trừ − Số trừ = Hiệu.');
+ }else if(act==='b04-toggle'){
+  const res=document.getElementById('mlTvB04Res');
+  const on=res&&res.hidden;
+  if(res)res.hidden=!on;
+  document.querySelectorAll('#mathFullScreen [data-ml-b04-link="1"]').forEach(el=>el.classList.toggle('on',on));
+  document.querySelectorAll('#mathFullScreen [data-ml-b04-extra="1"]').forEach(el=>el.classList.toggle('extra',on));
+  document.querySelectorAll('#mathFullScreen [data-ml-b04-label]').forEach(el=>{el.textContent=on?'Thừa!':'';});
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại trước khi nối':muiIcon('sparkles')+' Nối đôi bạn';
+  setSt(on?'✅ Có 3 con gà thừa ra, nên số gà hơn số vịt 3 con (10 − 7 = 3).':'💡 Bấm "Nối đôi bạn" để ghép từng đôi gà – vịt và tìm phần thừa ra nhé!');
+ }else if(act==='b05-toggle'){
+  const h=document.getElementById('mlTvB05Horiz'),v=document.getElementById('mlTvB05Vert');
+  const on=v&&v.hidden;
+  if(h)h.hidden=on;if(v)v.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại hàng ngang':muiIcon('sparkles')+' Xếp cột dọc';
+  setSt(on?'✅ Đặt tính thẳng cột, cộng từ phải sang trái: 52 + 37 = 89.':'💡 Bấm "Xếp cột dọc" để xếp thẳng hàng chục và hàng đơn vị nhé!');
+ }else if(act==='b06-toggle'){
+  const w=document.getElementById('mlTvB06Whole'),sp=document.getElementById('mlTvB06Split');
+  const on=sp&&sp.hidden;
+  if(w)w.hidden=on;if(sp)sp.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Gộp lại thành 27':muiIcon('sparkles')+' Tách số';
+  setSt(on?'✅ Số 27 gồm 2 chục và 7 đơn vị, viết là 27 = 20 + 7.':'💡 Bấm "Tách số" để tách 27 thành tổng các chục và đơn vị nhé!');
+ }else if(act==='b07-toggle'){
+  const slot=document.getElementById('mlTvB07Slot'),out=document.getElementById('mlTvB07Out'),note=document.getElementById('mlTvB07Note');
+  const on=slot&&!slot.textContent;
+  if(slot){slot.textContent=on?'🌼':'';slot.classList.toggle('filled',on);}
+  if(out)out.textContent=on?'🌼🌼🌼🌼':'🌼🌼🌼🌼🌼';
+  if(note)note.textContent=on?'10 + 4 = 14':'9 + 5 = ?';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại trước khi gộp':muiIcon('sparkles')+' Gộp cho tròn 10';
+  setSt(on?'✅ 9 gộp 1 được 10; 10 cộng 4 bằng 14 (9 + 5 = 14).':'💡 Bấm "Gộp cho tròn 10" để chuyển 1 bông hoa vàng vào lấp đầy khung 10 nhé!');
+ }else if(act==='b08-toggle'){
+  const bef=document.getElementById('mlTvB08Before'),aft=document.getElementById('mlTvB08After'),res=document.getElementById('mlTvB08Res');
+  const on=aft&&aft.hidden;
+  if(bef)bef.hidden=on;if(aft)aft.hidden=!on;if(res)res.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại que rời':muiIcon('sparkles')+' Gộp 2 que xanh cho tròn 10';
+  setSt(on?'✅ 8 que đỏ gộp 2 que xanh thành 1 bó chục (10), còn 4 que xanh → 8 + 6 = 14.':'💡 Bấm nút để gộp 2 que xanh sang cùng 8 que đỏ cho tròn 1 chục nhé!');
+ }else if(act==='b09-toggle'){
+  const e1=document.getElementById('mlTvB09E1'),e2=document.getElementById('mlTvB09E2'),out=document.getElementById('mlTvB09Out'),eq=document.getElementById('mlTvB09Eq');
+  const on=e1&&!e1.textContent;
+  [e1,e2].forEach(el=>{if(el){el.textContent=on?'🥚':'';el.classList.toggle('filled',on);}});
+  if(out)out.textContent=on?'✅ Đã đặt vào khay!':'🥚 🥚';
+  if(eq)eq.textContent=on?'8 + 2 = 10 (quả trứng)':'Có: 8 quả · Thêm: 2 quả';
+  btn.innerHTML=on?muiIcon('refresh')+' Lấy ra xem lại':muiIcon('sparkles')+' Thêm vào khay';
+  setSt(on?'✅ Thêm vào thì làm phép tính cộng: 8 + 2 = 10 quả trứng.':'💡 Bấm "Thêm vào khay" để đặt 2 quả trứng vào khay nhé!');
+ }else if(act==='b10-plug'){
+  const val=Number(btn.getAttribute('data-val'));
+  const fan=document.getElementById('mlTvB10Fan');
+  document.querySelectorAll('#mathFullScreen [data-ml-tv-act="b10-plug"]').forEach(b=>b.classList.remove('ok','warn'));
+  if(val===12){
+   btn.classList.add('ok');if(fan)fan.classList.add('spin');
+   setSt('✅ Chính xác! 7 + 5 = 12 nên quạt cắm vào ổ số 12 và quay tít luôn!');
+  }else{
+   btn.classList.add('warn');if(fan)fan.classList.remove('spin');
+   setSt('💡 Chưa đúng rồi! Em thử nhẩm lại 7 + 3 = 10, rồi 10 + 2 bằng mấy nhé?');
+  }
+ }else if(act==='b11-toggle'){
+  const eq=document.getElementById('mlTvB11Eq');
+  const cells=document.querySelectorAll('#mathFullScreen [data-ml-b11-cut="1"]');
+  const on=cells[0]&&!cells[0].classList.contains('crossed');
+  cells.forEach(c=>c.classList.toggle('crossed',on));
+  if(eq)eq.textContent=on?'10 − 5 = 5 · 5 + 1 = 6':'11 − 5 = ?';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại 11 viên bi':muiIcon('sparkles')+' Trừ từ nhóm 10';
+  setSt(on?'✅ Lấy 10 trừ 5 bằng 5; 5 cộng thêm 1 viên lẻ bằng 6 (11 − 5 = 6).':'💡 Bấm "Trừ từ nhóm 10" để gạch bớt 5 viên bi trong khung 10 nhé!');
+ }else if(act==='b12-toggle'){
+  const res=document.getElementById('mlTvB12Res');
+  const on=res&&res.hidden;
+  if(res)res.hidden=!on;
+  document.querySelectorAll('#mathFullScreen [data-ml-b12-off="1"]').forEach(d=>d.classList.toggle('off',on));
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại 13 chấm tròn':muiIcon('sparkles')+' Bớt 5';
+  setSt(on?'✅ 13 bớt 3 còn 10, rồi bớt tiếp 2 còn 8. Vậy 13 − 5 = 8.':'💡 Bấm "Bớt 5" để xem cách trừ 3 chấm lẻ rồi trừ tiếp 2 chấm trong nhóm 10 nhé!');
+ }else if(act==='b13-toggle'){
+  const more=document.getElementById('mlTvB13More'),res=document.getElementById('mlTvB13Res');
+  const on=more&&more.hidden;
+  if(more)more.hidden=!on;if(res)res.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại ban đầu':muiIcon('sparkles')+' Thêm 3 bông nhiều hơn';
+  setSt(on?'✅ Lấy số hoa đỏ cộng thêm 3: 6 + 3 = 9 bông hoa vàng.':'💡 Bấm "Thêm 3 bông nhiều hơn" để thấy rõ phần chênh lệch nhé!');
+ }else if(act==='b14-coop'){
+  const val=Number(btn.getAttribute('data-val'));
+  const bird=document.getElementById('mlTvB14Bird');
+  document.querySelectorAll('#mathFullScreen [data-ml-tv-act="b14-coop"]').forEach(b=>b.classList.remove('ok','warn'));
+  if(val===9){
+   btn.classList.add('ok');if(bird)bird.textContent='🕊️ Chim bồ câu đã về đúng Chuồng số 9!';
+   setSt('✅ Chuẩn luôn! Vì 14 − 5 = 9 nên chim bồ câu bay về chuồng số 9.');
+  }else{
+   btn.classList.add('warn');
+   setSt('💡 Chưa đúng chuồng rồi! Em nhẩm lại 14 − 4 = 10, rồi 10 − 1 bằng mấy nhé?');
+  }
+ }else if(act==='b15-toggle'){
+  const beam=document.getElementById('mlTvB15Beam'),w=document.getElementById('mlTvB15Weight');
+  const on=w&&w.style.display==='none';
+  if(w)w.style.display=on?'block':'none';
+  if(beam)beam.style.transform=on?'rotate(0deg)':'rotate(-11deg)';
+  btn.innerHTML=on?muiIcon('refresh')+' Nhấc quả cân ra':muiIcon('sparkles')+' Đặt quả cân 1 kg';
+  setSt(on?'✅ Hai đĩa cân thăng bằng hoàn hảo! Vậy hộp sữa cân nặng 1 kg.':'💡 Đĩa cân bên trái nặng hơn nên bị nghiêng. Bấm "Đặt quả cân 1 kg" nhé!');
+ }else if(act==='b16-toggle'){
+  const can=document.getElementById('mlTvB16Can'),c1=document.getElementById('mlTvB16C1'),c2=document.getElementById('mlTvB16C2'),res=document.getElementById('mlTvB16Res');
+  const on=res&&res.hidden;
+  if(can)can.classList.toggle('full',!on);
+  if(c1)c1.classList.toggle('full',on);if(c2)c2.classList.toggle('full',on);
+  if(res)res.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Đổ lại vào can':muiIcon('sparkles')+' Rót nước';
+  setSt(on?'✅ Nước trong can rót đầy đúng 2 ca 1 l → Can chứa được 2 l nước.':'💡 Bấm "Rót nước" để rót hết nước từ can vào hai chiếc ca 1 l nhé!');
+ }else if(act==='b17-toggle'){
+  const nd=document.getElementById('mlTvB17Needle'),res=document.getElementById('mlTvB17Res');
+  const on=res&&res.hidden;
+  if(nd)nd.style.transform=on?'rotate(324deg)':'rotate(0deg)';
+  if(res)res.hidden=!on;
+  btn.innerHTML=on?muiIcon('refresh')+' Đưa kim về 0':muiIcon('sparkles')+' Xem cân nặng';
+  setSt(on?'✅ Kim đồng hồ dừng chính xác ở vạch số 18 → Bạn Mi cân nặng 18 kg.':'💡 Bấm "Xem cân nặng" để xem kim đồng hồ chỉ vạch số mấy nhé!');
+ }else if(act==='b18-toggle'){
+  const r=document.getElementById('mlTvB18Right'),sub=document.getElementById('mlTvB18Sub');
+  const on=r&&r.textContent.includes('🐇');
+  if(r)r.textContent=on?'🐔 🐔 🐔 🐔':'🐇 🐇';
+  if(sub)sub.textContent=on?'1 con chó nặng bằng 4 con gà (vẫn thăng bằng!)':'1 con chó nặng bằng 2 con thỏ';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại 2 con thỏ':muiIcon('sparkles')+' Đổi 2 thỏ thành 4 gà';
+  setSt(on?'✅ Thay mỗi con thỏ bằng 2 con gà → 1 con chó cân nặng bằng 4 con gà!':'💡 Bấm nút để thay 2 con thỏ bằng 4 con gà xem cầu có thăng bằng không nhé!');
+ }else if(act==='b19-toggle'){
+  const ex=document.getElementById('mlTvB19Extra'),car=document.getElementById('mlTvB19Carry'),u=document.getElementById('mlTvB19Units'),un=document.getElementById('mlTvB19UnitNote');
+  const on=ex&&ex.hidden;
+  if(ex)ex.hidden=!on;if(car)car.textContent=on?'1':' ';
+  if(u)u.innerHTML=on?tvSticks_(2,'red'):(tvSticks_(5)+tvSticks_(7,'red'));
+  if(un)un.textContent=on?'Còn lại 2 que rời':'5 + 7 = 12 que rời';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại trước khi gộp':muiIcon('sparkles')+' Gộp 10 que rời';
+  setSt(on?'✅ 5 + 7 = 12, viết 2 nhớ 1; 3 thêm 1 bằng 4 → 35 + 7 = 42.':'💡 Bấm "Gộp 10 que rời" để bó 10 que thành 1 bó chục chuyển sang cột Chục nhé!');
+ }else if(act==='b21-toggle'){
+  const pig=document.getElementById('mlTvB21Pig'),sum=document.getElementById('mlTvB21Sum');
+  const on=pig&&pig.textContent==='? kg';
+  if(pig)pig.textContent=on?'33 kg':'? kg';
+  if(sum)sum.textContent=on?'28 + 5 = 33 (kg)':'28 + 5 = ?';
+  btn.innerHTML=on?muiIcon('refresh')+' Ẩn kết quả':muiIcon('sparkles')+' Gộp đĩa cân bên phải';
+  setSt(on?'✅ 28 kg + 5 kg = 33 kg → Chú lợn cân nặng 33 kg!':'💡 Bấm nút để cộng cân nặng chú dê và chú vịt ở đĩa phải nhé!');
+ }else if(act==='b22-toggle'){
+  const rods=document.getElementById('mlTvB22Rods'),rt=document.getElementById('mlTvB22RodTxt'),cubes=document.getElementById('mlTvB22Cubes'),ct=document.getElementById('mlTvB22CubeTxt');
+  const on=rt&&rt.textContent.startsWith('4');
+  if(rods)rods.innerHTML=on?(tvRod_()+tvRod_()+tvRod_()):(tvRod_()+tvRod_()+tvRod_()+tvRod_('#0ea5e9'));
+  if(rt)rt.textContent=on?'Còn 3 thanh chục':'4 thanh chục';
+  if(cubes)cubes.innerHTML=on?(Array.from({length:5},()=>tvCube_()).join('')+Array.from({length:7},()=>tvCube_('#fb923c',true)).join('')):(tvCube_()+tvCube_());
+  if(ct)ct.textContent=on?'12 khối lẻ − 7 = còn 5 khối lẻ':'2 khối lẻ (chưa đủ trừ 7)';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại ban đầu':muiIcon('sparkles')+' Tách 1 chục thành 10 đơn vị';
+  setSt(on?'✅ Tách 1 chục thành 10 đơn vị (thành 12), bớt 7 còn 5; cột chục còn 3 → 42 − 7 = 35.':'💡 Bấm nút để tách 1 thanh chục sang cột đơn vị rồi trừ 7 nhé!');
+ }else if(act==='b23-toggle'){
+  const rods=document.getElementById('mlTvB23Rods'),rt=document.getElementById('mlTvB23RodTxt'),cubes=document.getElementById('mlTvB23Cubes'),ct=document.getElementById('mlTvB23CubeTxt');
+  const on=rt&&rt.textContent.startsWith('5');
+  if(rods)rods.innerHTML=on?(tvRod_()+tvRod_()+tvRod_('#cbd5e1')+tvRod_('#cbd5e1')):(tvRod_()+tvRod_()+tvRod_()+tvRod_()+tvRod_('#0ea5e9'));
+  if(rt)rt.textContent=on?'Còn 4 chục, bớt 2 chục → còn 2 thanh chục':'5 thanh chục';
+  if(cubes)cubes.innerHTML=on?(Array.from({length:4},()=>tvCube_()).join('')+Array.from({length:8},()=>tvCube_('#fb923c',true)).join('')):(tvCube_()+tvCube_());
+  if(ct)ct.textContent=on?'12 khối lẻ − 8 = còn 4 khối lẻ':'2 khối lẻ (chưa đủ trừ 8)';
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại ban đầu':muiIcon('sparkles')+' Mượn 1 chục để trừ 28';
+  setSt(on?'✅ 12 − 8 = 4 (nhớ 1); 5 − (2 + 1) = 2 → 52 − 28 = 24.':'💡 Bấm nút để mượn 1 thanh chục rồi trừ 28 nhé!');
+ }else if(act==='b24-toggle'){
+  const a=document.getElementById('mlTvB24Add'),s=document.getElementById('mlTvB24Sub');
+  const on=s&&!s.classList.contains('hl');
+  if(a)a.classList.toggle('hl',!on);if(s)s.classList.toggle('hl',on);
+  btn.innerHTML=on?muiIcon('refresh')+' Xem lại phép cộng':muiIcon('sparkles')+' Kiểm tra ngược bằng phép trừ';
+  setSt(on?'✅ Lấy tổng 53 − 17 = 36 đúng bằng số hạng ban đầu — phép cộng chính xác 100%!':'💡 Bấm nút để thử lại phép cộng 36 + 17 = 53 bằng phép trừ nhé!');
+ }
+}
+
 document.addEventListener('click',e=>{
- if(e.target.closest('#mathFullScreen [data-ml-regroup]'))toggleNhomChucToan();
+ if(e.target.closest('#mathFullScreen [data-ml-regroup]')){toggleNhomChucToan();return;}
+ const actBtn=e.target.closest('#mathFullScreen [data-ml-tv-act]');
+ if(actBtn)xuLyTuongTacLyThuyet_(actBtn);
 });
