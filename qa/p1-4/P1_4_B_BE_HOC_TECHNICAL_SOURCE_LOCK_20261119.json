@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "P1_4_B_BE_HOC_INTEGRATION_SOURCE_LOCK_V1",
+  "asOfLocalDate": "2026-11-19",
+  "sourceStatus": "TECHNICAL_SOURCE_INTEGRATED_WITH_SCOPE_GATES",
+  "liveAcceptance": "PENDING",
+  "productionRelease": "NO_GO",
+  "repository": "Nguyennth19/new-lop-2",
+  "branch": "be-hoc",
+  "preP14Base": "59187c6fe0e1faadaeaf6f9aa5cacb76861b51ff",
+  "mergeCheckpoints": {
+    "ux": "bca2613155b711e047db8b8fb9e908a3e8ec7f9e",
+    "assetsResolver": "e061d2d41579b72ae7765a25ffd8e2a3ba16eb96",
+    "structuralData": "f70e1d33266661bf97e4f36e86fdbea604c33a47"
+  },
+  "sourceImports": [
+    {
+      "sourceCommit": "9da26587c59c4df769ba95e5e46fd15965454d3b",
+      "sourceTree": "606b21931773c2bce67d133d12333a5148eb72bf",
+      "addedPaths": 329,
+      "modifiedPaths": [
+        "GiaoDien.html"
+      ],
+      "removedPaths": 0,
+      "classification": "P1.3_A_B_C_C2_C3_SOURCE_ONLY_OFF_BY_DEFAULT_LIVE_PENDING"
+    },
+    {
+      "sourceCommit": "109300158378cbbf48a4724453cc1e555d7eaccd",
+      "sourceTree": "b7673791cabebe9c5b63eaad27851566932745fb",
+      "addedArchivePaths": 73,
+      "modifiedPaths": [],
+      "removedPaths": 0,
+      "classification": "P1.2_STRUCTURAL_ONLY_NONPLAYABLE"
+    }
+  ],
+  "invariants": {
+    "historicalWebpUnchanged": 332,
+    "masterPngTotal": 288,
+    "lessonJsonV1": 24,
+    "lessonJsonV2": 24,
+    "historicalFilesDeleted": 0,
+    "displayPracticeAppendSuppressed": true,
+    "mentalQuestionListenSuppressed": true,
+    "wordSummaryPipeSeparated": true,
+    "legacyOrchestratorPreserved": true,
+    "unifiedResolverFlagDefaultOff": true,
+    "autoGrantStudentQuestionVariants": 0,
+    "studentPlayableNewLessons": 0
+  },
+  "pinnedCurrentBlobs": {
+    "19_KhongGianHocToan.html": "cbcc6f109da6511208a0dcf52f99abff8a8655a6",
+    "41_HienThiCauHoiToan.html": "36e6a6591430f926db3b90aa8774a95a03ecb877",
+    "43_CSS_ThanhPhanBaiToan.html": "5e73d579a8f17ac70a832bd14681ac70bc70dea7",
+    "GiaoDien.html": "9cea66246eae1a1d8b9a1fcfdb3c5026d5b58888"
+  },
+  "ciEvidence": [
+    "https://github.com/Nguyennth19/new-lop-2/actions/runs/44467639436",
+    "https://github.com/Nguyennth19/new-lop-2/actions/runs/44468665509",
+    "https://github.com/Nguyennth19/new-lop-2/actions/runs/44469075140"
+  ],
+  "evidence": "qa/p1-4/P1_4_B_CROSS_BRANCH_CANONICAL_LEDGER_20261119.md",
+  "openGates": [
+    "FULL_OWNER_VISUAL_ACCEPTANCE_3_LEVELS_MOBILE_DESKTOP",
+    "REAL_GAS_TEST_OFF_ON_OFF",
+    "PRIVATE_GRADING_SOURCE_AND_SESSION_E2E",
+    "B001_B024_SOURCE_EXACT_PEDAGOGY",
+    "P1_3_PUBLIC_ASSET_RIGHTS_AND_PLACEMENT",
+    "DEFAULT_B20_WORKBOOK_ANYONE_WRITER_SECURITY_REVIEW",
+    "DEVELOPMENT_BACKUP_AND_RELEASE_APPROVAL"
+  ]
+}

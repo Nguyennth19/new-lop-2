@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://new-lop-2.local/schemas/manifest.schema.json",
+  "title": "NewLop2 Data Manifest",
+  "type": "object",
+  "required": ["version", "lessons"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "commit_sha": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lesson_id"],
+        "additionalProperties": true,
+        "properties": {
+          "lesson_id": { "type": "string", "minLength": 1 },
+          "version": { "type": "string" },
+          "sha256": { "type": "string" },
+          "commit_sha": { "type": "string" },
+          "immutable_url": { "type": "string" },
+          "question_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

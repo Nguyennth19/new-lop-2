@@ -1,0 +1,39 @@
+name: BE-HOC VISUAL ORCHESTRATOR V1 no deploy
+on:
+  push:
+    branches: [be-hoc]
+    paths:
+      - 'GiaoDien.html'
+      - '19_KhongGianHocToan.html'
+      - '8?_*.html'
+      - 'qa/be-hoc-orchestrator/**'
+      - 'KhoBaiHoc.gs'
+      - '.github/workflows/be-hoc-orchestrator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  no-grade-renderer-registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pinned modules loaded and public-only contract
+        run: |
+          node qa/be-hoc-orchestrator/orchestrator-contract.test.cjs
+          node qa/be-hoc-orchestrator/fluent-46.test.cjs
+          node qa/be-hoc-orchestrator/semantic-character-contract.test.cjs
+          node qa/be-hoc-orchestrator/structured-auto-binding.test.cjs
+          node qa/be-hoc-orchestrator/structured-source-ingestion.test.cjs
+          node qa/be-hoc-orchestrator/drive-png-master-pins.test.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Desktop/mobile all-module runtime smoke
+        run: node qa/be-hoc-orchestrator/orchestrator-browser.test.cjs

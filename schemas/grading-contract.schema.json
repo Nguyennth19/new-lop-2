@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://new-lop-2.local/schemas/grading-contract.schema.json",
+  "title": "NewLop2 Server Grading Contract (6 Answer Primitives)",
+  "type": "object",
+  "required": ["question_id", "primitive", "submission"],
+  "additionalProperties": true,
+  "properties": {
+    "question_id": { "type": "string", "minLength": 1 },
+    "primitive": {
+      "type": "string",
+      "enum": [
+        "EXACT_VALUE",
+        "SLOT_MAP",
+        "EQUATION_ANSWER",
+        "CHOICE_SET",
+        "PAIR_MAP",
+        "SEQUENCE_BUCKET_ROW_MAP"
+      ]
+    },
+    "submission": {
+      "type": ["string", "number", "boolean", "array", "object", "null"]
+    }
+  }
+}

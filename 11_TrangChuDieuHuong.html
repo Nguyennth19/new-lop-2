@@ -1,3 +1,16 @@
+function dongBoSoBaiMonHoc(){
+ if(typeof subjects==='undefined')return;
+ if(typeof subjectRoadmaps!=='undefined'){
+  subjects.forEach(s=>{
+   const list=subjectRoadmaps[s.name];
+   if(Array.isArray(list))s.lessons=list.reduce((sum,t)=>sum+(Array.isArray(t.lessons)?t.lessons.length:0),0);
+  });
+ }
+ ['subjectGrid','subjectGridFull'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=subjects.map(subjectCard).join('');
+ });
+}
 function subjectCard(s){
  const art=s.image?`<img src="${s.image}" alt="Hình minh họa môn ${s.name}" loading="lazy">`:
  `<div class="english-illustration" aria-hidden="true"><span class="english-decor">${muiIcon("sparkles")} ABC ${muiIcon("star")}</span><span class="english-title">TIẾNG ANH <em>2</em></span><span class="english-kids">${muiIcon("person")} ${muiIcon("book-open")} ${muiIcon("person")}</span><span class="english-spark">${muiIcon("languages")} ${muiIcon("pencil")} ${muiIcon("sparkles")}</span></div>`;
@@ -9,7 +22,7 @@ function subjectCard(s){
  <button class="subject-enter" type="button" data-subject="${s.name}">${muiIcon("play")} Vào học ngay</button>
  </div></article>`;
 }
-document.querySelector('#subjectGrid').innerHTML=subjects.map(subjectCard).join('');document.querySelector('#subjectGridFull').innerHTML=subjects.map(subjectCard).join('');
+dongBoSoBaiMonHoc();
 function navigate(view){
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));

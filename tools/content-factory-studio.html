@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Tạo Học Liệu — Hiến Pháp 10 Dạng Bài</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-ink: #ffffff;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-ink: #92400e;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; align-items: start; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .card h2 { margin: 0; font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .row-inline { display: flex; gap: 8px; align-items: center; }
+    label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #1e293b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: 400 14px/1.4 inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .file-btn {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font: 600 13px/1.2 inherit;
+      background: #fff;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.danger { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+    }
+    .notice.ok { background: var(--ok-bg); border-color: #86efac; color: var(--ok-ink); }
+    .q-list { display: grid; gap: 8px; }
+    .q-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Studio Tạo Học Liệu — Hiến Pháp 10 Dạng Bài</h1>
+        <div class="sub">Quản lý nhiều mục (<code>sections</code>), chuẩn 3 lựa chọn trắc nghiệm, chống lộ đáp án &amp; xuất Authoring JSON</div>
+      </div>
+      <div class="btns">
+        <label class="file-btn">Nạp JSON có sẵn<input type="file" id="fileImport" accept=".json,application/json" class="hidden" /></label>
+        <button type="button" id="btnSample">Nạp ví dụ D3 + D4</button>
+        <button type="button" class="primary" id="btnDownload">Tải Authoring JSON</button>
+        <button type="button" id="btnCopy">Sao chép JSON</button>
+      </div>
+    </div>
+
+    <div id="auditBox" class="notice ok">Đạt chuẩn Hiến pháp: 0 cảnh báo.</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Quản lý bài học &amp; các mục (<code>sections</code>)</h2>
+        <div class="row-2">
+          <label>Mã bài học (<code>lesson_id</code>)
+            <input id="lessonId" value="toan_b22" />
+          </label>
+          <label>Thêm / Cập nhật mục bài học
+            <div class="row-inline">
+              <input id="newSectionId" placeholder="sec_2" style="max-width:110px;" />
+              <input id="newSectionTitle" placeholder="Tiêu đề mục tiếng Việt..." />
+              <button type="button" id="btnAddSection">+ Mục</button>
+            </div>
+          </label>
+        </div>
+        <div id="sectionList" class="q-list"></div>
+
+        <h2>2. Soạn câu hỏi</h2>
+        <div class="row-2">
+          <label>Thuộc mục (<code>section_id</code>)
+            <select id="questionSection"></select>
+          </label>
+          <label>Mức độ (<code>level</code>)
+            <select id="level">
+              <option value="LV1">LV1</option>
+              <option value="LV2">LV2</option>
+              <option value="LV3" selected>LV3</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row-2">
+          <label>Dạng bài (<code>archetype</code>)
+            <select id="archetype">
+              <option value="mental_blank">1. Tính nhẩm / Điền số (mental_blank)</option>
+              <option value="vertical_calc">2a. Đặt tính cột dọc (vertical_calc)</option>
+              <option value="missing_digit">2b. Tìm chữ số ẩn (missing_digit)</option>
+              <option value="matching_pairs">3. Nối cặp tương ứng (matching_pairs)</option>
+              <option value="multiple_choice" selected>4. Trắc nghiệm tối đa 3 lựa chọn (multiple_choice)</option>
+              <option value="geometry_visual">5. Hình học &amp; Tangram (geometry_visual)</option>
+              <option value="drag_sort">6. Kéo thả &amp; Phân loại (drag_sort)</option>
+              <option value="comparison_sign">7. So sánh biểu thức (comparison_sign)</option>
+              <option value="measure_ruler_clock">8a. Đo thước &amp; Xem giờ (measure_ruler_clock)</option>
+              <option value="capacity_weight">8b. Đong lít &amp; Cân đĩa (capacity_weight)</option>
+              <option value="pictograph_count">9. Biểu đồ tranh (pictograph_count)</option>
+              <option value="word_problem">10. Toán có lời văn (word_problem)</option>
+            </select>
+          </label>
+          <label>Mã câu hỏi (<code>question_id</code>)
+            <div class="row-inline">
+              <input id="questionId" value="toan_b22_lv3_d4_01" />
+              <button type="button" id="btnSuggestId">Gợi ý mã</button>
+            </div>
+          </label>
+        </div>
+
+        <label>Đề bài (<code>prompt</code>)
+          <textarea id="prompt" placeholder="Nhập đề bài rõ ràng, chỉ in đậm trọng tâm có chọn lọc..."></textarea>
+        </label>
+
+        <div class="row-2">
+          <label>Mã ảnh kho (<code>visual_asset_id</code> — ưu tiên kho sẵn có)
+            <input id="assetId" placeholder="VD: KL_SH05_009 hoặc KL_SVG_chuon_chuon" />
+          </label>
+          <label>Đáp án chấm điểm (<code>answer</code>)
+            <input id="answer" placeholder="VD: A hoặc L1:R2,L2:R1" />
+          </label>
+        </div>
+
+        <div id="choiceFields" class="card" style="padding:12px;background:#f8fafc;">
+          <div style="font-size:13px;font-weight:700;">3 lựa chọn trắc nghiệm (A, B, C — không ghi kết quả tính sẵn trong ngoặc)</div>
+          <div class="row-3">
+            <input id="optA" placeholder="A. ..." />
+            <input id="optB" placeholder="B. ..." />
+            <input id="optC" placeholder="C. ..." />
+          </div>
+        </div>
+
+        <div id="matchFields" class="card hidden" style="padding:12px;background:#f8fafc;">
+          <div style="font-size:13px;font-weight:700;">Cặp nối trái &amp; phải (mỗi dòng 1 mục: <code>mã|nội dung|asset_id tùy chọn</code>)</div>
+          <div class="row-2">
+            <textarea id="leftLines" placeholder="L1|24 cm + 35 cm|KL_SH05_009&#10;L2|38 cm + 25 cm|KL_SVG_chuon_chuon"></textarea>
+            <textarea id="rightLines" placeholder="R1|63 cm&#10;R2|59 cm"></textarea>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <label>Mẫu SVG tham số (tùy chọn)
+            <select id="svgName">
+              <option value="">Không dùng mẫu SVG</option>
+              <option value="number_line">number_line (Tia số)</option>
+              <option value="analog_clock">analog_clock (Đồng hồ kim)</option>
+              <option value="geometry_shapes">geometry_shapes (Hình học)</option>
+              <option value="counting_objects">counting_objects (Nhóm vật đếm)</option>
+              <option value="monthly_calendar">monthly_calendar (Lịch tháng)</option>
+              <option value="balance_scale">balance_scale (Cân đĩa)</option>
+              <option value="liquid_containers">liquid_containers (Bình đong lít)</option>
+            </select>
+          </label>
+          <label>Tham số SVG JSON (<code>spec</code>)
+            <input id="svgSpec" placeholder='{"start":0,"end":10,"step":1}' />
+          </label>
+        </div>
+
+        <label>Giải thích / Lời giải (<code>explanation</code>)
+          <input id="explanation" placeholder="Giải thích ngắn gọn để đối chiếu sau khi làm bài" />
+        </label>
+
+        <div class="btns">
+          <button type="button" class="primary" id="btnAdd">Thêm câu hỏi vào bài</button>
+          <button type="button" id="btnCancelEdit" class="hidden">Hủy sửa</button>
+          <button type="button" class="danger" id="btnClearList">Xóa danh sách câu</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Danh sách câu hỏi &amp; Authoring JSON</h2>
+        <div id="questionList" class="q-list"></div>
+        <pre id="jsonPreview">{}</pre>
+      </div>
+    </div>
+  </div>
+  <script src="./content-factory-studio.js"></script>
+</body>
+</html>
