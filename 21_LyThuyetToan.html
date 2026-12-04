@@ -1,6 +1,388 @@
-/* Lý thuyết Bài 20, trích bố cục và hướng dẫn từ gemini-code-1793256861158.html.
+/* Lý thuyết động Toán lớp 2 (KNTT) theo từng bài học.
  * Không chấm điểm, không tính tiến độ, không ghi vào lịch sử làm bài. */
-function renderLyThuyetToan(){
+const KHO_LY_THUYET_TOAN_2 = {
+ toan_b01: {
+  title: 'Bài 1: Ôn tập các số đến 100',
+  subtitle: 'Chủ đề 1 · Đọc, viết, cấu tạo chục – đơn vị và so sánh số đến 100',
+  points: [
+   '<strong>Cấu tạo số có hai chữ số:</strong> Gồm hàng <strong>chục</strong> (bên trái) và hàng <strong>đơn vị</strong> (bên phải).',
+   '<strong>Đọc và viết số:</strong> Đọc từ hàng chục sang hàng đơn vị (chú ý các cách đọc <em>mốt</em>, <em>tư</em>, <em>lăm</em>).',
+   '<strong>So sánh hai số:</strong> So sánh hàng chục trước; nếu hàng chục bằng nhau thì so sánh tiếp hàng đơn vị.'
+  ],
+  exampleTitle: 'Ví dụ: Phân tích và so sánh 47 và 42',
+  steps: [
+   '<strong>Phân tích:</strong> 47 gồm 4 chục và 7 đơn vị (47 = 40 + 7).',
+   '<strong>So sánh:</strong> 47 và 42 đều có 4 chục, vì 7 > 2 nên <strong>47 > 42</strong>.',
+   '<strong>Sắp xếp:</strong> Từ bé đến lớn: 42, 47.'
+  ],
+  tip: 'Số có 2 chữ số luôn lớn hơn số có 1 chữ số; 100 là số bé nhất có 3 chữ số.'
+ },
+ toan_b02: {
+  title: 'Bài 2: Tia số. Số liền trước, số liền sau',
+  subtitle: 'Chủ đề 1 · Vị trí các số trên tia số',
+  points: [
+   '<strong>Tia số:</strong> Bắt đầu từ số <strong>0</strong>, các vạch cách đều nhau và tăng dần từ trái sang phải.',
+   '<strong>Số liền sau</strong> của một số là số lớn hơn số đó <strong>1 đơn vị</strong> (cộng thêm 1).',
+   '<strong>Số liền trước</strong> của một số (khác 0) là số bé hơn số đó <strong>1 đơn vị</strong> (trừ đi 1).'
+  ],
+  exampleTitle: 'Ví dụ: Tìm số liền trước và liền sau của 35',
+  steps: [
+   '<strong>Số liền trước của 35:</strong> 35 − 1 = <strong>34</strong>.',
+   '<strong>Số liền sau của 35:</strong> 35 + 1 = <strong>36</strong>.',
+   '<strong>Trên tia số:</strong> 34 nằm bên trái 35, còn 36 nằm bên phải 35.'
+  ],
+  tip: 'Trên tia số, số ở bên phải luôn lớn hơn số ở bên trái.'
+ },
+ toan_b03: {
+  title: 'Bài 3: Các thành phần của phép cộng, phép trừ',
+  subtitle: 'Chủ đề 1 · Số hạng, tổng, số bị trừ, số trừ và hiệu',
+  points: [
+   '<strong>Trong phép cộng:</strong> Các số đem cộng gọi là <strong>Số hạng</strong>, kết quả gọi là <strong>Tổng</strong>.',
+   '<strong>Trong phép trừ:</strong> Số đứng trước dấu trừ là <strong>Số bị trừ</strong>, số đứng sau dấu trừ là <strong>Số trừ</strong>, kết quả là <strong>Hiệu</strong>.',
+   '<strong>Lưu ý:</strong> Biểu thức 24 + 5 cũng gọi là một tổng; biểu thức 48 − 6 cũng gọi là một hiệu.'
+  ],
+  exampleTitle: 'Ví dụ: Gọi tên thành phần phép tính',
+  steps: [
+   '<strong>Phép cộng 24 + 5 = 29:</strong> 24 và 5 là <em>số hạng</em>; 29 là <em>tổng</em>.',
+   '<strong>Phép trừ 48 − 6 = 42:</strong> 48 là <em>số bị trừ</em>; 6 là <em>số trừ</em>; 42 là <em>hiệu</em>.'
+  ],
+  tip: 'Muốn tìm tổng ta làm phép cộng; muốn tìm hiệu ta làm phép trừ.'
+ },
+ toan_b04: {
+  title: 'Bài 4: Hơn, kém nhau bao nhiêu',
+  subtitle: 'Chủ đề 1 · So sánh hai số lượng bằng phép trừ',
+  points: [
+   '<strong>Tìm phần hơn:</strong> Muốn biết nhóm nhiều hơn nhóm kia bao nhiêu, ta lấy <strong>số lớn trừ số bé</strong>.',
+   '<strong>Tìm phần kém:</strong> Muốn biết nhóm ít hơn nhóm kia bao nhiêu, ta cũng lấy <strong>số lớn trừ số bé</strong>.',
+   '<strong>Trình bày bài giải:</strong> Viết câu lời giải rõ ràng, phép tính kèm đơn vị trong ngoặc và đáp số.'
+  ],
+  exampleTitle: 'Ví dụ: Lan có 15 nhãn vở, Minh có 11 nhãn vở',
+  steps: [
+   '<strong>Câu hỏi:</strong> Lan có nhiều hơn Minh mấy nhãn vở?',
+   '<strong>Phép tính:</strong> 15 − 11 = <strong>4</strong> (nhãn vở).',
+   '<strong>Kết luận:</strong> Lan nhiều hơn Minh 4 nhãn vở (Minh ít hơn Lan 4 nhãn vở).'
+  ],
+  tip: 'Hỏi "nhiều hơn bao nhiêu" hay "ít hơn bao nhiêu" đều làm phép trừ: Số lớn − Số bé.'
+ },
+ toan_b05: {
+  title: 'Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100',
+  subtitle: 'Chủ đề 1 · Đặt tính thẳng cột và tính nhẩm tròn chục',
+  points: [
+   '<strong>Đặt tính dọc:</strong> Viết hàng đơn vị thẳng hàng đơn vị, hàng chục thẳng hàng chục.',
+   '<strong>Thứ tự tính:</strong> Luôn tính từ <strong>phải sang trái</strong> (hàng đơn vị trước, hàng chục sau).',
+   '<strong>Tính nhẩm:</strong> Có thể cộng hoặc trừ các số tròn chục nhanh theo số chục.'
+  ],
+  exampleTitle: 'Ví dụ: 52 + 34 và 68 − 25',
+  steps: [
+   '<strong>52 + 34:</strong> ĐV: 2 + 4 = 6; Chục: 5 + 3 = 8 → Kết quả <strong>86</strong>.',
+   '<strong>68 − 25:</strong> ĐV: 8 − 5 = 3; Chục: 6 − 2 = 4 → Kết quả <strong>43</strong>.'
+  ],
+  tip: 'Khi đặt tính với số có 1 chữ số, nhớ viết thẳng cột hàng đơn vị.'
+ },
+ toan_b06: {
+  title: 'Bài 6: Luyện tập chung',
+  subtitle: 'Chủ đề 1 · Tổng hợp kiến thức Ôn tập và bổ sung',
+  points: [
+   '<strong>Cấu tạo & thứ tự số:</strong> Xác định nhanh số liền trước, số liền sau và so sánh các số trong phạm vi 100.',
+   '<strong>Thành phần phép tính:</strong> Ghi nhớ đúng số hạng – tổng và số bị trừ – số trừ – hiệu.',
+   '<strong>Giải toán có lời văn:</strong> Đọc kĩ đề để chọn đúng phép cộng hoặc phép trừ (hơn, kém bao nhiêu).'
+  ],
+  exampleTitle: 'Ví dụ: Tổng hợp nhanh Chủ đề 1',
+  steps: [
+   '<strong>Bước 1:</strong> Tìm số lớn nhất, số bé nhất trong dãy số cho trước.',
+   '<strong>Bước 2:</strong> Đặt tính thẳng cột với phép cộng, trừ không nhớ.',
+   '<strong>Bước 3:</strong> Kiểm tra lại kết quả và đơn vị trước khi nộp bài.'
+  ],
+  tip: 'Đọc thật kĩ câu hỏi xem đề yêu cầu tìm tổng, tìm hiệu hay so sánh hơn kém.'
+ },
+ toan_b07: {
+  title: 'Bài 7: Phép cộng (qua 10) trong phạm vi 20',
+  subtitle: 'Chủ đề 2 · Kĩ thuật tách số để gộp cho đủ 10',
+  points: [
+   '<strong>Cách 1 (Đếm tiếp):</strong> Giữ nguyên số lớn rồi đếm thêm số đơn vị của số còn lại.',
+   '<strong>Cách 2 (Tách số làm tròn 10):</strong> Tách số thứ hai để gộp với số thứ nhất thành <strong>10</strong>, rồi lấy 10 cộng phần còn lại.',
+   '<strong>Ghi nhớ cặp số tạo thành 10:</strong> 9+1, 8+2, 7+3, 6+4, 5+5.'
+  ],
+  exampleTitle: 'Ví dụ: Tính nhẩm 8 + 5',
+  steps: [
+   '<strong>Bước 1 (Tách):</strong> Tách 5 thành <strong>2 và 3</strong> (vì 8 cần thêm 2 để đủ 10).',
+   '<strong>Bước 2 (Gộp 10):</strong> 8 + 2 = <strong>10</strong>.',
+   '<strong>Bước 3 (Cộng nốt):</strong> 10 + 3 = <strong>13</strong>. Vậy 8 + 5 = 13.'
+  ],
+  tip: 'Luôn nghĩ "cần thêm mấy để đủ 10" sẽ giúp em nhẩm phép cộng qua 10 cực nhanh!'
+ },
+ toan_b08: {
+  title: 'Bài 8: Bảng cộng (qua 10)',
+  subtitle: 'Chủ đề 2 · Ghi nhớ và vận dụng bảng cộng trong phạm vi 20',
+  points: [
+   '<strong>Cấu trúc bảng cộng:</strong> Gồm các cột 9 cộng với một số, 8 cộng với một số, ..., đến 2 cộng với một số.',
+   '<strong>Tính chất giao hoán:</strong> Khi đổi chỗ hai số hạng thì tổng không thay đổi (ví dụ: 4 + 9 = 9 + 4 = 13).',
+   '<strong>Quy luật từng hàng:</strong> Các phép tính có cùng tổng nằm trên cùng một hàng ngang.'
+  ],
+  exampleTitle: 'Ví dụ: Vận dụng đổi chỗ để tính nhanh 3 + 9',
+  steps: [
+   '<strong>Bước 1:</strong> Đổi chỗ hai số hạng: 3 + 9 = <strong>9 + 3</strong>.',
+   '<strong>Bước 2:</strong> Nhớ bảng 9 cộng với một số: 9 + 3 = <strong>12</strong>.',
+   '<strong>Kết quả:</strong> 3 + 9 = 12.'
+  ],
+  tip: 'Thuộc bảng cộng 9, 8, 7, 6 rồi đổi chỗ số hạng là em làm được cả bảng cộng!'
+ },
+ toan_b09: {
+  title: 'Bài 9: Bài toán về thêm, bớt một số đơn vị',
+  subtitle: 'Chủ đề 2 · Giải toán có lời văn một bước',
+  points: [
+   '<strong>Bài toán về thêm:</strong> Có các từ khóa <em>thêm</em>, <em>mua thêm</em>, <em>bay đến thêm</em> → làm <strong>phép cộng</strong>.',
+   '<strong>Bài toán về bớt:</strong> Có các từ khóa <em>bớt đi</em>, <em>cho đi</em>, <em>bay đi</em>, <em>bán đi</em> → làm <strong>phép trừ</strong>.',
+   '<strong>3 bước giải chuẩn:</strong> Viết câu lời giải → Viết phép tính và đơn vị → Viết Đáp số.'
+  ],
+  exampleTitle: 'Ví dụ: Trên cành có 9 con chim, bay đến thêm 5 con',
+  steps: [
+   '<strong>Tóm tắt:</strong> Có: 9 con chim; Thêm: 5 con chim; Hỏi có tất cả bao nhiêu con?',
+   '<strong>Phép tính:</strong> 9 + 5 = <strong>14</strong> (con chim).',
+   '<strong>Đáp số:</strong> 14 con chim.'
+  ],
+  tip: 'Gặp từ "thêm" nghĩ ngay phép cộng; gặp từ "bớt / còn lại" nghĩ ngay phép trừ.'
+ },
+ toan_b10: {
+  title: 'Bài 10: Luyện tập chung',
+  subtitle: 'Chủ đề 2 · Củng cố phép cộng qua 10 và bài toán thêm, bớt',
+  points: [
+   '<strong>Tính nhẩm nhanh:</strong> Áp dụng bảng cộng qua 10 và kĩ thuật gộp cho đủ 10.',
+   '<strong>Tính giá trị biểu thức 2 bước:</strong> Thực hiện lần lượt từ <strong>trái sang phải</strong> (ví dụ: 6 + 7 − 3).',
+   '<strong>Giải toán có lời văn:</strong> Xác định đúng dạng thêm hay bớt trước khi viết phép tính.'
+  ],
+  exampleTitle: 'Ví dụ: Tính 7 + 6 − 3',
+  steps: [
+   '<strong>Bước 1:</strong> Tính phép tính bên trái trước: 7 + 6 = <strong>13</strong>.',
+   '<strong>Bước 2:</strong> Lấy kết quả trừ tiếp: 13 − 3 = <strong>10</strong>.',
+   '<strong>Kết quả:</strong> 7 + 6 − 3 = 10.'
+  ],
+  tip: 'Với dãy có 2 phép tính cộng trừ, luôn tính theo thứ tự từ trái sang phải.'
+ },
+ toan_b11: {
+  title: 'Bài 11: Phép trừ (qua 10) trong phạm vi 20',
+  subtitle: 'Chủ đề 2 · Kĩ thuật tách số để trừ về 10',
+  points: [
+   '<strong>Cách 1 (Đếm lùi):</strong> Bắt đầu từ số bị trừ rồi đếm lùi đi số đơn vị của số trừ.',
+   '<strong>Cách 2 (Tách số để trừ về 10):</strong> Tách số trừ để trừ phần lẻ của số bị trừ về đúng <strong>10</strong>, rồi lấy 10 trừ phần còn lại.',
+   '<strong>Cách 3 (Nhẩm theo bảng cộng):</strong> Ví dụ biết 8 + 5 = 13 thì suy ra ngay 13 − 5 = 8.'
+  ],
+  exampleTitle: 'Ví dụ: Tính nhẩm 13 − 5',
+  steps: [
+   '<strong>Bước 1 (Tách):</strong> Tách 5 thành <strong>3 và 2</strong> (để 13 trừ 3 về tròn 10).',
+   '<strong>Bước 2 (Trừ về 10):</strong> 13 − 3 = <strong>10</strong>.',
+   '<strong>Bước 3 (Trừ nốt):</strong> 10 − 2 = <strong>8</strong>. Vậy 13 − 5 = 8.'
+  ],
+  tip: 'Luôn trừ cho hết phần đơn vị để về tròn 10, rồi lấy 10 trừ phần còn lại!'
+ },
+ toan_b12: {
+  title: 'Bài 12: Bảng trừ (qua 10)',
+  subtitle: 'Chủ đề 2 · Ghi nhớ bảng trừ trong phạm vi 20 và quan hệ cộng – trừ',
+  points: [
+   '<strong>Cấu trúc bảng trừ:</strong> Gồm các cột 11 trừ đi một số, 12 trừ đi một số, ..., đến 18 trừ đi một số.',
+   '<strong>Mối quan hệ cộng – trừ:</strong> Từ một phép cộng qua 10 (ví dụ 7 + 8 = 15) ta lập được hai phép trừ: 15 − 7 = 8 và 15 − 8 = 7.',
+   '<strong>Kiểm tra kết quả:</strong> Lấy hiệu cộng lại với số trừ; nếu bằng số bị trừ là em làm đúng.'
+  ],
+  exampleTitle: 'Ví dụ: Tính và thử lại 15 − 8',
+  steps: [
+   '<strong>Bước 1:</strong> Tách 8 = 5 + 3 → 15 − 5 = 10 → 10 − 3 = <strong>7</strong>.',
+   '<strong>Bước 2 (Thử lại):</strong> 7 + 8 = 15 (đúng bằng số bị trừ).',
+   '<strong>Kết quả:</strong> 15 − 8 = 7.'
+  ],
+  tip: 'Thử lại phép trừ bằng phép cộng giúp em tránh nhầm lẫn gần như tuyệt đối!'
+ },
+ toan_b13: {
+  title: 'Bài 13: Bài toán về nhiều hơn, ít hơn một số đơn vị',
+  subtitle: 'Chủ đề 2 · Tìm số lớn hoặc số bé khi biết phần hơn, phần kém',
+  points: [
+   '<strong>Tìm số lớn (bài toán nhiều hơn):</strong> Lấy <strong>số bé cộng với phần nhiều hơn</strong>.',
+   '<strong>Tìm số bé (bài toán ít hơn):</strong> Lấy <strong>số lớn trừ đi phần ít hơn</strong>.',
+   '<strong>Cẩn thận bẫy đọc đề:</strong> Đọc kĩ xem đối tượng cần tìm là <em>nhiều hơn</em> hay <em>ít hơn</em> đối tượng đã biết.'
+  ],
+  exampleTitle: 'Ví dụ: An có 8 quyển vở, Bình có nhiều hơn An 5 quyển',
+  steps: [
+   '<strong>Phân tích:</strong> Đề hỏi số vở của Bình, mà Bình <em>nhiều hơn</em> An 5 quyển.',
+   '<strong>Phép tính:</strong> 8 + 5 = <strong>13</strong> (quyển vở).',
+   '<strong>Đáp số:</strong> 13 quyển vở.'
+  ],
+  tip: 'Đừng chỉ nhìn từ "nhiều hơn / ít hơn" — hãy xem người cần tìm có NHIỀU hơn hay ÍT hơn!'
+ },
+ toan_b14: {
+  title: 'Bài 14: Luyện tập chung',
+  subtitle: 'Chủ đề 2 · Tổng hợp bảng cộng, bảng trừ qua 10 và giải toán',
+  points: [
+   '<strong>Tính nhẩm thành thạo:</strong> Phối hợp bảng cộng và bảng trừ qua 10 trong phạm vi 20.',
+   '<strong>So sánh biểu thức:</strong> Tính kết quả từng vế trước rồi mới điền dấu >, < hoặc =.',
+   '<strong>Giải toán có lời văn:</strong> Phân biệt rõ dạng <em>thêm/bớt</em> và dạng <em>nhiều hơn/ít hơn</em>.'
+  ],
+  exampleTitle: 'Ví dụ: So sánh 14 − 6 và 5 + 4',
+  steps: [
+   '<strong>Vế trái:</strong> 14 − 6 = <strong>8</strong>.',
+   '<strong>Vế phải:</strong> 5 + 4 = <strong>9</strong>.',
+   '<strong>So sánh:</strong> Vì 8 < 9 nên <strong>14 − 6 < 5 + 4</strong>.'
+  ],
+  tip: 'Khi so sánh hai phép tính, luôn tính rõ kết quả hai bên ra nháp rồi mới điền dấu.'
+ },
+ toan_b15: {
+  title: 'Bài 15: Ki-lô-gam',
+  subtitle: 'Chủ đề 3 · Đơn vị đo khối lượng (viết tắt là kg)',
+  points: [
+   '<strong>Ki-lô-gam</strong> là đơn vị đo khối lượng (độ nặng nhẹ của vật), viết tắt là <strong>kg</strong>.',
+   '<strong>Cân đĩa thăng bằng:</strong> Khi hai đĩa cân ngang bằng nhau, khối lượng ở hai bên bằng nhau.',
+   '<strong>Tính toán với kg:</strong> Cộng, trừ các số đo cùng đơn vị kg rồi viết kèm đơn vị <strong>kg</strong> sau kết quả.'
+  ],
+  exampleTitle: 'Ví dụ: Tính 12 kg + 7 kg và 25 kg − 8 kg',
+  steps: [
+   '<strong>Phép cộng:</strong> 12 + 7 = 19 → viết <strong>19 kg</strong>.',
+   '<strong>Phép trừ:</strong> 25 − 8 = 17 → viết <strong>17 kg</strong>.'
+  ],
+  tip: 'Đừng quên viết đơn vị "kg" ở cuối kết quả khi tính toán khối lượng nhé!'
+ },
+ toan_b16: {
+  title: 'Bài 16: Lít',
+  subtitle: 'Chủ đề 3 · Đơn vị đo dung tích chất lỏng (viết tắt là l)',
+  points: [
+   '<strong>Lít</strong> là đơn vị dùng để đo sức chứa (dung tích) chất lỏng như nước, sữa, dầu..., viết tắt là <strong>l</strong>.',
+   '<strong>So sánh dung tích:</strong> Đồ vật chứa được nhiều lít hơn thì có sức chứa lớn hơn.',
+   '<strong>Tính toán với lít:</strong> Thực hiện cộng, trừ các số rồi ghi kèm đơn vị <strong>l</strong>.'
+  ],
+  exampleTitle: 'Ví dụ: Can to có 15 l nước, rót ra 6 l. Hỏi còn lại mấy lít?',
+  steps: [
+   '<strong>Phép tính:</strong> 15 − 6 = <strong>9</strong> (l).',
+   '<strong>Đáp số:</strong> 9 l nước.'
+  ],
+  tip: 'Khối lượng đo bằng kg (nặng bao nhiêu), còn chất lỏng đo bằng l (chứa bao nhiêu).'
+ },
+ toan_b17: {
+  title: 'Bài 17: Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít',
+  subtitle: 'Chủ đề 3 · Đọc cân đồng hồ, cân đĩa và ước lượng thực tế',
+  points: [
+   '<strong>Đọc cân đồng hồ:</strong> Quan sát mũi kim chỉ đúng vạch số nào thì vật nặng bấy nhiêu ki-lô-gam.',
+   '<strong>Đọc cân đĩa:</strong> Tổng khối lượng các quả cân trên đĩa cân bằng đúng khối lượng vật cần cân.',
+   '<strong>Ước lượng thực tế:</strong> Chọn đơn vị hợp lí (gói đường, bao gạo dùng <strong>kg</strong>; chai sữa, can nước dùng <strong>l</strong>).'
+  ],
+  exampleTitle: 'Ví dụ: Trên đĩa cân có quả cân 2 kg và quả cân 5 kg',
+  steps: [
+   '<strong>Bước 1:</strong> Cộng khối lượng các quả cân: 2 kg + 5 kg = <strong>7 kg</strong>.',
+   '<strong>Bước 2:</strong> Khi cân thăng bằng, vật ở đĩa bên kia nặng đúng <strong>7 kg</strong>.'
+  ],
+  tip: 'Luôn kiểm tra xem đề bài hỏi tổng khối lượng/dung tích hay chỉ hỏi phần còn lại.'
+ },
+ toan_b18: {
+  title: 'Bài 18: Luyện tập chung',
+  subtitle: 'Chủ đề 3 · Ôn tập tổng hợp về Ki-lô-gam và Lít',
+  points: [
+   '<strong>Phân biệt đơn vị:</strong> Dùng <strong>kg</strong> cho khối lượng (cân nặng) và <strong>l</strong> cho dung tích (chất lỏng).',
+   '<strong>Cộng, trừ số đo:</strong> Thực hiện phép tính như số tự nhiên rồi ghi đúng đơn vị <strong>kg</strong> hoặc <strong>l</strong>.',
+   '<strong>Giải toán thực tế:</strong> Kết hợp các dạng toán thêm, bớt, nhiều hơn, ít hơn với đơn vị đo.'
+  ],
+  exampleTitle: 'Ví dụ: Bao gạo nặng 18 kg, bao ngô nhẹ hơn 5 kg',
+  steps: [
+   '<strong>Phân tích:</strong> "Nhẹ hơn" nghĩa là có khối lượng ít hơn → làm phép trừ.',
+   '<strong>Phép tính:</strong> 18 − 5 = <strong>13</strong> (kg).',
+   '<strong>Đáp số:</strong> 13 kg.'
+  ],
+  tip: '"Nặng hơn / nhiều hơn" dùng phép cộng; "nhẹ hơn / ít hơn" dùng phép trừ.'
+ },
+ toan_b19: {
+  title: 'Bài 19: Phép cộng (có nhớ) số có hai chữ số với số có một chữ số',
+  subtitle: 'Chủ đề 4 · Đặt tính thẳng cột hàng đơn vị và nhớ 1 sang hàng chục',
+  points: [
+   '<strong>Đặt tính dọc:</strong> Viết số có một chữ số thẳng cột với <strong>hàng đơn vị</strong> của số có hai chữ số.',
+   '<strong>Cộng hàng đơn vị trước:</strong> Nếu tổng từ 10 trở lên, viết chữ số hàng đơn vị và <strong>nhớ 1</strong> sang hàng chục.',
+   '<strong>Cộng hàng chục:</strong> Lấy chữ số hàng chục <strong>thêm 1</strong> (số nhớ) rồi viết kết quả.'
+  ],
+  exampleTitle: 'Ví dụ: Đặt tính rồi tính 47 + 6',
+  steps: [
+   '<strong>Bước 1 (ĐV):</strong> 7 + 6 = 13, viết <strong>3</strong>, <strong>nhớ 1</strong>.',
+   '<strong>Bước 2 (Chục):</strong> 4 thêm 1 bằng <strong>5</strong>, viết 5.',
+   '<strong>Kết quả:</strong> 47 + 6 = <strong>53</strong>.'
+  ],
+  tip: 'Rất hay quên cộng thêm 1 nhớ ở hàng chục — em nhớ đánh dấu hoặc nhẩm "thêm 1" nhé!'
+ },
+ toan_b21: {
+  title: 'Bài 21: Luyện tập chung',
+  subtitle: 'Chủ đề 4 · Củng cố phép cộng (có nhớ) trong phạm vi 100',
+  points: [
+   '<strong>Đặt tính chuẩn:</strong> Luôn căn thẳng cột hàng đơn vị và hàng chục, kể cả khi cộng với số có 1 chữ số.',
+   '<strong>Tính từ phải sang trái:</strong> Cộng hàng đơn vị trước; đủ 10 đơn vị thì gộp thành 1 chục và nhớ sang cột chục.',
+   '<strong>Vận dụng giải toán:</strong> Đọc kĩ đề bài có lời văn để viết đúng phép cộng có nhớ và kiểm tra lại kết quả.'
+  ],
+  exampleTitle: 'Ví dụ: Tính 28 + 35 và 56 + 9',
+  steps: [
+   '<strong>28 + 35:</strong> 8 + 5 = 13 (viết 3 nhớ 1); 2 + 3 + 1 = 6 → <strong>63</strong>.',
+   '<strong>56 + 9:</strong> 6 + 9 = 15 (viết 5 nhớ 1); 5 + 1 = 6 → <strong>65</strong>.'
+  ],
+  tip: 'Kiểm tra lại hàng đơn vị xem tổng có lớn hơn hoặc bằng 10 không để biết có cần nhớ 1.'
+ },
+ toan_b22: {
+  title: 'Bài 22: Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số',
+  subtitle: 'Chủ đề 4 · Mượn 1 chục khi hàng đơn vị không đủ trừ',
+  points: [
+   '<strong>Đặt tính dọc:</strong> Viết số có một chữ số thẳng cột với <strong>hàng đơn vị</strong> của số bị trừ.',
+   '<strong>Trừ hàng đơn vị trước:</strong> Khi chữ số đơn vị nhỏ hơn số trừ, ta <strong>mượn 1 chục</strong> (gộp thành 10 + đơn vị) để trừ, rồi <strong>nhớ 1</strong> sang hàng chục.',
+   '<strong>Trừ hàng chục:</strong> Lấy chữ số hàng chục <strong>trừ đi 1</strong> (vừa mượn) rồi viết kết quả.'
+  ],
+  exampleTitle: 'Ví dụ: Đặt tính rồi tính 42 − 7',
+  steps: [
+   '<strong>Bước 1 (ĐV):</strong> 2 không trừ được 7, lấy <strong>12 − 7 = 5</strong>, viết 5, <strong>nhớ 1</strong>.',
+   '<strong>Bước 2 (Chục):</strong> 4 trừ 1 bằng <strong>3</strong>, viết 3.',
+   '<strong>Kết quả:</strong> 42 − 7 = <strong>35</strong>.'
+  ],
+  tip: 'Thử lại bằng phép cộng: 35 + 7 = 42 — đúng bằng số bị trừ!'
+ },
+ toan_b23: {
+  title: 'Bài 23: Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số',
+  subtitle: 'Chủ đề 4 · Đặt tính trừ hai số có hai chữ số có nhớ',
+  points: [
+   '<strong>Đặt tính dọc:</strong> Viết hàng đơn vị thẳng hàng đơn vị, hàng chục thẳng hàng chục.',
+   '<strong>Trừ hàng đơn vị trước:</strong> Nếu không trừ được thì lấy <strong>10 + đơn vị</strong> để trừ, viết kết quả và <strong>nhớ 1</strong> vào hàng chục của số trừ.',
+   '<strong>Trừ hàng chục:</strong> Lấy hàng chục số trừ <strong>thêm 1 nhớ</strong>, rồi lấy hàng chục số bị trừ trừ đi số đó.'
+  ],
+  exampleTitle: 'Ví dụ: Đặt tính rồi tính 52 − 28',
+  steps: [
+   '<strong>Bước 1 (ĐV):</strong> 2 không trừ được 8, lấy <strong>12 − 8 = 4</strong>, viết 4, <strong>nhớ 1</strong>.',
+   '<strong>Bước 2 (Chục):</strong> 2 thêm 1 bằng 3; <strong>5 − 3 = 2</strong>, viết 2.',
+   '<strong>Kết quả:</strong> 52 − 28 = <strong>24</strong>.'
+  ],
+  tip: 'Luôn thử lại phép trừ có nhớ bằng cách cộng ngược: 24 + 28 = 52!'
+ },
+ toan_b24: {
+  title: 'Bài 24: Luyện tập chung',
+  subtitle: 'Chủ đề 4 · Tổng hợp phép cộng, phép trừ (có nhớ) trong phạm vi 100',
+  points: [
+   '<strong>Phân biệt cộng và trừ có nhớ:</strong> Phép cộng đủ 10 thì <em>nhớ 1 thêm vào chục</em>; phép trừ không đủ thì <em>mượn 1 chục và trả 1 vào chục</em>.',
+   '<strong>Biểu thức nhiều bước:</strong> Thực hiện lần lượt từ <strong>trái sang phải</strong>, cẩn thận từng bước đặt tính.',
+   '<strong>Giải toán có lời văn:</strong> Xác định đúng phép tính (cộng hay trừ) và kiểm tra lại kết quả bằng phép tính ngược.'
+  ],
+  exampleTitle: 'Ví dụ: So sánh cách làm 36 + 17 và 53 − 17',
+  steps: [
+   '<strong>Cộng có nhớ 36 + 17:</strong> 6 + 7 = 13 (viết 3 nhớ 1); 3 + 1 + 1 = 5 → <strong>53</strong>.',
+   '<strong>Trừ có nhớ 53 − 17:</strong> 13 − 7 = 6 (viết 6 nhớ 1); 5 − (1 + 1) = 3 → <strong>36</strong>.'
+  ],
+  tip: 'Phép cộng và phép trừ là cặp đôi ngược nhau — dùng phép này để kiểm tra phép kia cực chuẩn!'
+ }
+};
+
+function chuanHoaMaBaiLyThuyet_(rawId){
+ const s=String(rawId||'').trim().toLowerCase();
+ const m=s.match(/^toan_b0*([0-9]{1,3})$/);
+ if(!m)return 'toan_b20';
+ const n=Number(m[1]);
+ return 'toan_b'+(n<10?'0'+n:String(n));
+}
+
+function layMaBaiHienTaiChoLyThuyet_(){
+ const fromData=(typeof boDuLieuToan!=='undefined'&&boDuLieuToan&&boDuLieuToan.lesson&&(boDuLieuToan.lesson.id||boDuLieuToan.lesson.lesson_id))||'';
+ if(fromData)return chuanHoaMaBaiLyThuyet_(fromData);
+ const fromCtx=(typeof activeLessonContext!=='undefined'&&activeLessonContext&&activeLessonContext.lessonId)||'';
+ if(fromCtx)return chuanHoaMaBaiLyThuyet_(fromCtx);
+ const fromHash=(typeof location!=='undefined'&&location.hash)?((location.hash.match(/toan_b[0-9]{1,3}/i)||[])[0]||''):'';
+ if(fromHash)return chuanHoaMaBaiLyThuyet_(fromHash);
+ return 'toan_b20';
+}
+
+function renderLyThuyetBai20_(){
  const rod=(color='#0284c7')=>'<div class="ml-ten-rod" style="--rod-color:'+color+'">'+Array.from({length:10},()=>'<i></i>').join('')+'</div>';
  const cube=(color='#facc15')=>'<span class="ml-unit-cube" style="background:'+color+'"></span>';
  return '<div class="ml-page ml-theory-page"><div class="ml-theory-head"><span>📘 TOÁN LỚP 2</span><h1>Bài 20: Phép cộng (có nhớ)</h1><p>Số có hai chữ số với số có hai chữ số</p></div>'+
@@ -14,6 +396,29 @@ function renderLyThuyetToan(){
  '<div class="ml-theory-status" id="mlTheoryStatus">'+muiIcon('star')+' Cột đơn vị có 6 + 7 = 13 khối lẻ. Hãy bấm nút để gộp 10 khối lẻ thành 1 thanh chục nhé!</div></section>'+
  '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức và mô hình minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
 }
+
+function renderLyThuyetToan(){
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const lid=layMaBaiHienTaiChoLyThuyet_();
+ if(lid==='toan_b20')return renderLyThuyetBai20_();
+ const info=KHO_LY_THUYET_TOAN_2[lid];
+ const fallbackTitle=(typeof boDuLieuToan!=='undefined'&&boDuLieuToan&&boDuLieuToan.lesson&&boDuLieuToan.lesson.title)||('Toán lớp 2 – '+lid);
+ if(!info){
+  return '<div class="ml-page ml-theory-page"><div class="ml-theory-head"><span>📘 TOÁN LỚP 2</span><h1>'+esc(fallbackTitle)+'</h1><p>Tóm tắt kiến thức trọng tâm của bài học</p></div>'+
+  '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('book-open')+' A. LÝ THUYẾT (Tóm tắt)</h2></div>'+
+  '<ol><li>Đọc kĩ yêu cầu của từng bài tập ở các chặng <strong>LV1 – Học kiến thức</strong>, <strong>LV2 – Luyện tập</strong> và <strong>LV3 – Vận dụng nâng cao</strong>.</li><li>Làm bài cẩn thận từng bước và kiểm tra lại kết quả trước khi nộp bài.</li></ol>'+
+  '<div class="ml-theory-status">'+muiIcon('star')+' Nội dung tóm tắt chi tiết cho bài học này đang được cập nhật. Em hãy bắt đầu ngay ở chặng LV1 nhé!</div></section>'+
+  '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
+ }
+ return '<div class="ml-page ml-theory-page"><div class="ml-theory-head"><span>📘 TOÁN LỚP 2</span><h1>'+esc(info.title)+'</h1><p>'+esc(info.subtitle)+'</p></div>'+
+ '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('book-open')+' A. LÝ THUYẾT (Tóm tắt)</h2></div>'+
+ '<ol>'+info.points.map(p=>'<li>'+p+'</li>').join('')+'</ol></section>'+
+ '<section class="ml-theory-block"><div class="ml-theory-title"><h2>'+muiIcon('calculator')+' B. '+esc(info.exampleTitle)+'</h2></div>'+
+ '<div class="ml-theory-steps">'+info.steps.map(s=>'<p>'+s+'</p>').join('')+'</div>'+
+ '<div class="ml-theory-status" style="margin-top:12px">'+muiIcon('star')+' <strong>Mẹo ghi nhớ:</strong> '+esc(info.tip)+'</div></section>'+
+ '<p class="ml-theory-footnote">Trang này chỉ trình bày kiến thức và ví dụ minh họa, không có kiểm tra hoặc chấm điểm.</p></div>';
+}
+
 function toggleNhomChucToan(){
  const btn=document.getElementById('mlRegroup'),extra=document.getElementById('mlExtraRod'),carry=document.getElementById('mlTheoryCarry');
  const note=document.getElementById('mlTheoryStatus'),cubes=document.getElementById('mlCubesTen');

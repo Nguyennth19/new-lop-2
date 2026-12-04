@@ -40,7 +40,7 @@ jobs:
                 esac;;
               M)
                 case "$filename" in
-                  .github/workflows/*|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|19_KhongGianHocToan.html|34_HinhAnhDungChung.html|39_DongBoTienDo.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|DuLieuToanSheet.gs|GiaoDien.html|KhoBaiHoc.gs|ThanhTichMayChu.gs|TienDoHocTap.gs|appsscript.json|qa/*) ;;
+                  .github/workflows/*|11_TrangChuDieuHuong.html|12_DuLieuLoTrinh.html|13_HienThiLoTrinh.html|19_KhongGianHocToan.html|21_LyThuyetToan.html|34_HinhAnhDungChung.html|39_DongBoTienDo.html|41_HienThiCauHoiToan.html|43_CSS_ThanhPhanBaiToan.html|82_CSS_OrchestratorModules.html|83_Visual_Orchestrator.html|DuLieuToanSheet.gs|GiaoDien.html|KhoBaiHoc.gs|ThanhTichMayChu.gs|TienDoHocTap.gs|appsscript.json|qa/*) ;;
                   *) echo "UNAPPROVED_MODIFY $filename"; exit 1;;
                 esac;;
               '') ;;
