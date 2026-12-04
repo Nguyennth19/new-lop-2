@@ -5,6 +5,26 @@
 const HINH_ANH_APP=(function(){
  const BASE='https://raw.githubusercontent.com/Nguyennth19/new-lop-2/4177627bbc1a941c5568cf7c5703a8811e0e1999/hinh-anh/pilot-g3/';
  const BASE_WEBP='https://raw.githubusercontent.com/Nguyennth19/new-lop-2/e16b2098c29bdc9a09226c1efabdfa5af3953008/hinh-anh/webp-g5/';
+ let rawBlocked=false;
+ function toJsDelivr_(url){
+  const m=String(url||'').match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+  return m?('https://cdn.jsdelivr.net/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4]):url;
+ }
+ function resolveUrl_(url){return rawBlocked?toJsDelivr_(url):url;}
+ function swapToCdn_(img){
+  if(!img||img.tagName!=='IMG'||img.dataset.klCdnTried==='1')return false;
+  const src=img.getAttribute('src')||img.currentSrc||'';
+  if(src.indexOf('https://raw.githubusercontent.com/')!==0)return false;
+  const cdn=toJsDelivr_(src);
+  if(!cdn||cdn===src)return false;
+  rawBlocked=true;
+  img.dataset.klCdnTried='1';
+  img.src=cdn;
+  return true;
+ }
+ document.addEventListener('error',e=>{
+  if(swapToCdn_(e.target))e.stopPropagation();
+ },true);
  const catalog=Object.freeze({
   ROBOT_AVATAR:{file:'robot_avatar_head_96.webp',alt:'Chân dung Robot học tập',w:96,h:96},
   ROBOT_HERO:{file:'robot_hero_wave.webp',alt:'Robot vẫy tay chào em',w:403,h:594},
@@ -19,7 +39,7 @@ const HINH_ANH_APP=(function(){
  function image(key,decorative){
   const item=catalog[key];if(!item)return null;
   const img=document.createElement('img');
-  img.src=(item.optimized?BASE_WEBP:BASE)+encodeURIComponent(item.file);
+  img.src=resolveUrl_((item.optimized?BASE_WEBP:BASE)+encodeURIComponent(item.file));
   img.alt=decorative?'':item.alt;
   img.width=item.w;img.height=item.h;
   img.loading=key==='ROBOT_AVATAR'||key==='ROBOT_HERO'?'eager':'lazy';
@@ -37,6 +57,7 @@ const HINH_ANH_APP=(function(){
    target.classList.add('kl-image-ready');
   };
   img.onerror=()=>{
+   if(swapToCdn_(img))return;
    target.classList.remove('kl-image-ready');
    img.remove();
    target.dataset.klFailed='1'; // SVG/emoji fallback giữ nguyên
@@ -46,6 +67,7 @@ const HINH_ANH_APP=(function(){
  }
  function home(){
   document.querySelectorAll('[data-kl-asset]').forEach(node=>attach(node,node.dataset.klAsset));
+  document.querySelectorAll('img').forEach(img=>{if(img.complete&&img.naturalWidth===0)swapToCdn_(img);});
  }
  const BAI20_HINH=Object.freeze({
   toan_b20_lv1_ex3_01:'HEN',
@@ -91,5 +113,5 @@ const HINH_ANH_APP=(function(){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',home,{once:true});
  else home();
- return Object.freeze({home,word,keys:Object.freeze(Object.keys(catalog))});
+ return Object.freeze({home,word,toCdn:toJsDelivr_,resolveUrl:resolveUrl_,keys:Object.freeze(Object.keys(catalog))});
 })();
