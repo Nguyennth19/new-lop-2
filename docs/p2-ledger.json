@@ -3,7 +3,7 @@
   "project": "new-lop-2",
   "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
   "created_at": "2026-12-03T14:02:16.989Z",
-  "updated_at": "2026-12-03T17:33:13.467Z",
+  "updated_at": "2026-12-03T17:42:33.543Z",
   "deferred_backlog": [
     {
       "id": "NB_TOAN2_KNTT_SPEC",
@@ -358,7 +358,7 @@
       "step": "Bước 2",
       "group": "Chốt Cổng Bước 2 (Mốc P2.0)",
       "title": "Chốt Mốc P2.0 — toàn bộ test Schema, Contract, Characterization và DOM/A11y vượt qua sau mở khóa lát cắt",
-      "status": "TODO",
+      "status": "DONE",
       "depends_on": [
         "B2.N3.H1"
       ],
@@ -366,7 +366,12 @@
         "docs/p2-ledger.json",
         "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
       ],
-      "branch": "be-hoc"
+      "branch": "be-hoc",
+      "verification_result": {
+        "pass": true,
+        "summary": "Chốt Mốc P2.0 — 12/12 bộ test Schema, Contract, Characterization, DOM/A11y và Source Lock vượt qua; đã re-seal 4 tệp lõi và khôi phục sạch allowlist CI",
+        "checked_at": "2026-12-03T17:42:33.543Z"
+      }
     }
   ]
 }
