@@ -1,0 +1,47 @@
+name: BE-HOC SVG public / D5 D9 / 288 asset TEST lab no-deploy
+on:
+  push:
+    branches: [be-hoc]
+    paths:
+      - 'GiaoDien.html'
+      - '19_KhongGianHocToan.html'
+      - '5?_*.html'
+      - '6?_*.html'
+      - 'qa/be-hoc-visual/**'
+      - '.github/workflows/be-hoc-visual-no-deploy.yml'
+  pull_request:
+    branches: [be-hoc]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve core app, trusted grader and lesson sources
+        run: |
+          set -euo pipefail
+          # ThanhTichMayChu.gs unlocked for P2 L1; legacy 0c576042 pinned files already evolved in prior PRs
+          # P1.4-B accepted structured read-only source ingestion into KhoBaiHoc:
+          # historical 0c576 baseline predates this approved integration.
+          node qa/be-hoc-orchestrator/structured-source-ingestion.test.cjs
+          node qa/p1-3/test_p1_3_c2_gas_gate.cjs
+          test "$(git hash-object 53_Geometry_Core.html)" = fb920f24f506895a560829cb44b963536d249c48
+          test "$(git hash-object 54_Tangram_V12.html)" = 2c768bbe3b1f271cbf7a9dcb799994e5995ceb5e
+          test "$(git hash-object 55_Pictograph_Core.html)" = 722e286d6253d4d959336298a6a2e5af73b2a0e8
+          test "$(git hash-object 56_Pictograph_View.html)" = 9dca5884eb05d3010b823daf1fdd71bf9e287148
+          node qa/be-hoc-visual/visual-contract.test.cjs
+      - name: Install isolated Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Desktop and mobile lab interaction regression
+        run: node qa/be-hoc-visual/visual-browser.test.cjs
