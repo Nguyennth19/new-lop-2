@@ -51,11 +51,27 @@ function damBaoCssLyThuyetTrucQuan_(){
  '#mathFullScreen .ml-tv-fan{font-size:44px;display:inline-block;transition:transform .4s ease}'+
  '#mathFullScreen .ml-tv-fan.spin{animation:mlTvSpin 1s linear infinite}'+
  '@keyframes mlTvSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'+
- '@media(max-width:680px){#mathFullScreen .ml-tv-grid2{grid-template-columns:1fr}#mathFullScreen .ml-tv-tenframe{grid-template-columns:repeat(5,36px)}#mathFullScreen .ml-tv-cell{width:36px;height:36px;font-size:19px}#mathFullScreen .ml-tv-pair-grid{grid-template-columns:repeat(5,1fr)}}';
+ '#mathFullScreen .ml-tv-cal{width:100%;max-width:360px;margin:0 auto}'+
+'#mathFullScreen .ml-tv-cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}'+
+'#mathFullScreen .ml-tv-cal-th{text-align:center;font-size:12px;font-weight:900;color:#0369a1;background:#e0f2fe;border-radius:8px;padding:4px 0}'+
+'#mathFullScreen .ml-tv-cal-th.on{background:#f59e0b;color:#fff}'+
+'#mathFullScreen .ml-tv-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}'+
+'#mathFullScreen .ml-tv-cal-cell{aspect-ratio:1/1;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;font-weight:800;color:#0f172a;cursor:pointer;padding:0}'+
+'#mathFullScreen .ml-tv-cal-cell.colhl{background:#fef3c7;border-color:#f59e0b}'+
+'#mathFullScreen .ml-tv-cal-cell.sel{background:#fee2e2;border:2.5px solid #dc2626;color:#b91c1c;font-weight:900}'+
+'#mathFullScreen .ml-tv-cal-blank{aspect-ratio:1/1}'+
+'#mathFullScreen .ml-tv-slot.ok{background:#dcfce7;border:2.5px solid #16a34a;color:#15803d}'+
+'#mathFullScreen .ml-tv-barrel{width:84px;height:104px;border:3px solid #b45309;border-top:none;border-radius:0 0 16px 16px;position:relative;overflow:hidden;background:#fffbeb;margin:0 auto}'+
+'#mathFullScreen .ml-tv-barrel .ml-tv-water{height:78%}'+
+'#mathFullScreen .ml-tv-barrel b{position:relative;z-index:2;display:block;margin-top:40px;font-size:15px;color:#0f172a}'+
+'#mathFullScreen .ml-tv-can{cursor:pointer;transition:all .25s ease}'+
+'#mathFullScreen .ml-tv-can.picked{border-color:#f59e0b;background:#fffbeb}'+
+'#mathFullScreen .ml-tv-can.full .ml-tv-water{height:80%}'+
+'@media(max-width:680px){#mathFullScreen .ml-tv-grid2{grid-template-columns:1fr}#mathFullScreen .ml-tv-tenframe{grid-template-columns:repeat(5,36px)}#mathFullScreen .ml-tv-cell{width:36px;height:36px;font-size:19px}#mathFullScreen .ml-tv-pair-grid{grid-template-columns:repeat(5,1fr)}}';
  document.head.appendChild(st);
 }
 
-const TV_REPO_ASSETS=Object.freeze({"STICK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-01.webp","BUNDLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-02.webp","HEN":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-04.webp","DUCK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-05.webp","BIRD":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-06.webp","FISH":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-07.webp","DOG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-02.webp","RABBIT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-03.webp","EGG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-07.webp","MILK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-12.webp","FLOWER_RED":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH10/KL-SH10-02.webp","FLOWER_PINK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH07/KL-SH07-09.webp","PIG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M09/KL-M09-07.webp","BOTTLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH12/KL-SH12-08.webp","WEIGHT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M04/KL-M04-04.webp","GIRL_MI":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/girl/home/KL2_GIRL_HOME_01_STAND_v1.webp","DUA_HAU":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH01/KL-SH01-06.webp"});
+const TV_REPO_ASSETS=Object.freeze({"STICK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-01.webp","BUNDLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M01/KL-M01-02.webp","HEN":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-04.webp","DUCK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-05.webp","BIRD":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-06.webp","FISH":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-07.webp","DOG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-02.webp","RABBIT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH05/KL-SH05-03.webp","EGG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-07.webp","MILK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-12.webp","FLOWER_RED":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH10/KL-SH10-02.webp","FLOWER_PINK":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH07/KL-SH07-09.webp","PIG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M09/KL-M09-07.webp","BOTTLE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH12/KL-SH12-08.webp","WEIGHT":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M04/KL-M04-04.webp","GIRL_MI":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/girl/home/KL2_GIRL_HOME_01_STAND_v1.webp","DUA_HAU":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH01/KL-SH01-06.webp","THUOC":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH03/KL-SH03-04.webp","O_TO":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH04/KL-SH04-04.webp","CA_DONG":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/M05/KL-M05-09.webp","CHAI_NUOC":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH12/KL-SH12-08.webp","BANH_KEM":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@653bfbc73002a188dcea0b714247b84cc28a4fed/hinh-anh/webp-g7/v1/WEBP/SH02/KL-SH02-11.webp","CHAR_ROBOT_WAVE":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/robot/KL2_ROBOT_02_WAVE_v1.webp","CHAR_GIRL_STAND":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/girl/home/KL2_GIRL_HOME_01_STAND_v1.webp","CHAR_BOY_STAND":"https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@d780609bd93cf8dbdf20f77aebfea9c89b9d85e7/hinh-anh/nhan-vat-drive/v1/boy/home/KL2_BOY_HOME_01_STAND_v1.webp"});
 function tvImg_(key,fallbackEmoji,size,alt){
  const u=TV_REPO_ASSETS[key];
  const px=Number(size)||36;
@@ -74,6 +90,40 @@ function tvRod_(color){
 }
 function tvCube_(color,crossed){
  return '<span class="ml-unit-cube" style="background:'+(color||'#facc15')+(crossed?';opacity:.25;outline:2px solid #dc2626':'')+'"></span>';
+}
+function tvClockSvg_(hour,minute,opts){
+ opts=opts||{};
+ const h=((Number(hour)||0)%12+12)%12,m=((Number(minute)||0)%60+60)%60,cx=90,cy=90,R=78;
+ const pt=(deg,len)=>{const r=deg*Math.PI/180;return [cx+len*Math.sin(r),cy-len*Math.cos(r)];};
+ let nums='';
+ for(let i=1;i<=12;i++){
+  const p=pt(i*30,R-20);
+  nums+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">'+i+'</text>';
+ }
+ const hp=pt(h*30+m*0.5,40),mp=pt(m*6,58);
+ return '<svg viewBox="0 0 180 180" style="width:100%;max-width:220px;height:auto" aria-label="Đồng hồ '+(h===0?12:h)+' giờ '+(m<10?'0'+m:m)+' phút">'+
+  '<circle cx="90" cy="90" r="78" fill="#fffbeb" stroke="#0284c7" stroke-width="4"/>'+
+  nums+
+  '<line x1="90" y1="90" x2="'+hp[0].toFixed(1)+'" y2="'+hp[1].toFixed(1)+'" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>'+
+  '<line x1="90" y1="90" x2="'+mp[0].toFixed(1)+'" y2="'+mp[1].toFixed(1)+'" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="90" cy="90" r="5" fill="#0f172a"/>'+
+ '</svg>';
+}
+function tvCalendarHtml_(cfg){
+ cfg=cfg||{};
+ const days=Number(cfg.days)||30,startCol=Number(cfg.startCol)||0,act=cfg.act||'b30-pick';
+ const headers=['T2','T3','T4','T5','T6','T7','CN'];
+ const selCol=(typeof cfg.selCol==='number')?cfg.selCol:-1,selDay=Number(cfg.selDay)||0;
+ let h='<div class="ml-tv-cal" id="'+(cfg.id||'')+'"><div class="ml-tv-cal-head">';
+ headers.forEach(function(t,i){h+='<span class="ml-tv-cal-th'+(i===selCol?' on':'')+'">'+t+'</span>';});
+ h+='</div><div class="ml-tv-cal-grid">';
+ for(let i=0;i<startCol;i++)h+='<span class="ml-tv-cal-blank"></span>';
+ for(let d=1;d<=days;d++){
+  const col=(startCol+d-1)%7;
+  h+='<button type="button" class="ml-tv-cal-cell'+(d===selDay?' sel':'')+(col===selCol?' colhl':'')+'" data-ml-tv-act="'+act+'" data-day="'+d+'" data-col="'+col+'">'+d+'</button>';
+ }
+ h+='</div></div>';
+ return h;
 }
 
 const KHO_LY_THUYET_TOAN_2 = {
@@ -622,6 +672,335 @@ const KHO_LY_THUYET_TOAN_2 = {
     '</svg>'+
     '<div id="mlTvB24Res" hidden><span class="ml-tv-badge">32 − 9 = 23 (bậc thang)</span></div>'+
    '</div>'
+ },
+ toan_b25:{
+  title:'Bài 25. Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng',
+  subtitle:'Chủ đề 5 · Bảng lớp có 3 điểm A, B, C và thước kẻ nối B – C',
+  points:[
+   'Chấm nhỏ là <strong>điểm</strong>; nối hai điểm được <strong>đoạn thẳng</strong>.',
+   'Kéo dài đoạn thẳng về hai phía được <strong>đường thẳng</strong>.',
+   'Ba điểm cùng nằm trên đường thẳng là <strong>ba điểm thẳng hàng</strong>.'
+  ],
+  visualTitle:'Bảng lớp với 3 điểm A, B, C và chiếc thước kẻ',
+  initStatus:'Trên bảng có 3 điểm A, B, C (B và C còn rời nhau). Hãy bấm "Đặt thước & nối B – C" nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b25-connect">'+muiIcon('sparkles')+' Đặt thước & nối B – C</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b25-line">📏 Kiểm tra 3 điểm thẳng hàng</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b25-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 420 220" style="width:100%;max-width:420px;height:auto" aria-label="Bảng lớp với 3 điểm A, B, C">'+
+     '<rect x="10" y="10" width="400" height="200" rx="12" fill="#0f172a"/>'+
+     '<g id="mlTvB25Line" style="display:none"><line x1="40" y1="190" x2="380" y2="20" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 5"/></g>'+
+     '<g id="mlTvB25Ruler" style="display:none"><rect x="150" y="77" width="180" height="26" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2" transform="rotate(-26.6 240 90)"/></g>'+
+     '<g id="mlTvB25Seg" style="display:none"><line x1="180" y1="120" x2="300" y2="60" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><rect x="196" y="70" width="96" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="244" y="87" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309">Đoạn thẳng BC</text></g>'+
+     '<circle cx="60" cy="180" r="7" fill="#ef4444"/><text x="60" y="205" text-anchor="middle" font-size="15" font-weight="900" fill="#fca5a5">A</text>'+
+     '<circle cx="180" cy="120" r="7" fill="#22c55e"/><text x="180" y="105" text-anchor="middle" font-size="15" font-weight="900" fill="#86efac">B</text>'+
+     '<circle cx="300" cy="60" r="7" fill="#38bdf8"/><text x="300" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#7dd3fc">C</text>'+
+    '</svg>'+
+   '</div>'
+ },
+ toan_b26:{
+  title:'Bài 26. Đường gấp khúc. Hình tứ giác',
+  subtitle:'Chủ đề 5 · Đường gấp khúc MNPQ dài 2 cm + 5 cm + 3 cm',
+  points:[
+   'Đường gấp khúc gồm <strong>nhiều đoạn thẳng</strong> nối tiếp nhau.',
+   'Độ dài đường gấp khúc bằng <strong>tổng các đoạn thẳng</strong>.',
+   'Hình tứ giác là hình khép kín có đúng <strong>4 cạnh</strong>.'
+  ],
+  visualTitle:'Đường gấp khúc MNPQ và hai hình tứ giác',
+  initStatus:'Đường gấp khúc MNPQ đang gập góc. Bấm "Kéo thẳng đường gấp khúc" để xem độ dài nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b26-straight">'+muiIcon('sparkles')+' Kéo thẳng đường gấp khúc</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b26-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 460 200" style="width:100%;max-width:460px;height:auto" aria-label="Đường gấp khúc MNPQ">'+
+     '<g id="mlTvB26Folded">'+
+      '<polyline points="40,150 120,60 220,140 300,70" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<text x="40" y="172" font-size="14" font-weight="900" fill="#0369a1">M</text><text x="112" y="52" font-size="14" font-weight="900" fill="#0369a1">N</text><text x="212" y="162" font-size="14" font-weight="900" fill="#0369a1">P</text><text x="292" y="62" font-size="14" font-weight="900" fill="#0369a1">Q</text>'+
+      '<text x="70" y="118" font-size="12" font-weight="800" fill="#b45309">MN = 2 cm</text><text x="158" y="118" font-size="12" font-weight="800" fill="#b45309">NP = 5 cm</text><text x="250" y="118" font-size="12" font-weight="800" fill="#b45309">PQ = 3 cm</text>'+
+     '</g>'+
+     '<g id="mlTvB26Straight" style="display:none">'+
+      '<line x1="50" y1="110" x2="350" y2="110" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>'+
+      '<line x1="50" y1="96" x2="50" y2="124" stroke="#0f172a" stroke-width="2"/><line x1="110" y1="96" x2="110" y2="124" stroke="#0f172a" stroke-width="2"/><line x1="260" y1="96" x2="260" y2="124" stroke="#0f172a" stroke-width="2"/><line x1="350" y1="96" x2="350" y2="124" stroke="#0f172a" stroke-width="2"/>'+
+      '<text x="50" y="140" font-size="12" font-weight="800" fill="#0f172a">0</text><text x="104" y="140" font-size="12" font-weight="800" fill="#0f172a">2</text><text x="254" y="140" font-size="12" font-weight="800" fill="#0f172a">7</text><text x="344" y="140" font-size="12" font-weight="800" fill="#0f172a">10 cm</text>'+
+      '<text x="80" y="88" font-size="12" font-weight="800" fill="#b45309">MN = 2 cm</text><text x="170" y="88" font-size="12" font-weight="800" fill="#b45309">NP = 5 cm</text><text x="290" y="88" font-size="12" font-weight="800" fill="#b45309">PQ = 3 cm</text>'+
+      '<rect x="120" y="150" width="220" height="30" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="230" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">2 + 5 + 3 = 10 cm</text>'+
+     '</g>'+
+    '</svg>'+
+    '<div class="ml-tv-card" style="width:100%;max-width:460px"><h3>HÌNH TỨ GIÁC (4 CẠNH)</h3><div class="ml-tv-row">'+
+     '<svg viewBox="0 0 120 90" width="110" height="82"><polygon points="15,70 45,15 100,25 80,75" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/></svg>'+
+     '<svg viewBox="0 0 120 90" width="110" height="82"><polygon points="20,20 100,15 105,70 15,75" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/></svg>'+
+    '</div></div>'+
+   '</div>'
+ },
+ toan_b27:{
+  title:'Bài 27. Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng',
+  subtitle:'Chủ đề 5 · Gấp chéo tờ giấy chữ nhật rồi cắt theo nếp gấp',
+  points:[
+   'Gấp chéo hình chữ nhật rồi cắt được <strong>hình vuông</strong>.',
+   'Cắt hình vuông theo đường chéo được <strong>bốn hình tam giác</strong>.',
+   'Dùng thước có vạch xăng-ti-mét để <strong>vẽ đoạn thẳng</strong>.'
+  ],
+  visualTitle:'Tờ giấy chữ nhật có nếp gấp nét đứt và chiếc kéo',
+  initStatus:'Tờ giấy chữ nhật có đường nét đứt chéo. Bấm "Cắt theo nếp gấp" nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b27-cut">✂️ Cắt theo nếp gấp</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b27-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 420 220" style="width:100%;max-width:420px;height:auto" aria-label="Cắt giấy hình chữ nhật">'+
+     '<g id="mlTvB27Whole">'+
+      '<rect x="60" y="40" width="240" height="140" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="4"/>'+
+      '<line x1="60" y1="180" x2="200" y2="40" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>'+
+      '<text x="330" y="120" font-size="34">✂️</text>'+
+     '</g>'+
+     '<g id="mlTvB27Cut" style="display:none">'+
+      '<rect x="60" y="40" width="140" height="140" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'+
+      '<text x="130" y="115" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">Hình vuông</text>'+
+      '<rect x="200" y="40" width="100" height="140" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>'+
+      '<text x="250" y="115" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">Hình chữ nhật nhỏ</text>'+
+     '</g>'+
+    '</svg>'+
+   '</div>'
+ },
+ toan_b28:{
+  title:'Bài 28. Luyện tập chung',
+  subtitle:'Chủ đề 5 · Đường thẳng có 3 điểm M, N, P thẳng hàng',
+  points:[
+   'Phân biệt <strong>đoạn thẳng</strong>, <strong>đường thẳng</strong> và <strong>đường cong</strong>.',
+   'Ba điểm cùng nằm trên một đường thẳng là <strong>thẳng hàng</strong>.',
+   'Độ dài đường gấp khúc bằng <strong>tổng các đoạn thẳng</strong>.'
+  ],
+  visualTitle:'Đường thẳng với 3 điểm M, N, P và bộ đếm đoạn thẳng',
+  initStatus:'Có 3 điểm M, N, P thẳng hàng. Hãy bấm chọn từng cặp điểm để tìm các đoạn thẳng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b28-seg" data-seg="MN">M – N (đỏ)</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b28-seg" data-seg="NP">N – P (xanh lá)</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b28-seg" data-seg="MP">M – P (vàng)</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b28-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:10px"><span style="font-size:14px;font-weight:800;color:#0369a1">Số đoạn thẳng đã tìm:</span><span class="ml-tv-badge" id="mlTvB28Count">0/3</span></div>'+
+    '<svg viewBox="0 0 420 170" style="width:100%;max-width:420px;height:auto" aria-label="Đường thẳng với 3 điểm M, N, P">'+
+     '<line x1="30" y1="85" x2="390" y2="85" stroke="#0f172a" stroke-width="3"/>'+
+     '<g id="mlTvB28SegMN" style="display:none"><line x1="90" y1="60" x2="210" y2="60" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/></g>'+
+     '<g id="mlTvB28SegNP" style="display:none"><line x1="210" y1="85" x2="330" y2="85" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/></g>'+
+     '<g id="mlTvB28SegMP" style="display:none"><line x1="90" y1="110" x2="330" y2="110" stroke="#facc15" stroke-width="7" stroke-linecap="round"/></g>'+
+     '<circle cx="90" cy="85" r="7" fill="#ef4444"/><text x="90" y="78" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">M</text>'+
+     '<circle cx="210" cy="85" r="7" fill="#22c55e"/><text x="210" y="78" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">N</text>'+
+     '<circle cx="330" cy="85" r="7" fill="#38bdf8"/><text x="330" y="78" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">P</text>'+
+    '</svg>'+
+   '</div>'
+ },
+ toan_b29:{
+  title:'Bài 29. Ngày – giờ, giờ – phút',
+  subtitle:'Chủ đề 6 · Mặt đồng hồ kim và đồng hồ điện tử',
+  points:[
+   'Một ngày có <strong>24 giờ</strong>; một giờ có <strong>60 phút</strong>.',
+   '<strong>Kim ngắn chỉ giờ</strong>, <strong>kim dài chỉ phút</strong>.',
+   'Kim dài chỉ số <strong>3 là 15 phút</strong>, chỉ số <strong>6 là 30 phút</strong>.'
+  ],
+  visualTitle:'Đồng hồ kim và bảng giờ điện tử (bắt đầu 05:00)',
+  initStatus:'Đồng hồ đang chỉ 5 giờ đúng (05:00). Bấm 5:15 hoặc 5:30 để xem kim dài quay nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b29-time" data-time="5:00">5:00</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b29-time" data-time="5:15">5:15</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b29-time" data-time="5:30">5:30</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div id="mlTvB29Clock">'+tvClockSvg_(5,0)+'</div>'+
+    '<div class="ml-tv-card" style="max-width:220px"><h3>ĐỒNG HỒ ĐIỆN TỬ</h3><div class="ml-tv-badge" id="mlTvB29Digital" style="font-size:26px">05:00</div><p id="mlTvB29Label" style="margin:8px 0 0;font-weight:800;color:#0369a1">5 giờ đúng</p></div>'+
+   '</div>'
+ },
+ toan_b30:{
+  title:'Bài 30. Ngày – tháng',
+  subtitle:'Chủ đề 6 · Tờ lịch Tháng 11 có 30 ngày',
+  points:[
+   'Một năm có <strong>12 tháng</strong> từ tháng 1 đến tháng 12.',
+   'Các tháng <strong>1, 3, 5, 7, 8, 10, 12</strong> có 31 ngày.',
+   'Các tháng <strong>4, 6, 9, 11</strong> có 30 ngày; tháng 2 có 28 hoặc 29 ngày.'
+  ],
+  visualTitle:'Tờ lịch Tháng 11 (ngày 1 là thứ Hai)',
+  initStatus:'Tờ lịch Tháng 11 đang mở. Bấm "Xem ngày 20 tháng 11" hoặc chạm trực tiếp vào một ô ngày nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b30-day20">'+muiIcon('sparkles')+' Xem ngày 20 tháng 11</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-card" style="width:100%;max-width:420px"><h3>THÁNG 11</h3>'+tvCalendarHtml_({id:'mlTvB30Cal',days:30,startCol:0,act:'b30-pick'})+'</div>'+
+   '</div>'
+ },
+ toan_b31:{
+  title:'Bài 31. Thực hành và trải nghiệm xem đồng hồ, xem lịch',
+  subtitle:'Chủ đề 6 · Lớp học bắt đầu lúc 14:00',
+  points:[
+   'Quay đúng <strong>kim giờ</strong> và <strong>kim phút</strong> theo yêu cầu.',
+   'Nhận biết <strong>thời gian</strong> diễn ra hoạt động thực tế.',
+   'So sánh giờ để biết đi học <strong>sớm, đúng giờ hay muộn</strong>.'
+  ],
+  visualTitle:'Đồng hồ lớp học 14:00 và ba bạn Việt, Nam, Mai',
+  initStatus:'Lớp học bắt đầu lúc 14:00. Bấm vào từng bạn để xem bạn đó đến lớp lúc mấy giờ nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b31-pick" data-name="Việt">Bạn Việt</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b31-pick" data-name="Nam">Bạn Nam</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b31-pick" data-name="Mai">Bạn Mai</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:18px">'+
+     '<div style="text-align:center"><div id="mlTvB31Clock">'+tvClockSvg_(14,0)+'</div><div class="ml-tv-badge" style="font-size:20px">14:00</div><small style="font-weight:700;color:#475569">Giờ vào lớp</small></div>'+
+     '<div class="ml-tv-card" style="max-width:150px"><h3>BẠN VIỆT</h3>'+tvImg_('CHAR_BOY_STAND','👦',54,'Bạn Việt')+'<p style="margin:6px 0 0;font-weight:800;color:#0369a1">13:30</p></div>'+
+     '<div class="ml-tv-card" style="max-width:150px"><h3>BẠN NAM</h3>'+tvImg_('CHAR_BOY_STAND','👦',54,'Bạn Nam')+'<p style="margin:6px 0 0;font-weight:800;color:#0369a1">14:00</p></div>'+
+     '<div class="ml-tv-card" style="max-width:150px"><h3>BẠN MAI</h3>'+tvImg_('CHAR_GIRL_STAND','👧',54,'Bạn Mai')+'<p style="margin:6px 0 0;font-weight:800;color:#0369a1">14:15</p></div>'+
+    '</div>'+
+   '</div>'
+ },
+ toan_b32:{
+  title:'Bài 32. Luyện tập chung',
+  subtitle:'Chủ đề 6 · Chuyến du lịch tháng 8 của Rô-bốt',
+  points:[
+   'Đọc chuẩn xác <strong>giờ và phút</strong> khi kim di chuyển.',
+   'Tra cứu <strong>ngày, tháng, thứ</strong> trên lịch nhanh chóng.',
+   'Tính toán <strong>khoảng thời gian</strong> thực tế hàng ngày.'
+  ],
+  visualTitle:'Tờ lịch Tháng 8 và các địa danh du lịch',
+  initStatus:'Rô-bốt chuẩn bị đi du lịch tháng 8. Bấm chọn một địa danh để xem lịch nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b32-trip" data-day="2">Tây Nguyên 2/8</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b32-trip" data-day="13">Huế 13/8</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b32-trip" data-day="21">Chợ nổi Năm Căn 21/8</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b32-trip" data-day="30">Mù Cang Chải 30/8</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:16px;align-items:flex-start">'+
+     '<div style="text-align:center">'+tvImg_('CHAR_ROBOT_WAVE','🤖',64,'Rô-bốt')+'</div>'+
+     '<div class="ml-tv-card" style="flex:1;max-width:420px"><h3>THÁNG 8</h3>'+tvCalendarHtml_({id:'mlTvB32Cal',days:31,startCol:0,act:'b32-pick'})+'</div>'+
+    '</div>'+
+   '</div>'
+ },
+ toan_b33:{
+  title:'Bài 33. Ôn tập phép cộng, phép trừ trong phạm vi 20, 100',
+  subtitle:'Chủ đề 7 · Ô tô mang phép tính 72 − 45 tìm chỗ đỗ',
+  points:[
+   'Thuộc lòng <strong>bảng cộng, trừ qua 10</strong> trong phạm vi 20.',
+   '<strong>Đặt tính thẳng cột</strong>, cộng trừ có nhớ chính xác.',
+   'Thực hiện phép tính lần lượt từ <strong>phải sang trái</strong>.'
+  ],
+  visualTitle:'Bãi đỗ xe với 5 ô số và chiếc ô tô 72 − 45',
+  initStatus:'Chiếc ô tô mang phép tính 72 − 45. Bấm "Gợi ý" hoặc chọn ô đỗ xe có kết quả đúng nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b33-hint">'+muiIcon('sparkles')+' Gợi ý chỗ đỗ</button>'+
+    [27,43,50,30,53].map(function(n){return '<button type="button" class="ml-tv-btn" data-ml-tv-act="b33-park" data-val="'+n+'">Ô số '+n+'</button>';}).join('')+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-card" id="mlTvB33Car" style="max-width:230px"><h3>Ô TÔ CẦN ĐỖ</h3>'+tvImg_('O_TO','🚗',64,'Ô tô')+'<div style="margin-top:6px"><span class="ml-tv-badge">72 − 45 = ?</span></div></div>'+
+    '<div class="ml-tv-row" style="gap:10px">'+
+     [27,43,50,30,53].map(function(n){return '<div class="ml-tv-slot" id="mlTvB33Slot'+n+'" style="width:64px;height:64px;border:2.5px dashed #94a3b8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#475569;background:#f8fafc">'+n+'</div>';}).join('')+
+    '</div>'+
+   '</div>'
+ },
+ toan_b34:{
+  title:'Bài 34. Ôn tập hình phẳng',
+  subtitle:'Chủ đề 7 · Đo hai đoạn thẳng AB và BC rồi tính AC',
+  points:[
+   'Đo đúng <strong>độ dài đoạn thẳng</strong> bằng thước kẻ.',
+   'Độ dài đường gấp khúc bằng <strong>tổng các đoạn thẳng</strong>.',
+   'Kiểm tra <strong>ba điểm thẳng hàng</strong> bằng mép thước.'
+  ],
+  visualTitle:'Đoạn thẳng AC gồm hai đoạn AB và BC chưa có số đo',
+  initStatus:'Hai đoạn AB và BC chưa có số đo. Bấm "Đặt thước kẻ đo" nhé!',
+  renderVisual:()=>{
+   let ticks='';
+   for(let i=0;i<=10;i++){
+    const x=50+i*30;
+    ticks+='<line x1="'+x+'" y1="122" x2="'+x+'" y2="'+(i%5===0?138:132)+'" stroke="#0f172a" stroke-width="2"/>'+
+     '<text x="'+x+'" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">'+i+'</text>';
+   }
+   return '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b34-measure">'+muiIcon('sparkles')+' Đặt thước kẻ đo</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b34-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 460 190" style="width:100%;max-width:460px;height:auto" aria-label="Đoạn thẳng AC">'+
+     '<line x1="50" y1="110" x2="350" y2="110" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>'+
+     '<circle cx="50" cy="110" r="6" fill="#ef4444"/><text x="50" y="100" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">A</text>'+
+     '<circle cx="230" cy="110" r="6" fill="#22c55e"/><text x="230" y="100" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">B</text>'+
+     '<circle cx="350" cy="110" r="6" fill="#38bdf8"/><text x="350" y="100" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">C</text>'+
+     '<g id="mlTvB34Ruler" style="display:none">'+
+      '<rect x="40" y="122" width="320" height="28" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>'+
+      ticks+
+     '</g>'+
+     '<g id="mlTvB34Labels" style="display:none">'+
+      '<rect x="90" y="40" width="100" height="26" rx="13" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">AB = 6 cm</text>'+
+      '<rect x="250" y="40" width="100" height="26" rx="13" fill="#e0f2fe" stroke="#0284c7"/><text x="300" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">BC = 4 cm</text>'+
+      '<rect x="130" y="155" width="200" height="28" rx="14" fill="#fef3c7" stroke="#f59e0b"/><text x="230" y="174" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">AC = 6 + 4 = 10 cm</text>'+
+     '</g>'+
+    '</svg>'+
+   '</div>';
+  }
+ },
+ toan_b35:{
+  title:'Bài 35. Ôn tập đo lường',
+  subtitle:'Chủ đề 7 · Thùng gỗ 15 l rót đầy vào các can',
+  points:[
+   'Đọc chuẩn số chỉ cân nặng theo <strong>ki-lô-gam (kg)</strong>.',
+   'Tính toán lượng chất lỏng theo đơn vị <strong>lít (l)</strong>.',
+   'Hai đĩa cân thăng bằng thì <strong>nặng bằng nhau</strong>.'
+  ],
+  visualTitle:'Thùng gỗ 15 l và bốn can rỗng 10 l, 5 l, 3 l, 2 l',
+  initStatus:'Thùng gỗ có 15 l nước. Bấm chọn các can hoặc bấm "Rót đầy 15 l: 10 + 3 + 2" nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    [10,5,3,2].map(function(n){return '<button type="button" class="ml-tv-btn" data-ml-tv-act="b35-can" data-l="'+n+'">Can '+n+' l</button>';}).join('')+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b35-auto">'+muiIcon('sparkles')+' Rót đầy 15 l: 10 + 3 + 2</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<div class="ml-tv-row" style="gap:18px;align-items:flex-start">'+
+     '<div style="text-align:center"><div class="ml-tv-barrel">🛢️<div class="ml-tv-water"></div><b>15 l</b></div><small style="font-weight:700;color:#475569">Thùng gỗ</small></div>'+
+     '<div class="ml-tv-row" style="gap:10px">'+
+      [10,5,3,2].map(function(n){return '<div class="ml-tv-can" id="mlTvB35Can'+n+'" style="width:60px;height:84px;border:3px solid #0284c7;border-top:none;border-radius:0 0 12px 12px;position:relative;overflow:hidden;background:#f8fafc;text-align:center"><div class="ml-tv-water"></div><b style="position:relative;z-index:2;display:block;margin-top:30px;font-size:13px;color:#0f172a">'+n+' l</b></div>';}).join('')+
+     '</div>'+
+    '</div>'+
+    '<div id="mlTvB35Res" hidden><span class="ml-tv-badge">10 l + 3 l + 2 l = 15 l</span></div>'+
+   '</div>'
+ },
+ toan_b36:{
+  title:'Bài 36. Ôn tập chung',
+  subtitle:'Chủ đề 7 · Hai ngả đường ABC và MNPQ đến miếng bánh kem',
+  points:[
+   'Ôn tập toàn diện <strong>số học, hình học, thời gian</strong> học kì 1.',
+   'Đọc chuẩn <strong>giờ</strong> trên đồng hồ kim và đồng hồ điện tử.',
+   'Vận dụng kiến thức <strong>giải toán thực tế</strong>.'
+  ],
+  visualTitle:'Bản đồ hai ngả đường đến miếng bánh kem',
+  initStatus:'Đàn kiến đứng trước hai ngả đường ABC và MNPQ. Bấm "Kiến chạy đua" nhé!',
+  renderVisual:()=>
+   '<div class="ml-tv-actions">'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b36-race">🐜 Kiến chạy đua</button>'+
+    '<button type="button" class="ml-tv-btn" data-ml-tv-act="b36-reset">'+muiIcon('refresh')+' Xem lại</button>'+
+   '</div>'+
+   '<div class="ml-tv-stage">'+
+    '<svg viewBox="0 0 460 230" style="width:100%;max-width:460px;height:auto" aria-label="Hai đường đi ABC và MNPQ">'+
+     '<polyline points="40,190 120,70 220,130 320,60 400,150" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="8 4"/>'+
+     '<text x="150" y="52" font-size="13" font-weight="900" fill="#0369a1">Đường ABC = 90 cm</text>'+
+     '<polyline points="40,190 130,200 240,150 330,205 400,150" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 4"/>'+
+     '<text x="150" y="224" font-size="13" font-weight="900" fill="#b45309">Đường MNPQ = 97 cm</text>'+
+     '<text x="52" y="178" font-size="13" font-weight="900" fill="#0f172a">A</text><text x="112" y="62" font-size="13" font-weight="900" fill="#0f172a">B</text><text x="212" y="122" font-size="13" font-weight="900" fill="#0f172a">C</text>'+
+     '<text x="122" y="196" font-size="13" font-weight="900" fill="#0f172a">M</text><text x="232" y="146" font-size="13" font-weight="900" fill="#0f172a">N</text><text x="322" y="200" font-size="13" font-weight="900" fill="#0f172a">P</text><text x="392" y="196" font-size="13" font-weight="900" fill="#0f172a">Q</text>'+
+     '<text id="mlTvB36Ant" x="40" y="182" font-size="26" style="transition:all 1.1s ease">🐜</text>'+
+     '<g id="mlTvB36Res" style="display:none"><rect x="90" y="88" width="280" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="230" y="108" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">90 cm &lt; 97 cm → Đường ABC ngắn hơn</text></g>'+
+     (TV_REPO_ASSETS.BANH_KEM?'<image href="'+TV_REPO_ASSETS.BANH_KEM+'" x="380" y="118" width="46" height="46"/>':'<text x="400" y="145" font-size="34">🍰</text>')+
+    '</svg>'+
+   '</div>'
  }
 };
 
@@ -902,6 +1281,157 @@ function xuLyTuongTacLyThuyet_(btn){
   if(res)res.hidden=!on;
   btn.innerHTML=on?muiIcon('refresh')+' Cho sóc về bậc 9':muiIcon('sparkles')+' Leo tiếp về nhà';
   setSt(on?'✅ Sóc cần leo thêm 23 bậc thang nữa để về tới nhà trên cây (32 − 9 = 23).':'💡 Cầu thang có 32 bậc, sóc đã leo 9 bậc. Bấm "Leo tiếp về nhà" nhé!');
+ }else if(act==='b25-connect'||act==='b25-line'||act==='b25-reset'){
+  const ruler=document.getElementById('mlTvB25Ruler'),seg=document.getElementById('mlTvB25Seg'),line=document.getElementById('mlTvB25Line');
+  const conBtn=document.querySelector('#mathFullScreen [data-ml-tv-act="b25-connect"]');
+  if(act==='b25-reset'){
+   if(ruler)ruler.style.display='none';if(seg)seg.style.display='none';if(line)line.style.display='none';
+   if(conBtn)conBtn.innerHTML=muiIcon('sparkles')+' Đặt thước & nối B – C';
+   setSt('💡 Trên bảng có 3 điểm A, B, C (B và C còn rời nhau). Hãy bấm "Đặt thước & nối B – C" nhé!');
+  }else if(act==='b25-connect'){
+   if(ruler)ruler.style.display='block';if(seg)seg.style.display='block';
+   if(conBtn)conBtn.innerHTML=muiIcon('refresh')+' Nhấc thước ra';
+   setSt('✅ Nối hai điểm B và C ta được đoạn thẳng BC (có thước kẻ áp sát).');
+  }else{
+   if(line)line.style.display='block';
+   setSt('✅ Đặt thước đi qua cả 3 điểm A, B, C → A, B, C là ba điểm thẳng hàng.');
+  }
+ }else if(act==='b26-straight'||act==='b26-reset'){
+  const f=document.getElementById('mlTvB26Folded'),s=document.getElementById('mlTvB26Straight');
+  const strBtn=document.querySelector('#mathFullScreen [data-ml-tv-act="b26-straight"]');
+  if(act==='b26-reset'){
+   if(f)f.style.display='block';if(s)s.style.display='none';
+   if(strBtn)strBtn.innerHTML=muiIcon('sparkles')+' Kéo thẳng đường gấp khúc';
+   setSt('💡 Đường gấp khúc MNPQ đang gập góc. Bấm "Kéo thẳng đường gấp khúc" để xem độ dài nhé!');
+  }else{
+   const on=s&&s.style.display==='none';
+   if(f)f.style.display=on?'none':'block';if(s)s.style.display=on?'block':'none';
+   if(strBtn)strBtn.innerHTML=on?muiIcon('refresh')+' Xem lại gấp khúc':muiIcon('sparkles')+' Kéo thẳng đường gấp khúc';
+   setSt(on?'✅ Độ dài đường gấp khúc MNPQ là 10 cm (2 + 5 + 3 = 10 cm).':'💡 Bấm "Kéo thẳng đường gấp khúc" để duỗi 3 đoạn nối tiếp nhau nhé!');
+  }
+ }else if(act==='b27-cut'||act==='b27-reset'){
+  const w=document.getElementById('mlTvB27Whole'),c=document.getElementById('mlTvB27Cut');
+  const cutBtn=document.querySelector('#mathFullScreen [data-ml-tv-act="b27-cut"]');
+  if(act==='b27-reset'){
+   if(w)w.style.display='block';if(c)c.style.display='none';
+   if(cutBtn)cutBtn.innerHTML=muiIcon('sparkles')+' Cắt theo nếp gấp';
+   setSt('💡 Tờ giấy chữ nhật có đường nét đứt chéo. Bấm "Cắt theo nếp gấp" nhé!');
+  }else{
+   const on=w&&w.style.display!=='none';
+   if(w)w.style.display=on?'none':'block';if(c)c.style.display=on?'block':'none';
+   if(cutBtn)cutBtn.innerHTML=on?muiIcon('refresh')+' Xem lại tờ giấy':muiIcon('sparkles')+' Cắt theo nếp gấp';
+   setSt(on?'✅ Gấp và cắt theo đường chéo tờ giấy chữ nhật ta được một hình vuông và một hình chữ nhật nhỏ.':'💡 Bấm "Cắt theo nếp gấp" để tách tờ giấy thành 2 hình nhé!');
+  }
+ }else if(act==='b28-seg'){
+  const seg=btn.getAttribute('data-seg')||'MN';
+  const g=document.getElementById('mlTvB28Seg'+seg);
+  if(g)g.style.display=g.style.display==='none'?'block':'none';
+  let count=0;
+  ['MN','NP','MP'].forEach(function(s){const gg=document.getElementById('mlTvB28Seg'+s);if(gg&&gg.style.display==='block')count++;});
+  const badge=document.getElementById('mlTvB28Count');if(badge)badge.textContent=count+'/3';
+  if(count===3)setSt('✅ Có 3 đoạn thẳng là MN, NP và MP.');
+  else setSt('💡 Đã tìm được '+count+'/3 đoạn thẳng. Bấm tiếp các cặp điểm còn lại nhé!');
+ }else if(act==='b28-reset'){
+  ['MN','NP','MP'].forEach(function(s){const gg=document.getElementById('mlTvB28Seg'+s);if(gg)gg.style.display='none';});
+  const badge=document.getElementById('mlTvB28Count');if(badge)badge.textContent='0/3';
+  setSt('💡 Có 3 điểm M, N, P thẳng hàng. Hãy bấm chọn từng cặp điểm để tìm các đoạn thẳng nhé!');
+ }else if(act==='b29-time'){
+  const t=(btn.getAttribute('data-time')||'5:00').split(':'),h=Number(t[0])||5,mi=Number(t[1])||0;
+  const clk=document.getElementById('mlTvB29Clock'),dig=document.getElementById('mlTvB29Digital'),lab=document.getElementById('mlTvB29Label');
+  if(clk)clk.innerHTML=tvClockSvg_(h,mi);
+  const pad=mi<10?'0'+mi:String(mi);
+  if(dig)dig.textContent='05:'+pad;
+  const txt=mi===0?'5 giờ đúng':('5 giờ '+mi+' phút');
+  if(lab)lab.textContent=txt;
+  document.querySelectorAll('#mathFullScreen [data-ml-tv-act="b29-time"]').forEach(function(b){b.classList.toggle('active',b===btn);});
+  setSt(mi===0?'✅ Kim ngắn chỉ số 5, kim dài chỉ số 12 → 5 giờ đúng (05:00).':(mi===15?'✅ Kim dài chỉ số 3 → 15 phút: 5 giờ 15 phút (05:15).':'✅ Kim dài chỉ số 6 → 30 phút, kim ngắn ở giữa 5 và 6: 5 giờ 30 phút (05:30).'));
+ }else if(act==='b30-day20'||act==='b30-pick'){
+  const cal=document.getElementById('mlTvB30Cal');
+  let d=20;
+  if(act==='b30-pick')d=Number(btn.getAttribute('data-day'))||20;
+  if(cal){
+   const col=(d-1)%7;
+   cal.querySelectorAll('.ml-tv-cal-th').forEach(function(th,i){th.classList.toggle('on',i===col);});
+   cal.querySelectorAll('.ml-tv-cal-cell').forEach(function(c){const cd=Number(c.getAttribute('data-day'));c.classList.toggle('sel',cd===d);c.classList.toggle('colhl',(cd-1)%7===col);});
+  }
+  const wds=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
+  if(d===20)setSt('✅ Ngày 20 tháng 11 nằm ở cột '+wds[(d-1)%7]+' → Ngày 20 tháng 11 là thứ Bảy.');
+  else setSt('💡 Ngày '+d+' tháng 11 là '+wds[(d-1)%7]+'. Em thử tìm ngày 20 nhé!');
+ }else if(act==='b31-pick'){
+  const name=btn.getAttribute('data-name')||'';
+  document.querySelectorAll('#mathFullScreen [data-ml-tv-act="b31-pick"]').forEach(function(b){b.classList.toggle('active',b===btn);});
+  if(name==='Mai')setSt('✅ 14 giờ 15 phút muộn hơn 14 giờ → Mai đi học muộn.');
+  else if(name==='Việt')setSt('✅ 13 giờ 30 phút sớm hơn 14 giờ → Việt đến lớp sớm.');
+  else setSt('✅ 14 giờ đúng → Nam đến lớp đúng giờ.');
+ }else if(act==='b32-trip'||act==='b32-pick'){
+  const cal=document.getElementById('mlTvB32Cal');
+  let d=21;
+  if(act==='b32-pick')d=Number(btn.getAttribute('data-day'))||21;else d=Number(btn.getAttribute('data-day'))||21;
+  if(cal){
+   const col=(d-1)%7;
+   cal.querySelectorAll('.ml-tv-cal-th').forEach(function(th,i){th.classList.toggle('on',i===col);});
+   cal.querySelectorAll('.ml-tv-cal-cell').forEach(function(c){const cd=Number(c.getAttribute('data-day'));c.classList.toggle('sel',cd===d);c.classList.toggle('colhl',(cd-1)%7===col);});
+  }
+  const wds=['Thứ Ba','Thứ Bảy','Chủ nhật','Thứ Ba'];
+  if(d===21)setSt('✅ Rô-bốt ghé Chợ nổi Năm Căn vào Chủ nhật ngày 21 tháng 8.');
+  else setSt('💡 Ngày '+d+' tháng 8 là '+wds[d===2?0:d===13?1:d===30?3:2]+'. Em thử tìm ngày 21 nhé!');
+ }else if(act==='b33-park'||act==='b33-hint'){
+  let val=0;
+  if(act==='b33-park')val=Number(btn.getAttribute('data-val'))||0;else val=27;
+  document.querySelectorAll('#mathFullScreen [data-ml-tv-act="b33-park"]').forEach(function(b){b.classList.remove('ok','warn');});
+  const slot=document.getElementById('mlTvB33Slot'+val);
+  const car=document.getElementById('mlTvB33Car');
+  if(val===27){
+   if(slot)slot.classList.add('ok');
+   if(car)car.innerHTML='<h3>Ô TÔ ĐÃ ĐỖ</h3>'+tvImg_('O_TO','🚗',64,'Ô tô')+'<div style="margin-top:6px"><span class="ml-tv-badge">72 − 45 = 27</span></div>';
+   const okBtn=document.querySelector('#mathFullScreen [data-ml-tv-act="b33-park"][data-val="27"]');if(okBtn)okBtn.classList.add('ok');
+   setSt('✅ 72 − 45 = 27 → Ô tô đỗ vào vị trí số 27.');
+  }else{
+   if(btn.classList)btn.classList.add('warn');
+   setSt('💡 Chưa đúng rồi! Em nhẩm lại: 72 − 40 = 32, rồi 32 − 5 bằng mấy nhé?');
+  }
+ }else if(act==='b34-measure'||act==='b34-reset'){
+  const r=document.getElementById('mlTvB34Ruler'),l=document.getElementById('mlTvB34Labels');
+  const measBtn=document.querySelector('#mathFullScreen [data-ml-tv-act="b34-measure"]');
+  if(act==='b34-reset'){
+   if(r)r.style.display='none';if(l)l.style.display='none';
+   if(measBtn)measBtn.innerHTML=muiIcon('sparkles')+' Đặt thước kẻ đo';
+   setSt('💡 Hai đoạn AB và BC chưa có số đo. Bấm "Đặt thước kẻ đo" nhé!');
+  }else{
+   const on=r&&r.style.display==='none';
+   if(r)r.style.display=on?'block':'none';if(l)l.style.display=on?'block':'none';
+   if(measBtn)measBtn.innerHTML=on?muiIcon('refresh')+' Nhấc thước ra':muiIcon('sparkles')+' Đặt thước kẻ đo';
+   setSt(on?'✅ Thước áp sát: AB = 6 cm, BC = 4 cm → AC = 6 + 4 = 10 cm.':'💡 Bấm "Đặt thước kẻ đo" để đo hai đoạn thẳng AB và BC nhé!');
+  }
+ }else if(act==='b35-can'||act==='b35-auto'){
+  const cans=[10,5,3,2];
+  let picked=[];
+  if(act==='b35-auto'){
+   picked=[10,3,2];
+   cans.forEach(function(n){const c=document.getElementById('mlTvB35Can'+n);if(c)c.classList.toggle('picked',picked.indexOf(n)>=0);});
+  }else{
+   const l=Number(btn.getAttribute('data-l'))||0;
+   const c=document.getElementById('mlTvB35Can'+l);
+   if(c)c.classList.toggle('picked');
+   picked=cans.filter(function(n){const cc=document.getElementById('mlTvB35Can'+n);return cc&&cc.classList.contains('picked');});
+  }
+  const res=document.getElementById('mlTvB35Res');
+  const done=picked.length===3&&picked.indexOf(10)>=0&&picked.indexOf(3)>=0&&picked.indexOf(2)>=0;
+  cans.forEach(function(n){const c=document.getElementById('mlTvB35Can'+n);if(c)c.classList.toggle('full',done&&picked.indexOf(n)>=0);});
+  if(res)res.hidden=!done;
+  if(done)setSt('✅ 10 l + 3 l + 2 l = 15 l → Thùng gỗ rót đầy đúng 3 can.');
+  else setSt('💡 Đã chọn: '+(picked.length?picked.join(' l, ')+' l':'chưa có can nào')+'. Thùng gỗ có 15 l, em hãy chọn đủ 3 can nhé!');
+ }else if(act==='b36-race'||act==='b36-reset'){
+  const ant=document.getElementById('mlTvB36Ant'),res=document.getElementById('mlTvB36Res');
+  if(act==='b36-reset'){
+   if(ant){ant.setAttribute('x','40');ant.setAttribute('y','182');}
+   if(res)res.style.display='none';
+   setSt('💡 Bấm "Kiến chạy đua" để xem đàn kiến đi đường nào về đích trước nhé!');
+  }else{
+   if(ant){ant.setAttribute('x','392');ant.setAttribute('y','140');}
+   if(res)res.style.display='block';
+   setSt('✅ 90 cm &lt; 97 cm → Đường ABC ngắn hơn, kiến về đích trước.');
+  }
  }
 }
 
