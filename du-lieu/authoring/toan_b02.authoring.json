@@ -1,0 +1,740 @@
+{
+  "lesson_id": "toan_b02",
+  "title": "Bài 2. Tia số. Số liền trước, số liền sau",
+  "subject": "math",
+  "grade": 2,
+  "curriculum": "ket_noi_tri_thuc",
+  "allowed_ops": [
+    "+",
+    "-"
+  ],
+  "max_value": 100,
+  "sections": [
+    {
+      "section_id": "toan_b02_lv1_sec1",
+      "section_title": "Tìm số liền trước và số liền sau cơ bản"
+    },
+    {
+      "section_id": "toan_b02_lv1_sec2",
+      "section_title": "Nối phép tính với số trên tia số"
+    },
+    {
+      "section_id": "toan_b02_lv1_sec3",
+      "section_title": "Nhận biết vị trí số trên tia số"
+    },
+    {
+      "section_id": "toan_b02_lv1_sec4",
+      "section_title": "Sắp xếp các số lên tia số"
+    },
+    {
+      "section_id": "toan_b02_lv1_sec5",
+      "section_title": "So sánh hai số trên tia số"
+    },
+    {
+      "section_id": "toan_b02_lv2_sec1",
+      "section_title": "Tìm số trên tia số trong phạm vi 100"
+    },
+    {
+      "section_id": "toan_b02_lv2_sec2",
+      "section_title": "Nối mô tả với số liền trước, liền sau"
+    },
+    {
+      "section_id": "toan_b02_lv2_sec3",
+      "section_title": "So sánh biểu thức và số lân cận"
+    },
+    {
+      "section_id": "toan_b02_lv2_sec4",
+      "section_title": "Sắp xếp các số có hai chữ số từ bé đến lớn"
+    },
+    {
+      "section_id": "toan_b02_lv2_sec5",
+      "section_title": "Giải toán có lời văn"
+    },
+    {
+      "section_id": "toan_b02_lv3_sec1",
+      "section_title": "Sắp xếp các số có hai chữ số từ lớn đến bé"
+    },
+    {
+      "section_id": "toan_b02_lv3_sec2",
+      "section_title": "So sánh giá trị số liền trước, liền sau"
+    },
+    {
+      "section_id": "toan_b02_lv3_sec3",
+      "section_title": "Trắc nghiệm tư duy tia số và lập số"
+    },
+    {
+      "section_id": "toan_b02_lv3_sec4",
+      "section_title": "Giải toán có lời văn vận dụng"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "toan_b02_lv1_m1_01",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "a)",
+      "group": "DẠNG 1: BỚT 1 TÌM SỐ LIỀN TRƯỚC",
+      "prompt": "7 - 1 = ?",
+      "answer": "6",
+      "order": 1,
+      "n1": 7,
+      "op": "-",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv1_m1_02",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "b)",
+      "group": "DẠNG 1: BỚT 1 TÌM SỐ LIỀN TRƯỚC",
+      "prompt": "15 - 1 = ?",
+      "answer": "14",
+      "order": 2,
+      "n1": 15,
+      "op": "-",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv1_m1_03",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "c)",
+      "group": "DẠNG 2: THÊM 1 TÌM SỐ LIỀN SAU",
+      "prompt": "9 + 1 = ?",
+      "answer": "10",
+      "order": 3,
+      "n1": 9,
+      "op": "+",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv1_m1_04",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "d)",
+      "group": "DẠNG 2: THÊM 1 TÌM SỐ LIỀN SAU",
+      "prompt": "19 + 1 = ?",
+      "answer": "20",
+      "order": 4,
+      "n1": 19,
+      "op": "+",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv1_d3_01",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec2",
+      "archetype": "matching_pairs",
+      "order": 5,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Nối mỗi phép tính với số tương ứng trên tia số:",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "10 + 3"
+        },
+        {
+          "id": "L2",
+          "text": "10 + 6"
+        },
+        {
+          "id": "L3",
+          "text": "10 + 4"
+        },
+        {
+          "id": "L4",
+          "text": "10 + 8"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "16"
+        },
+        {
+          "id": "R2",
+          "text": "18"
+        },
+        {
+          "id": "R3",
+          "text": "13"
+        },
+        {
+          "id": "R4",
+          "text": "14"
+        }
+      ],
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2"
+    },
+    {
+      "question_id": "toan_b02_lv1_d4_01",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec3",
+      "archetype": "multiple_choice",
+      "order": 6,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Trên tia số, số bé nhất ở vạch đầu tiên là số nào?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 0"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 1"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 10"
+        }
+      ],
+      "answer": "opt_a",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 0,
+          "end": 10,
+          "step": 1,
+          "hidden": [
+            0
+          ],
+          "focus": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "toan_b02_lv1_d4_02",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec3",
+      "archetype": "multiple_choice",
+      "order": 7,
+      "label": "",
+      "theme": "yellow",
+      "prompt": "Khẳng định nào dưới đây là **đúng**?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. Số liền trước của 14 là 15"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. Số liền sau của 17 là 18"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. Số liền trước của 1 là 2"
+        }
+      ],
+      "answer": "opt_b"
+    },
+    {
+      "question_id": "toan_b02_lv1_d6_01",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec4",
+      "archetype": "drag_sort",
+      "order": 8,
+      "label": "",
+      "theme": "green",
+      "mode": "ORDER",
+      "prompt": "Kéo thả để sắp xếp các số dưới đây theo thứ tự trên tia số [[từ bé đến lớn]]:",
+      "items": [
+        {
+          "id": "it1",
+          "label": "9"
+        },
+        {
+          "id": "it2",
+          "label": "4"
+        },
+        {
+          "id": "it3",
+          "label": "12"
+        },
+        {
+          "id": "it4",
+          "label": "7"
+        }
+      ],
+      "answer": "it2,it4,it1,it3"
+    },
+    {
+      "question_id": "toan_b02_lv1_d7_01",
+      "level": "LV1",
+      "section_id": "toan_b02_lv1_sec5",
+      "archetype": "comparison_sign",
+      "order": 9,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Chọn dấu so sánh thích hợp cho mỗi cặp số trên tia số:",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "8"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "11"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "10 + 5"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "15"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "19"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "16"
+          }
+        }
+      ],
+      "answer": "r1:<,r2:=,r3:>",
+      "hint_policy": "HIDDEN"
+    },
+    {
+      "question_id": "toan_b02_lv2_m1_01",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "a)",
+      "group": "DẠNG 1: TÌM SỐ LIỀN TRƯỚC, LIỀN SAU",
+      "prompt": "40 - 1 = ?",
+      "answer": "39",
+      "order": 10,
+      "n1": 40,
+      "op": "-",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv2_m1_02",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "b)",
+      "group": "DẠNG 1: TÌM SỐ LIỀN TRƯỚC, LIỀN SAU",
+      "prompt": "69 + 1 = ?",
+      "answer": "70",
+      "order": 11,
+      "n1": 69,
+      "op": "+",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv2_m1_03",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "c)",
+      "group": "DẠNG 2: TÌM SỐ LIỀN SAU TRÊN TIA SỐ",
+      "prompt": "53 + 1 = ?",
+      "answer": "54",
+      "order": 12,
+      "n1": 53,
+      "op": "+",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv2_m1_04",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "d)",
+      "group": "DẠNG 2: TÌM SỐ LIỀN SAU TRÊN TIA SỐ",
+      "prompt": "78 + 1 = ?",
+      "answer": "79",
+      "order": 13,
+      "n1": 78,
+      "op": "+",
+      "n2": 1
+    },
+    {
+      "question_id": "toan_b02_lv2_d3_01",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec2",
+      "archetype": "matching_pairs",
+      "order": 14,
+      "label": "",
+      "theme": "orange",
+      "prompt": "Nối mỗi mô tả với số thích hợp:",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "Số liền sau của 29"
+        },
+        {
+          "id": "L2",
+          "text": "Số liền trước của 50"
+        },
+        {
+          "id": "L3",
+          "text": "Số liền sau của 84"
+        },
+        {
+          "id": "L4",
+          "text": "Số liền trước của 62"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "49"
+        },
+        {
+          "id": "R2",
+          "text": "61"
+        },
+        {
+          "id": "R3",
+          "text": "30"
+        },
+        {
+          "id": "R4",
+          "text": "85"
+        }
+      ],
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2"
+    },
+    {
+      "question_id": "toan_b02_lv2_d7_01",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec3",
+      "archetype": "comparison_sign",
+      "order": 15,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Tính giá trị biểu thức rồi chọn dấu so sánh thích hợp:",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "30 + 9"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "38"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "50 + 2"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "52"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "70 + 1"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "74"
+          }
+        }
+      ],
+      "answer": "r1:>,r2:=,r3:<",
+      "hint_policy": "HIDDEN"
+    },
+    {
+      "question_id": "toan_b02_lv2_d6_01",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec4",
+      "archetype": "drag_sort",
+      "order": 16,
+      "label": "",
+      "theme": "pink",
+      "mode": "ORDER",
+      "prompt": "Kéo thả để sắp xếp các số trên toa tàu theo thứ tự [[từ bé đến lớn]]:",
+      "items": [
+        {
+          "id": "it1",
+          "label": "64"
+        },
+        {
+          "id": "it2",
+          "label": "59"
+        },
+        {
+          "id": "it3",
+          "label": "72"
+        },
+        {
+          "id": "it4",
+          "label": "61"
+        }
+      ],
+      "answer": "it2,it4,it1,it3"
+    },
+    {
+      "question_id": "toan_b02_lv2_w1_01",
+      "level": "LV2",
+      "section_id": "toan_b02_lv2_sec5",
+      "archetype": "word_problem",
+      "order": 17,
+      "label": "Bài 1",
+      "theme": "yellow",
+      "prompt": "Đàn vịt có **12 con** đang bơi thành hàng, có **1 con** vịt nữa ==chạy thêm== vào cuối hàng.\nHỏi đàn vịt có ==tất cả== bao nhiêu con vịt?",
+      "summary": "Đang bơi: **12 con vịt** | Thêm vào: **1 con vịt** | Tất cả: ... con vịt?",
+      "solution_prompt": "Số con vịt có tất cả là:",
+      "n1": 12,
+      "op": "+",
+      "n2": 1,
+      "answer": "13",
+      "unit": "con vịt",
+      "visual_asset_id": "",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 10,
+          "end": 15,
+          "step": 1,
+          "highlight": [
+            12
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "toan_b02_lv3_d6_01",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec1",
+      "archetype": "drag_sort",
+      "order": 18,
+      "label": "",
+      "theme": "green",
+      "mode": "ORDER",
+      "prompt": "Kéo thả để sắp xếp các số dưới đây theo thứ tự [[từ lớn đến bé]]:",
+      "items": [
+        {
+          "id": "it1",
+          "label": "89"
+        },
+        {
+          "id": "it2",
+          "label": "91"
+        },
+        {
+          "id": "it3",
+          "label": "85"
+        },
+        {
+          "id": "it4",
+          "label": "98"
+        }
+      ],
+      "answer": "it4,it2,it1,it3"
+    },
+    {
+      "question_id": "toan_b02_lv3_d7_01",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec2",
+      "archetype": "comparison_sign",
+      "order": 19,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Tính giá trị biểu thức rồi chọn dấu so sánh thích hợp:",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "99 + 1"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "98"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "60 + 4"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "64"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "45 - 1"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "46"
+          }
+        }
+      ],
+      "answer": "r1:>,r2:=,r3:<",
+      "hint_policy": "HIDDEN"
+    },
+    {
+      "question_id": "toan_b02_lv3_d4_01",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec3",
+      "archetype": "multiple_choice",
+      "order": 20,
+      "label": "",
+      "theme": "orange",
+      "prompt": "Số liền trước của **số bé nhất có hai chữ số** là:",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 9"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 10"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 11"
+        }
+      ],
+      "answer": "opt_a"
+    },
+    {
+      "question_id": "toan_b02_lv3_d4_02",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec3",
+      "archetype": "multiple_choice",
+      "order": 21,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Số liền sau của **số tròn chục lớn nhất có hai chữ số** là:",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 89"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 91"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 100"
+        }
+      ],
+      "answer": "opt_b"
+    },
+    {
+      "question_id": "toan_b02_lv3_d4_03",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec3",
+      "archetype": "multiple_choice",
+      "order": 22,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Từ ba thẻ số **2**, **0**, **5**, ghép hai thẻ khác nhau thì lập được tất cả bao nhiêu số có hai chữ số?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 3 số"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 4 số"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 6 số"
+        }
+      ],
+      "answer": "opt_b"
+    },
+    {
+      "question_id": "toan_b02_lv3_w1_01",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec4",
+      "archetype": "word_problem",
+      "order": 23,
+      "label": "Bài 1",
+      "theme": "yellow",
+      "prompt": "Các chú thỏ xếp vào các làn chạy đánh số liên tiếp từ **làn 4** đến **làn 8**. Thỏ **E** chạy ở **làn 8**, thỏ **D** đứng ở làn ==liền trước== thỏ **E**.\nHỏi thỏ **D** chạy ở làn số mấy?",
+      "summary": "Thỏ E: **làn 8** | Thỏ D: **liền trước thỏ E** | Thỏ D chạy ở: ... làn?",
+      "solution_prompt": "Số làn chạy của thỏ D là:",
+      "n1": 8,
+      "op": "-",
+      "n2": 1,
+      "answer": "7",
+      "unit": "làn",
+      "visual_asset_id": "",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 4,
+          "end": 9,
+          "step": 1,
+          "highlight": [
+            8
+          ],
+          "hidden": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "toan_b02_lv3_w1_02",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec4",
+      "archetype": "word_problem",
+      "order": 24,
+      "label": "Bài 2",
+      "theme": "green",
+      "prompt": "Khay thứ nhất có **29 chiếc** bánh quy, khay thứ hai có ==nhiều hơn== khay thứ nhất **1 chiếc** bánh quy.\nHỏi khay thứ hai có bao nhiêu chiếc bánh quy?",
+      "summary": "Khay thứ nhất: **29 chiếc bánh quy** | Khay thứ hai nhiều hơn: **1 chiếc bánh quy** | Khay thứ hai: ... chiếc bánh quy?",
+      "solution_prompt": "Số chiếc bánh quy ở khay thứ hai là:",
+      "n1": 29,
+      "op": "+",
+      "n2": 1,
+      "answer": "30",
+      "unit": "chiếc bánh quy",
+      "visual_asset_id": "FLUENT:cookie"
+    }
+  ]
+}

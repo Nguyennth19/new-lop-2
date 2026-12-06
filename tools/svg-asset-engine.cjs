@@ -29,9 +29,15 @@ function renderNumberLine(spec = {}) {
   const end = Math.max(start + 1, Math.floor(num(spec.end, 10)));
   const step = Math.max(1, Math.floor(num(spec.step, 1)));
   const highlight = Array.isArray(spec.highlight) ? spec.highlight.map(Number) : [];
+  const hidden = Array.isArray(spec.hidden)
+    ? spec.hidden.map(Number)
+    : (spec.hidden !== undefined && spec.hidden !== null ? [Number(spec.hidden)] : []);
+  const focus = Array.isArray(spec.focus) ? spec.focus.map(Number) : [];
+  const wrongTick = spec.wrongTick !== undefined && spec.wrongTick !== null ? Number(spec.wrongTick) : null;
+  const wrongLabel = spec.wrongLabel !== undefined && spec.wrongLabel !== null ? String(spec.wrongLabel) : '';
   const jump = spec.jump && typeof spec.jump === 'object' ? spec.jump : null;
 
-  const w = 480, h = 110, padX = 36, yLine = 64;
+  const w = 480, h = 116, padX = 36, yLine = 60;
   const span = end - start;
   const xOf = val => padX + ((val - start) / span) * (w - padX * 2);
 
@@ -42,11 +48,27 @@ function renderNumberLine(spec = {}) {
   for (let v = start; v <= end; v += step) {
     const x = xOf(v);
     const isHi = highlight.includes(v);
-    parts.push(`<line x1="${x.toFixed(1)}" y1="${yLine - 7}" x2="${x.toFixed(1)}" y2="${yLine + 7}" stroke="${isHi ? '#dc2626' : '#334155'}" stroke-width="${isHi ? '2.8' : '2'}"/>`);
+    const isHidden = hidden.includes(v);
+    const isFocus = focus.includes(v);
+    const isWrong = wrongTick !== null && v === wrongTick;
+
+    parts.push(`<line x1="${x.toFixed(1)}" y1="${yLine - 7}" x2="${x.toFixed(1)}" y2="${yLine + 7}" stroke="${isHi ? '#dc2626' : (isHidden ? '#d97706' : '#334155')}" stroke-width="${isHi || isHidden ? '2.8' : '2'}"/>`);
     if (isHi) {
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${yLine}" r="6" fill="#fef08a" stroke="#dc2626" stroke-width="2"/>`);
     }
-    parts.push(`<text x="${x.toFixed(1)}" y="${yLine + 24}" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="${isHi ? '700' : '500'}" fill="${isHi ? '#b91c1c' : '#0f172a'}">${escXml(v)}</text>`);
+
+    if (isHidden) {
+      parts.push(`<rect x="${(x - 16).toFixed(1)}" y="${yLine + 11}" width="32" height="24" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 2"/>`);
+      parts.push(`<text x="${x.toFixed(1)}" y="${yLine + 28}" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="800" fill="#b45309">?</text>`);
+    } else if (isWrong && wrongLabel) {
+      parts.push(`<rect x="${(x - 16).toFixed(1)}" y="${yLine + 11}" width="32" height="24" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>`);
+      parts.push(`<text x="${x.toFixed(1)}" y="${yLine + 28}" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="800" fill="#b91c1c">${escXml(wrongLabel)}</text>`);
+    } else if (isFocus) {
+      parts.push(`<rect x="${(x - 15).toFixed(1)}" y="${yLine + 12}" width="30" height="22" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>`);
+      parts.push(`<text x="${x.toFixed(1)}" y="${yLine + 27}" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="700" fill="#1d4ed8">${escXml(v)}</text>`);
+    } else {
+      parts.push(`<text x="${x.toFixed(1)}" y="${yLine + 26}" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="${isHi ? '700' : '500'}" fill="${isHi ? '#b91c1c' : '#0f172a'}">${escXml(v)}</text>`);
+    }
   }
 
   if (jump && jump.from !== undefined && jump.to !== undefined) {
@@ -222,6 +244,40 @@ function renderLiquidContainers(spec = {}) {
   return wrapSvg(`0 0 ${w} ${h}`, w, h, parts.join(''), label);
 }
 
+
+// 8. So do tach - gop so (number_bond)
+function renderNumberBond(spec = {}) {
+  const isBlank = v => v === null || v === undefined || String(v).trim() === '' || String(v).trim() === '?';
+  const total = isBlank(spec.total) ? '?' : String(spec.total);
+  const left = isBlank(spec.left) ? '?' : String(spec.left);
+  const right = isBlank(spec.right) ? '?' : String(spec.right);
+  const caption = spec.caption ? String(spec.caption) : '';
+
+  const w = 260, h = caption ? 168 : 142;
+  const parts = [];
+  parts.push('<path d="M 116 54 Q 92 74 78 90" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>');
+  parts.push('<path d="M 144 54 Q 168 74 182 90" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>');
+
+  // O tong o tren
+  const totalBlank = total === '?';
+  parts.push(`<rect x="86" y="14" width="88" height="40" rx="12" fill="${totalBlank ? '#fffbeb' : '#ffffff'}" stroke="#f59e0b" stroke-width="2.8" ${totalBlank ? 'stroke-dasharray="5 3"' : ''}/>`);
+  parts.push(`<text x="130" y="40" text-anchor="middle" font-size="18" font-family="sans-serif" font-weight="800" fill="${totalBlank ? '#b45309' : '#0f172a'}">${escXml(total)}</text>`);
+
+  // Hai nhanh trai / phai o duoi
+  const drawChild = (cx, val) => {
+    const blank = val === '?';
+    parts.push(`<circle cx="${cx}" cy="110" r="24" fill="${blank ? '#fffbeb' : '#ffffff'}" stroke="${blank ? '#f59e0b' : '#2563eb'}" stroke-width="2.6" ${blank ? 'stroke-dasharray="5 3"' : ''}/>`);
+    parts.push(`<text x="${cx}" y="116" text-anchor="middle" font-size="17" font-family="sans-serif" font-weight="800" fill="${blank ? '#b45309' : '#0f172a'}">${escXml(val)}</text>`);
+  };
+  drawChild(72, left);
+  drawChild(188, right);
+
+  if (caption) {
+    parts.push(`<text x="130" y="158" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="700" fill="#1e293b">${escXml(caption)}</text>`);
+  }
+  return wrapSvg(`0 0 ${w} ${h}`, w, h, parts.join(''), 'Sơ đồ tách gộp số');
+}
+
 const TEMPLATES = Object.freeze({
   number_line: renderNumberLine,
   analog_clock: renderAnalogClock,
@@ -229,7 +285,8 @@ const TEMPLATES = Object.freeze({
   counting_objects: renderCountingObjects,
   monthly_calendar: renderMonthlyCalendar,
   balance_scale: renderBalanceScale,
-  liquid_containers: renderLiquidContainers
+  liquid_containers: renderLiquidContainers,
+  number_bond: renderNumberBond
 });
 
 function renderSvg(templateName, spec = {}) {
