@@ -65,40 +65,24 @@ function layDanhSachLoTrinhTuSheet() {
       return JSON.parse(cached);
     }
 
-    const wb = SpreadsheetApp.getActiveSpreadsheet();
-    const baiRows = khoDocTab_(wb, '01_Bai_hoc') || [];
+    const manifest = khoLayManifest_(false);
+    const list = (manifest && Array.isArray(manifest.lessons)) ? manifest.lessons : [];
     const items = [];
     const seen = {};
 
-    for (let i = 0; i < baiRows.length; i++) {
-      const b = baiRows[i];
-      const id = String(b.lesson_id || '').trim();
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i] || {};
+      const id = String(b.lesson_id || b.id || '').trim();
       if (!id || seen[id]) continue;
       seen[id] = true;
 
-      const qCount = Number(b.question_count || 0) || 0;
+      const qCount = Number(b.questionCount || b.question_count || 0) || 0;
       const title = String(b.title || b.lesson_title || id).trim();
-      // Chỉ hiển thị trên màn hình học sinh các bài đã biên soạn có câu hỏi thật
       if (qCount <= 0) continue;
-      if (/chờ cập nhật/i.test(title)) continue;
 
-      const rawSub = String(b.subject || '').trim().toLowerCase();
-      let subject = 'Toán 2';
-      if (id.indexOf('tv_') === 0 || rawSub.indexOf('việt') >= 0 || rawSub === 'tv') {
-        subject = 'Tiếng Việt 2';
-      } else if (id.indexOf('ta_') === 0 || rawSub.indexOf('anh') >= 0 || rawSub === 'ta') {
-        subject = 'Tiếng Anh 2';
-      }
-
-      const levelsRaw = String(b.levels || '').trim();
-      const lvCount = levelsRaw ? levelsRaw.split('/').filter(Boolean).length : 3;
-      const stageCount = Math.max(1, lvCount);
-      const topicInfo = subject === 'Toán 2'
-        ? xacDinhChuDeToan2_(id, b)
-        : {
-            topicId: String(b.topic_id || 'chu-de-mac-dinh').trim(),
-            topicTitle: String(b.topic_title || b.chapter_title || 'Chương trình học').trim()
-          };
+      const subject = String(b.subject || 'Toán 2').trim();
+      const topicInfo = xacDinhChuDeToan2_(id, b);
+      const stageCount = Number(b.stage_count || 3) || 3;
 
       items.push({
         id: id,
@@ -107,17 +91,17 @@ function layDanhSachLoTrinhTuSheet() {
         topicId: topicInfo.topicId,
         topicTitle: topicInfo.topicTitle,
         title: title,
-        desc: stageCount + ' chặng luyện tập · ' + qCount + ' câu',
+        desc: 'Dữ liệu GitHub JSON · ' + stageCount + ' cấp độ · ' + qCount + ' câu hỏi',
         questionCount: qCount
       });
     }
 
-    items.sort((a, b) => (a.orderNo - b.orderNo) || a.id.localeCompare(b.id));
+    items.sort(function(a, b) { return (a.orderNo - b.orderNo) || a.id.localeCompare(b.id); });
     for (let i = 0; i < items.length; i++) {
       delete items[i].orderNo;
     }
 
-    const payload = { ok: true, items: items, publishedCount: items.length };
+    const payload = { ok: true, items: items, publishedCount: items.length, source: 'github_manifest' };
     try {
       cache.put(KHO_LO_TRINH_CACHE_KEY, JSON.stringify(payload), 300);
     } catch (e) {}

@@ -1,16 +1,5 @@
 name: BE-HOC Math TTS V2 no-deploy QA
 on:
-  push:
-    branches: [be-hoc]
-    paths:
-      - 'GiaoDien.html'
-      - '19_KhongGianHocToan.html'
-      - '41_HienThiCauHoiToan.html'
-      - '44_G75_NormalizerToanV2.html'
-      - '45_DieuKhienGiongDocToan.html'
-      - '46_CSS_GiongDocToan.html'
-      - 'qa/be-hoc-tts-v2/**'
-      - '.github/workflows/be-hoc-tts-v2-no-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read

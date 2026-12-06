@@ -1,15 +1,5 @@
 name: BE-HOC Layer A integration no deploy
 on:
-  push:
-    branches: [be-hoc]
-    paths:
-      - '19_KhongGianHocToan.html'
-      - '43_CSS_ThanhPhanBaiToan.html'
-      - 'GiaoDien.html'
-      - 'qa/be-hoc-lop-a/**'
-      - '.github/workflows/be-hoc-layer-a-no-deploy.yml'
-  pull_request:
-    branches: [be-hoc]
   workflow_dispatch:
 permissions:
   contents: read
