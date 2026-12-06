@@ -55,10 +55,15 @@ function achCheck_(q,fields){
  if(q.type==='mental')return v('answer')!==''&&Number(v('answer'))===Number(q.answer);
  if(q.type==='missing_digit')return Array.isArray(q.puzzle)&&q.puzzle.every((row,i)=>row.every((cell,j)=>!cell||typeof cell!=='object'||v('p'+i+j)===String(cell.ans)));
  if(q.type==='word_problem'){
-  return v('n1')!==''&&v('n2')!==''&&
-   ((Number(v('n1'))===Number(q.n1)&&Number(v('n2'))===Number(q.n2))||(Number(v('n1'))===Number(q.n2)&&Number(v('n2'))===Number(q.n1)))&&
-   v('op')===q.op&&v('sum')!==''&&Number(v('sum'))===Number(q.answer)&&v('answer')!==''&&Number(v('answer'))===Number(q.answer);
- }
+ const opVal=String(q.op||'').trim();
+ const comm=(opVal==='+'||opVal==='×'||opVal==='*');
+ const n1Num=Number(v('n1')),n2Num=Number(v('n2')),q1Num=Number(q.n1),q2Num=Number(q.n2);
+ const orderOk=comm
+  ?((n1Num===q1Num&&n2Num===q2Num)||(n1Num===q2Num&&n2Num===q1Num))
+  :(n1Num===q1Num&&n2Num===q2Num);
+ return v('n1')!==''&&v('n2')!==''&&orderOk&&
+  v('op')===q.op&&v('sum')!==''&&Number(v('sum'))===Number(q.answer)&&v('answer')!==''&&Number(v('answer'))===Number(q.answer);
+}
  return false;
 }
 function achFirst_(events,key){return events.some(e=>String(e.event_key)===key);}

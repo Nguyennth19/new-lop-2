@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0.0",
+  "project": "new-lop-2",
+  "baseline_target": "P2.0 -> 75 lessons -> 1000+ lessons",
+  "created_at": "2026-12-03T14:02:16.989Z",
+  "updated_at": "2026-12-03T17:42:33.543Z",
+  "deferred_backlog": [
+    {
+      "id": "NB_TOAN2_KNTT_SPEC",
+      "title": "Dựng sổ Gemini Notebook chuyên biệt cho Bộ Chuẩn & Đặc Tả Toán 2 KNTT",
+      "status": "DEFERRED_FOR_LATER",
+      "trigger_when": "Sau khi hoàn tất nền tảng Sổ Cái / rào kiểm thử và chuẩn bị lập đặc tả bài/cụm bài mới",
+      "notes": "Chỉ nạp nguồn chuẩn đã chốt, quy ước 3 nhịp đọc, quy tắc khít lưới và bảng đặc tả từng bài; tách biệt tài liệu nháp cũ."
+    }
+  ],
+  "repo_hygiene_b0": {
+    "audited_at": "2026-12-03T14:02:16.989Z",
+    "local_branch_count": 2,
+    "remote_branch_count": 204
+  },
+  "items": [
+    {
+      "task_id": "B0.N1.H1",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Khởi tạo docs/p2-ledger.json với cây phụ thuộc và 14 trường chuẩn",
+      "status": "DONE",
+      "depends_on": [],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Khởi tạo thành công p2-ledger.json",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.N1.H2",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Tạo công cụ dòng lệnh tools/ledger-cli.cjs và tự sinh docs/SO_CAI_TAI_CHUAN_HOA_P2.md",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H1"
+      ],
+      "target_files": [
+        "tools/ledger-cli.cjs",
+        "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tạo ledger-cli.cjs và sinh bảng Markdown thành công",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.N1.H3",
+      "step": "Bước 0",
+      "group": "Nhóm 0.1: Hệ thống Sổ Cái Hai Tầng",
+      "title": "Tạo hàm ghi nhật ký đồng bộ vào Tab 99_Nhat_Ky_P2 trên Google Sheets",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H2"
+      ],
+      "target_files": [
+        "NhatKyP2.gs"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tạo NhatKyP2.gs (LockService + ghi mảng 2D)",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H1",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Quét chỉ đọc toàn bộ .github/workflows và qa/ để lập bản đồ file khóa hash",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Đã lập bản đồ workflow & tệp khóa hash P1.4",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H2",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Phân loại các tệp khóa hash vào 3 Lát cắt mở khóa (Backend, Renderer, CSS/Vỏ)",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N2.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json",
+        "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Đã phân loại rõ 3 lát cắt Backend / Renderer / CSS",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.N2.H3",
+      "step": "Bước 0",
+      "group": "Nhóm 0.2: Kiểm kê Khóa Hash, CI & Kho Mã",
+      "title": "Kiểm kê nhánh Git và thư mục tools/ (Giữ lõi / Lưu trữ / Dọn rác)",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N2.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Ghi nhận 204 nhánh remote & 7 script lõi tools/",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B0.GATE",
+      "step": "Bước 0",
+      "group": "Chốt Cổng Bước 0",
+      "title": "Chốt Cổng Bước 0 — sẵn sàng mở Bước 1 (Schema + Tests + Playwright)",
+      "status": "DONE",
+      "depends_on": [
+        "B0.N1.H3",
+        "B0.N2.H2",
+        "B0.N2.H3"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:02:16.989Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Hoàn tất Bước 0 — sẵn sàng sang Bước 1",
+        "checked_at": "2026-12-03T14:02:16.989Z"
+      }
+    },
+    {
+      "task_id": "B1.N1.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.1: JSON Schema Draft 2020-12",
+      "title": "Tạo bộ lược đồ schemas/ (authoring, 30-col lesson row, manifest, grading contract)",
+      "status": "DONE",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "schemas/authoring.schema.json",
+        "schemas/lesson-row-30col.schema.json",
+        "schemas/manifest.schema.json",
+        "schemas/grading-contract.schema.json"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:13:36.038Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tao 4 JSON Schema Draft 2020-12 trong schemas/ va kiem tra cu phap JSON thanh cong",
+        "checked_at": "2026-12-03T14:14:24.618Z"
+      }
+    },
+    {
+      "task_id": "B1.N2.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.2: Characterization & Contract Tests",
+      "title": "Viết Characterization Test cho B20, B21, B22 và Contract Test 6 cấu trúc chấm",
+      "status": "DONE",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "qa/p2/characterization-b20-b22.test.cjs",
+        "qa/p2/contract-6-primitives.test.cjs"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:14:24.676Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Characterization toan_b22 (27 cau) va Contract 6 Primitives PASS 100%",
+        "checked_at": "2026-12-03T14:15:01.245Z"
+      }
+    },
+    {
+      "task_id": "B1.N3.H1",
+      "step": "Bước 1",
+      "group": "Nhóm 1.3: Playwright Visual + DOM Geometry + Axe WCAG",
+      "title": "Dựng Harness cục bộ, kiểm tra hình học DOM/Axe (1366px & 390px) và workflow Docker Linux",
+      "status": "DONE",
+      "depends_on": [
+        "B0.GATE"
+      ],
+      "target_files": [
+        "qa/p2/visual-harness.html",
+        "qa/p2/playwright-geometry-a11y.spec.cjs",
+        ".github/workflows/p2-quality-gate.yml"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:15:01.301Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Tao visual-harness.html, playwright-geometry-a11y.spec.cjs va workflow p2-quality-gate.yml tren Linux runner",
+        "checked_at": "2026-12-03T14:15:01.408Z"
+      }
+    },
+    {
+      "task_id": "B2.N1.H1",
+      "step": "Bước 2",
+      "group": "Lát cắt 1: Backend & Bảo mật P0",
+      "title": "Đối chứng song song kết quả chấm toan_b20 giữa ThanhTichMayChu.gs và TienDoHocTap.gs (6 cấu trúc)",
+      "status": "DONE",
+      "depends_on": [
+        "B1.N3.H1"
+      ],
+      "target_files": [
+        "ThanhTichMayChu.gs",
+        "TienDoHocTap.gs"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:50:12.157Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Doi chung ThanhTichMayChu.gs va TienDoHocTap.gs (6 cau truc) + contract-6-primitives PASS 100%",
+        "checked_at": "2026-12-03T14:54:37.781Z"
+      }
+    },
+    {
+      "task_id": "B2.N1.H2",
+      "step": "Bước 2",
+      "group": "Lát cắt 1: Backend & Bảo mật P0",
+      "title": "Loại bỏ hoàn toàn answer, solutionPrompt và khóa chấm khỏi payload trả về Client tại KhoBaiHoc.gs",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N1.H1"
+      ],
+      "target_files": [
+        "KhoBaiHoc.gs",
+        ".github/workflows/be-hoc-layer-a-no-deploy.yml"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T14:54:37.838Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Go answer va solutionPrompt khoi payload Client tai KhoBaiHoc.gs, mo khoa byte KhoBaiHoc.gs tren CI va them test Zero-Leak",
+        "checked_at": "2026-12-03T14:54:38.080Z"
+      }
+    },
+    {
+      "task_id": "B2.N1.H3",
+      "step": "Bước 2",
+      "group": "Lát cắt 1: Backend & Bảo mật P0",
+      "title": "Chặn đảo vế n1, n2 với phép trừ (-) và phép chia (:) trong word_problem & hợp nhất luồng chấm",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N1.H2"
+      ],
+      "target_files": [
+        "TienDoHocTap.gs",
+        "ThanhTichMayChu.gs"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T16:13:56.334Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Chan dao ve phep tru/chia trong ThanhTichMayChu.gs, mo khoa dong bo va lam sach visual loop",
+        "checked_at": "2026-12-03T16:26:49.286Z"
+      }
+    },
+    {
+      "task_id": "B2.N2.H1",
+      "step": "Bước 2",
+      "group": "Lát cắt 2: Lõi Hiển thị & Đa toán tử",
+      "title": "Hỗ trợ đa toán tử (+ - x :), đặt tính 3 chữ số và Rich-Text chống XSS trực tiếp tại 41_HienThiCauHoiToan.html",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N1.H3"
+      ],
+      "target_files": [
+        "41_HienThiCauHoiToan.html",
+        ".github/workflows/be-hoc-layer-a-no-deploy.yml"
+      ],
+      "branch": "be-hoc",
+      "started_at": "2026-12-03T16:31:14.322Z",
+      "verification_result": {
+        "pass": true,
+        "summary": "Giữ taoHienThiCauToan, hỗ trợ đa toán tử (+ - x :), đặt tính 3 chữ số và Rich-Text an toàn tại 41_HienThiCauHoiToan.html",
+        "checked_at": "2026-12-03T16:56:53.862Z"
+      }
+    },
+    {
+      "task_id": "B2.N2.H2",
+      "step": "Bước 2",
+      "group": "Lát cắt 2: Lõi Hiển thị & Đa toán tử",
+      "title": "Chuẩn hóa giao tiếp mount/getUserInput/destroy tại 19_KhongGianHocToan.html và dọn vá vòng trùng lặp",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N2.H1"
+      ],
+      "target_files": [
+        "19_KhongGianHocToan.html",
+        "83_Visual_Orchestrator.html"
+      ],
+      "branch": "be-hoc",
+      "verification_result": {
+        "pass": true,
+        "summary": "Chuẩn hóa giao tiếp mount/getUserInput/destroy tại 19_KhongGianHocToan.html và 83_Visual_Orchestrator.html, dọn trùng lặp và gỡ khóa 3 tệp P2",
+        "checked_at": "2026-12-03T17:22:50.222Z"
+      }
+    },
+    {
+      "task_id": "B2.N3.H1",
+      "step": "Bước 2",
+      "group": "Lát cắt 3: Hợp nhất CSS, Vỏ HTML & Chốt P2.0",
+      "title": "Hợp nhất CSS chuẩn vào 43_CSS_ThanhPhanBaiToan.html, dọn !important thừa và gỡ thành phần TEST/Lab ở GiaoDien.html",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N2.H2"
+      ],
+      "target_files": [
+        "43_CSS_ThanhPhanBaiToan.html",
+        "GiaoDien.html",
+        "82_CSS_OrchestratorModules.html",
+        ".github/workflows/be-hoc-layer-a-no-deploy.yml"
+      ],
+      "branch": "be-hoc",
+      "verification_result": {
+        "pass": true,
+        "summary": "Hợp nhất CSS chuẩn (.ml-3digit) vào 43_CSS_ThanhPhanBaiToan.html, dọn sạch 56 !important thừa trên 43/82 và xác nhận cô lập cổng TEST/Lab ở GiaoDien.html",
+        "checked_at": "2026-12-03T17:33:13.466Z"
+      }
+    },
+    {
+      "task_id": "B2.GATE",
+      "step": "Bước 2",
+      "group": "Chốt Cổng Bước 2 (Mốc P2.0)",
+      "title": "Chốt Mốc P2.0 — toàn bộ test Schema, Contract, Characterization và DOM/A11y vượt qua sau mở khóa lát cắt",
+      "status": "DONE",
+      "depends_on": [
+        "B2.N3.H1"
+      ],
+      "target_files": [
+        "docs/p2-ledger.json",
+        "docs/SO_CAI_TAI_CHUAN_HOA_P2.md"
+      ],
+      "branch": "be-hoc",
+      "verification_result": {
+        "pass": true,
+        "summary": "Chốt Mốc P2.0 — 12/12 bộ test Schema, Contract, Characterization, DOM/A11y và Source Lock vượt qua; đã re-seal 4 tệp lõi và khôi phục sạch allowlist CI",
+        "checked_at": "2026-12-03T17:42:33.543Z"
+      }
+    }
+  ]
+}

@@ -129,20 +129,20 @@ button{transition:background-color .16s ease,color .16s ease,box-shadow .16s eas
    the site's unavailable /fonts/design/*.woff2 asset paths.
    =============================================================== */
 :root {
-  --primary:#1876f2;
-  --primary-hover:#0057ff;
-  --primary-active:#004fe8;
-  --primary-main:#1e62d7;
+  
+  
+  
+  
   --primary-gradient:linear-gradient(135deg,#2e6bee,#06b6d4);
-  --background-default:#f0f2f5;
-  --background-paper:#ffffff;
-  --text-primary:#050505;
-  --text-secondary:#475569;
-  --border-main:#d8d8d8;
-  --success:#10c87a;
-  --warning:#ff9600;
-  --error:#fb4747;
-  --font-sans:Inter,Arial,Helvetica,sans-serif;
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --blue:#1876f2;
   --blue2:#06b6d4;
   --ink:#0f172a;
@@ -237,7 +237,7 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--primary);outline-o
 
 
 /* V2.2 – đồng bộ màu cam, trạng thái thực tế và thẻ môn học */
-:root {--yellow:#f59e0b;--orange-strong:#ea8800;--orange-light:#fff1d7}
+:root {--yellow:#f59e0b;}
 .tag.orange{color:#bb6500;background:#ffedd0}
 .streak-head{color:#b96500}
 .streak .day.done i{background:#f59e0b;color:#fff}
@@ -290,3 +290,78 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--primary);outline-o
 #schoolweek button.school-day.selected span,
 #schoolweek button.school-day.selected .school-today-mark{color:#fff!important}
 #schoolweek button.school-day.selected small{background:rgba(255,255,255,.22)!important;color:#fff!important}
+
+
+/* M2.2-A – Chỉ bổ sung trạng thái chuyên cần (M2.2-B sẽ tinh chỉnh bố cục). */
+.streak .day.done i{background:#dcfce7!important;color:#15803d!important;outline:0!important}
+.streak .day.doing i{background:#dbeafe!important;color:#2563eb!important;outline:0!important}
+.streak .day.missed i{background:#fee2e2!important;color:#dc2626!important;outline:0!important}
+.streak .day.current i{background:#ffedd5!important;color:#d97706!important;outline:2px solid #f59e0b!important;outline-offset:2px}
+.streak .day.future i{background:#f1f5f9;color:#94a3b8;outline:0}
+.streak .day.unknown i{background:#f1f5f9;color:#64748b;outline:0}
+#schoolweek .school-day.status-completed:not(.selected) small{background:#dcfce7;color:#15803d}
+#schoolweek .school-day.status-progressing:not(.selected) small{background:#dbeafe;color:#2563eb}
+#schoolweek .school-day.status-missed:not(.selected) small{background:#fee2e2;color:#dc2626}
+#schoolweek .school-day.status-unknown:not(.selected) small{background:#f1f5f9;color:#64748b}
+#schoolweek .school-day.status-future:not(.selected) small{background:#f1f5f9;color:#64748b}
+
+/* M2.2-B – Bố cục RIÊNG thẻ Chuỗi ngày học; tái sử dụng token và màu M2.2-A.
+   Không can thiệp .today-grid, .daily, #schoolweek hay layout bên ngoài. */
+.streak{
+  min-width:0;
+  padding:clamp(16px,1.6vw,20px);
+  gap:7px;
+  container-type:inline-size;
+}
+.streak > .streak-head{
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+}
+.streak > .streak-value{
+  min-width:0;
+  font-size:clamp(19px,1.75vw,25px);
+  font-weight:800;
+  line-height:1.25;
+  overflow-wrap:break-word;
+}
+.streak > p{
+  max-width:none;
+  min-width:0;
+  font-size:11px;
+  line-height:1.45;
+  overflow-wrap:break-word;
+}
+.streak > .week{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;
+  width:100%;
+  min-width:0;
+  margin-top:7px;
+}
+.streak > .week > .day{
+  min-width:0;
+  font-size:10px;
+  line-height:1.35;
+}
+.streak > .week > .day i{
+  width:min(27px,100%);
+  height:auto;
+  aspect-ratio:1;
+  margin:6px auto 0;
+  font-size:12px;
+}
+/* Không dựa vào viewport: chỉ giữ một dòng khi chính thẻ đủ chỗ. */
+@container (min-width:390px){
+  .streak > p{white-space:nowrap;overflow-wrap:normal}
+}
+@media (max-width:800px){
+  .streak > .streak-value{font-size:clamp(19px,3.2vw,24px)}
+}
+@media (max-width:480px){
+  .streak{padding:16px;gap:6px}
+  .streak > .streak-value{font-size:20px}
+  .streak > .week{gap:3px}
+  .streak > .week > .day{font-size:10px}
+}

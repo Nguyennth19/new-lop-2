@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://new-lop-2.local/schemas/lesson-row-30col.schema.json",
+  "title": "NewLop2 Compiled Lesson Row (30 Columns A:AD)",
+  "type": "object",
+  "required": ["question_id", "lesson_id", "level", "type", "prompt"],
+  "additionalProperties": true,
+  "properties": {
+    "question_id": { "type": "string", "minLength": 1 },
+    "lesson_id": { "type": "string", "minLength": 1 },
+    "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "type": { "type": "string", "minLength": 1 },
+    "prompt": { "type": "string", "minLength": 1 },
+    "renderer_id": { "type": "string" },
+    "public_variant_json": { "type": ["string", "object", "null"] }
+  }
+}

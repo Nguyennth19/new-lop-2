@@ -1,0 +1,19 @@
+name: P2 Quality Gate (Schema, Contracts, Geometry & A11y)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p2-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run P2 Characterization & Contract Tests
+        run: |
+          node qa/p2/characterization-b20-b22.test.cjs
+          node qa/p2/contract-6-primitives.test.cjs
+          node qa/p2/playwright-geometry-a11y.spec.cjs

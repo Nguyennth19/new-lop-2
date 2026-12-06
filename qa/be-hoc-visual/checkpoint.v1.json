@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "be-hoc.visual.lab.checkpoint.v1",
+  "date": "2026-11-16",
+  "branch": "be-hoc",
+  "baseline": "18dd2409ee75feb36b07e594ab04a4cf130fc835",
+  "status": "PASS_ALL_288_WEBP_BINARY_AND_OWNER_LABEL_SIGNOFF_RUNTIME_SOURCE_ACTIVE",
+  "assets": {
+    "catalog": 288,
+    "webpBinariesInBeHoc": 288,
+    "releaseSourceCommit": "653bfbc73002a188dcea0b714247b84cc28a4fed",
+    "sourceTotalBytes": 12350644,
+    "labelsApproved": 288,
+    "exactBinaryIntegrityVerified": true,
+    "lazyLoad": true,
+    "pagedGallerySize": 12,
+    "automaticByAssetId": true,
+    "lessonCuratedB20Scenes": 8,
+    "automaticExactCount": false,
+    "compositeUnitPolicy": "ENFORCED_SEPARATELY",
+    "preview13Limit": "OBSOLETE"
+  },
+  "d5": {
+    "previewEnabled": true,
+    "officialLessonMapped": false,
+    "graded": false
+  },
+  "d9": {
+    "previewEnabled": true,
+    "officialLessonMapped": false,
+    "graded": false
+  },
+  "diagram": {
+    "B20Support": true,
+    "privateAnswerKeyIncluded": false
+  },
+  "release": {
+    "gasDeploy": false,
+    "mainMerge": false,
+    "scoreStarWrites": false
+  },
+  "rollbackCommit": "18dd2409ee75feb36b07e594ab04a4cf130fc835",
+  "ci": {
+    "status": "PASS",
+    "sourceCommit": "2760bd40ae670b9743eb2b863a987ff16087b7c6",
+    "shaAndRiffRun": 43824808895,
+    "integrityChecks": 2910,
+    "visualRun": 43824808882,
+    "contractAssertions": 43,
+    "chromiumAssertions": 58,
+    "review": "PASS",
+    "actualGasWebApp": false
+  },
+  "gates": {
+    "BINARY_PRESENCE": "PASS_288_OF_288",
+    "OWNER_LABEL_SIGNOFF": "PASS_288_OF_288",
+    "BROWSER_VISUAL_AUTOMATED": "PASS_CHROME_EMULATED",
+    "PER_QUESTION_COUNT_COMPOSITION": "SCOPED_QUALIFICATION_NOT_A_LIBRARY_BLOCKER",
+    "GAS_DEPLOY": "NOT_DONE",
+    "D5_D9_CURRICULUM": "NOT_AUTOMAPPED"
+  }
+}

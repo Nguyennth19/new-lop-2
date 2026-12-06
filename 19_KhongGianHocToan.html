@@ -1,7 +1,6 @@
-
-/* Không gian bài học riêng – mô-đun v2.3, lấy duy nhất dữ liệu từ Google Sheets. */
+/* Không gian bài học riêng – mô-đun v2.4, hỗ trợ đa bài học động từ Google Sheets. */
 (function(){
-let fullData=null, level='LV1', view='LV1', drafts={};
+let fullData=null, level='LV1', view='LV1', drafts={}, currentLessonId='toan_b20';
 let gradingState={}, levelStart=Date.now();
 const GRADE_KEY='lop2_g5_transient_submissions';
 let submissions={}; // Lượt nộp chưa xác nhận chỉ giữ trong phiên đang mở.
@@ -13,7 +12,7 @@ function shell(){
  let root=document.getElementById('mathFullScreen');
  if(root)return root;
  root=document.createElement('div');root.id='mathFullScreen';root.className='math-screen';root.hidden=true;
- root.innerHTML='<header class="ml-top"><button class="ml-back" data-ml-exit aria-label="Trở về">‹</button><span class="ml-file">'+muiIcon('book-open')+'</span><div class="ml-heading"><div class="ml-heading-meta"><span class="ml-doc-label">Tài liệu</span><strong>Toán 2</strong><span class="ml-progress"><i id="mlBar"></i></span><strong id="mlPct">0%</strong></div><b id="mlTitle">Bài 20</b></div></header><div class="ml-layout"><aside class="ml-sidebar"><b class="ml-sidebar-title">NỘI DUNG BÀI HỌC</b><nav class="ml-navigation" id="mlMenu"></nav></aside><div class="ml-workspace"><main class="ml-content" id="mlContent" tabindex="-1"></main><aside class="ml-results" id="mlResults" aria-live="polite"></aside></div></div><div class="ml-dock" id="mlDock"><div class="ml-dock-keys" id="mlKeys"></div></div><button id="mlShowKeyboard" class="ml-show-keyboard" data-ml-keyboard hidden>Mở bàn phím số</button>';
+ root.innerHTML='<header class="ml-top"><button class="ml-back" data-ml-exit aria-label="Trở về">‹</button><span class="ml-file">'+muiIcon('book-open')+'</span><div class="ml-heading"><div class="ml-heading-meta"><span class="ml-doc-label">Tài liệu</span><strong>Toán 2</strong><span class="ml-progress"><i id="mlBar"></i></span><strong id="mlPct">0%</strong></div><b id="mlTitle">Toán 2</b></div></header><div class="ml-layout"><aside class="ml-sidebar"><b class="ml-sidebar-title">NỘI DUNG BÀI HỌC</b><nav class="ml-navigation" id="mlMenu"></nav></aside><div class="ml-workspace"><main class="ml-content" id="mlContent" tabindex="-1"></main><aside class="ml-results" id="mlResults" aria-live="polite"></aside></div></div><div class="ml-dock" id="mlDock"><div class="ml-dock-keys" id="mlKeys"></div></div><button id="mlShowKeyboard" class="ml-show-keyboard" data-ml-keyboard hidden>Mở bàn phím số</button>';
  document.body.appendChild(root);
  const keyboard=root.querySelector('#mlKeys');
  ['1','2','3','4','5','6','7','8','9','0','+','−','×','÷','=','⌫'].forEach(k=>{
@@ -32,7 +31,7 @@ function shell(){
 function activeQuestions(){return fullData?chonCauHoiTheoNhom(fullData):[];}
 function completed(){return activeQuestions().filter(q=>cauDaDungToan[q.id]).length;}
 function validCount(){return activeQuestions().length;}
-function levelDone(lv){return !!(typeof TIEN_DO_HOC!=='undefined'&&TIEN_DO_HOC.get()?.completedLevels?.[lv]);}
+function levelDone(lv){return !!(typeof TIEN_DO_HOC!=='undefined'&&TIEN_DO_HOC.get()?.lessonId===currentLessonId&&TIEN_DO_HOC.get()?.completedLevels?.[lv]);}
 function refreshProgress(){
  if(!fullData)return;
  const total=validCount(),p=total?Math.round(completed()/total*100):0;
@@ -40,45 +39,55 @@ function refreshProgress(){
  const nav=shell().querySelector('#mlMenu');
  nav.innerHTML=[['THEORY','Lý thuyết'],['LV1',title.LV1],['LV2',title.LV2],['LV3',title.LV3]].map(([id,label])=>'<button type="button" data-ml-view="'+id+'" class="'+(view===id?'active':'')+'"><span class="ml-topic-icon">'+muiIcon(id==='THEORY'?'book-open':id==='LV1'?'book':id==='LV2'?'pencil':'award')+'</span><span class="ml-topic-text">'+E(label)+'</span>'+(id!=='THEORY'&&levelDone(id)?'<span class="ml-end-check">✓</span>':'')+'</button>').join('');
 }
-function start(index){
- level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();gradingState={};if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
+function start(index, lessonId){
+ const nextLessonId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):(activeLessonContext?.lessonId||'toan_b20');
+ if(currentLessonId!==nextLessonId){fullData=null;boDuLieuToan=null;gradingState={};submissions={};drafts={};}
+ currentLessonId=nextLessonId;
+ level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  const root=shell();root.hidden=false;document.body.classList.add('math-learning');
- root.querySelector('#mlTitle').textContent='Bài 20: Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số';
+ const roadLesson=typeof findRoadmapLesson==='function'?findRoadmapLesson('Toán 2',currentLessonId):null;
+ root.querySelector('#mlTitle').textContent=roadLesson?.title||('Toán 2 – '+currentLessonId);
  root.querySelector('#mlContent').innerHTML='<div class="ml-loading">Đang nạp bài học từ Google Sheets…</div>';
  document.getElementById('mlDock').hidden=true;
  if(typeof ghiNhanBatDauHoc==='function')ghiNhanBatDauHoc();
- try {history.replaceState(null,'',location.pathname+location.search+'#bai-toan20/'+level);}catch(e){}
- if(typeof TIEN_DO_HOC!=='undefined'&&!TIEN_DO_HOC.get())TIEN_DO_HOC.refresh().catch(()=>{});
+ try {history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/'+level);}catch(e){}
+ if(typeof TIEN_DO_HOC!=='undefined'&&(!TIEN_DO_HOC.get()||TIEN_DO_HOC.get().lessonId!==currentLessonId))TIEN_DO_HOC.refresh(currentLessonId).catch(()=>{});
  if(fullData){render();return;}
  const load=()=>new Promise((resolve,reject)=>{
   if(!window.google||!google.script||!google.script.run){reject(Error('Hãy mở Web App Google Apps Script'));return;}
-  google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).layBaiToan20();
+  google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).layBaiToanTheoId(currentLessonId);
  });
- BO_NHO_BAI_HOC.fetch('toan_b20',load).then(data=>{
+ BO_NHO_BAI_HOC.fetch(currentLessonId,load).then(data=>{
   fullData=data;boDuLieuToan=data;
+  if(data?.lesson?.title)root.querySelector('#mlTitle').textContent=data.lesson.title;
   if(document.getElementById('mathFullScreen')&&!document.getElementById('mathFullScreen').hidden)render();
  }).catch(err=>{
   root.querySelector('#mlContent').innerHTML='<div class="ml-warning">Không đọc được dữ liệu: '+E(err&&err.message||err)+'</div>';
  });
 }
 function exit(){
+ if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
+ destroyInteractiveWidgets();
  const root=document.getElementById('mathFullScreen');if(root)root.hidden=true;
  document.body.classList.remove('math-learning');
  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  navigate('path');
 }
 function choose(id){
+ if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
  view=id;level=id==='THEORY'?level:id;levelStart=Date.now();gradingState={};if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  render();
- try{history.replaceState(null,'',location.pathname+location.search+'#bai-toan20/'+view);}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/'+view);}catch(e){}
 }
 function render(){
+ if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
  if(!fullData)return;
  const root=shell();refreshProgress();root.classList.toggle('ml-theory-mode',view==='THEORY');
  const target=root.querySelector('#mlContent');
  const keypad=root.querySelector('#mlDock');
+ destroyInteractiveWidgets();
  if(view==='THEORY'){
-  target.innerHTML=typeof renderLyThuyetToan==='function'?renderLyThuyetToan():'<section class="ml-theory-empty"></section>';
+  target.innerHTML='<div class="ml-speak-theory-actions"><button type="button" class="ml-speak-btn" data-ml-speak-theory aria-label="Nghe hướng dẫn bài học" aria-pressed="false">🔊 Nghe hướng dẫn</button></div>'+(typeof renderLyThuyetToan==='function'?renderLyThuyetToan():'<section class="ml-theory-empty"></section>');
   root.querySelector('#mlResults').hidden=true;
   keypad.hidden=true;root.querySelector('#mlShowKeyboard').hidden=true;return;
  }
@@ -88,6 +97,8 @@ function render(){
  target.innerHTML='<div class="ml-page">'+sections.map((s,i)=>section(s,i)).join('')+'</div>';
  restoreDrafts();
  installSvg();
+ if(window.BE_HOC_VISUAL_ORCHESTRATOR)window.BE_HOC_VISUAL_ORCHESTRATOR.mountLesson(fullData,root,view);
+ if(!root._g74Bound){root._g74Bound=true;root.addEventListener('g74:change',()=>{renderResults();refreshProgress();});}
  target.scrollTop=0;
  renderResults();
 }
@@ -99,9 +110,15 @@ function section(s,i){
   const names=[...new Set(list.map(q=>q.group||'Tính nhẩm'))];
   content='<div class="ml-mental-groups">'+names.map((n,k)=>'<div class="ml-mental-group ml-theme-'+themes[k%themes.length]+'"><h4>'+E(n)+'</h4>'+list.filter(q=>(q.group||'Tính nhẩm')===n).map(mental).join('')+'</div>').join('')+'</div>';
  }else{
-  content='<div class="ml-cards '+(type==='word_problem'?'ml-word-grid':'')+'">'+list.map(q=>q.type==='vertical'?vertical(q):q.type==='missing_digit'?puzzle(q):q.type==='mental'?mental(q):word(q)).join('')+'</div>';
+  content='<div class="ml-cards '+((type==='word_problem'||INTERACTIVE_VISUAL_TYPES.includes(type))?'ml-word-grid':'')+'">'+list.map(q=>q.type==='vertical'?vertical(q):q.type==='missing_digit'?puzzle(q):q.type==='mental'?mental(q):q.type==='word_problem'?word(q):structured(q)).join('')+'</div>';
  }
  return '<section class="ml-section" id="ml-section-'+E(s.id)+'"><div class="ml-section-heading"><b class="ml-step">'+(i+1)+'</b><h3>'+E(s.name||'Bài tập '+(i+1))+'</h3></div><div class="ml-section-box">'+content+'</div></section>';
+}
+function structured(q){
+ if(!q.valid||!q.displayOnly||!q.visualContract)return invalid(q);
+ const desc=String(q.prompt||q.label||'Bài tập tương tác');
+ const hasMedia=Boolean(String(q.svg||'').trim()||(q.visualContract&&q.visualContract.assetId));
+ return baseCard(q,(hasMedia?'<div class="ml-word-head ml-structured-media"><div class="ml-svg" data-ml-svg="'+E(q.id)+'" role="img" aria-label="Hình minh họa"></div><p class="ml-structured-prompt">'+E(desc)+'</p></div>':'<p class="ml-structured-prompt">'+E(desc)+'</p>')+'<div class="ml-structured-host" data-visual-slot="'+E(q.id)+'" aria-label="Nội dung bài tập tương tác"></div>','ml-structured-card ml-word-structured');
 }
 function input(q,key,max,extra=''){
  return '<input class="ml-input'+(key.endsWith(':carry')?' ml-carry':'')+'" type="text" inputmode="none" autocomplete="off" maxlength="'+max+'" data-ml-field="'+E(key)+'" data-ml-q="'+E(q.id)+'" '+extra+' aria-label="'+E(key.split(':').pop())+'">';
@@ -115,14 +132,123 @@ function keyValue(q,k){
  return el?el.value.trim():'';
 }
 function fields(q){return [...shell().querySelectorAll('[data-ml-q="'+q.id+'"]')];}
+const INTERACTIVE_VISUAL_TYPES=['matching','choice','geometry','drag_sort','comparison','measurement','capacity','weight','pictograph'];
+function isInteractiveVisual(q){return INTERACTIVE_VISUAL_TYPES.includes(q.type)&&!!q.visualContract;}
+function getInteractiveSlot(q){return shell().querySelector('[data-visual-slot="'+q.id+'"]');}
+function destroyInteractiveWidgets(slot){
+ const orch=window.BE_HOC_VISUAL_ORCHESTRATOR;
+ if(slot){
+  if(orch&&typeof orch.destroy==='function'){orch.destroy(slot);}
+  else{
+   if(slot._g74View&&typeof slot._g74View.clear==='function')slot._g74View.clear();
+   if(slot.dataset)delete slot.dataset.g74State;
+  }
+  slot.classList.remove('ml-right','ml-wrong');
+  return;
+ }
+ if(orch&&typeof orch.destroy==='function')orch.destroy();
+ else if(orch&&typeof orch.cleanup==='function')orch.cleanup();
+}
+function getUserInput(q){
+ if(isInteractiveVisual(q)){
+  const slot=getInteractiveSlot(q);
+  if(!slot)return null;
+  const orch=window.BE_HOC_VISUAL_ORCHESTRATOR;
+  if(orch&&typeof orch.getUserInput==='function')return orch.getUserInput(slot);
+  if(!slot.dataset||!slot.dataset.g74State)return null;
+  try{return JSON.parse(slot.dataset.g74State);}catch(_){return null;}
+ }
+ const out={};
+ for(const el of fields(q)){
+  const k=String(el.dataset.mlField||'').split(':').pop();
+  if(k)out[k]=el.value.trim();
+ }
+ return out;
+}
+function getInteractiveState(q){
+ return isInteractiveVisual(q)?getUserInput(q):null;
+}
+function normalizeInteractiveAnswer(q,st){
+ if(!st||typeof st!=='object')return '';
+ if(q.type==='choice'&&Array.isArray(st.selectedOptionIds)){
+  return st.selectedOptionIds.slice().sort().join(',');
+ }
+ if(q.type==='matching'&&st.pairs&&typeof st.pairs==='object'){
+  return Object.keys(st.pairs).sort().map(k=>k+':'+st.pairs[k]).join(',');
+ }
+ if(q.type==='comparison'){
+  const raw=st.selectedSign??st.sign??st.selected??st.value??'';
+  return String(raw).trim();
+ }
+ if(q.type==='drag_sort'){
+  if(Array.isArray(st.order))return st.order.join(',');
+  if(Array.isArray(st.orderedIds))return st.orderedIds.join(',');
+  const map=st.assignments||st.buckets;
+  if(map&&typeof map==='object')return Object.keys(map).sort().map(k=>k+':'+(Array.isArray(map[k])?map[k].slice().sort().join('+'):map[k])).join(',');
+ }
+ if(q.type==='geometry'){
+  const ids=st.selectedIds||st.selectedShapeIds;
+  if(Array.isArray(ids))return ids.slice().sort().join(',');
+  if(st.placed&&typeof st.placed==='object')return Object.keys(st.placed).sort().map(k=>k+':'+st.placed[k]).join(',');
+ }
+ if(q.type==='measurement'||q.type==='capacity'||q.type==='weight'){
+  if(st.hour!==undefined&&st.minute!==undefined)return String(st.hour)+':'+String(st.minute).padStart(2,'0');
+  const val=st.value??st.reading??st.measuredValue??st.selectedValue??st.answer??'';
+  return String(val).trim();
+ }
+ if(q.type==='pictograph'){
+  if(st.answers&&typeof st.answers==='object')return Object.keys(st.answers).sort().map(k=>k+':'+String(st.answers[k]).trim()).join(',');
+  const val=st.value??st.selected??st.answer??'';
+  return String(val).trim();
+ }
+ return '';
+}
+function isInteractiveAnswered(q){
+ return normalizeInteractiveAnswer(q,getInteractiveState(q))!=='';
+}
+function isQuestionAnswered(q){
+ return isInteractiveVisual(q)?isInteractiveAnswered(q):fields(q).some(el=>el.value.trim()!=='');
+}
+function gradeInteractiveVisual(q){
+ const slot=getInteractiveSlot(q);
+ const st=getInteractiveState(q);
+ const chosen=normalizeInteractiveAnswer(q,st);
+ const rawExp=String(q.answer||'').trim();
+ let target=rawExp;
+ if(q.type==='choice'||q.type==='matching'||q.type==='geometry'){
+  target=rawExp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
+ }
+ const ok=Boolean(target)&&chosen===target;
+ if(slot){
+  slot.classList.toggle('ml-right',ok);
+  slot.classList.toggle('ml-wrong',!ok&&chosen!=='');
+  if(q.type==='choice'){
+   slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
+    const sel=btn.classList.contains('selected')||!!btn.querySelector('.g74-choice-answer.selected');
+    btn.classList.toggle('ml-right',sel&&ok);
+    btn.classList.toggle('ml-wrong',sel&&!ok);
+   });
+  }else if(q.type==='matching'){
+   slot.querySelectorAll('.g74-match-card,[data-match-id]').forEach(btn=>{
+    const paired=btn.classList.contains('paired');
+    btn.classList.toggle('ml-right',paired&&ok);
+    btn.classList.toggle('ml-wrong',paired&&!ok);
+   });
+  }
+ }
+ gradingState[q.id]=ok?'correct':chosen!==''?'wrong':'empty';
+ const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
+ if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star)star.textContent=ok?'✓':'';}
+ return ok;
+}
 function gradeQuestion(q){
  if(!q.valid)return false;
+ if(isInteractiveVisual(q))return gradeInteractiveVisual(q);
  const f=fields(q);if(!f.length)return false;
  const ok=danhGiaCauToan(q,k=>keyValue(q,k));
  f.forEach(el=>el.classList.toggle('ml-right',ok));
  f.forEach(el=>el.classList.toggle('ml-wrong',!ok&&el.value!==''));
  f.forEach(el=>el.classList.toggle('ml-empty',!ok&&el.value===''));
- // Dấu tích đã học chỉ được máy chủ xác minh sau khi nộp.
  gradingState[q.id]=ok?'correct':f.every(x=>!x.value.trim())?'empty':'wrong';
  const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
  if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star&&ok)star.textContent='✓';}
@@ -130,28 +256,24 @@ function gradeQuestion(q){
 }
 function afterGrade(){
  refreshProgress();
- // Chỉ tiến độ từ layTienDoHocTap mới đánh dấu đã học trên sidebar và lộ trình.
 }
 function gradeLevel(){
  const qs=activeQuestions().filter(q=>q.level===view);
  qs.forEach(gradeQuestion);afterGrade();
- const n=qs.filter(q=>cauDaDungToan[q.id]).length;
-
- const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(q=>fields(q).some(el=>el.value.trim()!=='')).length};
+ const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(isQuestionAnswered).length};
  submissions[view]=record;
  renderResults();
- // Học sinh không thể tự cấp sao: gửi các ô đã nhập cho máy chủ kiểm tra lại.
- if(typeof THANH_TICH_GUI!=='undefined')THANH_TICH_GUI.send('toan_b20',view,qs,fields,record.seconds);
+ if(currentLessonId==='toan_b20'&&typeof THANH_TICH_GUI!=='undefined'){THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);}else{const syncEl=shell().querySelector('#mlRewardSync');if(syncEl){syncEl.dataset.status='ok';syncEl.textContent='Đã chấm xong ('+record.correct+'/'+record.total+' câu đúng) · Ví sao máy chủ hiện đang bật cho Bài 20.';}}
 }
 function resetLevel(){
  if(!fullData||view==='THEORY')return;
  const qs=activeQuestions().filter(q=>q.level===view);
  for(const q of qs){
+  if(isInteractiveVisual(q)){const sl=getInteractiveSlot(q);if(sl)destroyInteractiveWidgets(sl);}
   for(const el of fields(q)){el.value='';delete drafts[el.dataset.mlField];el.classList.remove('ml-right','ml-wrong','ml-empty');}
   delete gradingState[q.id];
  }
  delete submissions[view];
- // Không lưu bản nháp hoặc dấu tích vào localStorage.
  levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
  render();
 }
@@ -159,7 +281,7 @@ function renderResults(){
  const panel=shell().querySelector('#mlResults');if(!panel||!fullData||view==='THEORY')return;
  const questions=activeQuestions().filter(q=>q.level===view);
  const record=submissions[view]&&submissions[view].total===questions.length?submissions[view]:null;
- const answered=questions.filter(q=>fields(q).some(el=>el.value.trim()!=='')).length;
+ const answered=questions.filter(isQuestionAnswered).length;
  const items=questions.map((q,i)=>{const status=gradingState[q.id]||'unanswered';const mark=status==='correct'?'✓':status==='wrong'?'✕':status==='empty'?'–':'·';return '<span class="ml-answer-chip '+status+'" title="'+E(q.label||q.id)+'">'+(i+1)+':'+mark+'</span>';}).join('');
  const submitDate=record?new Date(record.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'Chưa nộp bài';
  const duration=record?Math.floor(record.seconds/60)+' phút '+record.seconds%60+' giây':'Chưa nộp';
@@ -173,6 +295,7 @@ function installSvg(){
  const root=shell();const ns='http://www.w3.org/2000/svg';
  const tags=new Set(['svg','circle','rect','polygon','path','text','ellipse','line','polyline']);
  const attrs=new Set(['viewBox','cx','cy','r','rx','ry','x','y','x1','y1','x2','y2','width','height','points','d','fill','stroke','stroke-width','font-size','font-weight','text-anchor','transform','opacity']);
+ const isPlaceholderCircleSvg=s=>/<circle[^>]*cx="38"[^>]*cy="40"[^>]*r="14"[^>]*fill="#fde68a"/i.test(String(s||''));
  const copy=node=>{
   if(node.nodeType!==1||!tags.has(node.localName))return null;
   const out=document.createElementNS(ns,node.localName);
@@ -183,23 +306,31 @@ function installSvg(){
  root.querySelectorAll('[data-ml-svg]').forEach(el=>{
   const q=fullData.questions.find(x=>x.id===el.dataset.mlSvg);
   if(!q)return;
-  if(q.svg){
+  const fallback=()=>{if(typeof HINH_ANH_APP!=='undefined')HINH_ANH_APP.word(q,el);};
+  const assetId=q.asset_id||q.visualContract?.assetId||'';
+  const visualIntent=q.visual_intent||q.visualContract?.visualIntent||'DECORATIVE';
+  if(assetId&&window.BE_HOC_ASSETS_288?.mount){
+   const bound=window.BE_HOC_ASSETS_288.mount(el,assetId,{visualIntent,onError:fallback});
+   if(bound?.ok)return;
+  }
+  const mapped=window.BE_HOC_ASSETS_288?.mountMappedB20?.(q,el,{onError:fallback});
+  if(mapped?.ok)return;
+  if(q.svg&&!isPlaceholderCircleSvg(q.svg)){
    try{
     const doc=new DOMParser().parseFromString('<svg xmlns="'+ns+'" viewBox="0 0 110 80">'+q.svg+'</svg>','image/svg+xml');
     if(!doc.querySelector('parsererror')){
-     const safe=copy(doc.documentElement);if(safe)el.appendChild(safe);
+     const safe=copy(doc.documentElement);if(safe){el.appendChild(safe);return;}
     }
    }catch(e){}
   }
-  // Ảnh kho dùng chung vẫn được gắn nếu SVG trống hoặc không đọc được.
-  // Nếu URL ảnh lỗi, DOM SVG dự phòng đã có sẽ giữ nguyên.
-  if(typeof HINH_ANH_APP!=='undefined')HINH_ANH_APP.word(q,el);
+  fallback();
  });
 }
 function inputList(){return [...shell().querySelectorAll('#mlContent [data-ml-field]')];}
 let selected=null;
 function pickInput(el){selected=el;}
 function press(k){
+ if(window.BE_HOC_D2_V12&&window.BE_HOC_D2_V12.handleKey(k))return;
  const all=inputList();if(!all.length)return;
  if(!selected||!all.includes(selected))selected=all.find(x=>!x.value)||all[0];
  const target=selected;
@@ -236,9 +367,8 @@ document.addEventListener('input',e=>{
  const el=e.target;if(!el.matches('#mathFullScreen [data-ml-field]'))return;
  if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.touch();
  const op=el.dataset.mlField.endsWith(':op');
- el.value=op?el.value.replace(/[^+\-*\/=]/g,'').slice(-1):el.value.replace(/\D/g,'').slice(0,el.maxLength);
+ el.value=op?el.value.replace(/[^+\-*\/×:=]/g,'').slice(-1):el.value.replace(/\D/g,'').slice(0,el.maxLength);
  drafts[el.dataset.mlField]=el.value;
- // Bản nháp chỉ được giữ trong bộ nhớ của trang đang mở.
 });
 document.addEventListener('keydown',e=>{
  if(!e.target.matches('#mathFullScreen [data-ml-field]'))return;
@@ -246,6 +376,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'){e.preventDefault();const all=inputList(),i=all.indexOf(e.target);if(i>=0&&i<all.length-1)all[i+1].focus();}
 });
 document.addEventListener('lop2:progress',()=>{if(fullData&&document.getElementById('mathFullScreen')&&!document.getElementById('mathFullScreen').hidden)refreshProgress();});
+window.moBaiToanQuayLaiVisual=()=>render();
 window.moBaiToanSheet=start;
 window.dongKhongGianToan=exit;
 })();
