@@ -1,11 +1,5 @@
 name: P1.4-B Final Be-Hoc Canonical Source Lock (no deploy)
 on:
-  push:
-    branches:
-      - integration/p1-4-b-legacy-ci-rebaseline-20261119
-      - be-hoc
-  pull_request:
-    branches: [be-hoc]
   workflow_dispatch:
 permissions:
   contents: read

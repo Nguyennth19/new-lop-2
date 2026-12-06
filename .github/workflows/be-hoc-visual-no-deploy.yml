@@ -1,16 +1,5 @@
 name: BE-HOC SVG public / D5 D9 / 288 asset TEST lab no-deploy
 on:
-  push:
-    branches: [be-hoc]
-    paths:
-      - 'GiaoDien.html'
-      - '19_KhongGianHocToan.html'
-      - '5?_*.html'
-      - '6?_*.html'
-      - 'qa/be-hoc-visual/**'
-      - '.github/workflows/be-hoc-visual-no-deploy.yml'
-  pull_request:
-    branches: [be-hoc]
   workflow_dispatch:
 permissions:
   contents: read

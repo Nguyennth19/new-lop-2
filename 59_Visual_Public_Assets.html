@@ -16,7 +16,7 @@ const allowKnownWebp=Object.freeze([
 'hinh-anh/webp-g5/math_wrapped_candy_160.webp'
 ]);
 const verifiedRepoCommit='653bfbc73002a188dcea0b714247b84cc28a4fed'; // confirmed G7.4-A.2 288/288 published binaries
-const base288='https://raw.githubusercontent.com/Nguyennth19/new-lop-2/'+verifiedRepoCommit+'/hinh-anh/webp-g7/v1/';
+const base288='https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@'+verifiedRepoCommit+'/hinh-anh/webp-g7/v1/';
 const safePath=/^WEBP\/(?:SH|M)\d{2}\/KL-(?:SH|M)\d{2}-\d{2}\.webp$/;
 const previewMapping=Object.freeze({
  toan_b20_lv1_ex3_01:'KL_SH05_004',toan_b20_lv1_ex3_02:'KL_SH02_010',
@@ -61,7 +61,7 @@ function mountMappedB20(q,target,opts={}){
 }
 function verifiedRepoImage(path){
  if(!allowKnownWebp.includes(path))return {ok:false,reason:'UNAPPROVED_LEGACY_BINARY_PATH'};
- return {ok:true,url:'https://raw.githubusercontent.com/Nguyennth19/new-lop-2/18dd2409ee75feb36b07e594ab04a4cf130fc835/'+path};
+ return {ok:true,url:'https://cdn.jsdelivr.net/gh/Nguyennth19/new-lop-2@18dd2409ee75feb36b07e594ab04a4cf130fc835/'+path};
 }
 root.BE_HOC_ASSETS_288=Object.freeze({
  count:catalog.length,search,lookup,resolve,mount,mountMappedB20,

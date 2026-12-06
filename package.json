@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "mupdf": "^1.28.6",
+    "xlsx": "^0.18.5"
+  },
+  "name": "new-lop-2",
+  "private": true,
+  "scripts": {
+    "audit": "node tools/kiem-duyet-he-thong.cjs",
+    "deep-audit": "node tools/deep-audit-toan-du-an.cjs",
+    "preflight": "node tools/preflight-check.cjs",
+    "publish": "node tools/xuat-ban-bai-hoc.cjs",
+    "gate": "node tools/kiem-duyet-du-lieu-bai-hoc.cjs",
+    "pr": "node tools/push-pr-behoc.cjs",
+    "clean-outer": "node tools/don-dep-workspace-ngoai.cjs"
+  }
+}

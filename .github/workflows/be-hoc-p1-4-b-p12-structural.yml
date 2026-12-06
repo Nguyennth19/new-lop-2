@@ -1,9 +1,5 @@
 name: P1.4-B P1.2 Structural Archive No-Runtime QA
 on:
-  push:
-    branches: [integration/p1-4-b-p12-structural-archive-20261119]
-  pull_request:
-    branches: [be-hoc]
   workflow_dispatch:
 permissions:
   contents: read

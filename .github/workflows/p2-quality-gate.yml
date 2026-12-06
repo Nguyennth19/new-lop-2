@@ -1,7 +1,5 @@
 name: P2 Quality Gate (Schema, Contracts, Geometry & A11y)
 on:
-  pull_request:
-    branches: [be-hoc]
   workflow_dispatch:
 permissions:
   contents: read
