@@ -551,7 +551,7 @@ function mountLesson(data,screen,level){
   const host=card.querySelector('[data-visual-slot]')||card;
   const result=mountEnvelope(host,planned.envelope);
   if(result.ok){
-   if(host.dataset){delete host.dataset.g74Reason;host.dataset.g74Mounted=planned.rendererId;}
+   if(host.dataset){delete host.dataset.g74Reason;host.dataset.g74Mounted=planned.rendererId;}/* kl-svg-preview-v1 */{const _rawSvg=(planned&&planned.envelope&&planned.envelope.publicVariant&&planned.envelope.publicVariant.svgPreview)||(q&&q.svg)||"";if(typeof _rawSvg==="string"&&_rawSvg.trim().startsWith("<svg")&&!/<script|onerror=|onload=|javascript:/i.test(_rawSvg)&&!host.querySelector(".kl-svg-preview")){const _box=doc.createElement("div");_box.className="kl-svg-preview";_box.style.cssText="display:flex;justify-content:center;margin:8px 0 12px;padding:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;";_box.innerHTML=_rawSvg;host.insertBefore(_box,host.firstChild);}}
    uxDedupePrompt_(card,host);
    uxSanitizeHostCopy_(host);
    mapped++;
