@@ -61,7 +61,7 @@ function start(index, lessonId){
   fullData=data;boDuLieuToan=data;
   if(data?.lesson?.title)root.querySelector('#mlTitle').textContent=data.lesson.title;
   if(document.getElementById('mathFullScreen')&&!document.getElementById('mathFullScreen').hidden)render();
- }).catch(err=>{
+ }).catch(err=>{console.error('DOC_ERR_STACK:',(err&&err.stack)||err);
   root.querySelector('#mlContent').innerHTML='<div class="ml-warning">Không đọc được dữ liệu: '+E(err&&err.message||err)+'</div>';
  });
 }
