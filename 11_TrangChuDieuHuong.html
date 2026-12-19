@@ -30,4 +30,4 @@ function navigate(view){
  if(view==='achievements'&&typeof taiThanhTich==='function')taiThanhTich();
  if(view==='path'){const math=document.getElementById('mathLessonPanel');if(math)math.hidden=true;const list=document.getElementById('lessonList');if(list)list.hidden=false;const summary=document.getElementById('pathSummary');if(summary)summary.hidden=false;renderLessons();}window.scrollTo({top:0,behavior:'smooth'});
 }
-// Lộ trình được cấp bằng dữ liệu thực, chưa mở nội dung mới khi chưa có Sheet.
+/* Lộ trình được cấp bằng dữ liệu thực, chưa mở nội dung mới khi chưa có Sheet. */
