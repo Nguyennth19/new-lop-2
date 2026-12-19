@@ -281,6 +281,16 @@ function ghiNhanKetQuaToanDaBai(payload) {
 
     const prior = old.find(x => String(x.attempt_id) === attemptId);
     if (prior) {
+      let priorCorrectIds = [];
+      try {
+        const parsed = JSON.parse(String(prior.correct_ids || '[]'));
+        if (Array.isArray(parsed)) {
+          priorCorrectIds = parsed.map(String);
+        }
+      } catch (e) {
+        priorCorrectIds = [];
+      }
+
       return {
         ok: true,
         duplicate: true,
@@ -288,6 +298,7 @@ function ghiNhanKetQuaToanDaBai(payload) {
         level: lv,
         score: Number(prior.correct),
         total: Number(prior.total),
+        correctIds: priorCorrectIds,
         summary: achSummary_(attemptSheet, pointsSheet)
       };
     }
