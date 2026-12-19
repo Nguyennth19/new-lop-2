@@ -455,6 +455,55 @@ function resolve(e){
  if(!core||(type.kind==='COMPILE_VIEW'&&!view))return {ok:false,reason:'RENDERER_RUNTIME_MISSING'};
  return {ok:true,rendererId:id,publicPlan:publicOnly.value,core,view,kind:type.kind,grading:'NOT_CLIENT'};
 }
+function bridgeG74State_(rendererId,st){
+ if(!st||typeof st!=='object')return st;
+ const out=Object.assign({},st);
+ if(rendererId==='D5'&&st.mode==='TANGRAM'&&st.pieces&&typeof st.pieces==='object'){
+  const placed={};
+  for(const [pid,piece] of Object.entries(st.pieces)){
+   if(piece&&piece.placedTargetId)placed[pid]=String(piece.placedTargetId);
+  }
+  out.placed=placed;
+ }else if(rendererId==='D6'&&st.placements&&typeof st.placements==='object'){
+  if(st.mode==='ORDER'){
+   out.order=Object.entries(st.placements)
+    .map(([itemId,slotId])=>{const m=/^slot_(\d+)$/.exec(String(slotId||''));return m?{itemId,idx:Number(m[1])}:null;})
+    .filter(Boolean).sort((a,b)=>a.idx-b.idx).map(x=>x.itemId);
+  }else{
+   const buckets={};
+   for(const [itemId,groupId] of Object.entries(st.placements)){
+    const gid=String(groupId||'').trim();if(!gid)continue;
+    if(!buckets[gid])buckets[gid]=[];
+    buckets[gid].push(itemId);
+   }
+   out.buckets=buckets;
+  }
+ }else if(rendererId==='D7'&&st.selectedSigns&&typeof st.selectedSigns==='object'){
+  const rows={};
+  for(const [rid,sign] of Object.entries(st.selectedSigns)){
+   const s=String(sign||'').trim();if(s)rows[rid]=s;
+  }
+  out.rows=rows;
+  out.value=Object.keys(rows).sort().map(k=>k+':'+rows[k]).join(',');
+ }else if(rendererId==='D8'&&st.mode==='RULER'){
+  out.value=String(st.enteredLength??'').trim();
+ }else if((rendererId==='D8A'||rendererId==='D8B')&&st.quantities&&typeof st.quantities==='object'){
+  const map={};
+  for(const [k,val] of Object.entries(st.quantities)){
+   if(val!==undefined&&val!==null&&String(val).trim()!=='')map[k]=String(val).trim();
+  }
+  out.answers=map;
+  out.value=Object.keys(map).sort().map(k=>k+':'+map[k]).join(',');
+ }else if(rendererId==='D9'&&st.enteredAnswers&&typeof st.enteredAnswers==='object'){
+  const map={};
+  for(const [qid,val] of Object.entries(st.enteredAnswers)){
+   const s=String(val??'').trim();if(s!=='')map[qid]=s;
+  }
+  out.answers=map;
+  out.value=Object.keys(map).sort().map(k=>k+':'+map[k]).join(',');
+ }
+ return out;
+}
 function mountEnvelope(host,envelope){
  if(!host?.ownerDocument)return {ok:false,reason:'MISSING_HOST'};
  destroy(host);
@@ -480,10 +529,11 @@ function mountEnvelope(host,envelope){
  const result=r.view.mount(host,p.plan||p,{
   resolveAsset(id){return id?chooseAsset({assetId:id,visualIntent:'DECORATIVE'}):null;},
   onChange(st){
-   if(host.dataset)host.dataset.g74State=JSON.stringify(st);
+   const bridged=bridgeG74State_(r.rendererId,st);
+   if(host.dataset)host.dataset.g74State=JSON.stringify(bridged);
    uxSanitizeHostCopy_(host);
    if(typeof host.dispatchEvent==='function'&&typeof CustomEvent==='function'){
-    host.dispatchEvent(new CustomEvent('g74:change',{bubbles:true,detail:st}));
+    host.dispatchEvent(new CustomEvent('g74:change',{bubbles:true,detail:bridged}));
    }
   }
  });
