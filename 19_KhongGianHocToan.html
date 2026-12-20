@@ -43,7 +43,7 @@ function start(index, lessonId){
  const nextLessonId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):(activeLessonContext?.lessonId||'toan_b20');
  if(currentLessonId!==nextLessonId){fullData=null;boDuLieuToan=null;gradingState={};submissions={};drafts={};}
  currentLessonId=nextLessonId;
- level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
+ level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined'){DEM_TUONG_TAC.reset();DEM_TUONG_TAC.touch();}
  const root=shell();root.hidden=false;document.body.classList.add('math-learning');
  const roadLesson=typeof findRoadmapLesson==='function'?findRoadmapLesson('Toán 2',currentLessonId):null;
  root.querySelector('#mlTitle').textContent=roadLesson?.title||('Toán 2 – '+currentLessonId);
@@ -75,7 +75,7 @@ function exit(){
 }
 function choose(id){
  if(window.BE_HOC_GIONG_DOC_V2)window.BE_HOC_GIONG_DOC_V2.stop();
- view=id;level=id==='THEORY'?level:id;levelStart=Date.now();gradingState={};if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
+ view=id;level=id==='THEORY'?level:id;levelStart=Date.now();gradingState={};if(typeof DEM_TUONG_TAC!=='undefined'){DEM_TUONG_TAC.reset();DEM_TUONG_TAC.touch();}
  render();
  try{history.replaceState(null,'',location.pathname+location.search+'#'+currentLessonId+'/'+view);}catch(e){}
 }
@@ -98,7 +98,7 @@ function render(){
  restoreDrafts();
  installSvg();
  if(window.BE_HOC_VISUAL_ORCHESTRATOR)window.BE_HOC_VISUAL_ORCHESTRATOR.mountLesson(fullData,root,view);
- if(!root._g74Bound){root._g74Bound=true;root.addEventListener('g74:change',()=>{renderResults();refreshProgress();});}
+ if(!root._g74Bound){root._g74Bound=true;root.addEventListener('g74:change',()=>{if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.touch();renderResults();refreshProgress();});root.addEventListener('pointerdown',()=>{if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.touch();},true);}
  target.scrollTop=0;
  renderResults();
 }
@@ -263,6 +263,7 @@ function afterGrade(){
  refreshProgress();
 }
 function gradeLevel(){
+ if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.touch();
  const qs=activeQuestions().filter(q=>q.level===view);
  qs.forEach(gradeQuestion);afterGrade();
  const record={at:new Date().toISOString(),seconds:typeof DEM_TUONG_TAC!=='undefined'?DEM_TUONG_TAC.seconds():0,total:qs.length,correct:qs.filter(q=>gradingState[q.id]==='correct').length,answered:qs.filter(isQuestionAnswered).length};
@@ -330,7 +331,7 @@ function resetLevel(){
   delete gradingState[q.id];
  }
  delete submissions[view];
- levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined')DEM_TUONG_TAC.reset();
+ levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined'){DEM_TUONG_TAC.reset();DEM_TUONG_TAC.touch();}
  render();
 }
 function renderResults(){
