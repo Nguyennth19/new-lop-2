@@ -1,0 +1,768 @@
+{
+  "lesson_id": "toan_b07",
+  "title": "Bài 7. Phép cộng (qua 10) trong phạm vi 20",
+  "subject": "math",
+  "grade": 2,
+  "curriculum": "ket_noi_tri_thuc",
+  "allowed_ops": [
+    "+"
+  ],
+  "max_value": 20,
+  "sections": [
+    {
+      "section_id": "toan_b07_lv1_sec1",
+      "section_title": "Tính nhẩm phép cộng qua 10"
+    },
+    {
+      "section_id": "toan_b07_lv1_sec2",
+      "section_title": "Nối phép tính với kết quả đúng"
+    },
+    {
+      "section_id": "toan_b07_lv1_sec3",
+      "section_title": "Nhận biết tổng qua 10"
+    },
+    {
+      "section_id": "toan_b07_lv1_sec4",
+      "section_title": "Giải toán có lời văn"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec1",
+      "section_title": "Luyện tính nhẩm cộng với một số"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec2",
+      "section_title": "Nối hai phép tính có cùng kết quả"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec3",
+      "section_title": "So sánh hai biểu thức"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec4",
+      "section_title": "Giải toán có lời văn vận dụng"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec1",
+      "section_title": "Nối biểu thức cộng ba số với kết quả"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec2",
+      "section_title": "Sắp xếp các phép tính theo thứ tự"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec3",
+      "section_title": "So sánh giá trị biểu thức nâng cao"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec4",
+      "section_title": "Trắc nghiệm tư duy phép cộng qua 10"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec5",
+      "section_title": "Giải toán có lời văn nâng cao"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec5",
+      "section_title": "Ph?n lo?i ph?p c?ng theo k?t qu?"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec6",
+      "section_title": "??t t?nh r?i t?nh ph?p c?ng qua 10"
+    },
+    {
+      "section_id": "toan_b07_lv3_sec6",
+      "section_title": "Ho?n th?nh ph?p t?nh ??t d?c"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "toan_b07_lv1_m1_01",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "a)",
+      "group": "DẠNG 1: CỘNG 9 VỚI MỘT SỐ",
+      "prompt": "9 + 4 = ?",
+      "n1": 9,
+      "op": "+",
+      "n2": 4,
+      "answer": "13",
+      "order": 1,
+      "svg_template": {
+        "name": "number_bond",
+        "spec": {
+          "total": 4,
+          "left": 1,
+          "right": 3,
+          "caption": "T?ch 4 ?? c?ng v?i 9 cho ?? 10"
+        }
+      },
+      "tts": "9 cộng 4 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv1_m1_02",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "b)",
+      "group": "DẠNG 1: CỘNG 9 VỚI MỘT SỐ",
+      "prompt": "9 + 7 = ?",
+      "n1": 9,
+      "op": "+",
+      "n2": 7,
+      "answer": "16",
+      "order": 2,
+      "tts": "9 cộng 7 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv1_m1_03",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "c)",
+      "group": "DẠNG 2: CỘNG 8 VỚI MỘT SỐ",
+      "prompt": "8 + 3 = ?",
+      "n1": 8,
+      "op": "+",
+      "n2": 3,
+      "answer": "11",
+      "order": 3,
+      "svg_template": {
+        "name": "number_bond",
+        "spec": {
+          "total": 3,
+          "left": 2,
+          "right": 1,
+          "caption": "T?ch 3 ?? c?ng v?i 8 cho ?? 10"
+        }
+      },
+      "tts": "8 cộng 3 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv1_m1_04",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec1",
+      "archetype": "mental_blank",
+      "label": "d)",
+      "group": "DẠNG 2: CỘNG 8 VỚI MỘT SỐ",
+      "prompt": "8 + 6 = ?",
+      "n1": 8,
+      "op": "+",
+      "n2": 6,
+      "answer": "14",
+      "order": 4,
+      "tts": "8 cộng 6 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv1_d3_01",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec2",
+      "archetype": "matching_pairs",
+      "order": 5,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Nối mỗi phép tính với kết quả đúng:",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "9 + 2"
+        },
+        {
+          "id": "L2",
+          "text": "8 + 4"
+        },
+        {
+          "id": "L3",
+          "text": "7 + 6"
+        },
+        {
+          "id": "L4",
+          "text": "9 + 6"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "12"
+        },
+        {
+          "id": "R2",
+          "text": "15"
+        },
+        {
+          "id": "R3",
+          "text": "11"
+        },
+        {
+          "id": "R4",
+          "text": "13"
+        }
+      ],
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "tts": "Nối mỗi phép tính với kết quả đúng:"
+    },
+    {
+      "question_id": "toan_b07_lv1_d4_01",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec3",
+      "archetype": "multiple_choice",
+      "order": 6,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Phép tính nào dưới đây có kết quả bằng **14**?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 5 + 8"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 7 + 7"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 3 + 9"
+        }
+      ],
+      "answer": "opt_b",
+      "tts": "Phép tính nào dưới đây có kết quả bằng 14?"
+    },
+    {
+      "question_id": "toan_b07_lv1_d4_02",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec3",
+      "archetype": "multiple_choice",
+      "order": 7,
+      "label": "",
+      "theme": "yellow",
+      "prompt": "Biết hai số hạng lần lượt là **9** và **8**. Tổng của hai số đó là:",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 16"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 17"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 18"
+        }
+      ],
+      "answer": "opt_b",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 8,
+          "end": 18,
+          "step": 1,
+          "highlight": [
+            9,
+            10
+          ],
+          "jump": {
+            "from": 9,
+            "to": 10,
+            "label": "+1"
+          }
+        }
+      },
+      "tts": "Biết hai số hạng lần lượt là 9 và 8. Tổng của hai số đó là:"
+    },
+    {
+      "question_id": "toan_b07_lv1_w1_01",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec4",
+      "archetype": "word_problem",
+      "order": 8,
+      "label": "Bài 1",
+      "theme": "green",
+      "prompt": "Lớp 2A quyên góp được **9 hộp** bút sáp màu và **5 hộp** bút chì màu.\nHỏi lớp 2A quyên góp được ==tất cả== bao nhiêu hộp bút?",
+      "summary": "Bút sáp màu: **9 hộp** | Bút chì màu: **5 hộp** | Tất cả: ... hộp?",
+      "solution_prompt": "Số hộp bút lớp 2A quyên góp được tất cả là:",
+      "n1": 9,
+      "op": "+",
+      "n2": 5,
+      "answer": "14",
+      "unit": "hộp",
+      "visual_asset_id": "FLUENT:crayon",
+      "tts": "Lớp 2A quyên góp được 9 hộp bút sáp màu và 5 hộp bút chì màu.. Hỏi lớp 2A quyên góp được tất cả bao nhiêu hộp bút?"
+    },
+    {
+      "question_id": "toan_b07_lv1_w1_02",
+      "level": "LV1",
+      "section_id": "toan_b07_lv1_sec4",
+      "archetype": "word_problem",
+      "order": 9,
+      "label": "Bài 2",
+      "theme": "orange",
+      "prompt": "Trên cành cây có **8 con** chim sẻ, một lúc sau có **7 con** chim sẻ nữa ==bay tới== đậu cùng.\nHỏi trên cành cây có ==tất cả== bao nhiêu con chim sẻ?",
+      "summary": "Có: **8 con chim sẻ** | Bay tới: **7 con chim sẻ** | Tất cả: ... con chim sẻ?",
+      "solution_prompt": "Số con chim sẻ trên cành cây có tất cả là:",
+      "n1": 8,
+      "op": "+",
+      "n2": 7,
+      "answer": "15",
+      "unit": "con chim sẻ",
+      "visual_asset_id": "FLUENT:bird",
+      "tts": "Trên cành cây có 8 con chim sẻ, một lúc sau có 7 con chim sẻ nữa bay tới đậu cùng.. Hỏi trên cành cây có tất cả bao nhiêu con chim sẻ?"
+    },
+    {
+      "question_id": "toan_b07_lv2_m1_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "a)",
+      "group": "DẠNG 1: CỘNG 7 VỚI MỘT SỐ",
+      "prompt": "7 + 5 = ?",
+      "n1": 7,
+      "op": "+",
+      "n2": 5,
+      "answer": "12",
+      "order": 10,
+      "tts": "7 cộng 5 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv2_m1_02",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "b)",
+      "group": "DẠNG 1: CỘNG 7 VỚI MỘT SỐ",
+      "prompt": "7 + 8 = ?",
+      "n1": 7,
+      "op": "+",
+      "n2": 8,
+      "answer": "15",
+      "order": 11,
+      "tts": "7 cộng 8 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv2_m1_03",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec1",
+      "archetype": "mental_blank",
+      "label": "c)",
+      "group": "DẠNG 2: CỘNG 6 VỚI MỘT SỐ",
+      "prompt": "6 + 5 = ?",
+      "n1": 6,
+      "op": "+",
+      "n2": 5,
+      "answer": "11",
+      "order": 12,
+      "tts": "6 cộng 5 bằng mấy?"
+    },
+    {
+      "question_id": "toan_b07_lv2_v1_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec6",
+      "archetype": "vertical_calc",
+      "label": "a)",
+      "prompt": "6 + 8 = ?",
+      "tts": "Sáu cộng tám bằng mấy?",
+      "n1": 6,
+      "op": "+",
+      "n2": 8,
+      "answer": "14",
+      "order": 13
+    },
+    {
+      "question_id": "toan_b07_lv2_d3_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec2",
+      "archetype": "matching_pairs",
+      "order": 14,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Nối hai phép tính có cùng kết quả:",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "4 + 8"
+        },
+        {
+          "id": "L2",
+          "text": "6 + 7"
+        },
+        {
+          "id": "L3",
+          "text": "7 + 9"
+        },
+        {
+          "id": "L4",
+          "text": "2 + 9"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "4 + 9"
+        },
+        {
+          "id": "R2",
+          "text": "5 + 6"
+        },
+        {
+          "id": "R3",
+          "text": "9 + 3"
+        },
+        {
+          "id": "R4",
+          "text": "8 + 8"
+        }
+      ],
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "tts": "Nối hai phép tính có cùng kết quả:"
+    },
+    {
+      "question_id": "toan_b07_lv2_d7_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec3",
+      "archetype": "comparison_sign",
+      "order": 15,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Tính giá trị hai biểu thức rồi chọn dấu so sánh thích hợp:",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "8 + 9"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "5 + 9"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "5 + 7"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "6 + 6"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "3 + 8"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "6 + 9"
+          }
+        }
+      ],
+      "answer": "r1:>,r2:=,r3:<",
+      "hint_policy": "HIDDEN",
+      "tts": "Tính giá trị hai biểu thức rồi chọn dấu so sánh thích hợp:"
+    },
+    {
+      "question_id": "toan_b07_lv2_w1_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec4",
+      "archetype": "word_problem",
+      "order": 16,
+      "label": "Bài 1",
+      "theme": "pink",
+      "prompt": "Giỏ thứ nhất có **7 quả** dâu tây, giỏ thứ hai có **4 quả** dâu tây.\nHỏi cả hai giỏ có ==tất cả== bao nhiêu quả dâu tây?",
+      "summary": "Giỏ thứ nhất: **7 quả dâu tây** | Giỏ thứ hai: **4 quả dâu tây** | Tất cả: ... quả dâu tây?",
+      "solution_prompt": "Số quả dâu tây cả hai giỏ có tất cả là:",
+      "n1": 7,
+      "op": "+",
+      "n2": 4,
+      "answer": "11",
+      "unit": "quả dâu tây",
+      "visual_asset_id": "FLUENT:strawberry",
+      "tts": "Giỏ thứ nhất có 7 quả dâu tây, giỏ thứ hai có 4 quả dâu tây.. Hỏi cả hai giỏ có tất cả bao nhiêu quả dâu tây?"
+    },
+    {
+      "question_id": "toan_b07_lv2_d6_01",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec5",
+      "archetype": "drag_sort",
+      "mode": "SORT",
+      "order": 17,
+      "label": "",
+      "theme": "green",
+      "prompt": "Xếp mỗi phép tính vào đúng nhóm có cùng kết quả:",
+      "tts": "Xếp mỗi phép tính vào đúng nhóm có cùng kết quả.",
+      "items": [
+        {
+          "id": "it1",
+          "label": "8 + 4"
+        },
+        {
+          "id": "it2",
+          "label": "9 + 5"
+        },
+        {
+          "id": "it3",
+          "label": "7 + 5"
+        },
+        {
+          "id": "it4",
+          "label": "6 + 8"
+        },
+        {
+          "id": "it5",
+          "label": "9 + 3"
+        },
+        {
+          "id": "it6",
+          "label": "7 + 7"
+        }
+      ],
+      "groups": [
+        {
+          "id": "g_12",
+          "label": "Kết quả bằng 12"
+        },
+        {
+          "id": "g_14",
+          "label": "Kết quả bằng 14"
+        }
+      ],
+      "answer": "g_12:it1+it3+it5,g_14:it2+it4+it6",
+      "solution_prompt": "Các phép tính bằng 12: 8 + 4, 7 + 5, 9 + 3. Các phép tính bằng 14: 9 + 5, 6 + 8, 7 + 7."
+    },
+    {
+      "question_id": "toan_b07_lv3_d3_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec1",
+      "archetype": "matching_pairs",
+      "order": 18,
+      "label": "",
+      "theme": "yellow",
+      "prompt": "Nối mỗi biểu thức cộng ba số với kết quả đúng:",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "8 + 2 + 5"
+        },
+        {
+          "id": "L2",
+          "text": "9 + 1 + 7"
+        },
+        {
+          "id": "L3",
+          "text": "7 + 3 + 4"
+        },
+        {
+          "id": "L4",
+          "text": "6 + 4 + 8"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "17"
+        },
+        {
+          "id": "R2",
+          "text": "18"
+        },
+        {
+          "id": "R3",
+          "text": "15"
+        },
+        {
+          "id": "R4",
+          "text": "14"
+        }
+      ],
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "tts": "Nối mỗi biểu thức cộng ba số với kết quả đúng:"
+    },
+    {
+      "question_id": "toan_b07_lv3_d6_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec2",
+      "archetype": "drag_sort",
+      "order": 19,
+      "label": "",
+      "theme": "purple",
+      "mode": "ORDER",
+      "prompt": "Kéo thả để sắp xếp các phép cộng dưới đây theo thứ tự kết quả [[từ bé đến lớn]]:",
+      "items": [
+        {
+          "id": "it2",
+          "label": "10 + 3"
+        },
+        {
+          "id": "it4",
+          "label": "9 + 9"
+        },
+        {
+          "id": "it1",
+          "label": "4 + 7"
+        },
+        {
+          "id": "it3",
+          "label": "10 + 6"
+        }
+      ],
+      "answer": "it1,it2,it3,it4",
+      "tts": "Kéo thả để sắp xếp các phép cộng dưới đây theo thứ tự kết quả từ bé đến lớn:"
+    },
+    {
+      "question_id": "toan_b07_lv3_d7_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec3",
+      "archetype": "comparison_sign",
+      "order": 20,
+      "label": "",
+      "theme": "orange",
+      "prompt": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp:",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "9 + 2 + 4"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "14"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "8 + 4 + 3"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "10 + 5"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "7 + 5 + 2"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "10 + 7"
+          }
+        }
+      ],
+      "answer": "r1:>,r2:=,r3:<",
+      "hint_policy": "HIDDEN",
+      "tts": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp:"
+    },
+    {
+      "question_id": "toan_b07_lv3_d4_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec4",
+      "archetype": "multiple_choice",
+      "order": 21,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Trong phép tính **6 + ? = 14**, số thích hợp điền vào dấu hỏi chấm là:",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 7"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 8"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 9"
+        }
+      ],
+      "answer": "opt_b",
+      "svg_template": {
+        "name": "number_bond",
+        "spec": {
+          "total": 14,
+          "left": 6,
+          "right": "?",
+          "caption": "14 = 6 + ?"
+        }
+      },
+      "tts": "Trong phép tính sáu cộng mấy bằng mười bốn, số thích hợp điền vào dấu hỏi chấm là:"
+    },
+    {
+      "question_id": "toan_b07_lv3_d4_02",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec4",
+      "archetype": "multiple_choice",
+      "order": 22,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Hai con xúc xắc nào dưới đây có tổng số chấm ở các mặt trên bằng **11**?\nXúc xắc A: **5 chấm**, Xúc xắc B: **4 chấm**, Xúc xắc C: **6 chấm**.",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. Xúc xắc A và B"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. Xúc xắc A và C"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. Xúc xắc B và C"
+        }
+      ],
+      "answer": "opt_b",
+      "tts": "Hai con xúc xắc nào dưới đây có tổng số chấm ở các mặt trên bằng 11?. Xúc xắc A: 5 chấm, Xúc xắc B: 4 chấm, Xúc xắc C: 6 chấm."
+    },
+    {
+      "question_id": "toan_b07_lv3_w1_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec5",
+      "archetype": "word_problem",
+      "order": 23,
+      "label": "Bài 1",
+      "theme": "green",
+      "prompt": "Trên bờ có **9 con** vịt, dưới ao có **8 con** vịt đang bơi.\nHỏi có ==tất cả== bao nhiêu con vịt?",
+      "summary": "Trên bờ: **9 con vịt** | Dưới ao: **8 con vịt** | Tất cả: ... con vịt?",
+      "solution_prompt": "Số con vịt có tất cả là:",
+      "n1": 9,
+      "op": "+",
+      "n2": 8,
+      "answer": "17",
+      "unit": "con vịt",
+      "visual_asset_id": "FLUENT:duck",
+      "tts": "Trên bờ có 9 con vịt, dưới ao có 8 con vịt đang bơi.. Hỏi có tất cả bao nhiêu con vịt?"
+    },
+    {
+      "question_id": "toan_b07_lv3_v2_01",
+      "level": "LV3",
+      "section_id": "toan_b07_lv3_sec6",
+      "archetype": "vertical_puzzle",
+      "label": "a)",
+      "prompt": "9 + 6 = ?",
+      "tts": "Chín cộng sáu bằng mấy?",
+      "n1": 9,
+      "op": "+",
+      "n2": 6,
+      "answer": "15",
+      "order": 24
+    }
+  ]
+}

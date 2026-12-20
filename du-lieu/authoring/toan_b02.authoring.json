@@ -65,6 +65,10 @@
     {
       "section_id": "toan_b02_lv3_sec4",
       "section_title": "Giải toán có lời văn vận dụng"
+    },
+    {
+      "section_id": "toan_b02_lv3_sec5",
+      "section_title": "Ph?t hi?n s? ghi sai tr?n tia s?"
     }
   ],
   "questions": [
@@ -80,7 +84,8 @@
       "order": 1,
       "n1": 7,
       "op": "-",
-      "n2": 1
+      "n2": 1,
+      "tts": "7 trừ 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv1_m1_02",
@@ -94,7 +99,8 @@
       "order": 2,
       "n1": 15,
       "op": "-",
-      "n2": 1
+      "n2": 1,
+      "tts": "15 trừ 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv1_m1_03",
@@ -108,7 +114,8 @@
       "order": 3,
       "n1": 9,
       "op": "+",
-      "n2": 1
+      "n2": 1,
+      "tts": "9 cộng 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv1_m1_04",
@@ -122,7 +129,8 @@
       "order": 4,
       "n1": 19,
       "op": "+",
-      "n2": 1
+      "n2": 1,
+      "tts": "19 cộng 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv1_d3_01",
@@ -170,7 +178,8 @@
           "text": "14"
         }
       ],
-      "answer": "L1:R3,L2:R1,L3:R4,L4:R2"
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "tts": "Nối mỗi phép tính với số tương ứng trên tia số:"
     },
     {
       "question_id": "toan_b02_lv1_d4_01",
@@ -212,7 +221,8 @@
             2
           ]
         }
-      }
+      },
+      "tts": "Trên tia số, số bé nhất ở vạch đầu tiên là số nào?"
     },
     {
       "question_id": "toan_b02_lv1_d4_02",
@@ -239,7 +249,8 @@
           "text": "C. Số liền trước của 1 là 2"
         }
       ],
-      "answer": "opt_b"
+      "answer": "opt_b",
+      "tts": "Khẳng định nào dưới đây là đúng?"
     },
     {
       "question_id": "toan_b02_lv1_d6_01",
@@ -269,7 +280,8 @@
           "label": "7"
         }
       ],
-      "answer": "it2,it4,it1,it3"
+      "answer": "it2,it4,it1,it3",
+      "tts": "Kéo thả để sắp xếp các số dưới đây theo thứ tự trên tia số từ bé đến lớn:"
     },
     {
       "question_id": "toan_b02_lv1_d7_01",
@@ -316,7 +328,8 @@
         }
       ],
       "answer": "r1:<,r2:=,r3:>",
-      "hint_policy": "HIDDEN"
+      "hint_policy": "HIDDEN",
+      "tts": "Chọn dấu so sánh thích hợp cho mỗi cặp số trên tia số:"
     },
     {
       "question_id": "toan_b02_lv2_m1_01",
@@ -330,7 +343,8 @@
       "order": 10,
       "n1": 40,
       "op": "-",
-      "n2": 1
+      "n2": 1,
+      "tts": "40 trừ 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv2_m1_02",
@@ -344,7 +358,8 @@
       "order": 11,
       "n1": 69,
       "op": "+",
-      "n2": 1
+      "n2": 1,
+      "tts": "69 cộng 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv2_m1_03",
@@ -358,7 +373,8 @@
       "order": 12,
       "n1": 53,
       "op": "+",
-      "n2": 1
+      "n2": 1,
+      "tts": "53 cộng 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv2_m1_04",
@@ -372,7 +388,8 @@
       "order": 13,
       "n1": 78,
       "op": "+",
-      "n2": 1
+      "n2": 1,
+      "tts": "78 cộng 1 bằng mấy?"
     },
     {
       "question_id": "toan_b02_lv2_d3_01",
@@ -420,7 +437,8 @@
           "text": "85"
         }
       ],
-      "answer": "L1:R3,L2:R1,L3:R4,L4:R2"
+      "answer": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "tts": "Nối mỗi mô tả với số thích hợp:"
     },
     {
       "question_id": "toan_b02_lv2_d7_01",
@@ -467,37 +485,61 @@
         }
       ],
       "answer": "r1:>,r2:=,r3:<",
-      "hint_policy": "HIDDEN"
+      "hint_policy": "HIDDEN",
+      "tts": "Tính giá trị biểu thức rồi chọn dấu so sánh thích hợp:"
     },
     {
-      "question_id": "toan_b02_lv2_d6_01",
+      "question_id": "toan_b02_lv2_d6_02",
       "level": "LV2",
       "section_id": "toan_b02_lv2_sec4",
       "archetype": "drag_sort",
+      "mode": "SORT",
       "order": 16,
       "label": "",
-      "theme": "pink",
-      "mode": "ORDER",
-      "prompt": "Kéo thả để sắp xếp các số trên toa tàu theo thứ tự [[từ bé đến lớn]]:",
+      "theme": "green",
+      "prompt": "Kéo mỗi thẻ số vào đúng nhóm vị trí so với **số 50** trên tia số:",
+      "tts": "Kéo mỗi thẻ số vào đúng nhóm vị trí so với số năm mươi trên tia số.",
       "items": [
         {
           "id": "it1",
-          "label": "64"
+          "label": "38"
         },
         {
           "id": "it2",
-          "label": "59"
+          "label": "64"
         },
         {
           "id": "it3",
-          "label": "72"
+          "label": "49"
         },
         {
           "id": "it4",
-          "label": "61"
+          "label": "51"
         }
       ],
-      "answer": "it2,it4,it1,it3"
+      "groups": [
+        {
+          "id": "g_left",
+          "label": "Bên trái số 50"
+        },
+        {
+          "id": "g_right",
+          "label": "Bên phải số 50"
+        }
+      ],
+      "answer": "g_left:it1+it3,g_right:it2+it4",
+      "solution_prompt": "Các số bé hơn 50 (38, 49) nằm bên trái số 50; các số lớn hơn 50 (51, 64) nằm bên phải số 50.",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 44,
+          "end": 56,
+          "step": 2,
+          "highlight": [
+            50
+          ]
+        }
+      }
     },
     {
       "question_id": "toan_b02_lv2_w1_01",
@@ -526,7 +568,8 @@
             12
           ]
         }
-      }
+      },
+      "tts": "Đàn vịt có 12 con đang bơi thành hàng, có 1 con vịt nữa chạy thêm vào cuối hàng.. Hỏi đàn vịt có tất cả bao nhiêu con vịt?"
     },
     {
       "question_id": "toan_b02_lv3_d6_01",
@@ -556,7 +599,8 @@
           "label": "98"
         }
       ],
-      "answer": "it4,it2,it1,it3"
+      "answer": "it4,it2,it1,it3",
+      "tts": "Kéo thả để sắp xếp các số dưới đây theo thứ tự từ lớn đến bé:"
     },
     {
       "question_id": "toan_b02_lv3_d7_01",
@@ -603,7 +647,8 @@
         }
       ],
       "answer": "r1:>,r2:=,r3:<",
-      "hint_policy": "HIDDEN"
+      "hint_policy": "HIDDEN",
+      "tts": "Tính giá trị biểu thức rồi chọn dấu so sánh thích hợp:"
     },
     {
       "question_id": "toan_b02_lv3_d4_01",
@@ -630,7 +675,8 @@
           "text": "C. 11"
         }
       ],
-      "answer": "opt_a"
+      "answer": "opt_a",
+      "tts": "Số liền trước của số bé nhất có hai chữ số là:"
     },
     {
       "question_id": "toan_b02_lv3_d4_02",
@@ -657,7 +703,8 @@
           "text": "C. 100"
         }
       ],
-      "answer": "opt_b"
+      "answer": "opt_b",
+      "tts": "Số liền sau của số tròn chục lớn nhất có hai chữ số là:"
     },
     {
       "question_id": "toan_b02_lv3_d4_03",
@@ -684,14 +731,54 @@
           "text": "C. 6 số"
         }
       ],
-      "answer": "opt_b"
+      "answer": "opt_b",
+      "tts": "Từ ba thẻ số 2, 0, 5, ghép hai thẻ khác nhau thì lập được tất cả bao nhiêu số có hai chữ số?"
+    },
+    {
+      "question_id": "toan_b02_lv3_d4_04",
+      "level": "LV3",
+      "section_id": "toan_b02_lv3_sec5",
+      "archetype": "multiple_choice",
+      "order": 23,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Quan sát tia số và cho biết số nào đang bị ghi **sai**?",
+      "tts": "Quan sát tia số và cho biết số nào đang bị ghi sai?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 48"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 59"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 51"
+        }
+      ],
+      "answer": "opt_b",
+      "solution_prompt": "Các vạch tăng dần 1 đơn vị: 46, 47, 48, 49, 50, 51, 52. Nên vị trí ghi 59 bị sai (số đúng là 49).",
+      "svg_template": {
+        "name": "number_line",
+        "spec": {
+          "start": 46,
+          "end": 52,
+          "step": 1,
+          "wrongTick": 49,
+          "wrongLabel": "59"
+        }
+      }
     },
     {
       "question_id": "toan_b02_lv3_w1_01",
       "level": "LV3",
       "section_id": "toan_b02_lv3_sec4",
       "archetype": "word_problem",
-      "order": 23,
+      "order": 24,
       "label": "Bài 1",
       "theme": "yellow",
       "prompt": "Các chú thỏ xếp vào các làn chạy đánh số liên tiếp từ **làn 4** đến **làn 8**. Thỏ **E** chạy ở **làn 8**, thỏ **D** đứng ở làn ==liền trước== thỏ **E**.\nHỏi thỏ **D** chạy ở làn số mấy?",
@@ -716,14 +803,15 @@
             7
           ]
         }
-      }
+      },
+      "tts": "Các chú thỏ xếp vào các làn chạy đánh số liên tiếp từ làn 4 đến làn 8. Thỏ E chạy ở làn 8, thỏ D đứng ở làn liền trước thỏ E.. Hỏi thỏ D chạy ở làn số mấy?"
     },
     {
       "question_id": "toan_b02_lv3_w1_02",
       "level": "LV3",
       "section_id": "toan_b02_lv3_sec4",
       "archetype": "word_problem",
-      "order": 24,
+      "order": 25,
       "label": "Bài 2",
       "theme": "green",
       "prompt": "Khay thứ nhất có **29 chiếc** bánh quy, khay thứ hai có ==nhiều hơn== khay thứ nhất **1 chiếc** bánh quy.\nHỏi khay thứ hai có bao nhiêu chiếc bánh quy?",
@@ -734,7 +822,8 @@
       "n2": 1,
       "answer": "30",
       "unit": "chiếc bánh quy",
-      "visual_asset_id": "FLUENT:cookie"
+      "visual_asset_id": "FLUENT:cookie",
+      "tts": "Khay thứ nhất có 29 chiếc bánh quy, khay thứ hai có nhiều hơn khay thứ nhất 1 chiếc bánh quy.. Hỏi khay thứ hai có bao nhiêu chiếc bánh quy?"
     }
   ]
 }

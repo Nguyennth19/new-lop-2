@@ -98,11 +98,11 @@ const VALID_LEVELS = new Set(['LV1', 'LV2', 'LV3']);
 const VALID_TYPES = new Set([
   'vertical', 'mental', 'word_problem', 'missing_digit',
   'matching', 'choice', 'geometry', 'drag_sort', 'comparison',
-  'measurement', 'capacity', 'pictograph'
+  'measurement', 'capacity', 'weight', 'pictograph'
 ]);
 const STRUCTURED_TYPES = new Set([
   'matching', 'choice', 'geometry', 'drag_sort', 'comparison',
-  'measurement', 'capacity', 'pictograph'
+  'measurement', 'capacity', 'weight', 'pictograph'
 ]);
 const VALID_THEMES = new Set(['pink', 'blue', 'yellow', 'green', 'purple', 'orange']);
 
