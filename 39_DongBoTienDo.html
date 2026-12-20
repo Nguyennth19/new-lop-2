@@ -220,7 +220,7 @@ const THANH_TICH_DA_BAI_P2=(function(){
   if(e.target&&e.target.closest&&e.target.closest('#mathFullScreen [data-ml-submit]')){
    setTimeout(collectAndSend,0);
   }
- });
+ },true);
 
  return Object.freeze({collectAndSend,formatRewardMessage});
 })();

@@ -72,8 +72,15 @@ function mental(q){
 function puzzle(q){
  if(!q.valid)return invalid(q);
  const op=normOp(q.op);
- const inside='<div class="ml-puzzle">'+q.puzzle.map((row,ri)=>'<div class="ml-vert-row '+(ri===1?'rule ':'')+'numbers"><span class="operator">'+(ri===1?E(op):'')+'</span>'+row.map((v,ci)=>v&&typeof v==='object'?input(q,q.id+':p'+ri+ci,1):'<b>'+E(v==null?'':v)+'</b>').join('')+'</div>').join('')+'</div>';
- return baseCard(q,inside,'ml-puzzle-card ml-puzzle-paper');
+ const cols=Array.isArray(q.puzzle)&&Array.isArray(q.puzzle[0])?q.puzzle[0].length:2;
+ const is3=cols>=3;
+ const n1Num=Number(q.n1),n2Num=Number(q.n2);
+ const hasNums=isFinite(n1Num)&&isFinite(n2Num)&&String(q.n1??'').trim()!==''&&String(q.n2??'').trim()!=='';
+ const needRegroup=hasNums?(op==='-'?((n1Num%10)<(n2Num%10)):(((n1Num%10)+(n2Num%10))>=10)):false;
+ const noteText=is3?(needRegroup?(op==='-'?'ĐV → Mượn → Chục/Trăm':'ĐV → Nhớ → Chục/Trăm'):'ĐV → Chục → Trăm'):(needRegroup?(op==='-'?'ĐV → Mượn → Chục':'ĐV → Nhớ → Chục'):'ĐV → Chục');
+ const headerRow=is3?'<div class="ml-vert-row"><span></span><small>TRĂM</small><small>CHỤC</small><small>ĐV</small></div>':'<div class="ml-vert-row"><span></span><small>CHỤC</small><small>ĐV</small></div>';
+ const inside='<div class="ml-vert-note">'+E(noteText)+'</div><div class="ml-puzzle">'+headerRow+q.puzzle.map((row,ri)=>'<div class="ml-vert-row '+(ri===1?'rule ':'')+'numbers"><span class="operator">'+(ri===1?E(op):'')+'</span>'+row.map((v,ci)=>v&&typeof v==='object'?input(q,q.id+':p'+ri+ci,1):'<b>'+E(v==null?'':v)+'</b>').join('')+'</div>').join('')+'</div>';
+ return baseCard(q,inside,'ml-puzzle-card ml-puzzle-paper ml-puzzle-guided'+(is3?' ml-3digit':''));
 }
 function word(q){
  if(!q.valid)return invalid(q);
