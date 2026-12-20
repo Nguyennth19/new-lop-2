@@ -1,0 +1,780 @@
+{
+  "lesson_id": "toan_b15",
+  "title": "Bài 15. Ki-lô-gam",
+  "subject": "math",
+  "grade": 2,
+  "curriculum": "ket_noi_tri_thuc",
+  "allowed_ops": [
+    "+",
+    "-"
+  ],
+  "max_value": 100,
+  "sections": [
+    {
+      "section_id": "toan_b15_lv1_sec1",
+      "section_title": "Điều chỉnh cân đĩa thăng bằng"
+    },
+    {
+      "section_id": "toan_b15_lv1_sec2",
+      "section_title": "Tính nhẩm cộng, trừ với ki-lô-gam"
+    },
+    {
+      "section_id": "toan_b15_lv1_sec3",
+      "section_title": "Nối vật với khối lượng thích hợp"
+    },
+    {
+      "section_id": "toan_b15_lv1_sec4",
+      "section_title": "Nhận biết đơn vị ki-lô-gam"
+    },
+    {
+      "section_id": "toan_b15_lv1_sec5",
+      "section_title": "Phân loại vật theo cân nặng"
+    },
+    {
+      "section_id": "toan_b15_lv2_sec1",
+      "section_title": "Cân bằng khối lượng trên hai đĩa cân"
+    },
+    {
+      "section_id": "toan_b15_lv2_sec2",
+      "section_title": "Sắp xếp các bao hàng từ nhẹ đến nặng"
+    },
+    {
+      "section_id": "toan_b15_lv2_sec3",
+      "section_title": "So sánh các khối lượng"
+    },
+    {
+      "section_id": "toan_b15_lv2_sec4",
+      "section_title": "Chọn khối lượng đúng trên cân đĩa"
+    },
+    {
+      "section_id": "toan_b15_lv2_sec5",
+      "section_title": "Giải toán có lời văn về ki-lô-gam"
+    },
+    {
+      "section_id": "toan_b15_lv3_sec1",
+      "section_title": "Đọc biểu đồ tranh số ki-lô-gam"
+    },
+    {
+      "section_id": "toan_b15_lv3_sec2",
+      "section_title": "Điều chỉnh hai đĩa cân theo yêu cầu"
+    },
+    {
+      "section_id": "toan_b15_lv3_sec3",
+      "section_title": "So sánh biểu thức khối lượng"
+    },
+    {
+      "section_id": "toan_b15_lv3_sec4",
+      "section_title": "Suy luận cân nặng của đồ vật"
+    },
+    {
+      "section_id": "toan_b15_lv3_sec5",
+      "section_title": "Giải toán có lời văn vận dụng"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "toan_b15_lv1_d8b_01",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec1",
+      "archetype": "weight_scale",
+      "order": 1,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Đĩa trái đang có **5 kg**, đĩa phải đang có **2 kg**. Điều chỉnh để hai đĩa cân bằng ở mức **5 kg** mỗi bên.",
+      "tts": "Đĩa trái đang có năm ki-lô-gam, đĩa phải đang có hai ki-lô-gam. Điều chỉnh để hai đĩa cân bằng ở mức năm ki-lô-gam mỗi bên.",
+      "pans": [
+        {
+          "id": "pan_left",
+          "label": "Đĩa trái",
+          "massKg": 5
+        },
+        {
+          "id": "pan_right",
+          "label": "Đĩa phải",
+          "massKg": 2
+        }
+      ],
+      "answer": "pan_left:5,pan_right:5",
+      "solution_prompt": "Thêm 3 kg vào đĩa phải để 2 + 3 = 5 kg, cân thăng bằng."
+    },
+    {
+      "question_id": "toan_b15_lv1_d8b_02",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec1",
+      "archetype": "weight_scale",
+      "order": 2,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Đĩa trái đang có **3 kg**, đĩa phải đang có **6 kg**. Điều chỉnh để hai đĩa cân bằng ở mức **6 kg** mỗi bên.",
+      "tts": "Đĩa trái đang có ba ki-lô-gam, đĩa phải đang có sáu ki-lô-gam. Điều chỉnh để hai đĩa cân bằng ở mức sáu ki-lô-gam mỗi bên.",
+      "pans": [
+        {
+          "id": "pan_left",
+          "label": "Đĩa trái",
+          "massKg": 3
+        },
+        {
+          "id": "pan_right",
+          "label": "Đĩa phải",
+          "massKg": 6
+        }
+      ],
+      "answer": "pan_left:6,pan_right:6",
+      "solution_prompt": "Thêm 3 kg vào đĩa trái để 3 + 3 = 6 kg, cân thăng bằng."
+    },
+    {
+      "question_id": "toan_b15_lv1_m1_01",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec2",
+      "archetype": "mental_blank",
+      "order": 3,
+      "label": "a)",
+      "prompt": "6 kg + 5 kg = ? kg",
+      "tts": "Sáu ki-lô-gam cộng năm ki-lô-gam bằng mấy ki-lô-gam?",
+      "n1": 6,
+      "op": "+",
+      "n2": 5,
+      "unit": "kg",
+      "answer": "11"
+    },
+    {
+      "question_id": "toan_b15_lv1_m1_02",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec2",
+      "archetype": "mental_blank",
+      "order": 4,
+      "label": "b)",
+      "prompt": "14 kg - 6 kg = ? kg",
+      "tts": "Mười bốn ki-lô-gam trừ sáu ki-lô-gam bằng mấy ki-lô-gam?",
+      "n1": 14,
+      "op": "-",
+      "n2": 6,
+      "unit": "kg",
+      "answer": "8"
+    },
+    {
+      "question_id": "toan_b15_lv1_m1_03",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec2",
+      "archetype": "mental_blank",
+      "order": 5,
+      "label": "c)",
+      "prompt": "8 kg + 7 kg = ? kg",
+      "tts": "Tám ki-lô-gam cộng bảy ki-lô-gam bằng mấy ki-lô-gam?",
+      "n1": 8,
+      "op": "+",
+      "n2": 7,
+      "unit": "kg",
+      "answer": "15"
+    },
+    {
+      "question_id": "toan_b15_lv1_d3_01",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec3",
+      "archetype": "matching_pairs",
+      "order": 6,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Nối mỗi đồ vật với cân nặng ước lượng hợp lý:",
+      "tts": "Nối mỗi đồ vật với cân nặng ước lượng hợp lý.",
+      "relation_mode": "SINGLE_RELATION",
+      "left": [
+        {
+          "id": "L1",
+          "text": "Quả dưa hấu"
+        },
+        {
+          "id": "L2",
+          "text": "Bao gạo gia đình"
+        },
+        {
+          "id": "L3",
+          "text": "Cặp sách đi học"
+        },
+        {
+          "id": "L4",
+          "text": "Gói đường"
+        }
+      ],
+      "right": [
+        {
+          "id": "R1",
+          "text": "2 kg"
+        },
+        {
+          "id": "R2",
+          "text": "3 kg"
+        },
+        {
+          "id": "R3",
+          "text": "1 kg"
+        },
+        {
+          "id": "R4",
+          "text": "10 kg"
+        }
+      ],
+      "answer": "L1:R2,L2:R4,L3:R1,L4:R3",
+      "solution_prompt": "Gói đường khoảng 1 kg, cặp sách khoảng 2 kg, quả dưa hấu khoảng 3 kg, bao gạo khoảng 10 kg."
+    },
+    {
+      "question_id": "toan_b15_lv1_d4_01",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec4",
+      "archetype": "multiple_choice",
+      "order": 7,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Đơn vị **ki-lô-gam** được viết tắt là gì?",
+      "tts": "Đơn vị ki-lô-gam được viết tắt là gì?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. km"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. kg"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. cm"
+        }
+      ],
+      "answer": "opt_b",
+      "solution_prompt": "Ki-lô-gam viết tắt là kg."
+    },
+    {
+      "question_id": "toan_b15_lv1_d4_02",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec4",
+      "archetype": "multiple_choice",
+      "order": 8,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Hai đĩa cân đang thăng bằng. Đĩa phải đặt **quả cân 4 kg**. Hỏi **quả bí** ở đĩa trái nặng mấy ki-lô-gam?",
+      "tts": "Hai đĩa cân đang thăng bằng. Đĩa phải đặt quả cân bốn ki-lô-gam. Hỏi quả bí ở đĩa trái nặng mấy ki-lô-gam?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 3 kg"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 4 kg"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 5 kg"
+        }
+      ],
+      "answer": "opt_b",
+      "solution_prompt": "Cân thăng bằng nên quả bí nặng đúng 4 kg.",
+      "svg_template": {
+        "name": "balance_scale",
+        "spec": {
+          "leftLabel": "Quả bí",
+          "rightLabel": "4 kg",
+          "tilt": 0
+        }
+      }
+    },
+    {
+      "question_id": "toan_b15_lv1_d6_01",
+      "level": "LV1",
+      "section_id": "toan_b15_lv1_sec5",
+      "archetype": "drag_sort",
+      "mode": "SORT",
+      "order": 9,
+      "label": "",
+      "theme": "green",
+      "prompt": "Phân loại các vật sau vào nhóm **nhẹ hơn 5 kg** hoặc **nặng hơn 5 kg**:",
+      "tts": "Phân loại các vật sau vào nhóm nhẹ hơn năm ki-lô-gam hoặc nặng hơn năm ki-lô-gam.",
+      "items": [
+        {
+          "id": "it1",
+          "label": "Gói muối 1 kg"
+        },
+        {
+          "id": "it2",
+          "label": "Bao gạo 10 kg"
+        },
+        {
+          "id": "it3",
+          "label": "Quả bưởi 2 kg"
+        },
+        {
+          "id": "it4",
+          "label": "Thùng cam 8 kg"
+        }
+      ],
+      "groups": [
+        {
+          "id": "g_light",
+          "label": "Nhẹ hơn 5 kg"
+        },
+        {
+          "id": "g_heavy",
+          "label": "Nặng hơn 5 kg"
+        }
+      ],
+      "answer": "g_light:it1+it3,g_heavy:it2+it4",
+      "solution_prompt": "Nhẹ hơn 5 kg: 1 kg, 2 kg. Nặng hơn 5 kg: 8 kg, 10 kg."
+    },
+    {
+      "question_id": "toan_b15_lv2_d8b_01",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec1",
+      "archetype": "weight_scale",
+      "order": 10,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Đĩa trái có **8 kg**, đĩa phải có **3 kg**. Hãy điều chỉnh để **cả hai đĩa đều bằng 10 kg**.",
+      "tts": "Đĩa trái có tám ki-lô-gam, đĩa phải có ba ki-lô-gam. Hãy điều chỉnh để cả hai đĩa đều bằng mười ki-lô-gam.",
+      "pans": [
+        {
+          "id": "pan_left",
+          "label": "Đĩa trái",
+          "massKg": 8
+        },
+        {
+          "id": "pan_right",
+          "label": "Đĩa phải",
+          "massKg": 3
+        }
+      ],
+      "answer": "pan_left:10,pan_right:10",
+      "solution_prompt": "Thêm 2 kg bên trái (8 + 2 = 10) và thêm 7 kg bên phải (3 + 7 = 10)."
+    },
+    {
+      "question_id": "toan_b15_lv2_d8b_02",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec1",
+      "archetype": "weight_scale",
+      "order": 11,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Đĩa trái có **9 kg**, đĩa phải có **12 kg**. Hãy bớt ở đĩa phải để cân bằng ở mức **9 kg** mỗi bên.",
+      "tts": "Đĩa trái có chín ki-lô-gam, đĩa phải có mười hai ki-lô-gam. Hãy bớt ở đĩa phải để cân bằng ở mức chín ki-lô-gam mỗi bên.",
+      "pans": [
+        {
+          "id": "pan_left",
+          "label": "Đĩa trái",
+          "massKg": 9
+        },
+        {
+          "id": "pan_right",
+          "label": "Đĩa phải",
+          "massKg": 12
+        }
+      ],
+      "answer": "pan_left:9,pan_right:9",
+      "solution_prompt": "Bớt 3 kg ở đĩa phải để 12 - 3 = 9 kg."
+    },
+    {
+      "question_id": "toan_b15_lv2_d6_01",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec2",
+      "archetype": "drag_sort",
+      "mode": "ORDER",
+      "order": 12,
+      "label": "",
+      "theme": "green",
+      "prompt": "Kéo thả để sắp xếp các bao hàng theo thứ tự [[từ nhẹ đến nặng]]:",
+      "tts": "Kéo thả để sắp xếp các bao hàng theo thứ tự từ nhẹ đến nặng.",
+      "items": [
+        {
+          "id": "it1",
+          "label": "Bao B: 7 kg"
+        },
+        {
+          "id": "it2",
+          "label": "Bao A: 3 kg"
+        },
+        {
+          "id": "it3",
+          "label": "Bao D: 12 kg"
+        },
+        {
+          "id": "it4",
+          "label": "Bao C: 5 kg"
+        }
+      ],
+      "answer": "it2,it4,it1,it3",
+      "solution_prompt": "Thứ tự tăng dần: 3 kg < 5 kg < 7 kg < 12 kg."
+    },
+    {
+      "question_id": "toan_b15_lv2_d7_01",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec3",
+      "archetype": "comparison_sign",
+      "order": 13,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Tính giá trị rồi chọn dấu so sánh thích hợp:",
+      "tts": "Tính giá trị rồi chọn dấu so sánh thích hợp.",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "7 kg + 5 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "11 kg"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "15 kg - 6 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "9 kg"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "8 kg + 4 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "14 kg"
+          }
+        },
+        {
+          "id": "r4",
+          "left": {
+            "type": "MATH",
+            "text": "16 kg - 8 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "9 kg"
+          }
+        },
+        {
+          "id": "r5",
+          "left": {
+            "type": "MATH",
+            "text": "10 kg + 5 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "12 kg"
+          }
+        }
+      ],
+      "answer": "r1:>,r2:=,r3:<,r4:<,r5:>",
+      "solution_prompt": "12 kg > 11 kg; 9 kg = 9 kg; 12 kg < 14 kg; 8 kg < 9 kg; 15 kg > 12 kg."
+    },
+    {
+      "question_id": "toan_b15_lv2_d4_01",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec4",
+      "archetype": "multiple_choice",
+      "order": 14,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Cân thăng bằng: đĩa trái đặt **7 kg**, đĩa phải đặt **quả cân 2 kg** và một **túi táo**. Túi táo nặng:",
+      "tts": "Cân thăng bằng, đĩa trái đặt bảy ki-lô-gam, đĩa phải đặt quả cân hai ki-lô-gam và một túi táo. Túi táo nặng bao nhiêu?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 5 kg"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 6 kg"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 9 kg"
+        }
+      ],
+      "answer": "opt_a",
+      "solution_prompt": "7 kg - 2 kg = 5 kg.",
+      "svg_template": {
+        "name": "balance_scale",
+        "spec": {
+          "leftLabel": "7 kg",
+          "rightLabel": "2 kg + ?",
+          "tilt": 0
+        }
+      }
+    },
+    {
+      "question_id": "toan_b15_lv2_w1_01",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec5",
+      "archetype": "word_problem",
+      "order": 15,
+      "label": "Bài 1",
+      "theme": "yellow",
+      "prompt": "Giỏ táo đỏ nặng **6 kg**, giỏ táo xanh nặng **5 kg**.\nHỏi cả hai giỏ táo nặng ==tất cả== bao nhiêu ki-lô-gam?",
+      "tts": "Giỏ táo đỏ nặng sáu ki-lô-gam, giỏ táo xanh nặng năm ki-lô-gam. Hỏi cả hai giỏ táo nặng tất cả bao nhiêu ki-lô-gam?",
+      "summary": "Giỏ táo đỏ: **6 kg** | Giỏ táo xanh: **5 kg** | Cả hai giỏ: ... kg?",
+      "solution_prompt": "Cả hai giỏ táo nặng tất cả là:",
+      "n1": 6,
+      "op": "+",
+      "n2": 5,
+      "answer": "11",
+      "unit": "kg",
+      "visual_asset_id": "FLUENT:red_apple"
+    },
+    {
+      "question_id": "toan_b15_lv2_w1_02",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec5",
+      "archetype": "word_problem",
+      "order": 16,
+      "label": "Bài 2",
+      "theme": "orange",
+      "prompt": "Thùng cà rốt nặng **15 kg**, đã bán đi **7 kg**.\nHỏi trong thùng ==còn lại== bao nhiêu ki-lô-gam cà rốt?",
+      "tts": "Thùng cà rốt nặng mười lăm ki-lô-gam, đã bán đi bảy ki-lô-gam. Hỏi trong thùng còn lại bao nhiêu ki-lô-gam cà rốt?",
+      "summary": "Có: **15 kg** | Đã bán: **7 kg** | Còn lại: ... kg?",
+      "solution_prompt": "Số ki-lô-gam cà rốt còn lại trong thùng là:",
+      "n1": 15,
+      "op": "-",
+      "n2": 7,
+      "answer": "8",
+      "unit": "kg",
+      "visual_asset_id": "FLUENT:carrot"
+    },
+    {
+      "question_id": "toan_b15_lv3_d9_01",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec1",
+      "archetype": "pictograph_count",
+      "mode": "ASSESSMENT",
+      "order": 17,
+      "label": "",
+      "theme": "yellow",
+      "prompt": "Mỗi quả táo ứng với **1 kg**. Quan sát biểu đồ tranh và trả lời câu hỏi:",
+      "tts": "Mỗi quả táo ứng với một ki-lô-gam. Quan sát biểu đồ tranh và trả lời câu hỏi.",
+      "rows": [
+        {
+          "id": "r_an",
+          "label": "Nhà An",
+          "contentType": "EMOJI",
+          "symbol": "🍎",
+          "itemCount": 4
+        },
+        {
+          "id": "r_binh",
+          "label": "Nhà Bình",
+          "contentType": "EMOJI",
+          "symbol": "🍎",
+          "itemCount": 7
+        },
+        {
+          "id": "r_chi",
+          "label": "Nhà Chi",
+          "contentType": "EMOJI",
+          "symbol": "🍎",
+          "itemCount": 5
+        }
+      ],
+      "questions": [
+        {
+          "id": "sq1",
+          "type": "COMPARE_DIFFERENCE",
+          "prompt": "Nhà Bình có **nhiều hơn** nhà An bao nhiêu ki-lô-gam táo?",
+          "rowId": "r_binh",
+          "otherRowId": "r_an",
+          "relation": "MORE_THAN"
+        }
+      ],
+      "answer": "sq1:3",
+      "solution_prompt": "Nhà Bình có 7 kg, nhà An có 4 kg. 7 - 4 = 3 kg."
+    },
+    {
+      "question_id": "toan_b15_lv3_d8b_01",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec2",
+      "archetype": "weight_scale",
+      "order": 18,
+      "label": "",
+      "theme": "blue",
+      "prompt": "Đĩa trái đang có **14 kg**, đĩa phải đang có **9 kg**. Hãy điều chỉnh để hai đĩa cân bằng ở mức **15 kg** mỗi bên.",
+      "tts": "Đĩa trái đang có mười bốn ki-lô-gam, đĩa phải đang có chín ki-lô-gam. Hãy điều chỉnh để hai đĩa cân bằng ở mức mười lăm ki-lô-gam mỗi bên.",
+      "pans": [
+        {
+          "id": "pan_left",
+          "label": "Đĩa trái",
+          "massKg": 14
+        },
+        {
+          "id": "pan_right",
+          "label": "Đĩa phải",
+          "massKg": 9
+        }
+      ],
+      "answer": "pan_left:15,pan_right:15",
+      "solution_prompt": "Thêm 1 kg bên trái (14 + 1 = 15) và thêm 6 kg bên phải (9 + 6 = 15)."
+    },
+    {
+      "question_id": "toan_b15_lv3_d7_01",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec3",
+      "archetype": "comparison_sign",
+      "order": 19,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp:",
+      "tts": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp.",
+      "rows": [
+        {
+          "id": "r1",
+          "left": {
+            "type": "MATH",
+            "text": "9 kg + 6 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "8 kg + 7 kg"
+          }
+        },
+        {
+          "id": "r2",
+          "left": {
+            "type": "MATH",
+            "text": "17 kg - 8 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "14 kg - 6 kg"
+          }
+        },
+        {
+          "id": "r3",
+          "left": {
+            "type": "MATH",
+            "text": "5 kg + 8 kg"
+          },
+          "right": {
+            "type": "MATH",
+            "text": "19 kg - 5 kg"
+          }
+        }
+      ],
+      "answer": "r1:=,r2:>,r3:<",
+      "solution_prompt": "15 kg = 15 kg; 9 kg > 8 kg; 13 kg < 14 kg."
+    },
+    {
+      "question_id": "toan_b15_lv3_d4_01",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec4",
+      "archetype": "multiple_choice",
+      "order": 20,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Đĩa trái đặt **5 kg**, đĩa phải đặt **túi cam** và cân nghiêng xuống **bên phải**. Túi cam có thể nặng:",
+      "tts": "Đĩa trái đặt năm ki-lô-gam, đĩa phải đặt túi cam và cân nghiêng xuống bên phải. Túi cam có thể nặng bao nhiêu?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 4 kg"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 5 kg"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 7 kg"
+        }
+      ],
+      "answer": "opt_c",
+      "solution_prompt": "Đĩa phải nghiêng xuống nên túi cam nặng hơn 5 kg, chỉ có 7 kg phù hợp.",
+      "svg_template": {
+        "name": "balance_scale",
+        "spec": {
+          "leftLabel": "5 kg",
+          "rightLabel": "Cam",
+          "tilt": 8
+        }
+      }
+    },
+    {
+      "question_id": "toan_b15_lv3_d4_02",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec4",
+      "archetype": "multiple_choice",
+      "order": 21,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Túi lê nặng **6 kg**, túi nho ==nhẹ hơn== túi lê **2 kg**. Hỏi cả hai túi nặng ==tất cả==:",
+      "tts": "Túi lê nặng sáu ki-lô-gam, túi nho nhẹ hơn túi lê hai ki-lô-gam. Hỏi cả hai túi nặng tất cả bao nhiêu?",
+      "choice_prompt": "Chọn đáp án đúng:",
+      "allow_multiple": false,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 8 kg"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 10 kg"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 12 kg"
+        }
+      ],
+      "answer": "opt_b",
+      "solution_prompt": "Túi nho nặng 6 - 2 = 4 kg. Cả hai túi nặng 6 + 4 = 10 kg."
+    },
+    {
+      "question_id": "toan_b15_lv3_w1_01",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec5",
+      "archetype": "word_problem",
+      "order": 22,
+      "label": "Bài 1",
+      "theme": "yellow",
+      "prompt": "Buổi sáng cô bán được **18 kg** cam, buổi chiều cô bán được ==nhiều hơn== buổi sáng **6 kg** cam.\nHỏi buổi chiều cô bán được bao nhiêu ki-lô-gam cam?",
+      "tts": "Buổi sáng cô bán được mười tám ki-lô-gam cam, buổi chiều cô bán được nhiều hơn buổi sáng sáu ki-lô-gam cam. Hỏi buổi chiều cô bán được bao nhiêu ki-lô-gam cam?",
+      "summary": "Buổi sáng: **18 kg** | Buổi chiều: nhiều hơn **6 kg** | Buổi chiều: ... kg?",
+      "solution_prompt": "Số ki-lô-gam cam buổi chiều cô bán được là:",
+      "n1": 18,
+      "op": "+",
+      "n2": 6,
+      "answer": "24",
+      "unit": "kg",
+      "visual_asset_id": "FLUENT:tangerine"
+    },
+    {
+      "question_id": "toan_b15_lv3_w1_02",
+      "level": "LV3",
+      "section_id": "toan_b15_lv3_sec5",
+      "archetype": "word_problem",
+      "order": 23,
+      "label": "Bài 2",
+      "theme": "orange",
+      "prompt": "Giỏ xoài nặng **25 kg**, giỏ dâu tây ==nhẹ hơn== giỏ xoài **8 kg**.\nHỏi giỏ dâu tây nặng bao nhiêu ki-lô-gam?",
+      "tts": "Giỏ xoài nặng hai mươi lăm ki-lô-gam, giỏ dâu tây nhẹ hơn giỏ xoài tám ki-lô-gam. Hỏi giỏ dâu tây nặng bao nhiêu ki-lô-gam?",
+      "summary": "Giỏ xoài: **25 kg** | Giỏ dâu tây: nhẹ hơn **8 kg** | Giỏ dâu tây: ... kg?",
+      "solution_prompt": "Giỏ dâu tây nặng là:",
+      "n1": 25,
+      "op": "-",
+      "n2": 8,
+      "answer": "17",
+      "unit": "kg",
+      "visual_asset_id": "FLUENT:mango"
+    }
+  ]
+}

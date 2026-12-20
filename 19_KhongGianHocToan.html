@@ -315,7 +315,7 @@ function installSvg(){
   }
   const mapped=window.BE_HOC_ASSETS_288?.mountMappedB20?.(q,el,{onError:fallback});
   if(mapped?.ok)return;
-  if(q.svg&&!isPlaceholderCircleSvg(q.svg)){
+  if(q.svg&&!isPlaceholderCircleSvg(q.svg)&&!/^\s*<svg\b/i.test(String(q.svg))){
    try{
     const doc=new DOMParser().parseFromString('<svg xmlns="'+ns+'" viewBox="0 0 110 80">'+q.svg+'</svg>','image/svg+xml');
     if(!doc.querySelector('parsererror')){
