@@ -63,15 +63,19 @@
     },
     {
       "section_id": "toan_b07_lv2_sec5",
-      "section_title": "Ph?n lo?i ph?p c?ng theo k?t qu?"
+      "section_title": "Phân loại phép cộng theo kết quả"
     },
     {
       "section_id": "toan_b07_lv2_sec6",
-      "section_title": "??t t?nh r?i t?nh ph?p c?ng qua 10"
+      "section_title": "Đặt tính rồi tính phép cộng qua 10"
     },
     {
       "section_id": "toan_b07_lv3_sec6",
-      "section_title": "Ho?n th?nh ph?p t?nh ??t d?c"
+      "section_title": "Hoàn thành phép tính đặt dọc"
+    },
+    {
+      "section_id": "toan_b07_lv2_sec7",
+      "section_title": "Chọn nhiều phép tính đúng"
     }
   ],
   "questions": [
@@ -94,7 +98,7 @@
           "total": 4,
           "left": 1,
           "right": 3,
-          "caption": "T?ch 4 ?? c?ng v?i 9 cho ?? 10"
+          "caption": "Tách 4 để cộng với 9 cho đủ 10"
         }
       },
       "tts": "9 cộng 4 bằng mấy?"
@@ -133,7 +137,7 @@
           "total": 3,
           "left": 2,
           "right": 1,
-          "caption": "T?ch 3 ?? c?ng v?i 8 cho ?? 10"
+          "caption": "Tách 3 để cộng với 8 cho đủ 10"
         }
       },
       "tts": "8 cộng 3 bằng mấy?"
@@ -291,7 +295,7 @@
       "n2": 5,
       "answer": "14",
       "unit": "hộp",
-      "visual_asset_id": "FLUENT:crayon",
+      "visual_asset_id": "KL_SH03_001",
       "tts": "Lớp 2A quyên góp được 9 hộp bút sáp màu và 5 hộp bút chì màu.. Hỏi lớp 2A quyên góp được tất cả bao nhiêu hộp bút?"
     },
     {
@@ -310,7 +314,7 @@
       "n2": 7,
       "answer": "15",
       "unit": "con chim sẻ",
-      "visual_asset_id": "FLUENT:bird",
+      "visual_asset_id": "KL_SH05_006",
       "tts": "Trên cành cây có 8 con chim sẻ, một lúc sau có 7 con chim sẻ nữa bay tới đậu cùng.. Hỏi trên cành cây có tất cả bao nhiêu con chim sẻ?"
     },
     {
@@ -485,7 +489,7 @@
       "n2": 4,
       "answer": "11",
       "unit": "quả dâu tây",
-      "visual_asset_id": "FLUENT:strawberry",
+      "visual_asset_id": "KL_SH01_007",
       "tts": "Giỏ thứ nhất có 7 quả dâu tây, giỏ thứ hai có 4 quả dâu tây.. Hỏi cả hai giỏ có tất cả bao nhiêu quả dâu tây?"
     },
     {
@@ -539,11 +543,40 @@
       "solution_prompt": "Các phép tính bằng 12: 8 + 4, 7 + 5, 9 + 3. Các phép tính bằng 14: 9 + 5, 6 + 8, 7 + 7."
     },
     {
+      "question_id": "toan_b07_lv2_d4_multi",
+      "level": "LV2",
+      "section_id": "toan_b07_lv2_sec7",
+      "archetype": "multiple_choice",
+      "order": 18,
+      "label": "",
+      "theme": "purple",
+      "prompt": "Chọn **tất cả** các phép tính có kết quả bằng **14**:",
+      "tts": "Chọn tất cả các phép tính có kết quả bằng mười bốn.",
+      "choice_prompt": "Có thể chọn nhiều đáp án đúng:",
+      "allow_multiple": true,
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A. 9 + 5"
+        },
+        {
+          "id": "opt_b",
+          "text": "B. 7 + 6"
+        },
+        {
+          "id": "opt_c",
+          "text": "C. 8 + 6"
+        }
+      ],
+      "answer": "opt_a,opt_c",
+      "solution_prompt": "9 + 5 = 14 và 8 + 6 = 14 (còn 7 + 6 = 13)."
+    },
+    {
       "question_id": "toan_b07_lv3_d3_01",
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec1",
       "archetype": "matching_pairs",
-      "order": 18,
+      "order": 19,
       "label": "",
       "theme": "yellow",
       "prompt": "Nối mỗi biểu thức cộng ba số với kết quả đúng:",
@@ -592,7 +625,7 @@
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec2",
       "archetype": "drag_sort",
-      "order": 19,
+      "order": 20,
       "label": "",
       "theme": "purple",
       "mode": "ORDER",
@@ -623,7 +656,7 @@
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec3",
       "archetype": "comparison_sign",
-      "order": 20,
+      "order": 21,
       "label": "",
       "theme": "orange",
       "prompt": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp:",
@@ -671,7 +704,7 @@
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec4",
       "archetype": "multiple_choice",
-      "order": 21,
+      "order": 22,
       "label": "",
       "theme": "blue",
       "prompt": "Trong phép tính **6 + ? = 14**, số thích hợp điền vào dấu hỏi chấm là:",
@@ -708,7 +741,7 @@
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec4",
       "archetype": "multiple_choice",
-      "order": 22,
+      "order": 23,
       "label": "",
       "theme": "pink",
       "prompt": "Hai con xúc xắc nào dưới đây có tổng số chấm ở các mặt trên bằng **11**?\nXúc xắc A: **5 chấm**, Xúc xắc B: **4 chấm**, Xúc xắc C: **6 chấm**.",
@@ -736,7 +769,7 @@
       "level": "LV3",
       "section_id": "toan_b07_lv3_sec5",
       "archetype": "word_problem",
-      "order": 23,
+      "order": 24,
       "label": "Bài 1",
       "theme": "green",
       "prompt": "Trên bờ có **9 con** vịt, dưới ao có **8 con** vịt đang bơi.\nHỏi có ==tất cả== bao nhiêu con vịt?",
@@ -747,7 +780,7 @@
       "n2": 8,
       "answer": "17",
       "unit": "con vịt",
-      "visual_asset_id": "FLUENT:duck",
+      "visual_asset_id": "KL_SH05_005",
       "tts": "Trên bờ có 9 con vịt, dưới ao có 8 con vịt đang bơi.. Hỏi có tất cả bao nhiêu con vịt?"
     },
     {
@@ -762,7 +795,7 @@
       "op": "+",
       "n2": 6,
       "answer": "15",
-      "order": 24
+      "order": 25
     }
   ]
 }

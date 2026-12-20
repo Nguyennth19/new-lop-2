@@ -181,19 +181,23 @@
       "left": [
         {
           "id": "L1",
-          "text": "Quả dưa hấu"
+          "text": "Quả dưa hấu",
+          "asset_id": "KL_SH01_006"
         },
         {
           "id": "L2",
-          "text": "Bao gạo gia đình"
+          "text": "Bao gạo gia đình",
+          "asset_id": "KL_M04_006"
         },
         {
           "id": "L3",
-          "text": "Cặp sách đi học"
+          "text": "Cặp sách đi học",
+          "asset_id": "KL_SH03_007"
         },
         {
           "id": "L4",
-          "text": "Gói đường"
+          "text": "Con cá",
+          "asset_id": "KL_M04_011"
         }
       ],
       "right": [
@@ -215,7 +219,7 @@
         }
       ],
       "answer": "L1:R2,L2:R4,L3:R1,L4:R3",
-      "solution_prompt": "Gói đường khoảng 1 kg, cặp sách khoảng 2 kg, quả dưa hấu khoảng 3 kg, bao gạo khoảng 10 kg."
+      "solution_prompt": "Con cá khoảng 1 kg, cặp sách khoảng 2 kg, quả dưa hấu khoảng 3 kg, bao gạo khoảng 10 kg."
     },
     {
       "question_id": "toan_b15_lv1_d4_01",
@@ -297,19 +301,23 @@
       "items": [
         {
           "id": "it1",
-          "label": "Gói muối 1 kg"
+          "label": "Túi táo 1 kg",
+          "asset_id": "KL_SH01_001"
         },
         {
           "id": "it2",
-          "label": "Bao gạo 10 kg"
+          "label": "Bao gạo 10 kg",
+          "asset_id": "KL_M04_006"
         },
         {
           "id": "it3",
-          "label": "Quả bưởi 2 kg"
+          "label": "Quả dưa hấu 3 kg",
+          "asset_id": "KL_SH01_006"
         },
         {
           "id": "it4",
-          "label": "Thùng cam 8 kg"
+          "label": "Thùng cam 8 kg",
+          "asset_id": "KL_SH01_002"
         }
       ],
       "groups": [
@@ -323,7 +331,7 @@
         }
       ],
       "answer": "g_light:it1+it3,g_heavy:it2+it4",
-      "solution_prompt": "Nhẹ hơn 5 kg: 1 kg, 2 kg. Nặng hơn 5 kg: 8 kg, 10 kg."
+      "solution_prompt": "Nhẹ hơn 5 kg: 1 kg, 3 kg. Nặng hơn 5 kg: 8 kg, 10 kg."
     },
     {
       "question_id": "toan_b15_lv2_d8b_01",
@@ -531,7 +539,7 @@
       "n2": 5,
       "answer": "11",
       "unit": "kg",
-      "visual_asset_id": "FLUENT:red_apple"
+      "visual_asset_id": "KL_SH01_001"
     },
     {
       "question_id": "toan_b15_lv2_w1_02",
@@ -550,7 +558,7 @@
       "n2": 7,
       "answer": "8",
       "unit": "kg",
-      "visual_asset_id": "FLUENT:carrot"
+      "visual_asset_id": "KL_SH02_001"
     },
     {
       "question_id": "toan_b15_lv3_d9_01",
@@ -567,22 +575,22 @@
         {
           "id": "r_an",
           "label": "Nhà An",
-          "contentType": "EMOJI",
-          "symbol": "🍎",
+          "contentType": "ASSET",
+          "asset_id": "KL_SH01_001",
           "itemCount": 4
         },
         {
           "id": "r_binh",
           "label": "Nhà Bình",
-          "contentType": "EMOJI",
-          "symbol": "🍎",
+          "contentType": "ASSET",
+          "asset_id": "KL_SH01_001",
           "itemCount": 7
         },
         {
           "id": "r_chi",
           "label": "Nhà Chi",
-          "contentType": "EMOJI",
-          "symbol": "🍎",
+          "contentType": "ASSET",
+          "asset_id": "KL_SH01_001",
           "itemCount": 5
         }
       ],
@@ -755,7 +763,7 @@
       "n2": 6,
       "answer": "24",
       "unit": "kg",
-      "visual_asset_id": "FLUENT:tangerine"
+      "visual_asset_id": "KL_SH01_002"
     },
     {
       "question_id": "toan_b15_lv3_w1_02",
@@ -774,7 +782,7 @@
       "n2": 8,
       "answer": "17",
       "unit": "kg",
-      "visual_asset_id": "FLUENT:mango"
+      "visual_asset_id": "KL_SH01_004"
     }
   ]
 }

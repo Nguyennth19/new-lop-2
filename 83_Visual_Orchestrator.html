@@ -170,7 +170,7 @@ function uxClassifyVisuals_(screen){
     }
    }else if(imgEl){
     const src=typeof imgEl.getAttribute==='function'?String(imgEl.getAttribute('src')||''):String(imgEl.src||'');
-    if(/\.svg(?:\?|$)/i.test(src)||/KL_SVG_/i.test(src)){
+    if((/\.svg(?:\?|$)/i.test(src)&&!/\/FLAT\/|fluent-emoji/i.test(src))||/KL_SVG_/i.test(src)){
      isDataVisual=true;
     }
    }
