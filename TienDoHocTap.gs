@@ -252,6 +252,43 @@ function tdAppendRowsBatch_(sheet, headers, records) {
  * API Máy chủ: Chấm bài và cộng sao cho MỌI bài học Toán 2 (toan_b1 -> toan_b75).
  * Giữ nguyên ThanhTichMayChu.gs cho Bài 20 legacy; dùng chung 2 sổ 90_Lan_lam_bai & 91_So_sao.
  */
+function tdLayBanDoDapAn_(lessonId) {
+  const id = String(lessonId || '').trim();
+  if (!id) return {};
+  try {
+    const entry = khoTimEntryBaiHoc_(id, false);
+    const revTag = String((entry && (entry.sha256 || entry.version || entry.updatedAt)) || 'v0').slice(0, 16);
+    const cache = CacheService.getScriptCache();
+    const cacheKey = 'td_ans_v1_' + id + '_' + revTag;
+    const hit = cache.get(cacheKey);
+    if (hit) {
+      try { return JSON.parse(hit); } catch (e) {}
+    }
+    const fileRel = String((entry && entry.file) || ('data/lessons/' + id + '.json')).replace(/^\/+/, '');
+    const jsonUrl = String((entry && entry.rawUrl) || (KHO_GH_RAW_BASE + fileRel)).trim();
+    const rawData = khoTaiJsonGitHub_(jsonUrl);
+    const rawItems = Array.isArray(rawData)
+      ? rawData
+      : (Array.isArray(rawData && rawData.questions) ? rawData.questions : []);
+    const map = {};
+    for (let i = 0; i < rawItems.length; i++) {
+      const it = rawItems[i] || {};
+      const qid = String(it.question_id || it.id || '').trim();
+      const ans = it.answer !== undefined ? it.answer : it.ans;
+      if (qid && ans !== undefined && ans !== null && String(ans).trim() !== '') {
+        map[qid] = String(ans).trim();
+      }
+    }
+    try {
+      const serialized = JSON.stringify(map);
+      if (serialized.length < 95000) cache.put(cacheKey, serialized, 300);
+    } catch (e) {}
+    return map;
+  } catch (e) {
+    return {};
+  }
+}
+
 function ghiNhanKetQuaToanDaBai(payload) {
   const lessonId = String(payload && payload.lessonId || '').trim();
   const lv = String(payload && payload.level || '').trim().toUpperCase();
@@ -305,6 +342,7 @@ function ghiNhanKetQuaToanDaBai(payload) {
 
     const data = khoLayBaiHoc_(lessonId);
     const questions = achSelect_(data, lv);
+    const ansMap = tdLayBanDoDapAn_(lessonId);
     if (!questions.length) throw Error('Không tìm thấy câu hỏi hợp lệ cho ' + lessonId + ' (' + lv + ')');
 
     let correct = 0;
@@ -327,7 +365,8 @@ function ghiNhanKetQuaToanDaBai(payload) {
       }
       const filled = keys.some(k => String(a[k] === undefined || a[k] === null ? '' : a[k]).trim() !== '');
       if (filled) answered++;
-      if (tdCheckQuestion_(q, a)) {
+      const qForGrade = (q.answer !== undefined && String(q.answer).trim() !== '') ? q : Object.assign({}, q, { answer: ansMap[q.id] !== undefined ? ansMap[q.id] : '' });
+      if (tdCheckQuestion_(qForGrade, a)) {
         correct++;
         correctIds.push(q.id);
       }

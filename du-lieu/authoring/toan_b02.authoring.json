@@ -68,7 +68,7 @@
     },
     {
       "section_id": "toan_b02_lv3_sec5",
-      "section_title": "Ph?t hi?n s? ghi sai tr?n tia s?"
+      "section_title": "Phát hiện số ghi sai trên tia số"
     }
   ],
   "questions": [
@@ -232,25 +232,22 @@
       "order": 7,
       "label": "",
       "theme": "yellow",
-      "prompt": "Khẳng định nào dưới đây là **đúng**?",
-      "choice_prompt": "Chọn đáp án đúng:",
+      "prompt": "Nhận định sau **Đúng** hay **Sai**: \"Trên tia số, số **19** đứng ngay bên trái số **20**.\"",
+      "choice_prompt": "Chọn Đúng hoặc Sai:",
       "allow_multiple": false,
       "options": [
         {
           "id": "opt_a",
-          "text": "A. Số liền trước của 14 là 15"
+          "text": "Đúng"
         },
         {
           "id": "opt_b",
-          "text": "B. Số liền sau của 17 là 18"
-        },
-        {
-          "id": "opt_c",
-          "text": "C. Số liền trước của 1 là 2"
+          "text": "Sai"
         }
       ],
-      "answer": "opt_b",
-      "tts": "Khẳng định nào dưới đây là đúng?"
+      "answer": "opt_a",
+      "tts": "Nhận định sau đúng hay sai: Trên tia số, số mười chín đứng ngay bên trái số hai mươi.",
+      "solution_prompt": "19 là số liền trước của 20 nên đứng ngay bên trái số 20 trên tia số."
     },
     {
       "question_id": "toan_b02_lv1_d6_01",
@@ -557,7 +554,7 @@
       "n2": 1,
       "answer": "13",
       "unit": "con vịt",
-      "visual_asset_id": "",
+      "visual_asset_id": "KL_SH05_005",
       "svg_template": {
         "name": "number_line",
         "spec": {
@@ -789,7 +786,7 @@
       "n2": 1,
       "answer": "7",
       "unit": "làn",
-      "visual_asset_id": "",
+      "visual_asset_id": "KL_SH05_003",
       "svg_template": {
         "name": "number_line",
         "spec": {
@@ -822,7 +819,7 @@
       "n2": 1,
       "answer": "30",
       "unit": "chiếc bánh quy",
-      "visual_asset_id": "FLUENT:cookie",
+      "visual_asset_id": "KL_SH02_009",
       "tts": "Khay thứ nhất có 29 chiếc bánh quy, khay thứ hai có nhiều hơn khay thứ nhất 1 chiếc bánh quy.. Hỏi khay thứ hai có bao nhiêu chiếc bánh quy?"
     }
   ]

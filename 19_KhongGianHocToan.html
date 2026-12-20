@@ -117,7 +117,7 @@ function section(s,i){
 function structured(q){
  if(!q.valid||!q.displayOnly||!q.visualContract)return invalid(q);
  const desc=String(q.prompt||q.label||'Bài tập tương tác');
- const hasMedia=Boolean(String(q.svg||'').trim()||(q.visualContract&&q.visualContract.assetId));
+ const hasFullSvg=/^\s*<svg\b/i.test(String(q.svg||''));const hasMedia=Boolean((!hasFullSvg&&String(q.svg||'').trim())||(q.visualContract&&q.visualContract.assetId));
  return baseCard(q,(hasMedia?'<div class="ml-word-head ml-structured-media"><div class="ml-svg" data-ml-svg="'+E(q.id)+'" role="img" aria-label="Hình minh họa"></div><p class="ml-structured-prompt">'+E(desc)+'</p></div>':'<p class="ml-structured-prompt">'+E(desc)+'</p>')+'<div class="ml-structured-host" data-visual-slot="'+E(q.id)+'" aria-label="Nội dung bài tập tương tác"></div>','ml-structured-card ml-word-structured');
 }
 function input(q,key,max,extra=''){
@@ -218,7 +218,8 @@ function gradeInteractiveVisual(q){
  if(q.type==='choice'||q.type==='matching'||q.type==='geometry'){
   target=rawExp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
  }
- const ok=Boolean(target)&&chosen===target;
+ if(!target){if(slot){slot.classList.remove('ml-right','ml-wrong');}gradingState[q.id]=chosen!==''?'pending':'empty';return false;}
+ const ok=chosen===target;
  if(slot){
   slot.classList.toggle('ml-right',ok);
   slot.classList.toggle('ml-wrong',!ok&&chosen!=='');
@@ -245,6 +246,8 @@ function gradeQuestion(q){
  if(!q.valid)return false;
  if(isInteractiveVisual(q))return gradeInteractiveVisual(q);
  const f=fields(q);if(!f.length)return false;
+ const hasLocalKey=(q.type==='missing_digit')||(q.answer!==undefined&&String(q.answer).trim()!=='');
+ if(!hasLocalKey){f.forEach(el=>{el.classList.remove('ml-right','ml-wrong');el.classList.toggle('ml-empty',el.value.trim()==='');});gradingState[q.id]=f.every(x=>!x.value.trim())?'empty':'pending';return false;}
  const ok=danhGiaCauToan(q,k=>keyValue(q,k));
  f.forEach(el=>el.classList.toggle('ml-right',ok));
  f.forEach(el=>el.classList.toggle('ml-wrong',!ok&&el.value!==''));
@@ -265,6 +268,57 @@ function gradeLevel(){
  renderResults();
  if(currentLessonId==='toan_b20'&&typeof THANH_TICH_GUI!=='undefined'){THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);}else{const syncEl=shell().querySelector('#mlRewardSync');if(syncEl){syncEl.dataset.status='ok';syncEl.textContent='Đã chấm xong ('+record.correct+'/'+record.total+' câu đúng) · Ví sao máy chủ hiện đang bật cho Bài 20.';}}
 }
+window.KL_APPLY_SERVER_GRADE=function(result){
+ if(!result||!result.ok)return;
+ const rLesson=String(result.lessonId||'').trim();
+ const rLv=String(result.level||'').trim().toUpperCase();
+ if(rLesson!==currentLessonId||rLv!==view)return;
+ const correctSet=new Set(Array.isArray(result.correctIds)?result.correctIds.map(String):[]);
+ const qs=activeQuestions().filter(q=>q&&q.valid&&q.level===view);
+ qs.forEach(q=>{
+  const ok=correctSet.has(q.id);
+  const answered=isQuestionAnswered(q);
+  gradingState[q.id]=ok?'correct':(answered?'wrong':'empty');
+  if(ok)cauDaDungToan[q.id]=true;
+  const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
+  if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star)star.textContent=ok?'\u2713':'';}
+  if(isInteractiveVisual(q)){
+   const slot=getInteractiveSlot(q);
+   if(slot){
+    slot.classList.toggle('ml-right',ok);
+    slot.classList.toggle('ml-wrong',!ok&&answered);
+    if(q.type==='choice'){
+     slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
+      const sel=btn.classList.contains('selected')||!!btn.querySelector('.g74-choice-answer.selected');
+      btn.classList.toggle('ml-right',sel&&ok);
+      btn.classList.toggle('ml-wrong',sel&&!ok);
+     });
+    }else if(q.type==='matching'){
+     slot.querySelectorAll('.g74-match-card,[data-match-id]').forEach(btn=>{
+      const paired=btn.classList.contains('paired');
+      btn.classList.toggle('ml-right',paired&&ok);
+      btn.classList.toggle('ml-wrong',paired&&!ok);
+     });
+    }
+   }
+  }else{
+   const f=fields(q);
+   f.forEach(el=>{
+    el.classList.toggle('ml-right',ok);
+    el.classList.toggle('ml-wrong',!ok&&el.value.trim()!=='');
+    el.classList.toggle('ml-empty',!ok&&el.value.trim()==='');
+   });
+  }
+ });
+ const prev=submissions[view]||{at:new Date().toISOString(),seconds:0,answered:qs.filter(isQuestionAnswered).length};
+ submissions[view]=Object.assign({},prev,{
+  total:Number(result.total)||qs.length,
+  correct:Number(result.score)||correctSet.size,
+  answered:qs.filter(isQuestionAnswered).length
+ });
+ afterGrade();
+ renderResults();
+};
 function resetLevel(){
  if(!fullData||view==='THEORY')return;
  const qs=activeQuestions().filter(q=>q.level===view);
@@ -294,7 +348,7 @@ function restoreDrafts(){
 function installSvg(){
  const root=shell();const ns='http://www.w3.org/2000/svg';
  const tags=new Set(['svg','circle','rect','polygon','path','text','ellipse','line','polyline']);
- const attrs=new Set(['viewBox','cx','cy','r','rx','ry','x','y','x1','y1','x2','y2','width','height','points','d','fill','stroke','stroke-width','font-size','font-weight','text-anchor','transform','opacity']);
+ const attrs=new Set(['viewBox','cx','cy','r','rx','ry','x','y','x1','y1','x2','y2','width','height','points','d','fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','font-size','font-weight','font-family','text-anchor','transform','opacity']);
  const isPlaceholderCircleSvg=s=>/<circle[^>]*cx="38"[^>]*cy="40"[^>]*r="14"[^>]*fill="#fde68a"/i.test(String(s||''));
  const copy=node=>{
   if(node.nodeType!==1||!tags.has(node.localName))return null;
@@ -315,9 +369,11 @@ function installSvg(){
   }
   const mapped=window.BE_HOC_ASSETS_288?.mountMappedB20?.(q,el,{onError:fallback});
   if(mapped?.ok)return;
-  if(q.svg&&!isPlaceholderCircleSvg(q.svg)&&!/^\s*<svg\b/i.test(String(q.svg))){
+  if(q.svg&&!isPlaceholderCircleSvg(q.svg)){
    try{
-    const doc=new DOMParser().parseFromString('<svg xmlns="'+ns+'" viewBox="0 0 110 80">'+q.svg+'</svg>','image/svg+xml');
+    const rawSvg=String(q.svg).trim();
+    const xml=/^<svg\b/i.test(rawSvg)?rawSvg:('<svg xmlns="'+ns+'" viewBox="0 0 110 80">'+rawSvg+'</svg>');
+    const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
     if(!doc.querySelector('parsererror')){
      const safe=copy(doc.documentElement);if(safe){el.appendChild(safe);return;}
     }
