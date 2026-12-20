@@ -173,7 +173,7 @@ function tdCheckQuestion_(q, fields) {
       : (((n1 % 10) + (n2 % 10)) >= 10 ? '1' : '0');
 
     const carryGot = v('carry') !== '' ? v('carry') : v('borrow');
-    if (op === '-' && carryGot === '' && needCarryOrBorrow === '0') return true;
+    if (carryGot === '' && needCarryOrBorrow === '0') return true;
     return carryGot === needCarryOrBorrow;
   }
 
@@ -438,6 +438,7 @@ function ghiNhanKetQuaToanDaBai(payload) {
       level: lv,
       score: correct,
       total: questions.length,
+      correctIds: correctIds,
       starsAwarded: newLedgerRecords.reduce((s, r) => s + Number(r.delta || 0), 0),
       summary: achSummary_(attemptSheet, pointsSheet)
     };
