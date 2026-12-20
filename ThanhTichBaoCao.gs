@@ -22,7 +22,8 @@ function achBadges_(attempts,events){
  const days=[...new Set(scored.map(a=>achDay_(achDate_(a.at_utc))))];
  const completed=new Set(events.filter(e=>e.event_type==='level_done').map(e=>e.lesson_id+':'+e.level));
  const lessonCount=new Set(events.filter(e=>e.event_type==='level_done').map(e=>e.lesson_id)).size;
- const doneMath=new Set(events.filter(e=>e.event_type==='level_done'&&e.lesson_id==='toan_b20').map(e=>e.lesson_id)).size;
+ const doneMath=new Set(events.filter(e=>e.event_type==='level_done'&&/^toan_b\d{1,3}$/.test(String(e.lesson_id||''))).map(e=>e.lesson_id)).size;
+ const masteredAny=[...new Set(events.filter(e=>e.event_type==='level_done').map(e=>String(e.lesson_id||'')))].some(lid=>['LV1','LV2','LV3'].every(l=>completed.has(lid+':'+l)));
  const keys=events.map(e=>e.event_type), windows=achBadgeWindows_(days);
  const defs=[
   ['FIRST_STEP','Ngôi sao đầu tiên','Hoàn thành cấp độ đầu tiên',completed.size,1],
@@ -33,7 +34,7 @@ function achBadges_(attempts,events){
   ['MATH_10','Nhà toán học nhí','Hoàn thành 10 bài Toán',doneMath,10],
   ['VIET_10','Bạn yêu tiếng Việt','Hoàn thành 10 bài Tiếng Việt',0,10],
   ['EN_10','English Explorer','Hoàn thành 10 bài Tiếng Anh',0,10],
-  ['FULL_MASTERY','Thám hiểm ba cấp độ','Hoàn thành cả LV1, LV2, LV3 của một bài', ['LV1','LV2','LV3'].every(l=>completed.has('toan_b20:'+l))?1:0,1],
+  ['FULL_MASTERY','Thám hiểm ba cấp độ','Hoàn thành cả LV1, LV2, LV3 của một bài', masteredAny?1:0,1],
   ['IMPROVE_20','Tiến bộ vượt bậc','Tăng kết quả so với lần đầu',keys.includes('improved')?1:0,1],
   ['THIRTY','Siêu khám phá','Hoàn thành 30 bài học',lessonCount,30],
   ['MONTH_GOAL','Chiến binh tháng','3 tuần có ít nhất 3 ngày học trong cùng tháng',windows.monthMax,3]
@@ -66,15 +67,34 @@ function achAnalyses_(attempts){
  });
  const skills=[];
  try{
-  const source=layBaiToan20(),latest={};
-  attempts.filter(a=>a.lesson_id==='toan_b20').forEach(a=>{
-   if(!latest[a.level]||achDate_(a.at_utc)>achDate_(latest[a.level].at_utc))latest[a.level]=a;
+  const kindMap={
+   mental:'Tính nhẩm',vertical:'Đặt tính',missing_digit:'Đặt tính / Điền số',
+   word_problem:'Toán lời văn',choice:'Trắc nghiệm',matching:'Nối cặp',
+   drag_sort:'Sắp xếp & Phân loại',comparison:'So sánh',
+   capacity:'Đo dung tích (l)',weight:'Đo khối lượng (kg)',measurement:'Đo lường',
+   pictograph:'Biểu đồ tranh',geometry:'Hình học'
+  };
+  const latestByKey={};
+  attempts.forEach(a=>{
+   const lid=String(a.lesson_id||'').trim(),lv=String(a.level||'').trim().toUpperCase();
+   if(!/^toan_b\d{1,3}$/.test(lid)||!/^LV[123]$/.test(lv))return;
+   const k=lid+'|'+lv;
+   if(!latestByKey[k]||achDate_(a.at_utc)>achDate_(latestByKey[k].at_utc))latestByKey[k]=a;
   });
-  const groups={};
-  Object.entries(latest).forEach(([lv,a])=>{
+  const recentEntries=Object.values(latestByKey)
+   .sort((a,b)=>achDate_(b.at_utc)-achDate_(a.at_utc))
+   .slice(0,18);
+  const lessonCache={},groups={};
+  recentEntries.forEach(a=>{
+   const lid=String(a.lesson_id||'').trim(),lv=String(a.level||'').trim().toUpperCase();
+   if(!(lid in lessonCache)){
+    try{lessonCache[lid]=lid==='toan_b20'?layBaiToan20():khoLayBaiHoc_(lid);}catch(_){lessonCache[lid]=null;}
+   }
+   const source=lessonCache[lid];
+   if(!source||!Array.isArray(source.questions))return;
    let correct=[];try{correct=JSON.parse(String(a.correct_ids||'[]'))}catch(e){}
    achSelect_(source,lv).forEach(q=>{
-    const kind=q.type==='mental'?'Tính nhẩm':q.type==='vertical'?'Đặt tính':q.type==='word_problem'?'Toán lời văn':'Tìm chữ số';
+    const kind=kindMap[q.type]||'Luyện tập';
     const key=lv+' / '+kind,group=groups[key]||(groups[key]={name:key,correct:0,total:0});
     group.total++;if(correct.includes(q.id))group.correct++;
    });
