@@ -218,7 +218,8 @@ function gradeInteractiveVisual(q){
  if(q.type==='choice'||q.type==='matching'||q.type==='geometry'){
   target=rawExp.split(',').map(x=>x.trim()).filter(Boolean).sort().join(',');
  }
- const ok=Boolean(target)&&chosen===target;
+ if(!target){if(slot){slot.classList.remove('ml-right','ml-wrong');}gradingState[q.id]=chosen!==''?'pending':'empty';return false;}
+ const ok=chosen===target;
  if(slot){
   slot.classList.toggle('ml-right',ok);
   slot.classList.toggle('ml-wrong',!ok&&chosen!=='');
@@ -245,6 +246,8 @@ function gradeQuestion(q){
  if(!q.valid)return false;
  if(isInteractiveVisual(q))return gradeInteractiveVisual(q);
  const f=fields(q);if(!f.length)return false;
+ const hasLocalKey=(q.type==='missing_digit')||(q.answer!==undefined&&String(q.answer).trim()!=='');
+ if(!hasLocalKey){f.forEach(el=>{el.classList.remove('ml-right','ml-wrong');el.classList.toggle('ml-empty',el.value.trim()==='');});gradingState[q.id]=f.every(x=>!x.value.trim())?'empty':'pending';return false;}
  const ok=danhGiaCauToan(q,k=>keyValue(q,k));
  f.forEach(el=>el.classList.toggle('ml-right',ok));
  f.forEach(el=>el.classList.toggle('ml-wrong',!ok&&el.value!==''));
@@ -265,6 +268,57 @@ function gradeLevel(){
  renderResults();
  if(currentLessonId==='toan_b20'&&typeof THANH_TICH_GUI!=='undefined'){THANH_TICH_GUI.send(currentLessonId,view,qs,fields,record.seconds);}else{const syncEl=shell().querySelector('#mlRewardSync');if(syncEl){syncEl.dataset.status='ok';syncEl.textContent='Đã chấm xong ('+record.correct+'/'+record.total+' câu đúng) · Ví sao máy chủ hiện đang bật cho Bài 20.';}}
 }
+window.KL_APPLY_SERVER_GRADE=function(result){
+ if(!result||!result.ok)return;
+ const rLesson=String(result.lessonId||'').trim();
+ const rLv=String(result.level||'').trim().toUpperCase();
+ if(rLesson!==currentLessonId||rLv!==view)return;
+ const correctSet=new Set(Array.isArray(result.correctIds)?result.correctIds.map(String):[]);
+ const qs=activeQuestions().filter(q=>q&&q.valid&&q.level===view);
+ qs.forEach(q=>{
+  const ok=correctSet.has(q.id);
+  const answered=isQuestionAnswered(q);
+  gradingState[q.id]=ok?'correct':(answered?'wrong':'empty');
+  if(ok)cauDaDungToan[q.id]=true;
+  const card=shell().querySelector('[data-ml-q-card="'+q.id+'"]');
+  if(card){card.classList.toggle('ml-correct',ok);const star=card.querySelector('.ml-earned');if(star)star.textContent=ok?'\u2713':'';}
+  if(isInteractiveVisual(q)){
+   const slot=getInteractiveSlot(q);
+   if(slot){
+    slot.classList.toggle('ml-right',ok);
+    slot.classList.toggle('ml-wrong',!ok&&answered);
+    if(q.type==='choice'){
+     slot.querySelectorAll('.g74-choice-option').forEach(btn=>{
+      const sel=btn.classList.contains('selected')||!!btn.querySelector('.g74-choice-answer.selected');
+      btn.classList.toggle('ml-right',sel&&ok);
+      btn.classList.toggle('ml-wrong',sel&&!ok);
+     });
+    }else if(q.type==='matching'){
+     slot.querySelectorAll('.g74-match-card,[data-match-id]').forEach(btn=>{
+      const paired=btn.classList.contains('paired');
+      btn.classList.toggle('ml-right',paired&&ok);
+      btn.classList.toggle('ml-wrong',paired&&!ok);
+     });
+    }
+   }
+  }else{
+   const f=fields(q);
+   f.forEach(el=>{
+    el.classList.toggle('ml-right',ok);
+    el.classList.toggle('ml-wrong',!ok&&el.value.trim()!=='');
+    el.classList.toggle('ml-empty',!ok&&el.value.trim()==='');
+   });
+  }
+ });
+ const prev=submissions[view]||{at:new Date().toISOString(),seconds:0,answered:qs.filter(isQuestionAnswered).length};
+ submissions[view]=Object.assign({},prev,{
+  total:Number(result.total)||qs.length,
+  correct:Number(result.score)||correctSet.size,
+  answered:qs.filter(isQuestionAnswered).length
+ });
+ afterGrade();
+ renderResults();
+};
 function resetLevel(){
  if(!fullData||view==='THEORY')return;
  const qs=activeQuestions().filter(q=>q.level===view);
