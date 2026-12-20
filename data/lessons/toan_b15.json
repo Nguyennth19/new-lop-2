@@ -176,7 +176,7 @@
     "group": "",
     "theme": "blue",
     "summary": "",
-    "solution_prompt": "Gói đường khoảng 1 kg, cặp sách khoảng 2 kg, quả dưa hấu khoảng 3 kg, bao gạo khoảng 10 kg.",
+    "solution_prompt": "Con cá khoảng 1 kg, cặp sách khoảng 2 kg, quả dưa hấu khoảng 3 kg, bao gạo khoảng 10 kg.",
     "tts": "Nối mỗi đồ vật với cân nặng ước lượng hợp lý.",
     "svg": "",
     "puzzle_json": "",
@@ -189,7 +189,7 @@
     "semantic_label": "",
     "count_unit": "",
     "exact_quantity": "",
-    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv1_d3_01\",\"relationMode\":\"SINGLE_RELATION\",\"leftItems\":[{\"id\":\"L1\",\"content\":{\"type\":\"TEXT\",\"text\":\"Quả dưa hấu\"}},{\"id\":\"L2\",\"content\":{\"type\":\"TEXT\",\"text\":\"Bao gạo gia đình\"}},{\"id\":\"L3\",\"content\":{\"type\":\"TEXT\",\"text\":\"Cặp sách đi học\"}},{\"id\":\"L4\",\"content\":{\"type\":\"TEXT\",\"text\":\"Gói đường\"}}],\"rightItems\":[{\"id\":\"R1\",\"content\":{\"type\":\"TEXT\",\"text\":\"2 kg\"}},{\"id\":\"R2\",\"content\":{\"type\":\"TEXT\",\"text\":\"3 kg\"}},{\"id\":\"R3\",\"content\":{\"type\":\"TEXT\",\"text\":\"1 kg\"}},{\"id\":\"R4\",\"content\":{\"type\":\"TEXT\",\"text\":\"10 kg\"}}]}"
+    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv1_d3_01\",\"relationMode\":\"SINGLE_RELATION\",\"leftItems\":[{\"id\":\"L1\",\"content\":{\"type\":\"MIXED\",\"text\":\"Quả dưa hấu\",\"assetId\":\"KL_SH01_006\"}},{\"id\":\"L2\",\"content\":{\"type\":\"MIXED\",\"text\":\"Bao gạo gia đình\",\"assetId\":\"KL_M04_006\"}},{\"id\":\"L3\",\"content\":{\"type\":\"MIXED\",\"text\":\"Cặp sách đi học\",\"assetId\":\"KL_SH03_007\"}},{\"id\":\"L4\",\"content\":{\"type\":\"MIXED\",\"text\":\"Con cá\",\"assetId\":\"KL_M04_011\"}}],\"rightItems\":[{\"id\":\"R1\",\"content\":{\"type\":\"TEXT\",\"text\":\"2 kg\"}},{\"id\":\"R2\",\"content\":{\"type\":\"TEXT\",\"text\":\"3 kg\"}},{\"id\":\"R3\",\"content\":{\"type\":\"TEXT\",\"text\":\"1 kg\"}},{\"id\":\"R4\",\"content\":{\"type\":\"TEXT\",\"text\":\"10 kg\"}}]}"
   },
   {
     "question_id": "toan_b15_lv1_d4_01",
@@ -272,7 +272,7 @@
     "group": "",
     "theme": "green",
     "summary": "",
-    "solution_prompt": "Nhẹ hơn 5 kg: 1 kg, 2 kg. Nặng hơn 5 kg: 8 kg, 10 kg.",
+    "solution_prompt": "Nhẹ hơn 5 kg: 1 kg, 3 kg. Nặng hơn 5 kg: 8 kg, 10 kg.",
     "tts": "Phân loại các vật sau vào nhóm nhẹ hơn năm ki-lô-gam hoặc nặng hơn năm ki-lô-gam.",
     "svg": "",
     "puzzle_json": "",
@@ -285,7 +285,7 @@
     "semantic_label": "",
     "count_unit": "",
     "exact_quantity": "",
-    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv1_d6_01\",\"mode\":\"SORT\",\"prompt\":\"Phân loại các vật sau vào nhóm **nhẹ hơn 5 kg** hoặc **nặng hơn 5 kg**:\",\"items\":[{\"id\":\"it1\",\"label\":\"Gói muối 1 kg\"},{\"id\":\"it2\",\"label\":\"Bao gạo 10 kg\"},{\"id\":\"it3\",\"label\":\"Quả bưởi 2 kg\"},{\"id\":\"it4\",\"label\":\"Thùng cam 8 kg\"}],\"groups\":[{\"id\":\"g_light\",\"label\":\"Nhẹ hơn 5 kg\"},{\"id\":\"g_heavy\",\"label\":\"Nặng hơn 5 kg\"}]}"
+    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv1_d6_01\",\"mode\":\"SORT\",\"prompt\":\"Phân loại các vật sau vào nhóm **nhẹ hơn 5 kg** hoặc **nặng hơn 5 kg**:\",\"items\":[{\"id\":\"it1\",\"label\":\"Túi táo 1 kg\",\"assetId\":\"KL_SH01_001\"},{\"id\":\"it2\",\"label\":\"Bao gạo 10 kg\",\"assetId\":\"KL_M04_006\"},{\"id\":\"it3\",\"label\":\"Quả dưa hấu 3 kg\",\"assetId\":\"KL_SH01_006\"},{\"id\":\"it4\",\"label\":\"Thùng cam 8 kg\",\"assetId\":\"KL_SH01_002\"}],\"groups\":[{\"id\":\"g_light\",\"label\":\"Nhẹ hơn 5 kg\"},{\"id\":\"g_heavy\",\"label\":\"Nặng hơn 5 kg\"}]}"
   },
   {
     "question_id": "toan_b15_lv2_d8b_01",
@@ -469,7 +469,7 @@
     "svg": "",
     "puzzle_json": "",
     "metadata_json": "",
-    "asset_id": "FLUENT:red_apple",
+    "asset_id": "KL_SH01_001",
     "visual_intent": "DECORATIVE",
     "section_title": "Giải toán có lời văn về ki-lô-gam",
     "renderer_id": "",
@@ -501,7 +501,7 @@
     "svg": "",
     "puzzle_json": "",
     "metadata_json": "",
-    "asset_id": "FLUENT:carrot",
+    "asset_id": "KL_SH02_001",
     "visual_intent": "DECORATIVE",
     "section_title": "Giải toán có lời văn về ki-lô-gam",
     "renderer_id": "",
@@ -541,7 +541,7 @@
     "semantic_label": "",
     "count_unit": "",
     "exact_quantity": "",
-    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv3_d9_01\",\"mode\":\"ASSESSMENT\",\"rows\":[{\"id\":\"r_an\",\"label\":\"Nhà An\",\"contentType\":\"EMOJI\",\"itemCount\":4,\"symbol\":\"🍎\"},{\"id\":\"r_binh\",\"label\":\"Nhà Bình\",\"contentType\":\"EMOJI\",\"itemCount\":7,\"symbol\":\"🍎\"},{\"id\":\"r_chi\",\"label\":\"Nhà Chi\",\"contentType\":\"EMOJI\",\"itemCount\":5,\"symbol\":\"🍎\"}],\"questions\":[{\"id\":\"sq1\",\"type\":\"COMPARE_DIFFERENCE\",\"prompt\":\"Nhà Bình có **nhiều hơn** nhà An bao nhiêu ki-lô-gam táo?\",\"rowId\":\"r_binh\",\"otherRowId\":\"r_an\",\"relation\":\"MORE_THAN\"}]}"
+    "public_variant_json": "{\"exerciseId\":\"toan_b15_lv3_d9_01\",\"mode\":\"ASSESSMENT\",\"rows\":[{\"id\":\"r_an\",\"label\":\"Nhà An\",\"contentType\":\"ASSET\",\"itemCount\":4,\"assetId\":\"KL_SH01_001\"},{\"id\":\"r_binh\",\"label\":\"Nhà Bình\",\"contentType\":\"ASSET\",\"itemCount\":7,\"assetId\":\"KL_SH01_001\"},{\"id\":\"r_chi\",\"label\":\"Nhà Chi\",\"contentType\":\"ASSET\",\"itemCount\":5,\"assetId\":\"KL_SH01_001\"}],\"questions\":[{\"id\":\"sq1\",\"type\":\"COMPARE_DIFFERENCE\",\"prompt\":\"Nhà Bình có **nhiều hơn** nhà An bao nhiêu ki-lô-gam táo?\",\"rowId\":\"r_binh\",\"otherRowId\":\"r_an\",\"relation\":\"MORE_THAN\"}]}"
   },
   {
     "question_id": "toan_b15_lv3_d8b_01",
@@ -693,7 +693,7 @@
     "svg": "",
     "puzzle_json": "",
     "metadata_json": "",
-    "asset_id": "FLUENT:tangerine",
+    "asset_id": "KL_SH01_002",
     "visual_intent": "DECORATIVE",
     "section_title": "Giải toán có lời văn vận dụng",
     "renderer_id": "",
@@ -725,7 +725,7 @@
     "svg": "",
     "puzzle_json": "",
     "metadata_json": "",
-    "asset_id": "FLUENT:mango",
+    "asset_id": "KL_SH01_004",
     "visual_intent": "DECORATIVE",
     "section_title": "Giải toán có lời văn vận dụng",
     "renderer_id": "",
