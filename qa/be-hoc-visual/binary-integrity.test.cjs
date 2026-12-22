@@ -20,7 +20,7 @@ eq(root.BE_HOC_ASSETS_288.count,288);eq(root.BE_HOC_ASSETS_288.labelApprovedCoun
 for(const entry of data.assets){
  const r=root.BE_HOC_ASSETS_288.resolve(entry.assetId);
  eq(r.ok,true);
- ok(r.url.includes('/'+data.releaseCommit+'/'),"sha pin drift");
+ ok(r.url.includes('/'+data.releaseCommit+'/')||r.url.includes('@'+data.releaseCommit+'/'),"sha pin drift");
  ok(r.url.endsWith(entry.path.slice('hinh-anh/webp-g7/v1/'.length)),"wrong url");
  eq(r.quantityApproved,false);
 }

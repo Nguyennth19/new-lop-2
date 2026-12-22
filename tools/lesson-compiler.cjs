@@ -157,11 +157,29 @@ function buildPublicVariant(q, routeInfo) {
     if (leftItems.length < 2 || rightItems.length < 2) {
       throw new Error(`Câu nối cặp ${q.question_id} cần tối thiểu 2 mục mỗi cột`);
     }
+    const shuffledRight = rightItems.slice();
+    const seedStr = String(q.question_id || 'matching');
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    const origIds = shuffledRight.map(x => x.id);
+    for (let i = shuffledRight.length - 1; i > 0; i--) {
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+      const j = h % (i + 1);
+      const tmp = shuffledRight[i];
+      shuffledRight[i] = shuffledRight[j];
+      shuffledRight[j] = tmp;
+    }
+    if (shuffledRight.every((x, i) => x.id === origIds[i])) {
+      shuffledRight.push(shuffledRight.shift());
+    }
     return {
       exerciseId: String(q.question_id),
       relationMode: q.relation_mode || 'SINGLE_RELATION',
       leftItems,
-      rightItems
+      rightItems: shuffledRight
     };
   }
 
