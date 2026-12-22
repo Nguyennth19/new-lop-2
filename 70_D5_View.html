@@ -58,14 +58,13 @@
    status.textContent=Object.values(s.pieces).filter(p=>p.placedTargetId!==null).length+' / '+plan.items.length+' mảnh đã đặt (chưa chấm đúng/sai)';
    const active=s.activePieceId;
    for(const p of plan.items){
-    const b=make('button','g74-tangram-piece',p.label);b.textContent=p.label+
-      ' • '+s.pieces[p.id].rotation+'°'+(s.pieces[p.id].placedTargetId?' • đã đặt':'');
+    const b=make('button','g74-tangram-piece',p.label);b.textContent=p.label+(s.pieces[p.id].placedTargetId?' • đã đặt':'');
     b.classList.toggle('selected',active===p.id);b.setAttribute('aria-pressed',String(active===p.id));
     b.addEventListener('click',()=>{engine.selectPiece(p.id);notify();});pieceList.append(b);
    }
    for(const [label,fn] of [
-    ['↻ Xoay +90°',()=>engine.rotatePiece(active,90)],
-    ['↺ Xoay −90°',()=>engine.rotatePiece(active,-90)],
+    ['↻ Xoay phải',()=>engine.rotatePiece(active,90)],
+    ['↺ Xoay trái',()=>engine.rotatePiece(active,-90)],
     ['Bỏ vị trí đã đặt',()=>engine.unplacePiece(active)]
    ]){
     const b=make('button','g74-tangram-tool',label);b.textContent=label;b.disabled=!active;

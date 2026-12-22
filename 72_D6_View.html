@@ -28,12 +28,12 @@
      const img=doc.createElement('img');img.src=asset.url;img.alt=item.alt||item.label||'Hình minh họa';img.className='g74-ds-asset';b.append(img);
     }else{const f=make('span','g74-ds-fallback',item.alt||'[Hình minh họa]');b.append(f);}
    }
-   b.addEventListener('click',()=>{if(!dragging){engine.select(item.id);notify();}});
-   b.draggable=true;
-   b.addEventListener('dragstart',e=>{dragging=item.id;
-    if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',item.id);}
-   });
-   b.addEventListener('dragend',()=>{dragging=null;});
+   b.addEventListener('click',()=>{engine.select(item.id);notify();});
+   b.style.touchAction='manipulation';
+   b.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;dragging={id:item.id,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};});
+   b.addEventListener('pointermove',e=>{if(!dragging||dragging.pointerId!==e.pointerId)return;if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)>10)dragging.moved=true;});
+   b.addEventListener('pointerup',e=>{if(!dragging||dragging.pointerId!==e.pointerId)return;const info=dragging;dragging=null;if(!info.moved)return;const el=doc.elementFromPoint(e.clientX,e.clientY);const targetBtn=el&&el.closest?el.closest('[data-ds-target]'):null;if(targetBtn){const tid=targetBtn.dataset.dsTarget;const r=engine.place(info.id,tid);if(r.ok)notify();}});
+   b.addEventListener('pointercancel',()=>{dragging=null;});
    return b;
   }
   function targetButton(t,items){
@@ -43,13 +43,7 @@
    if(items.length)for(const item of items){button.append(make('span','g74-ds-placed',item.label));}
    else button.append(make('span','g74-ds-placeholder','Chạm để đặt'));
    button.addEventListener('click',()=>{if(engine.snapshot().selectedItemId){const r=engine.placeSelected(t.id);if(r.ok)notify();}});
-   button.addEventListener('dragover',e=>{e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';});
-   button.addEventListener('drop',e=>{
-    e.preventDefault();
-    // DataTransfer is a hint only, validated by engine against whitelisted item IDs.
-    const picked=e.dataTransfer?.getData('text/plain')||dragging;
-    dragging=null;const r=engine.place(picked,t.id);if(r.ok)notify();
-   });
+   button.style.touchAction='manipulation';
    return button;
   }
   function render(){
@@ -63,7 +57,7 @@
     targets.append(targetButton(t,inTarget));
    }
    const count=Object.keys(assigned).length;
-   note.textContent='Đã đặt '+count+' / '+plan.items.length+' thẻ. Chọn thẻ rồi chọn ô/giỏ, hoặc kéo thả trên máy tính. Chưa chấm đúng/sai.';
+   note.textContent='Đã đặt '+count+' / '+plan.items.length+' thẻ. Chạm thẻ rồi chạm ô/giỏ (hoặc kéo thả nhẹ). Chưa chấm đúng/sai.';
    // Keep assigned cards selectable so learners can revise without scoring.
   }
   render();

@@ -81,7 +81,7 @@
    svg.addEventListener('pointerup',onEnd);svg.addEventListener('pointercancel',onEnd);
    cleanup=()=>{ruler.removeEventListener('pointerdown',onDown);svg.removeEventListener('pointermove',onMove);
     svg.removeEventListener('pointerup',onEnd);svg.removeEventListener('pointercancel',onEnd);};
-   status.textContent='Vạch 0 hiện ở tọa độ '+s.rulerZero+'. Chưa chấm đúng/sai.';
+   status.textContent=Math.abs(s.rulerZero-a)<1?'Vạch 0 đã căn khớp điểm A. Nhập độ dài đoạn AB (chưa chấm đúng/sai).':'Kéo thước hoặc bấm Căn vạch 0 tại A để đo đoạn AB (chưa chấm đúng/sai).';
   }
   function clock(){
    const s=engine.snapshot(),frame=doc.createElement('div');frame.className='g74-clock-panel';
