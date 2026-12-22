@@ -435,7 +435,14 @@ function main() {
   }
   console.log('PASS Gate 4: 100% câu tương tác (D3-D9) và câu thường đạt chuẩn.');
 
-  console.log('=== [GATE 5] GHI FILE DATA & CẬP NHẬT MANIFEST (TỰ SỬA LỆCH COUNT) ===');
+  console.log('=== [GATE 4.5] CHẠY HARD GATE V2.5 PRE-WRITE TRÊN AUTHORING GỐC ===');
+{
+  const opsArg = Array.isArray(authoring.allowed_ops) && authoring.allowed_ops.length ? authoring.allowed_ops.join(',') : '+,-';
+  const maxArg = String(authoring.max_value ?? 100);
+  execFileSync('node', [path.join(CODE_ROOT, 'tools/kiem-duyet-du-lieu-bai-hoc.cjs'), resolvedInput, `--ops=${opsArg}`, `--max=${maxArg}`], { stdio: 'inherit' });
+}
+console.log('PASS Gate 4.5: Authoring gốc đạt Hard Gate V2.5 — cho phép ghi data-lessons.');
+console.log('=== [GATE 5] GHI FILE DATA & CẬP NHẬT MANIFEST (TỰ SỬA LỆCH COUNT) ===');
   const lessonRel = `data/lessons/${meta.lessonId}.json`;
   const lessonPath = path.join(DATA_ROOT, lessonRel);
   const manifestPath = path.join(DATA_ROOT, 'data/lessons/manifest.json');
@@ -473,7 +480,7 @@ function main() {
   writeLF(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`PASS Gate 5: ${lessonRel} | version=${entry.version} | sha256=${sha256.slice(0, 16)}...`);
 
-  console.log('=== [GATE 6] CHẠY HARD GATE V2.0, KIỂM DUYỆT LỘ TRÌNH ĐỘNG & HARD CHECK ===');
+  console.log('=== [GATE 6] HẬU KIỂM HARD GATE V2.5, LỘ TRÌNH ĐỘNG & HARD CHECK ===');
   const opsArg = Array.isArray(authoring.allowed_ops) && authoring.allowed_ops.length ? authoring.allowed_ops.join(',') : '+,-';
   const maxArg = String(authoring.max_value ?? 100);
   execFileSync('node', [path.join(CODE_ROOT, 'tools/kiem-duyet-du-lieu-bai-hoc.cjs'), lessonPath, `--ops=${opsArg}`, `--max=${maxArg}`], { stdio: 'inherit' });
