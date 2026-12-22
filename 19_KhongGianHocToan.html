@@ -1,6 +1,7 @@
 /* Không gian bài học riêng – mô-đun v2.4, hỗ trợ đa bài học động từ Google Sheets. */
 (function(){
-let fullData=null, level='LV1', view='LV1', drafts={}, currentLessonId='toan_b20';
+let fullData=null, level='LV1', view='LV1', drafts={}, currentLessonId='';
+function pickNextMathLessonId(){const map=(typeof subjectRoadmaps!=='undefined'&&Array.isArray(subjectRoadmaps['Toán 2']))?subjectRoadmaps['Toán 2'].flatMap(t=>Array.isArray(t?.lessons)?t.lessons:[]).filter(l=>l&&/^toan_b\d{1,3}$/.test(String(l.id||''))):[];const pending=map.find(l=>!Array.isArray(l.levels)||!l.levels.every(x=>x==='done'));return pending?.id||map[0]?.id||'toan_b01';}
 let gradingState={}, levelStart=Date.now();
 const GRADE_KEY='lop2_g5_transient_submissions';
 let submissions={}; // Lượt nộp chưa xác nhận chỉ giữ trong phiên đang mở.
@@ -40,7 +41,7 @@ function refreshProgress(){
  nav.innerHTML=[['THEORY','Lý thuyết'],['LV1',title.LV1],['LV2',title.LV2],['LV3',title.LV3]].map(([id,label])=>'<button type="button" data-ml-view="'+id+'" class="'+(view===id?'active':'')+'"><span class="ml-topic-icon">'+muiIcon(id==='THEORY'?'book-open':id==='LV1'?'book':id==='LV2'?'pencil':'award')+'</span><span class="ml-topic-text">'+E(label)+'</span>'+(id!=='THEORY'&&levelDone(id)?'<span class="ml-end-check">✓</span>':'')+'</button>').join('');
 }
 function start(index, lessonId){
- const nextLessonId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):(activeLessonContext?.lessonId||'toan_b20');
+ const nextLessonId=/^toan_b\d{1,3}$/.test(String(lessonId||''))?String(lessonId):(activeLessonContext?.lessonId||pickNextMathLessonId());
  if(currentLessonId!==nextLessonId){fullData=null;boDuLieuToan=null;gradingState={};submissions={};drafts={};}
  currentLessonId=nextLessonId;
  level='LV'+(Math.max(0,Math.min(2,Number(index)||0))+1);view=level;levelStart=Date.now();if(typeof DEM_TUONG_TAC!=='undefined'){DEM_TUONG_TAC.reset();DEM_TUONG_TAC.touch();}
