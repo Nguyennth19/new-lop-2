@@ -14,7 +14,8 @@
   if(!host||typeof host.replaceChildren!=='function'||!validPublic(plan))return {ok:false,reason:'INVALID_PUBLIC_PLAN'};
   if(!host.ownerDocument)return {ok:false,reason:'INVALID_HOST'};
   const d=host.ownerDocument,values=Object.create(null),a=plan.data.a,b=plan.data.b,dm=plan.data.dm,m=plan.data.m;
-  let active='t1_split1';const node=(tag,cls,txt)=>{let e=d.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
+  let active='t1_split1';
+  const friendlyLabel=(id)=>id==='t1_split1'?'số tách thứ nhất':id==='t1_split2'?'số tách thứ hai':id==='t1_ten'?'số tròn chục':id==='t1_ans'?'kết quả phép tính':id==='t1_dm'?'số xăng-ti-mét (từ dm)':id==='t1_m'?'số xăng-ti-mét (từ m)':id;const node=(tag,cls,txt)=>{let e=d.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
   const stage=node('section','g74t1-stage');
   stage.dataset.variantId=plan.caseId;
   const title=node('h2','g74t1-title','Điền số: '+a+' + '+b+' và đổi đơn vị độ dài');stage.append(title);
@@ -30,11 +31,11 @@
   function slot(id,max=3){
     if(slots.has(id)){
       const mirror=node('button','g74t1-slot g74t1-mirror','?');mirror.type='button';mirror.dataset.mirror=id;
-      mirror.setAttribute('aria-label','Chọn ô '+id+' trong phép tính');mirror.onclick=()=>select(id);
+      mirror.setAttribute('aria-label','Chọn ô '+friendlyLabel(id)+' trong phép tính');mirror.onclick=()=>select(id);
       if(!mirrors.has(id))mirrors.set(id,[]);mirrors.get(id).push(mirror);return mirror;
     }
     const b=node('button','g74t1-slot','?');b.type='button';b.id='slot_'+id;b.dataset.slot=id;b.dataset.maxlength=String(max);
-    b.setAttribute('aria-label','Ô trả lời '+id);b.setAttribute('aria-pressed','false');b.onclick=()=>select(id);slots.set(id,b);return b;
+    b.setAttribute('aria-label','Ô trả lời '+friendlyLabel(id));b.setAttribute('aria-pressed','false');b.onclick=()=>select(id);slots.set(id,b);return b;
   }
   children.append(slot('t1_split1',1),slot('t1_split2',1));left.append(picture);
   const steps=node('div','g74t1-steps');
@@ -45,11 +46,11 @@
   function unit(amount,u,id){const row=node('div','g74t1-unit');row.append(node('strong','',amount+' '+u+' = '),slot(id,4),node('strong','','cm'));right.append(row)}
   unit(dm,'dm','t1_dm');unit(m,'m','t1_m');
   right.append(node('p','g74t1-tip','Chạm vào ô trống, sau đó dùng bàn phím Toán phía dưới.'));
-  const pad=node('section','g74t1-numpad');pad.setAttribute('aria-label','Bàn phím số Toán lớp 2');const indicator=node('div','g74t1-status','Ô đang chọn: '+active);pad.append(indicator);
+  const pad=node('section','g74t1-numpad');pad.setAttribute('aria-label','Bàn phím số Toán lớp 2');const indicator=node('div','g74t1-status','Đang chọn: '+friendlyLabel(active));pad.append(indicator);
   const grid=node('div','g74t1-pad-grid');pad.append(grid);
   function select(id){if(!slots.has(id))return;active=id;for(const [key,button] of slots){const on=key===id;button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on))}
     for(const [key,list] of mirrors)for(const b of list){b.classList.toggle('active',key===id);b.setAttribute('aria-pressed',String(key===id))}
-    indicator.textContent='Ô đang chọn: '+id;}
+    indicator.textContent='Đang chọn: '+friendlyLabel(id);}
   function input(c){if(!slots.has(active))return;const button=slots.get(active),max=Number(button.dataset.maxlength);let val=values[active]||'';
     if(c==='BACK')val=val.slice(0,-1);else if(c==='CLR')val='';else if(/^\d$/.test(c))val=val.length>=max?c:val+c;else return;
     values[active]=val;button.textContent=val||'?';button.dataset.empty=String(val==='');
@@ -65,8 +66,10 @@
   reset.onclick=()=>{for(const [id,b] of slots){delete values[id];b.textContent='?';b.dataset.empty='true';}
     for(const list of mirrors.values())for(const b of list)b.textContent='?';select(ids[0]);if(typeof opts.onChange==='function')opts.onChange({variantId:plan.caseId,values:{},reset:true})};controls.append(reset);
   const note=node('p','g74t1-warning','TEST: chỉ thu ô nhập, không chấm, không đọc đáp án, không cộng sao.');controls.append(note);
+  const onKeyDown=(ev)=>{if(stage.dataset.pr2Destroyed==='1'||!stage.isConnected)return;const tgt=ev.target;if(tgt&&tgt.tagName==='INPUT'&&tgt.dataset.mlField)return;if(ev.ctrlKey||ev.metaKey||ev.altKey)return;if(ev.key>='0'&&ev.key<='9'){ev.preventDefault();input(ev.key);}else if(ev.key==='Backspace'){ev.preventDefault();input('BACK');}else if(ev.key==='Delete'||ev.key==='Escape'){ev.preventDefault();input('CLR');}};
+  d.addEventListener('keydown',onKeyDown);
   host.replaceChildren(stage,pad,controls);select(active);
-  return {ok:true,collect:()=>({variantId:plan.caseId,fields:{...values}}),reset:()=>reset.click(),select,input,slots};
+  return {ok:true,collect:()=>({variantId:plan.caseId,fields:{...values}}),reset:()=>reset.click(),select,input,slots,destroy:()=>{stage.dataset.pr2Destroyed='1';d.removeEventListener('keydown',onKeyDown);}};
  }
  return Object.freeze({validPublic,mount});
 });
