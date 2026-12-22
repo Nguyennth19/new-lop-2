@@ -89,7 +89,20 @@ function computeBinary(a, op, b) {
 }
 
 const { webpMap } = loadAssetCatalogs();
-const questions = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
+const { compileLesson } = require('./lesson-compiler.cjs');
+const rawDoc = JSON.parse(fs.readFileSync(targetPath, 'utf8').replace(/^\uFEFF/, ''));
+let rawAuthoring = null;
+let questions = null;
+if (Array.isArray(rawDoc)) {
+  questions = rawDoc;
+} else if (rawDoc && typeof rawDoc === 'object' && Array.isArray(rawDoc.questions)) {
+  rawAuthoring = rawDoc;
+  const compiled = compileLesson(rawDoc);
+  questions = Array.isArray(compiled && compiled.rows) ? compiled.rows : [];
+} else {
+  console.error('INVALID_AUTHORING_SCHEMA: thiếu mảng questions trong ' + path.basename(targetPath));
+  process.exit(2);
+}
 const criticals = [];
 const majors = [];
 const addIssue = (bucket, qid, code, msg) => bucket.push({ qid, code, msg });
@@ -202,7 +215,41 @@ if (lvStats.LV3.total > 0 && lvStats.LV3.nonWord / lvStats.LV3.total < 0.65) {
   addIssue(majors, 'BALANCE', 'LV3_WORD_HEAVY', 'LV3 cần >= 65% dạng tính toán / D3 / D4 / D6 / D7.');
 }
 
-console.log('\n=== HARD GATE V2.0: ' + path.basename(targetPath) + ' (' + questions.length + ' câu) ===');
+console.log('\n=== HARD GATE V2.5: ' + path.basename(targetPath) + ' (' + questions.length + ' câu) ===');
+/* HARD_GATE_V25_AUTHORING_GUARD */
+if (rawAuthoring) {
+  const docTitle = String(rawAuthoring.title || '').trim();
+  const docLessonId = String(rawAuthoring.lesson_id || '').trim();
+  if (!docTitle) addIssue(majors, docLessonId || 'META', 'MISSING_TITLE', 'Thiếu tiêu đề bài học (title).');
+  if (docLessonId === 'toan_b06' && /phép cộng \(qua 10\)/i.test(docTitle)) {
+    addIssue(majors, docLessonId, 'DUP_TITLE_B07', 'Tiêu đề toan_b06 đang trùng mạch với toan_b07; cần đối chiếu mục lục SGK.');
+  }
+  const secLevelMap = new Map();
+  for (const aq of rawAuthoring.questions) {
+    const sid = String(aq && aq.section_id || '').trim();
+    const lv = String(aq && aq.level || '').trim().toUpperCase();
+    if (sid && lv) {
+      if (secLevelMap.has(sid) && secLevelMap.get(sid) !== lv) {
+        addIssue(criticals, aq.question_id || sid, 'CROSS_LEVEL_SECTION_ID', 'Trùng section_id "' + sid + '" giữa ' + secLevelMap.get(sid) + ' và ' + lv + '.');
+      } else {
+        secLevelMap.set(sid, lv);
+      }
+    }
+    const arch = String(aq && (aq.archetype || aq.type) || '').toLowerCase();
+    if (arch === 'matching_pairs' || arch === 'matching') {
+      const left = Array.isArray(aq.left) ? aq.left : [];
+      const right = Array.isArray(aq.right) ? aq.right : [];
+      const n = Math.min(left.length, right.length);
+      if (n >= 2) {
+        const pairMap = new Map(String(aq.answer || '').split(',').map(p => p.trim().split(':')).filter(a => a.length === 2).map(([l, r]) => [l.trim(), r.trim()]));
+        const sameIdx = Array.from({ length: n }, (_, i) => pairMap.get(String(left[i] && left[i].id || '').trim()) === String(right[i] && right[i].id || '').trim()).filter(Boolean).length;
+        if (pairMap.size >= n && sameIdx === n) {
+          addIssue(majors, aq.question_id || 'MATCHING', 'STRAIGHT_1TO1_PAIR', 'Đáp án nối cặp ở authoring đang xếp thẳng hàng 1-1 theo vị trí hiển thị.');
+        }
+      }
+    }
+  }
+}
 /* HARD_GATE_V3_GRID_AND_DEDUPE_START */
 {
   const v3LessonId = String((questions[0] && questions[0].lesson_id) || '').trim();
@@ -257,4 +304,4 @@ console.log('CRITICAL: ' + criticals.length + ' | MAJOR: ' + majors.length);
 criticals.forEach(x => console.log('  [CRITICAL] ' + x.qid + ': ' + x.msg));
 majors.forEach(x => console.log('  [MAJOR]    ' + x.qid + ': ' + x.msg));
 if (criticals.length || majors.length) process.exit(1);
-console.log('[PASS] ĐẠT CHUẨN HARD GATE V2.0!');
+console.log('[PASS] ĐẠT CHUẨN HARD GATE V2.5!');
