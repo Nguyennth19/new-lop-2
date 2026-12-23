@@ -668,3 +668,192 @@
  #mathFullScreen .g74t1-columns{grid-template-columns:1fr}
  #mathFullScreen .g74t1-pad-grid{max-width:100%}
 }
+
+/* === KL_UI_POLISH_V31_START === */
+:root,
+#mathFullScreen,
+.math-screen {
+  --kl-font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --kl-primary: #3b82f6;
+  --kl-primary-dark: #2563eb;
+  --kl-primary-soft: #eff6ff;
+  --kl-selected: #3b82f6;
+  --kl-selected-dark: #2563eb;
+  --kl-selected-bg: #eff6ff;
+  --kl-surface: #ffffff;
+  --kl-surface-soft: #f8fafc;
+  --kl-border: #cbd5e1;
+  --kl-border-bottom: #cbd5e1;
+  --kl-border-strong: #93c5fd;
+}
+
+/* 1. Dong bo 1 ho font duy nhat (Nunito) + tabular-nums cho so hoc */
+#mathFullScreen,
+#mathFullScreen *,
+.math-screen,
+.math-screen * {
+  font-family: var(--kl-font-ui) !important;
+}
+
+#mathFullScreen .ml-vertical-matrix,
+#mathFullScreen .ml-puzzle,
+#mathFullScreen .ml-mental-row,
+#mathFullScreen .ml-theory-vertical,
+#mathFullScreen .g74-ds-card,
+#mathFullScreen .g74-cmp-row,
+#mathFullScreen .g74-cmp-symbol,
+#mathFullScreen .g74-match-card,
+#mathFullScreen input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Phuong an B: Ha nen khung theme xuong cuc nhat (4%-6%) + vien mem */
+#mathFullScreen .ml-theme-orange {
+  background: #fffbf5 !important;
+  border: 1.5px solid #fcd9bd !important;
+}
+
+#mathFullScreen .ml-theme-yellow {
+  background: #fffdf4 !important;
+  border: 1.5px solid #f6e3a1 !important;
+}
+
+#mathFullScreen .ml-theme-green {
+  background: #f6fdf9 !important;
+  border: 1.5px solid #bce8ce !important;
+}
+
+#mathFullScreen .ml-theme-blue {
+  background: #f7faff !important;
+  border: 1.5px solid #c7dcfa !important;
+}
+
+#mathFullScreen .ml-theme-pink {
+  background: #fff8fb !important;
+  border: 1.5px solid #f8cce0 !important;
+}
+
+#mathFullScreen .ml-theme-purple {
+  background: #faf8ff !important;
+  border: 1.5px solid #ddd1fa !important;
+}
+
+/* Tach lop: moi the/o tuong tac ben trong luon nen trang #FFFFFF + vien trung tinh */
+#mathFullScreen .g74-match-card,
+#mathFullScreen .g74-match-card.right,
+#mathFullScreen .g74-choice-option,
+#mathFullScreen .g74-word-option-select,
+#mathFullScreen .g74-ds-card,
+#mathFullScreen .g74-cmp-row,
+#mathFullScreen .g74-cmp-sign {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-bottom-width: 2px !important;
+  outline: none !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease !important;
+}
+
+#mathFullScreen .g74-match-card,
+#mathFullScreen .g74-choice-answer,
+#mathFullScreen .g74-word-option-select,
+#mathFullScreen .g74-cmp-row {
+  font-weight: 700 !important;
+}
+
+#mathFullScreen .g74-ds-card,
+#mathFullScreen .g74-cmp-symbol,
+#mathFullScreen .g74-cmp-sign {
+  font-weight: 800 !important;
+}
+
+#mathFullScreen .g74-choice-head,
+#mathFullScreen .g74-ds-v11 h3 {
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+#mathFullScreen .g74-ds-target {
+  background: #ffffff !important;
+  border: 1.5px dashed #94a3b8 !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+}
+
+#mathFullScreen .g74-cmp-tip {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+#mathFullScreen .g74-cmp-symbol {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+#mathFullScreen .g74-match-anchor {
+  background: #3b82f6 !important;
+}
+#mathFullScreen .g74-match-card.right .g74-match-anchor {
+  background: #8b5cf6 !important;
+}
+
+/* Hover nhe khong nhay layout */
+#mathFullScreen .g74-match-card:hover:not(.selected):not(.paired):not(.is-correct):not(.is-wrong),
+#mathFullScreen .g74-choice-option:hover:not(:has(.g74-choice-answer.selected)),
+#mathFullScreen .g74-ds-card:hover:not([aria-pressed="true"]):not(.assigned),
+#mathFullScreen .g74-cmp-row:hover:not(.active),
+#mathFullScreen .g74-cmp-sign:hover:not(.active) {
+  border-color: #93c5fd !important;
+  background: #f8fbff !important;
+}
+
+/* 3. Chuan hoa 1 kieu vien chon duy nhat (#3B82F6 + hao quang mem, khong vien kep, khong doi font-weight) */
+#mathFullScreen .g74-match-card.selected:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-choice-option:has(.g74-choice-answer.selected):not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-word-option-select.selected:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-ds-card[aria-pressed="true"]:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-ds-card.selected:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-cmp-row.active:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-cmp-sign.active:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-cmp-sign[aria-pressed="true"]:not(.is-correct):not(.is-wrong):not(.correct):not(.wrong) {
+  outline: none !important;
+  border: 2px solid #3b82f6 !important;
+  background: #eff6ff !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .18) !important;
+  color: #1e3a8a !important;
+}
+
+/* D4: bo khung vien kep ben trong nut dap an khi khung ngoai da sang xanh */
+#mathFullScreen .g74-choice-answer.selected {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+
+/* D7: giu o [?] sach se, bo han vien nau/cam day */
+#mathFullScreen .g74-cmp-row.active .g74-cmp-symbol {
+  background: #ffffff !important;
+  border: 1.5px solid #3b82f6 !important;
+  color: #2563eb !important;
+  box-shadow: none !important;
+}
+#mathFullScreen .g74-cmp-row.answered .g74-cmp-symbol {
+  background: #eff6ff !important;
+  border: 1.5px solid #60a5fa !important;
+  color: #1d4ed8 !important;
+}
+
+/* D3 da noi / D6 da xep (truoc khi cham diem): xanh ngoc diu, vien don 1.5px */
+#mathFullScreen .g74-match-card.paired:not(.selected):not(.is-correct):not(.is-wrong):not(.correct):not(.wrong),
+#mathFullScreen .g74-ds-card.assigned:not([aria-pressed="true"]):not(.is-correct):not(.is-wrong):not(.correct):not(.wrong) {
+  outline: none !important;
+  border: 1.5px solid #34d399 !important;
+  border-bottom-width: 2px !important;
+  background: #f0fdf4 !important;
+  box-shadow: none !important;
+}
+/* === KL_UI_POLISH_V31_END === */
