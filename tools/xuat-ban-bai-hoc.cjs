@@ -284,6 +284,7 @@ function scanLeakedKeys(obj, trail = '') {
 }
 
 function validateCompiledGate4(rows, policies) {
+  const D1Core = loadCoreApi('65_D1_Type1.html', 'G74Type1C2');
   const D3Core = loadCoreApi('66_D3_Core.html', 'KLMatchingV11');
   const D4Core = loadCoreApi('68_D4_Core.html', 'KLChoiceV11');
   const D5Core = loadCoreApi('53_Geometry_Core.html', 'KLGeometryTangramV11');
@@ -335,7 +336,8 @@ function validateCompiledGate4(rows, policies) {
       }
     }
 
-    const core = coreByType[row.type];
+    const isD1 = String(row.renderer_id || '').toUpperCase() === 'D1';
+    const core = isD1 ? D1Core : coreByType[row.type];
     if (core) {
       if (!row.public_variant_json) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): thiếu public_variant_json.`);
@@ -363,7 +365,7 @@ function validateCompiledGate4(rows, policies) {
         duplicatePromptWarnings.push(qid);
       }
 
-      const res = core.compile(pv);
+      const res = isD1 ? { ok: Boolean(core.validPublic(pv)), reason: 'INVALID_D1_PUBLIC' } : core.compile(pv);
       if (!res || res.ok !== true) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): ${row.type} compile lỗi: ${JSON.stringify(res)}`);
       }

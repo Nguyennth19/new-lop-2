@@ -136,6 +136,51 @@ function tdNormBucketOrRowMap_(raw) {
  * 5. PAIR_MAP         : matching (D3), geometry ghép vị trí (D5)
  * 6. SEQUENCE_BUCKET / ROW_MAP : drag_sort (D6), comparison (D7), pictograph (D9), multi-row D8
  */
+function tdParseSimpleRowMap_(raw) {
+  const out = {};
+  const parts = String(raw || '').split(',');
+  for (let i = 0; i < parts.length; i++) {
+    const item = parts[i].trim();
+    if (!item) continue;
+    const idx = item.indexOf(':');
+    if (idx === -1) return null;
+    const k = item.slice(0, idx).trim();
+    const vPart = item.slice(idx + 1).trim();
+    if (!k) return null;
+    out[k] = vPart;
+  }
+  return out;
+}
+
+function tdMatchRowMapWithAlt_(gotRaw, expRaw) {
+  const expStr = String(expRaw || '');
+  if (expStr.indexOf('|') === -1) {
+    return tdNormBucketOrRowMap_(gotRaw) === tdNormBucketOrRowMap_(expRaw);
+  }
+  const gMap = tdParseSimpleRowMap_(gotRaw);
+  const eMap = tdParseSimpleRowMap_(expStr);
+  if (!gMap || !eMap) return false;
+  const eKeys = Object.keys(eMap).sort();
+  const gKeys = Object.keys(gMap).sort();
+  if (eKeys.length !== gKeys.length) return false;
+  for (let i = 0; i < eKeys.length; i++) {
+    const k = eKeys[i];
+    if (gKeys[i] !== k) return false;
+    const gotVal = gMap[k];
+    const alts = eMap[k].split('|').map(function(x) { return x.trim(); }).filter(Boolean);
+    const matched = alts.some(function(alt) {
+      if (alt.indexOf('+') !== -1 || gotVal.indexOf('+') !== -1) {
+        const gSort = gotVal.split('+').map(function(x) { return x.trim(); }).filter(Boolean).sort().join('+');
+        const aSort = alt.split('+').map(function(x) { return x.trim(); }).filter(Boolean).sort().join('+');
+        return gSort === aSort;
+      }
+      return tdMatchExactValue_(gotVal, alt);
+    });
+    if (!matched) return false;
+  }
+  return true;
+}
+
 function tdCheckQuestion_(q, fields) {
   const f = fields && typeof fields === 'object' ? fields : {};
   const v = k => String(f[k] === undefined || f[k] === null ? '' : f[k]).trim();
@@ -234,7 +279,13 @@ function tdCheckQuestion_(q, fields) {
   // Primitive 6C / 1: ROW_MAP hoặc EXACT_VALUE (measurement, capacity, weight, pictograph — D8/D8A/D8B/D9)
   if (type === 'measurement' || type === 'capacity' || type === 'weight' || type === 'pictograph' || type === 'interactive') {
     if (expStr.indexOf(':') !== -1 && !tdNormClock_(expStr)) {
-      return tdNormBucketOrRowMap_(interactiveGot) === tdNormBucketOrRowMap_(expStr);
+      return tdMatchRowMapWithAlt_(interactiveGot, expStr);
+    }
+    if (expStr.indexOf(',') !== -1) {
+      const vcTpl = String((q.visualContract && q.visualContract.publicVariant && q.visualContract.publicVariant.templateId) || '').trim();
+      if (vcTpl === 'DIGIT_CARD_TRAY') {
+        return tdNormSortedList_(interactiveGot) === tdNormSortedList_(expStr);
+      }
     }
     return tdMatchExactValue_(interactiveGot, expStr);
   }
