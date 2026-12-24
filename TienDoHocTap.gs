@@ -154,8 +154,8 @@ function tdParseSimpleRowMap_(raw) {
 
 function tdMatchRowMapWithAlt_(gotRaw, expRaw) {
   const expStr = String(expRaw || '');
-  if (expStr.indexOf('|') === -1) {
-    return tdNormBucketOrRowMap_(gotRaw) === tdNormBucketOrRowMap_(expRaw);
+  if (expStr.indexOf('|') === -1 && tdNormBucketOrRowMap_(gotRaw) === tdNormBucketOrRowMap_(expRaw)) {
+    return true;
   }
   const gMap = tdParseSimpleRowMap_(gotRaw);
   const eMap = tdParseSimpleRowMap_(expStr);

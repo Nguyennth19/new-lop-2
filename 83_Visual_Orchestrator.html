@@ -272,7 +272,7 @@ function uxSyncKeypadMode_(screen,forceMode){
   const dock=screen.querySelector('#mlDock');
   const showBtn=screen.querySelector('#mlShowKeyboard');
   if(!content||!dock)return;
-  const hasInputs=typeof content.querySelector==='function'&&Boolean(content.querySelector('[data-ml-field]'));
+  const hasInputs=typeof content.querySelector==='function'&&Boolean(content.querySelector('[data-ml-field],[data-d1-keypad="1"]'));
   const hasInteractive=typeof content.querySelector==='function'&&Boolean(content.querySelector('[data-visual-slot]'));
   screen.classList?.toggle('ml-no-keypad',!hasInputs);
   if(!hasInputs){
@@ -313,18 +313,45 @@ function uxBindScreenOnce_(screen){
   screen.addEventListener('focusin',e=>{
    const t=e&&e.target;
    if(t&&typeof t.matches==='function'&&t.matches('#mlContent [data-ml-field]')){
+    screen._d1ActiveHost=null;
     uxSyncKeypadMode_(screen,'open');
    }
   });
   screen.addEventListener('click',e=>{
    const t=e&&e.target;
    if(!t||typeof t.closest!=='function')return;
+   const keyBtn=t.closest('#mlKeys [data-ml-key]');
+   if(!keyBtn)return;
+   const d1Host=screen._d1ActiveHost;
+   if(!d1Host||!d1Host.isConnected||!d1Host._g74View||typeof d1Host._g74View.inputKey!=='function')return;
+   const raw=String(keyBtn.dataset.mlKey||'').trim();
+   e.preventDefault();
+   e.stopPropagation();
+   e.stopImmediatePropagation();
+   if(raw.length===1&&raw>='0'&&raw<='9')d1Host._g74View.inputKey(raw);
+   else if(raw==='⌫')d1Host._g74View.inputKey('BACK');
+  },true);
+  screen.addEventListener('click',e=>{
+   const t=e&&e.target;
+   if(!t||typeof t.closest!=='function')return;
+   const d1KeySlot=t.closest('#mlContent [data-visual-slot] [data-d1-keypad="1"]');
+   if(d1KeySlot){
+    screen._d1ActiveHost=d1KeySlot.closest('[data-visual-slot]');
+    const isCoarse=typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia('(pointer: coarse)').matches;
+    if(isCoarse)uxSyncKeypadMode_(screen,'open');
+    return;
+   }
    if(t.closest('#mlContent [data-visual-slot]')){
     const innerInput=t.closest('input,textarea,select');
-    if(!innerInput)uxSyncKeypadMode_(screen,'collapse');
+    if(!innerInput){
+     if(!t.closest('.d1w-stage'))screen._d1ActiveHost=null;
+     uxSyncKeypadMode_(screen,'collapse');
+    }
    }else if(t.closest('#mlContent [data-ml-field]')){
+    screen._d1ActiveHost=null;
     uxSyncKeypadMode_(screen,'open');
    }else if(t.closest('[data-ml-submit],[data-ml-reset-level]')){
+    screen._d1ActiveHost=null;
     setTimeout(()=>uxPolishResultsPanel_(screen),20);
    }
   });
@@ -589,6 +616,7 @@ function planQuestion(data,q){
 }
 function mountLesson(data,screen,level){
  cleanup();
+ if(screen)screen._d1ActiveHost=null;
  activeLessonPolicies=Object.create(null);
  if(!data?.lesson||!screen?.querySelector||!Array.isArray(data.questions))return {ok:false,reason:'INVALID_LESSON'};
  activeLessonPolicies=prepareLessonPolicies(data.lesson);
