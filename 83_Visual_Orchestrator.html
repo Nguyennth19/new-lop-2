@@ -521,8 +521,24 @@ function mountEnvelope(host,envelope){
  }
  if(r.kind==='DIRECT'){
   if(!r.core.validPublic(r.publicPlan))return {ok:false,reason:'INVALID_D1_PUBLIC'};
-  const view=r.core.mount(host,r.publicPlan,{});
-  if(view?.ok)mounted.push(view);return view;
+  const view=r.core.mount(host,r.publicPlan,{
+   resolveAsset(id,ctx){if(!id)return null;const req=typeof id==='object'?id:{assetId:id};return chooseAsset(Object.assign({visualIntent:'DECORATIVE'},ctx&&typeof ctx==='object'?ctx:{},req));},
+   onChange(st){
+    const bridged=bridgeG74State_(r.rendererId,st);
+    if(host.dataset)host.dataset.g74State=JSON.stringify(bridged);
+    uxSanitizeHostCopy_(host);
+    if(typeof host.dispatchEvent==='function'&&typeof CustomEvent==='function'){
+     host.dispatchEvent(new CustomEvent('g74:change',{bubbles:true,detail:bridged}));
+    }
+   }
+  });
+  if(view?.ok){
+   view._host=host;
+   host._g74View=view;
+   mounted.push(view);
+   uxSanitizeHostCopy_(host);
+  }
+  return view||{ok:false,reason:'VIEW_FAILED'};
  }
  const _planInput=(r.rendererId==='D3'&&Array.isArray(r.publicPlan?.rightItems)&&r.publicPlan.rightItems.length>=2)?(()=>{const items=r.publicPlan.rightItems.slice();const seedStr=String(envelope.questionId||r.publicPlan.exerciseId||'D3');let h=2166136261>>>0;for(let i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}const orig=items.map(x=>x?.id);for(let i=items.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);const t=items[i];items[i]=items[j];items[j]=t;}if(items.every((x,i)=>x?.id===orig[i])){items.push(items.shift());}return Object.assign({},r.publicPlan,{rightItems:items});})():r.publicPlan;
  const p=r.core.compile(_planInput);
