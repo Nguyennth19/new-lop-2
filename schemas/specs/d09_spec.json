@@ -1,0 +1,5261 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D09",
+    "name": "Đo lường, Đồng hồ, Lịch & Tiền Việt Nam",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b15",
+      "toan_b16",
+      "toan_b17",
+      "toan_b18",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b25",
+      "toan_b26",
+      "toan_b27",
+      "toan_b28",
+      "toan_b29",
+      "toan_b30",
+      "toan_b31",
+      "toan_b32",
+      "toan_b33",
+      "toan_b34",
+      "toan_b35",
+      "toan_b36",
+      "toan_b55",
+      "toan_b56",
+      "toan_b57",
+      "toan_b58",
+      "toan_b60",
+      "toan_b62",
+      "toan_b63",
+      "toan_b71",
+      "toan_b72",
+      "toan_b73",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "kg",
+        "l",
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "giờ",
+        "phút",
+        "ngày",
+        "tháng",
+        "đồng"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng biểu thức 2 dấu tính liên tiếp kèm đơn vị đo của D04",
+        "Không trùng đóng gói trắc nghiệm Đúng/Sai thuần túy hoặc tô màu tờ lịch của D06 và D07",
+        "Ranh giới #7 (D08_25 ↔ D09_07): Không trùng đo, vẽ đoạn thẳng hình học và tính độ dài đường gấp khúc (cm) hoặc cầu gỗ đường gấp khúc hở 3 nhịp của D08 (D08_25); D09_07 (FENCEPOST_GAPS_M) giữ độc quyền đoạn cầu thẳng AB đơn nhịp (post_count 4..11, gap_m trong {1, 2, 5})",
+        "Không trùng biểu đồ tranh thời tiết và xác suất của D10",
+        "Không trùng bài toán lời văn 5 mô hình tổng quát của D11",
+        "Ranh giới #6 (D09_02 ↔ D12_16): Không trùng bài toán mẹo cân voi bằng thuyền đá Bài 73 KNTT (thuộc độc quyền D12_16), đong nước nhiều bước hay cưa gỗ tổng quát của D12; D09_02 giữ thuần đọc cân đĩa (trừ ngược cùng bên, cộng đối diện) và cân đồng hồ (kg)"
+      ],
+      "extra_forbidden_regex": [
+        "(?:ngày\\s+(?:30|31)\\s+tháng\\s+0?2|\\b(?:30|31)\\s*/\\s*0?2)\\b",
+        "(?:ngày\\s+31\\s+tháng\\s+(?:0?[469]|11)|\\b31\\s*/\\s*(?:0?[469]|11))\\b",
+        "(?:ngày\\s+(?:0|3[2-9]|[4-9]\\d)\\s+tháng\\b|\\b(?:0|3[2-9]|[4-9]\\d)\\s*/\\s*(?:0?[1-9]|1[0-2])\\b)",
+        "\\b(?:Hà\\s+Nam|Thái\\s+Bình|Nam\\s+Định|Hải\\s+Dương|Vĩnh\\s+Phúc|Hòa\\s+Bình|Bắc\\s+Giang|Yên\\s+Bái|Hà\\s+Giang|Bắc\\s+Kạn|Bình\\s+Dương|Bà\\s+Rịa\\s*-\\s*Vũng\\s+Tàu)\\b",
+        "\\b(?:[2-9]\\s?000|[1-9]\\d\\s?000|[1-9]\\d{2}\\s?000)\\s*(?:đồng|vnđ|vnd)\\b"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "BALANCE_SCALE_SOLVER",
+      "covers_variants": [
+        "D09_01",
+        "D09_02",
+        "D09_05",
+        "D09_25"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "LENGTH_MEASURE_LAB",
+      "covers_variants": [
+        "D09_07",
+        "D09_08",
+        "D09_26",
+        "D09_27"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "CLOCK_SCHEDULE_BOARD",
+      "covers_variants": [
+        "D09_13",
+        "D09_15",
+        "D09_29"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    },
+    {
+      "template_id": "CALENDAR_MONTH_EXPLORER",
+      "covers_variants": [
+        "D09_17",
+        "D09_18",
+        "D09_19",
+        "D09_20",
+        "D09_31",
+        "D09_32"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "VND_WALLET_COUNTER",
+      "covers_variants": [
+        "D09_23",
+        "D09_24",
+        "D09_33"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D09_01",
+      "name": "So sánh trực quan và bắc cầu khối lượng 1 tầng trên cân đĩa",
+      "level": "LV1",
+      "pedagogy_goal": "Rút gọn vật giống nhau ở hai đĩa cân đang thăng bằng hoặc so sánh bắc cầu 3 đối tượng để tìm cân nặng theo đơn vị không chuẩn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BALANCE_SCALE_SOLVER"
+      },
+      "prompt_template": "Quan sát hai đĩa cân đang thăng bằng và tìm xem 1 con thỏ nặng bằng mấy con gà:",
+      "example_mode_id": "NONSTANDARD_CANCEL_SHARED",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BALANCE_SCALE_SOLVER",
+        "variantId": "D09_01",
+        "prompt": "Chạm vào ô trống rồi nhập số con gà nặng bằng 1 con thỏ:",
+        "data": {
+          "mode": "TRANSITIVE_1_TIER",
+          "unit": "con gà",
+          "leftPan": [
+            {
+              "kind": "unknown",
+              "id": "tho",
+              "label": "1 con thỏ"
+            },
+            {
+              "kind": "unit_item",
+              "label": "1 con gà",
+              "count": 1
+            }
+          ],
+          "rightPan": [
+            {
+              "kind": "unit_item",
+              "label": "3 con gà",
+              "count": 3
+            }
+          ],
+          "blanks": [
+            {
+              "id": "tho",
+              "label": "Số con gà nặng bằng 1 con thỏ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "tho:2",
+        "solution_prompt_template": "Cùng bỏ bớt 1 con gà ở cả hai đĩa cân thì cân vẫn thăng bằng. Vậy 1 con thỏ nặng bằng 3 - 1 = 2 con gà."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "NONSTANDARD_CANCEL_SHARED",
+            "params": {
+              "left_extra_units": {
+                "min": 1,
+                "max": 2
+              },
+              "right_units": {
+                "min": 3,
+                "max": 8
+              }
+            },
+            "prompt_template": "Trên cân đĩa thăng bằng: đĩa trái có 1 con thỏ và {left_extra_units} con gà, đĩa phải có {right_units} con gà giống nhau. Hỏi 1 con thỏ nặng bằng mấy con gà?",
+            "answer_formula": "'tho:' + String(params.right_units - params.left_extra_units)"
+          },
+          {
+            "mode_id": "TRANSITIVE_3_OBJECTS",
+            "params": {
+              "heavy_name": [
+                "Gấu",
+                "Voi",
+                "Hổ"
+              ],
+              "mid_name": [
+                "Thỏ",
+                "Chó",
+                "Cừu"
+              ],
+              "light_name": [
+                "Sóc",
+                "Gà",
+                "Mèo"
+              ]
+            },
+            "prompt_template": "Biết {heavy_name} nặng hơn {mid_name} và {mid_name} nặng hơn {light_name}. Chọn con vật nặng nhất và nhẹ nhất:",
+            "answer_formula": "'nang_nhat:' + params.heavy_name + ',nhe_nhat:' + params.light_name"
+          }
+        ],
+        "constraints": [
+          "mode !== 'NONSTANDARD_CANCEL_SHARED' || (params.right_units > params.left_extra_units && params.right_units - params.left_extra_units >= 1)",
+          "mode !== 'TRANSITIVE_3_OBJECTS' || (params.heavy_name !== params.mid_name && params.mid_name !== params.light_name && params.heavy_name !== params.light_name)"
+        ],
+        "solver_spec": {
+          "type": "BALANCE_CANCELLATION",
+          "steps": [
+            "Khởi tạo số vật giống nhau đặt chung đĩa trái (left_extra_units) và đĩa phải (right_units)",
+            "Cùng trừ left_extra_units ở cả hai đĩa cân để cân giữ nguyên trạng thái thăng bằng",
+            "Xuất kết quả cân nặng theo đơn vị không chuẩn và kiểm tra kết quả >= 1",
+            "Với chế độ bắc cầu 3 đối tượng: khóa chuỗi thứ tự nghiêm ngặt heavy_name > mid_name > light_name đôi một phân biệt"
+          ],
+          "invariant": "right_units - left_extra_units >= 1"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "SCALE_IGNORED_SHARED_ITEM",
+          "mode_id": "NONSTANDARD_CANCEL_SHARED",
+          "rule_js": "Number(student.map.tho) === params.right_units",
+          "feedback_vi": "Đĩa bên trái có thêm con gà đứng cùng con thỏ. Em nhớ bỏ bớt phần giống nhau ở cả hai bên rồi mới đếm nhé."
+        },
+        {
+          "code": "SCALE_ADDED_BOTH_PANS",
+          "mode_id": "NONSTANDARD_CANCEL_SHARED",
+          "rule_js": "Number(student.map.tho) === params.right_units + params.left_extra_units",
+          "feedback_vi": "Cân đang thăng bằng nên em cần bớt đi số con gà ở đĩa trái, không cộng dồn hai bên nhé."
+        },
+        {
+          "code": "SCALE_TRANSITIVE_REVERSED_EXTREMES",
+          "mode_id": "TRANSITIVE_3_OBJECTS",
+          "rule_js": "String(student.map.nang_nhat) === String(params.light_name) || String(student.map.nhe_nhat) === String(params.heavy_name)",
+          "feedback_vi": "Em bị chọn ngược đối tượng nặng nhất và nhẹ nhất rồi. Hãy xếp theo thứ tự từ nặng đến nhẹ qua đối tượng trung gian nhé."
+        },
+        {
+          "code": "SCALE_TRANSITIVE_PICKED_MIDDLE",
+          "mode_id": "TRANSITIVE_3_OBJECTS",
+          "rule_js": "String(student.map.nang_nhat) === String(params.mid_name) || String(student.map.nhe_nhat) === String(params.mid_name)",
+          "feedback_vi": "Đối tượng đứng ở giữa không phải nặng nhất cũng không phải nhẹ nhất em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_02",
+      "name": "Đọc số đo khối lượng trên cân đĩa (cộng, trừ ngược quả cân) và cân đồng hồ (kg)",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định khối lượng vật theo đơn vị kg khi cân đĩa đặt quả cân cùng bên (trừ ngược W - w), đối diện (cộng tổng) hoặc đọc kim cân đồng hồ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BALANCE_SCALE_SOLVER"
+      },
+      "prompt_template": "Quan sát chiếc cân đĩa đang thăng bằng và điền số ki-lô-gam của quả dưa:",
+      "example_mode_id": "REVERSE_SAME_PAN_WEIGHT",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BALANCE_SCALE_SOLVER",
+        "variantId": "D09_02",
+        "prompt": "Nhập cân nặng quả dưa (tính theo kg) vào ô trống:",
+        "data": {
+          "mode": "REVERSE_SAME_PAN_WEIGHT",
+          "unit": "kg",
+          "leftPan": [
+            {
+              "kind": "unknown",
+              "id": "qua_dua",
+              "label": "Quả dưa"
+            },
+            {
+              "kind": "weight",
+              "kg": 1
+            }
+          ],
+          "rightPan": [
+            {
+              "kind": "weight",
+              "kg": 3
+            }
+          ],
+          "blanks": [
+            {
+              "id": "qua_dua",
+              "label": "Cân nặng quả dưa (kg)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "qua_dua:2",
+        "solution_prompt_template": "Cân thăng bằng nghĩa là quả dưa và quả cân 1 kg nặng bằng 3 kg. Vậy quả dưa cân nặng 3 - 1 = 2 (kg)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "REVERSE_SAME_PAN_WEIGHT",
+            "params": {
+              "same_pan_kg": [
+                1,
+                2,
+                3
+              ],
+              "opposite_kg": {
+                "min": 3,
+                "max": 12
+              }
+            },
+            "prompt_template": "Cân đĩa đang thăng bằng: đĩa trái có quả dưa và quả cân {same_pan_kg} kg, đĩa phải có tổng quả cân {opposite_kg} kg. Quả dưa cân nặng mấy ki-lô-gam?",
+            "answer_formula": "'qua_dua:' + String(params.opposite_kg - params.same_pan_kg)"
+          },
+          {
+            "mode_id": "SUM_OPPOSITE_WEIGHTS",
+            "params": {
+              "weight_a": [
+                1,
+                2,
+                5
+              ],
+              "weight_b": [
+                1,
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Đĩa trái đặt túi gạo, đĩa phải đặt hai quả cân {weight_a} kg và {weight_b} kg thì cân thăng bằng. Túi gạo nặng mấy ki-lô-gam?",
+            "answer_formula": "'tui_gao:' + String(params.weight_a + params.weight_b)"
+          },
+          {
+            "mode_id": "DIAL_SCALE_KG",
+            "params": {
+              "dial_kg": {
+                "min": 1,
+                "max": 10
+              }
+            },
+            "prompt_template": "Quan sát mặt cân đồng hồ có kim chỉ đúng vạch số {dial_kg} kg. Cho biết cân nặng của vật trên đĩa cân:",
+            "answer_formula": "'vat_can:' + String(params.dial_kg)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'REVERSE_SAME_PAN_WEIGHT' || (params.opposite_kg > params.same_pan_kg && params.opposite_kg - params.same_pan_kg <= 20)",
+          "mode !== 'SUM_OPPOSITE_WEIGHTS' || (params.weight_a + params.weight_b <= 20)",
+          "mode !== 'DIAL_SCALE_KG' || (params.dial_kg >= 1 && params.dial_kg <= 10)"
+        ],
+        "solver_spec": {
+          "type": "SCALE_EQUILIBRIUM_SOLVER",
+          "steps": [
+            "Chọn chế độ cân đĩa trừ ngược, cộng đối diện hoặc cân đồng hồ (kg)",
+            "Với chế độ trừ ngược bảo đảm opposite_kg > same_pan_kg để kết quả dương",
+            "Tính khối lượng vật theo công thức cân bằng và kiểm tra không vượt phạm vi học kỳ"
+          ],
+          "invariant": "result_kg > 0 && result_kg <= 20"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "SCALE_SAME_PAN_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "REVERSE_SAME_PAN_WEIGHT",
+          "rule_js": "Number(student.map.qua_dua) === params.opposite_kg + params.same_pan_kg",
+          "feedback_vi": "Quả cân đặt cùng đĩa với quả dưa nên em phải lấy tổng đĩa phải trừ đi quả cân cùng bên, không cộng dồn hai đĩa nhé."
+        },
+        {
+          "code": "SCALE_READ_OPPOSITE_DIRECTLY",
+          "mode_id": "REVERSE_SAME_PAN_WEIGHT",
+          "rule_js": "Number(student.map.qua_dua) === params.opposite_kg",
+          "feedback_vi": "Em quên trừ quả cân đang đặt chung đĩa với quả dưa rồi."
+        },
+        {
+          "code": "SCALE_OPPOSITE_SUBTRACTED_WEIGHTS",
+          "mode_id": "SUM_OPPOSITE_WEIGHTS",
+          "rule_js": "params.weight_a !== params.weight_b && Number(student.map.tui_gao) === Math.abs(params.weight_a - params.weight_b)",
+          "feedback_vi": "Hai quả cân đặt cùng đĩa đối diện nên em cần cộng tổng cả hai quả cân lại, không làm phép trừ nhé."
+        },
+        {
+          "code": "SCALE_DIAL_OFF_BY_ONE",
+          "mode_id": "DIAL_SCALE_KG",
+          "rule_js": "Math.abs(Number(student.map.vat_can) - params.dial_kg) === 1",
+          "feedback_vi": "Em nhìn thẳng vào mũi kim trên mặt cân đồng hồ để đọc chính xác số vạch ki-lô-gam nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_03",
+      "name": "Đọc dung tích từ ca 1 lít, tính tổng lượng nước và lượng nước còn lại sau khi rót",
+      "level": "LV1",
+      "pedagogy_goal": "Đếm số ca 1 lít và tính dung tích còn lại trong can sau khi rót ra 1 hoặc 2 ca đầy (chỉ dùng đơn vị lít, chặn ml)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D8A",
+        "question_type": "capacity"
+      },
+      "prompt_template": "Từ một can đầy 10 l nước, người ta rót đầy hai ca loại 2 l. Hỏi trong can còn lại bao nhiêu lít nước?",
+      "example_mode_id": "REMAINING_AFTER_POUR",
+      "public_payload_example": {
+        "tankCapacityL": 10,
+        "pouredCupsL": [
+          2,
+          2
+        ],
+        "action": "POUR_OUT",
+        "unit": "l"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "6",
+        "unit": "l",
+        "solution_prompt_template": "Rót ra hai ca loại 2 l nên trong can còn lại 10 - 2 - 2 = 6 (l)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "REMAINING_AFTER_POUR",
+            "params": {
+              "tank_l": {
+                "min": 6,
+                "max": 20
+              },
+              "cup_l": [
+                1,
+                2,
+                3
+              ],
+              "cup_count": [
+                2,
+                3
+              ]
+            },
+            "prompt_template": "Từ một can đầy {tank_l} l nước, người ta rót đầy {cup_count} ca loại {cup_l} l. Hỏi trong can còn lại bao nhiêu lít nước?",
+            "answer_formula": "String(params.tank_l - params.cup_l * params.cup_count)"
+          },
+          {
+            "mode_id": "COUNT_1L_MUGS",
+            "params": {
+              "mug_count": {
+                "min": 2,
+                "max": 12
+              }
+            },
+            "prompt_template": "Rót hết nước trong xô sang vừa đầy {mug_count} ca loại 1 l. Hỏi xô chứa được bao nhiêu lít nước?",
+            "answer_formula": "String(params.mug_count)"
+          },
+          {
+            "mode_id": "TWO_TANKS_TOTAL",
+            "params": {
+              "can_a": {
+                "min": 3,
+                "max": 30
+              },
+              "can_b": {
+                "min": 2,
+                "max": 30
+              }
+            },
+            "prompt_template": "Can thứ nhất đựng {can_a} l nước, can thứ hai đựng {can_b} l nước. Hỏi cả hai can đựng tất cả bao nhiêu lít nước?",
+            "answer_formula": "String(params.can_a + params.can_b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'REMAINING_AFTER_POUR' || (params.tank_l > params.cup_l * params.cup_count)",
+          "mode !== 'COUNT_1L_MUGS' || (params.mug_count >= 2 && params.mug_count <= 12)",
+          "mode !== 'TWO_TANKS_TOTAL' || (params.can_a + params.can_b <= 100)"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CAPACITY_SUBTRACTED_ONE_CUP_ONLY",
+          "mode_id": "REMAINING_AFTER_POUR",
+          "rule_js": "Number(student.value) === params.tank_l - params.cup_l",
+          "feedback_vi": "Người ta rót ra nhiều ca chứ không phải chỉ 1 ca. Em nhớ trừ đủ tất cả các ca đã rót ra nhé."
+        },
+        {
+          "code": "CAPACITY_MUG_COUNT_OFF_BY_ONE",
+          "mode_id": "COUNT_1L_MUGS",
+          "rule_js": "Math.abs(Number(student.value) - params.mug_count) === 1",
+          "feedback_vi": "Mỗi ca đầy ứng với đúng 1 lít nước, em đếm lại thật cẩn thận số ca trên hình nhé."
+        },
+        {
+          "code": "CAPACITY_SUBTRACTED_INSTEAD_OF_ADD",
+          "mode_id": "TWO_TANKS_TOTAL",
+          "rule_js": "params.can_a !== params.can_b && Number(student.value) === Math.abs(params.can_a - params.can_b)",
+          "feedback_vi": "Đề bài hỏi cả hai can đựng TẤT CẢ bao nhiêu lít nên em phải thực hiện phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_04",
+      "name": "Tính toán số đo khối lượng (kg) và dung tích (l) 1 bước (cộng, trừ, nhân, chia bảng 2 và 5)",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hiện phép tính 1 bước kèm đơn vị kg hoặc l theo đúng phân kỳ HK1 (+, -) và HK2 (mở rộng ×, : bảng 2 và 5)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm kết quả của phép nhân kèm đơn vị dung tích sau:",
+      "example_mode_id": "HK2_MULDIV_2_5_KG_L",
+      "public_payload_example": {
+        "expression": "2 l × 8 = ? l",
+        "unit": "l",
+        "prompt": "Tính nhẩm phép tính kèm đơn vị đo: 2 l × 8 = ? l"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "16",
+        "unit": "l",
+        "solution_prompt_template": "Theo bảng nhân 2 ta có 2 × 8 = 16, giữ nguyên đơn vị lít được 16 l."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "HK1_ADD_SUB_KG_L",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 10,
+                "max": 60
+              },
+              "b": {
+                "min": 5,
+                "max": 35
+              },
+              "op": [
+                "+",
+                "-"
+              ],
+              "unit": [
+                "kg",
+                "l"
+              ]
+            },
+            "prompt_template": "Tính nhẩm: {a} {unit} {op} {b} {unit} = ? {unit}",
+            "answer_formula": "String(params.op === '+' ? params.a + params.b : params.a - params.b)"
+          },
+          {
+            "mode_id": "HK2_MULDIV_2_5_KG_L",
+            "semester_lock": "HK2",
+            "params": {
+              "base": [
+                2,
+                5
+              ],
+              "factor": {
+                "min": 2,
+                "max": 10
+              },
+              "op": [
+                "×",
+                ":"
+              ],
+              "unit": [
+                "kg",
+                "l"
+              ],
+              "first_num": {
+                "min": 2,
+                "max": 50,
+                "derived": "op === '×' ? base : base * factor"
+              },
+              "second_num": {
+                "min": 2,
+                "max": 10,
+                "derived": "op === '×' ? factor : base"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {first_num} {unit} {op} {second_num} = ? {unit}",
+            "answer_formula": "String(params.op === '×' ? params.base * params.factor : params.factor)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'HK1_ADD_SUB_KG_L' || (params.op === '+' ? (params.a + params.b <= 100) : (params.a >= params.b))",
+          "mode !== 'HK2_MULDIV_2_5_KG_L' || (params.op === '×' ? (params.first_num === params.base && params.second_num === params.factor) : (params.first_num === params.base * params.factor && params.second_num === params.base))"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "MEASURE_CALC_ADDED_INSTEAD_OF_MUL",
+          "mode_id": "HK2_MULDIV_2_5_KG_L",
+          "rule_js": "params.op === '×' && Number(student.value) === params.base + params.factor",
+          "feedback_vi": "Đây là phép nhân chứ không phải phép cộng. Em đọc lại bảng nhân 2 hoặc bảng nhân 5 để tính đúng nhé."
+        },
+        {
+          "code": "MEASURE_CALC_REGROUP_SLIP_10",
+          "mode_id": "HK1_ADD_SUB_KG_L",
+          "rule_js": "Math.abs(Number(student.value) - (params.op === '+' ? params.a + params.b : params.a - params.b)) === 10",
+          "feedback_vi": "Em kiểm tra lại lượt nhớ ở hàng chục khi cộng hoặc trừ hai số đo nhé."
+        },
+        {
+          "code": "MEASURE_CALC_SUBTRACTED_INSTEAD_OF_DIV",
+          "mode_id": "HK2_MULDIV_2_5_KG_L",
+          "rule_js": "params.op === ':' && Number(student.value) === params.first_num - params.second_num",
+          "feedback_vi": "Đây là phép chia chứ không phải phép trừ. Em đọc lại bảng chia 2 hoặc bảng chia 5 để tìm đúng thương nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_05",
+      "name": "Bài toán tổ hợp ràng buộc khối lượng hoặc dung tích (đạt đích hoặc giới hạn tải trọng)",
+      "level": "LV3",
+      "pedagogy_goal": "Chọn đúng cặp vật, túi hoặc can thỏa mãn duy nhất điều kiện tổng bằng đích hoặc không vượt giới hạn tải trọng cho phép",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BALANCE_SCALE_SOLVER"
+      },
+      "prompt_template": "Thuyền chỉ chở thêm được nhiều nhất 31 kg. Hãy chọn đúng hai con dê có thể cùng nhau sang sông:",
+      "example_mode_id": "MAX_LOAD_LEQ_PAIR",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BALANCE_SCALE_SOLVER",
+        "variantId": "D09_05",
+        "prompt": "Chạm chọn đúng 2 con dê có tổng cân nặng không vượt quá 31 kg:",
+        "data": {
+          "mode": "CONSTRAINED_LOAD_COMBO",
+          "unit": "kg",
+          "maxLoadKg": 31,
+          "pickCount": 2,
+          "candidates": [
+            {
+              "id": "de_14",
+              "label": "Dê trắng 14 kg",
+              "kg": 14
+            },
+            {
+              "id": "de_18",
+              "label": "Dê nâu 18 kg",
+              "kg": 18
+            },
+            {
+              "id": "de_16",
+              "label": "Dê khoang 16 kg",
+              "kg": 16
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "de_14,de_16",
+        "solution_prompt_template": "Ta có 14 + 18 = 32 kg (> 31 kg), 18 + 16 = 34 kg (> 31 kg), chỉ có 14 + 16 = 30 kg không vượt quá 31 kg."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MAX_LOAD_LEQ_PAIR",
+            "params": {
+              "weights": {
+                "min_len": 3,
+                "max_len": 4
+              },
+              "max_load": {
+                "min": 20,
+                "max": 60
+              },
+              "weight_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Thuyền chỉ chở thêm được nhiều nhất {max_load} kg. Quan sát cân nặng các con vật trên hình rồi chọn đúng 2 con vật có thể cùng sang sông:",
+            "answer_formula": "solution.valid_pair_csv"
+          },
+          {
+            "mode_id": "EXACT_TARGET_SUM_PAIR",
+            "params": {
+              "volumes": {
+                "min_len": 3,
+                "max_len": 4
+              },
+              "target_l": {
+                "min": 10,
+                "max": 40
+              },
+              "weight_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Quan sát dung tích các can nước trên hình rồi chọn đúng 2 can để rót được tổng đúng bằng {target_l} l:",
+            "answer_formula": "solution.valid_pair_csv"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MAX_LOAD_LEQ_PAIR' || (params.max_load >= 20 && params.max_load <= 60)",
+          "mode !== 'EXACT_TARGET_SUM_PAIR' || (params.target_l >= 10 && params.target_l <= 40)"
+        ],
+        "solver_spec": {
+          "type": "COMBINATORIAL_SUBSET_VERIFIER",
+          "steps": [
+            "Sinh tập 3–4 đối tượng có khối lượng/dung tích nguyên dương phân biệt",
+            "Duyệt toàn bộ các cặp (i, j) với i < j để tính tổng w[i] + w[j]",
+            "Kiểm chứng tồn tại DUY NHẤT 1 cặp thỏa mãn tổng <= max_load (hoặc tổng === target_l)"
+          ],
+          "invariant": "valid_pair_count === 1 && valid_subset_count === 1 && (mode === 'MAX_LOAD_LEQ_PAIR' ? chosen_sum <= params.max_load : chosen_sum === params.target_l)"
+        },
+        "distractor_rules": [
+          "Có ít nhất 1 cặp nhiễu vượt giới hạn tải trọng đúng 1 hoặc 2 đơn vị"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "COMBO_EXCEEDS_CAPACITY_LIMIT",
+          "mode_id": "MAX_LOAD_LEQ_PAIR",
+          "rule_js": "student.set.length === 2 && (Number(params.weight_map[student.set[0]]) + Number(params.weight_map[student.set[1]])) > params.max_load",
+          "feedback_vi": "Tổng cân nặng hai con vật em chọn đã vượt quá sức chở của thuyền rồi. Hãy thử cộng cặp nhẹ hơn nhé."
+        },
+        {
+          "code": "COMBO_EXCEEDS_TARGET_L",
+          "mode_id": "EXACT_TARGET_SUM_PAIR",
+          "rule_js": "student.set.length === 2 && (Number(params.weight_map[student.set[0]]) + Number(params.weight_map[student.set[1]])) > params.target_l",
+          "feedback_vi": "Tổng dung tích hai can em chọn lớn hơn lượng nước cần lấy rồi. Hãy chọn cặp can nhỏ hơn nhé."
+        },
+        {
+          "code": "COMBO_BELOW_TARGET_L",
+          "mode_id": "EXACT_TARGET_SUM_PAIR",
+          "rule_js": "student.set.length === 2 && (Number(params.weight_map[student.set[0]]) + Number(params.weight_map[student.set[1]])) < params.target_l",
+          "feedback_vi": "Tổng dung tích hai can em chọn vẫn chưa đủ lượng nước cần lấy. Hãy thử cặp can khác nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_06",
+      "name": "Ước lượng thực tế và chọn đơn vị đo phù hợp (cm, dm, m, km, kg, l)",
+      "level": "LV1",
+      "pedagogy_goal": "Gắn đúng đơn vị đo theo bậc độ lớn thực tế của đồ vật và quãng đường (chặn tuyệt đối đơn vị Lớp 3 như g, mm, ml)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn đơn vị đo độ dài thích hợp điền vào chỗ trống:",
+      "example_mode_id": "HK2_LENGTH_UNIT_CHOICE",
+      "public_payload_example": {
+        "prompt": "Quãng đường từ nhà Mai đến trường dài khoảng 2 ...?",
+        "options": [
+          {
+            "id": "A",
+            "label": "2 cm",
+            "val": "cm"
+          },
+          {
+            "id": "B",
+            "label": "2 dm",
+            "val": "dm"
+          },
+          {
+            "id": "C",
+            "label": "2 m",
+            "val": "m"
+          },
+          {
+            "id": "D",
+            "label": "2 km",
+            "val": "km"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "D",
+        "solution_prompt_template": "Quãng đường giữa nhà và trường là khoảng cách dài ngoài trời nên dùng đơn vị ki-lô-mét (2 km)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "HK2_LENGTH_UNIT_CHOICE",
+            "semester_lock": "HK2",
+            "params": {
+              "object_label": [
+                "Quãng đường từ nhà Mai đến trường",
+                "Cột cờ sân trường",
+                "Gang tay của em",
+                "Chiếc bút chì"
+              ],
+              "measure_num": {
+                "min": 1,
+                "max": 20
+              },
+              "expected_unit": [
+                "cm",
+                "dm",
+                "m",
+                "km"
+              ]
+            },
+            "prompt_template": "{object_label} dài (hoặc cao) khoảng {measure_num} ...? Chọn đơn vị đo độ dài phù hợp:",
+            "answer_formula": "solution.correct_option_id"
+          },
+          {
+            "mode_id": "HK1_CM_KG_L_CHOICE",
+            "semester_lock": "HK1",
+            "params": {
+              "object_label": [
+                "Bút chì dài",
+                "Quả dưa hấu nặng",
+                "Can nước mắm chứa"
+              ],
+              "measure_num": {
+                "min": 2,
+                "max": 20
+              },
+              "expected_unit": [
+                "cm",
+                "kg",
+                "l"
+              ]
+            },
+            "prompt_template": "{object_label} khoảng {measure_num} ...? Chọn đơn vị đo phù hợp:",
+            "answer_formula": "solution.correct_option_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'HK2_LENGTH_UNIT_CHOICE' || ((params.object_label === 'Quãng đường từ nhà Mai đến trường' && params.expected_unit === 'km') || (params.object_label === 'Cột cờ sân trường' && params.expected_unit === 'm') || (params.object_label === 'Gang tay của em' && params.expected_unit === 'dm') || (params.object_label === 'Chiếc bút chì' && params.expected_unit === 'cm'))",
+          "mode !== 'HK1_CM_KG_L_CHOICE' || ((params.object_label === 'Bút chì dài' && params.expected_unit === 'cm') || (params.object_label === 'Quả dưa hấu nặng' && params.expected_unit === 'kg') || (params.object_label === 'Can nước mắm chứa' && params.expected_unit === 'l'))"
+        ],
+        "distractor_rules": [
+          "Dùng cùng một số đo ghép với 3 đơn vị đo khác trong cùng hệ để kiểm tra cảm nhận bậc độ lớn"
+        ],
+        "solver_spec": {
+          "type": "BENCHMARK_UNIT_CASE_TABLE",
+          "steps": [
+            "Lấy bản ghi ghép cặp (object_label, measure_num, expected_unit) từ bảng chuẩn bậc độ lớn thực tế Lớp 2 (không ghép ngẫu nhiên độc lập)",
+            "Sinh đủ 4 phương án D4 có val đôi một khác nhau và gán nhãn option.id (A..D)",
+            "Xuất correct_option_id ứng với phương án có val === expected_unit và đặt case_binding_verified = true"
+          ],
+          "invariant": "options_count === 4 && case_binding_verified === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ESTIMATE_UNIT_SCALE_OFF",
+          "mode_id": "HK2_LENGTH_UNIT_CHOICE",
+          "rule_js": "['cm', 'dm', 'm', 'km'].indexOf(String(student.selected_value)) !== -1 && String(student.selected_value) !== String(params.expected_unit)",
+          "feedback_vi": "Em đối chiếu mốc chuẩn: 1 cm cỡ đốt ngón tay, 1 dm cỡ gang tay, 1 m cỡ sải tay, còn 1 km dùng đo quãng đường dài nhé."
+        },
+        {
+          "code": "ESTIMATE_HK1_QUANTITY_MISMATCH",
+          "mode_id": "HK1_CM_KG_L_CHOICE",
+          "rule_js": "['cm', 'kg', 'l'].indexOf(String(student.selected_value)) !== -1 && String(student.selected_value) !== String(params.expected_unit)",
+          "feedback_vi": "Độ dài dùng cm, cân nặng dùng kg và lượng nước dùng l em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_07",
+      "name": "Đọc thước chia vạch (cm, dm), đếm khoảng cọc cầu (m) và bản đồ lưới khoảng cách (km)",
+      "level": "LV3",
+      "pedagogy_goal": "Vận dụng quy tắc số khoảng trống bằng số cọc trừ 1 trên cầu thẳng, đọc thước đặt lệch vạch 0 hoặc đếm ô lưới bản đồ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "LENGTH_MEASURE_LAB"
+      },
+      "prompt_template": "Trên đoạn cầu thẳng AB người ta đóng đều 10 chiếc cọc cách nhau 1 m. Tính chiều dài đoạn cầu AB:",
+      "example_mode_id": "FENCEPOST_GAPS_M",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "LENGTH_MEASURE_LAB",
+        "variantId": "D09_07",
+        "prompt": "Đếm số khoảng trống giữa 10 chiếc cọc rồi điền chiều dài cầu AB (m):",
+        "data": {
+          "mode": "FENCEPOST_OR_OFFSET_RULER",
+          "unit": "m",
+          "postCount": 10,
+          "gapLength": 1,
+          "startLabel": "A",
+          "endLabel": "B",
+          "blanks": [
+            {
+              "id": "cau_ab",
+              "label": "Chiều dài cầu AB (m)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cau_ab:9",
+        "solution_prompt_template": "10 chiếc cọc đóng thẳng hàng tạo thành 10 - 1 = 9 khoảng trống, mỗi khoảng 1 m nên đoạn cầu AB dài 9 m."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "FENCEPOST_GAPS_M",
+            "semester_lock": "HK2",
+            "params": {
+              "post_count": {
+                "min": 4,
+                "max": 11
+              },
+              "gap_m": [
+                1,
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Trên đoạn cầu thẳng AB có {post_count} chiếc cọc đóng đều, hai cọc cạnh nhau cách nhau {gap_m} m. Hỏi đoạn cầu AB dài mấy mét?",
+            "answer_formula": "'cau_ab:' + String((params.post_count - 1) * params.gap_m)"
+          },
+          {
+            "mode_id": "OFFSET_RULER_CM",
+            "semester_lock": "HK1",
+            "params": {
+              "start_cm": {
+                "min": 1,
+                "max": 6
+              },
+              "end_cm": {
+                "min": 8,
+                "max": 18
+              }
+            },
+            "prompt_template": "Đặt chiếc bút chì dọc theo thước kẻ: một đầu trùng vạch {start_cm} cm, đầu kia trùng vạch {end_cm} cm. Chiếc bút chì dài mấy xăng-ti-mét?",
+            "answer_formula": "'do_dai:' + String(params.end_cm - params.start_cm)"
+          },
+          {
+            "mode_id": "GRID_DISTANCE_KM",
+            "semester_lock": "HK2",
+            "params": {
+              "cell_count": {
+                "min": 2,
+                "max": 10
+              },
+              "km_per_cell": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Trên bản đồ lưới, mỗi cạnh ô vuông ứng với {km_per_cell} km. Con đường đi thẳng qua {cell_count} cạnh ô vuông dài bao nhiêu ki-lô-mét?",
+            "answer_formula": "'quang_duong:' + String(params.cell_count * params.km_per_cell)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FENCEPOST_GAPS_M' || (params.post_count >= 4 && (params.post_count - 1) * params.gap_m <= 100)",
+          "mode !== 'OFFSET_RULER_CM' || (params.end_cm > params.start_cm && params.start_cm >= 1)",
+          "mode !== 'GRID_DISTANCE_KM' || (params.cell_count >= 2 && params.cell_count * params.km_per_cell <= 100)"
+        ],
+        "solver_spec": {
+          "type": "FENCEPOST_AND_OFFSET_RULER",
+          "steps": [
+            "Với bài cọc cầu: tính số khoảng trống gaps = post_count - 1 rồi nhân với gap_m",
+            "Với bài thước lệch 0: lấy vạch cuối trừ vạch đầu (end_cm - start_cm)",
+            "Với bản đồ lưới: lấy số cạnh ô vuông nhân độ dài mỗi cạnh (bảng 2 hoặc 5)"
+          ],
+          "invariant": "result > 0 && result <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "FENCEPOST_COUNTED_POSTS_NOT_GAPS",
+          "mode_id": "FENCEPOST_GAPS_M",
+          "rule_js": "Number(student.map.cau_ab) === params.post_count * params.gap_m",
+          "feedback_vi": "Em nhớ đếm số KHOẢNG TRỐNG giữa các cọc nhé: số khoảng trống luôn ít hơn số cọc 1 đơn vị."
+        },
+        {
+          "code": "RULER_OFFSET_NOT_SUBTRACTED",
+          "mode_id": "OFFSET_RULER_CM",
+          "rule_js": "Number(student.map.do_dai) === params.end_cm",
+          "feedback_vi": "Đầu bút chì không đặt tại vạch 0 cm nên em phải lấy vạch cuối trừ đi vạch đầu nhé."
+        },
+        {
+          "code": "GRID_DISTANCE_ADDED_INSTEAD_OF_MUL",
+          "mode_id": "GRID_DISTANCE_KM",
+          "rule_js": "Number(student.map.quang_duong) === params.cell_count + params.km_per_cell",
+          "feedback_vi": "Mỗi cạnh ô vuông dài như nhau nên em lấy độ dài một cạnh nhân với số cạnh đã đi, không cộng hai số lại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_08",
+      "name": "Quy đổi đơn vị đo độ dài 1 bước và 2 bước (dm ↔ cm, m ↔ dm, m ↔ cm, km ↔ m)",
+      "level": "LV2",
+      "pedagogy_goal": "Chuyển đổi thành thạo các đơn vị đo độ dài trong chương trình HK2 KNTT gồm cả đổi kép (1 m 2 dm = 12 dm)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "LENGTH_MEASURE_LAB"
+      },
+      "prompt_template": "Điền số thích hợp vào các ô trống để hoàn thành phép đổi đơn vị đo độ dài sau:",
+      "example_mode_id": "COMPOUND_TWO_STEP_CONVERT",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "LENGTH_MEASURE_LAB",
+        "variantId": "D09_08",
+        "prompt": "Chạm vào từng ô trống rồi nhập số đo sau khi đổi đơn vị:",
+        "data": {
+          "mode": "UNIT_CONVERSION_TABLE",
+          "rows": [
+            {
+              "id": "r_a",
+              "leftText": "1 m",
+              "toUnit": "cm"
+            },
+            {
+              "id": "r_b",
+              "leftText": "1 km",
+              "toUnit": "m"
+            },
+            {
+              "id": "r_c",
+              "leftText": "4 m",
+              "toUnit": "dm"
+            },
+            {
+              "id": "r_d",
+              "leftText": "1 m 2 dm",
+              "toUnit": "dm"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "r_a",
+              "label": "1 m = ? cm"
+            },
+            {
+              "id": "r_b",
+              "label": "1 km = ? m"
+            },
+            {
+              "id": "r_c",
+              "label": "4 m = ? dm"
+            },
+            {
+              "id": "r_d",
+              "label": "1 m 2 dm = ? dm"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "r_a:100,r_b:1000,r_c:40,r_d:12",
+        "solution_prompt_template": "Ghi nhớ bảng đổi: 1 m = 100 cm; 1 km = 1 000 m; 4 m = 40 dm; 1 m 2 dm = 10 dm + 2 dm = 12 dm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SINGLE_STEP_CONVERT",
+            "semester_lock": "HK2",
+            "params": {
+              "m_val": {
+                "min": 1,
+                "max": 9
+              },
+              "dm_val": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đổi đơn vị độ dài 1 bước: {m_val} m sang dm và {dm_val} dm sang cm:",
+            "answer_formula": "'r_a:' + String(params.m_val * 10) + ',r_b:' + String(params.dm_val * 10)"
+          },
+          {
+            "mode_id": "COMPOUND_TWO_STEP_CONVERT",
+            "semester_lock": "HK2",
+            "params": {
+              "m_to_cm": {
+                "min": 1,
+                "max": 9
+              },
+              "km_to_m": [
+                1
+              ],
+              "m_to_dm": {
+                "min": 2,
+                "max": 9
+              },
+              "comp_m": {
+                "min": 1,
+                "max": 5
+              },
+              "comp_dm": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đổi {m_to_cm} m sang cm, {km_to_m} km sang m, {m_to_dm} m sang dm và {comp_m} m {comp_dm} dm sang dm:",
+            "answer_formula": "'r_a:' + String(params.m_to_cm * 100) + ',r_b:' + String(params.km_to_m * 1000) + ',r_c:' + String(params.m_to_dm * 10) + ',r_d:' + String(params.comp_m * 10 + params.comp_dm)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'SINGLE_STEP_CONVERT' || (params.m_val * 10 <= 100 && params.dm_val * 10 <= 100)",
+          "mode !== 'COMPOUND_TWO_STEP_CONVERT' || (params.m_to_cm * 100 <= 1000 && params.km_to_m * 1000 <= 1000 && params.comp_m * 10 + params.comp_dm <= 100)"
+        ],
+        "solver_spec": {
+          "type": "LENGTH_BASE_CM_CONVERTER",
+          "steps": [
+            "Quy đổi từng vế về đơn vị chuẩn cm theo hệ số {cm:1, dm:10, m:100, km:100000}",
+            "Cộng các thành phần trong số đo kép (VD: comp_m * 100 + comp_dm * 10)",
+            "Chia nguyên cho hệ số của đơn vị đích và kiểm tra kết quả <= 1000"
+          ],
+          "invariant": "total_cm % target_factor === 0 && result <= 1000"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "LENGTH_CONVERT_FACTOR_10_100_1000_ERROR",
+          "mode_id": "COMPOUND_TWO_STEP_CONVERT",
+          "rule_js": "Number(student.map.r_a) === params.m_to_cm * 10 || Number(student.map.r_b) === params.km_to_m * 100",
+          "feedback_vi": "Em nhớ bảng đổi chuẩn: 1 m bằng 100 cm (không phải 10 cm) và 1 km bằng 1 000 m (không phải 100 m) nhé."
+        },
+        {
+          "code": "SINGLE_STEP_CONVERT_NO_SCALE",
+          "mode_id": "SINGLE_STEP_CONVERT",
+          "rule_js": "Number(student.map.r_a) === params.m_val || Number(student.map.r_b) === params.dm_val",
+          "feedback_vi": "Khi đổi từ mét sang đề-xi-mét hoặc từ đề-xi-mét sang xăng-ti-mét, em nhớ nhân với 10 nhé (1 m = 10 dm, 1 dm = 10 cm)."
+        },
+        {
+          "code": "SINGLE_STEP_CONVERT_MUL_100",
+          "mode_id": "SINGLE_STEP_CONVERT",
+          "rule_js": "Number(student.map.r_a) === params.m_val * 100 || Number(student.map.r_b) === params.dm_val * 100",
+          "feedback_vi": "Hai đơn vị đo độ dài liền kề (m và dm, hoặc dm và cm) chỉ hơn kém nhau 10 lần, không phải 100 lần nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_09",
+      "name": "So sánh hai số đo độ dài khác đơn vị và ứng dụng so sánh tuyến đường",
+      "level": "LV2",
+      "pedagogy_goal": "Quy đổi hai số đo độ dài về cùng một đơn vị trước khi điền dấu >, <, = để khắc phục lỗi so sánh phần số thô",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D7",
+        "question_type": "comparison"
+      },
+      "prompt_template": "Đổi các số đo độ dài về cùng đơn vị rồi điền dấu >, < hoặc = thích hợp:",
+      "example_mode_id": "COMPARE_MIXED_LENGTH_SIGN",
+      "public_payload_example": {
+        "rows": [
+          {
+            "id": "a",
+            "left": "2 m",
+            "right": "18 dm"
+          },
+          {
+            "id": "b",
+            "left": "1 km",
+            "right": "900 m"
+          },
+          {
+            "id": "c",
+            "left": "3 dm 4 cm",
+            "right": "40 cm"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:>,b:>,c:<",
+        "solution_prompt_template": "2 m = 20 dm > 18 dm; 1 km = 1 000 m > 900 m; 3 dm 4 cm = 34 cm < 40 cm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_MIXED_LENGTH_SIGN",
+            "semester_lock": "HK2",
+            "params": {
+              "a_m": {
+                "min": 2,
+                "max": 5
+              },
+              "a_dm": {
+                "min": 12,
+                "max": 48
+              },
+              "b_km": [
+                1
+              ],
+              "b_m": {
+                "min": 600,
+                "max": 950
+              },
+              "c_dm": {
+                "min": 2,
+                "max": 5
+              },
+              "c_cm_extra": {
+                "min": 1,
+                "max": 9
+              },
+              "c_right_cm": {
+                "min": 20,
+                "max": 60
+              }
+            },
+            "prompt_template": "So sánh: a) {a_m} m ? {a_dm} dm; b) {b_km} km ? {b_m} m; c) {c_dm} dm {c_cm_extra} cm ? {c_right_cm} cm",
+            "answer_formula": "'a:' + (params.a_m * 10 > params.a_dm ? '>' : (params.a_m * 10 < params.a_dm ? '<' : '=')) + ',b:' + (params.b_km * 1000 > params.b_m ? '>' : '<') + ',c:' + (params.c_dm * 10 + params.c_cm_extra > params.c_right_cm ? '>' : (params.c_dm * 10 + params.c_cm_extra < params.c_right_cm ? '<' : '='))"
+          },
+          {
+            "mode_id": "COMPARE_TWO_ROUTES_KM",
+            "semester_lock": "HK2",
+            "params": {
+              "route_a_km": {
+                "min": 20,
+                "max": 250
+              },
+              "route_b_km": {
+                "min": 20,
+                "max": 250
+              }
+            },
+            "prompt_template": "So sánh độ dài quãng đường A ({route_a_km} km) với quãng đường B ({route_b_km} km):",
+            "answer_formula": "'a:' + (params.route_a_km > params.route_b_km ? '>' : (params.route_a_km < params.route_b_km ? '<' : '='))"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_MIXED_LENGTH_SIGN' || (params.a_m * 10 > params.a_dm && params.a_m < params.a_dm && params.b_km * 1000 > params.b_m)",
+          "mode !== 'COMPARE_TWO_ROUTES_KM' || (params.route_a_km !== params.route_b_km)"
+        ],
+        "solver_spec": {
+          "type": "MIXED_UNIT_COMPARATOR",
+          "steps": [
+            "Quy đổi cả hai vế của mỗi dòng về đơn vị bé hơn (dm, m hoặc cm)",
+            "Đảm bảo dòng bẫy có số đo đơn vị lớn mang giá trị số nhỏ hơn số đo đơn vị bé (VD: 2 m vs 18 dm)",
+            "Xác định dấu so sánh >, <, = chính xác cho từng dòng"
+          ],
+          "invariant": "a_m < a_dm && a_m * 10 > a_dm"
+        },
+        "distractor_rules": [
+          "Tạo cặp bẫy có phần số thô ngược chiều với kết quả so sánh thực tế sau khi quy đổi"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "COMPARE_MIXED_UNITS_RAW_NUMBER",
+          "mode_id": "COMPARE_MIXED_LENGTH_SIGN",
+          "rule_js": "(params.a_m * 10 > params.a_dm && student.map.a === '<') || (params.b_km * 1000 > params.b_m && student.map.b === '<')",
+          "feedback_vi": "Khác đơn vị đo thì không so sánh trực tiếp hai phần số được. Em hãy đổi về cùng đơn vị nhỏ hơn trước khi điền dấu nhé."
+        },
+        {
+          "code": "ROUTE_COMPARE_REVERSED_SIGN",
+          "mode_id": "COMPARE_TWO_ROUTES_KM",
+          "rule_js": "(params.route_a_km > params.route_b_km && student.map.a === '<') || (params.route_a_km < params.route_b_km && student.map.a === '>')",
+          "feedback_vi": "Hai quãng đường đã cùng đơn vị ki-lô-mét, em so sánh số đo từ hàng trăm đến hàng đơn vị để đặt đúng chiều dấu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_10",
+      "name": "Tính toán số đo độ dài (cm, dm, m, km) và chuỗi quãng đường, chiều cao thực tế",
+      "level": "LV2",
+      "pedagogy_goal": "Giải bài toán 1 bước tính cộng, trừ PV 1 000 (nhớ tối đa 1 lượt) hoặc nhân, chia bảng 2 và 5 gắn với độ cao, quãng đường thực tế",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc đề bài về độ cao hai ngọn núi rồi viết phép tính và đáp số thích hợp:",
+      "example_mode_id": "HEIGHT_OR_BRIDGE_DIFF_M",
+      "public_payload_example": {
+        "story": "Núi Bà Đen cao 986 m, núi Cấm cao 705 m. Hỏi núi Bà Đen cao hơn núi Cấm bao nhiêu mét?",
+        "unit": "m",
+        "statementLabel": "Núi Bà Đen cao hơn núi Cấm số mét là:"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "986 - 705 = 281",
+        "unit": "m",
+        "solution_prompt_template": "Núi Bà Đen cao hơn núi Cấm là: 986 - 705 = 281 (m)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "HEIGHT_OR_BRIDGE_DIFF_M",
+            "semester_lock": "HK2",
+            "params": {
+              "high_m": {
+                "min": 400,
+                "max": 999
+              },
+              "low_m": {
+                "min": 100,
+                "max": 750
+              }
+            },
+            "prompt_template": "Ngọn núi thứ nhất cao {high_m} m, ngọn núi thứ hai cao {low_m} m. Hỏi ngọn núi thứ nhất cao hơn ngọn núi thứ hai bao nhiêu mét?",
+            "answer_formula": "String(params.high_m) + ' - ' + String(params.low_m) + ' = ' + String(params.high_m - params.low_m)"
+          },
+          {
+            "mode_id": "ROUTE_SUM_KM",
+            "semester_lock": "HK2",
+            "params": {
+              "leg1_km": {
+                "min": 100,
+                "max": 450
+              },
+              "leg2_km": {
+                "min": 100,
+                "max": 450
+              }
+            },
+            "prompt_template": "Ô tô đi chặng đầu dài {leg1_km} km, chặng sau dài {leg2_km} km. Hỏi ô tô đã đi tất cả bao nhiêu ki-lô-mét?",
+            "answer_formula": "String(params.leg1_km) + ' + ' + String(params.leg2_km) + ' = ' + String(params.leg1_km + params.leg2_km)"
+          },
+          {
+            "mode_id": "MULDIV_2_5_LENGTH",
+            "semester_lock": "HK2",
+            "params": {
+              "unit_len": [
+                2,
+                5
+              ],
+              "segments": {
+                "min": 2,
+                "max": 10
+              }
+            },
+            "prompt_template": "Mỗi đoạn dây dài {unit_len} dm. Hỏi {segments} đoạn dây như vậy dài tất cả bao nhiêu đề-xi-mét?",
+            "answer_formula": "String(params.unit_len) + ' × ' + String(params.segments) + ' = ' + String(params.unit_len * params.segments)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'HEIGHT_OR_BRIDGE_DIFF_M' || (params.high_m > params.low_m && ((params.high_m % 10 < params.low_m % 10 ? 1 : 0) + (Math.floor(params.high_m / 10) % 10 - (params.high_m % 10 < params.low_m % 10 ? 1 : 0) < Math.floor(params.low_m / 10) % 10 ? 1 : 0)) <= 1)",
+          "mode !== 'ROUTE_SUM_KM' || (params.leg1_km + params.leg2_km <= 1000 && ((params.leg1_km % 10 + params.leg2_km % 10 >= 10 ? 1 : 0) + (Math.floor(params.leg1_km / 10) % 10 + Math.floor(params.leg2_km / 10) % 10 + (params.leg1_km % 10 + params.leg2_km % 10 >= 10 ? 1 : 0) >= 10 ? 1 : 0)) <= 1)",
+          "mode !== 'MULDIV_2_5_LENGTH' || (params.unit_len * params.segments <= 50)"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "ROUTE_HEIGHT_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "HEIGHT_OR_BRIDGE_DIFF_M",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Đề bài hỏi cao HƠN bao nhiêu mét nên em cần thực hiện phép trừ, không dùng phép cộng nhé."
+        },
+        {
+          "code": "ROUTE_SUM_SUBTRACTED_INSTEAD_OF_ADD",
+          "mode_id": "ROUTE_SUM_KM",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Đề bài hỏi đã đi TẤT CẢ bao nhiêu ki-lô-mét nên em phải cộng hai chặng đường lại, không làm phép trừ nhé."
+        },
+        {
+          "code": "LENGTH_MUL_ADDED_INSTEAD_OF_MUL",
+          "mode_id": "MULDIV_2_5_LENGTH",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Các đoạn dây dài bằng nhau nên em viết phép nhân độ dài một đoạn với số đoạn dây, không dùng phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_11",
+      "name": "Đọc giờ đúng, giờ hơn 15 phút và giờ rưỡi (00, 15, 30 phút) trên đồng hồ kim",
+      "level": "LV1",
+      "pedagogy_goal": "Đọc chính xác giờ khi kim phút chỉ số 12 (00 phút), số 3 (15 phút) hoặc số 6 (30 phút), tránh đọc nhầm giờ kế tiếp lúc giờ rưỡi",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D8",
+        "question_type": "measurement"
+      },
+      "prompt_template": "Quan sát vị trí kim ngắn và kim dài trên mặt đồng hồ rồi cho biết đồng hồ chỉ mấy giờ:",
+      "example_mode_id": "READ_HALF_PAST_30",
+      "public_payload_example": {
+        "tool": "ANALOG_CLOCK",
+        "hour12": 9,
+        "minute": 30
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "9:30",
+        "solution_prompt_template": "Kim ngắn nằm giữa số 9 và số 10 (vừa đi qua số 9), kim dài chỉ đúng số 6 nên đồng hồ chỉ 9 giờ 30 phút (9:30)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "READ_HALF_PAST_30",
+            "params": {
+              "hour12": {
+                "min": 1,
+                "max": 12
+              },
+              "minute": [
+                30
+              ]
+            },
+            "prompt_template": "Quan sát vị trí kim ngắn và kim dài trên mặt đồng hồ kim (kim dài chỉ đúng số 6) rồi ghi đúng giờ:",
+            "answer_formula": "String(params.hour12) + ':30'"
+          },
+          {
+            "mode_id": "READ_EXACT_OR_QUARTER_15",
+            "params": {
+              "hour12": {
+                "min": 1,
+                "max": 12
+              },
+              "minute": [
+                0,
+                15
+              ]
+            },
+            "prompt_template": "Quan sát vị trí kim ngắn và kim dài trên mặt đồng hồ kim rồi ghi đúng giờ (ví dụ 9:15):",
+            "answer_formula": "String(params.hour12) + ':' + (params.minute === 0 ? '00' : '15')"
+          }
+        ],
+        "constraints": [
+          "params.hour12 >= 1 && params.hour12 <= 12",
+          "mode !== 'READ_HALF_PAST_30' || (params.minute === 30)",
+          "mode !== 'READ_EXACT_OR_QUARTER_15' || (params.minute === 0 || params.minute === 15)"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_HALF_HOUR_READ_NEXT_HOUR",
+          "mode_id": "READ_HALF_PAST_30",
+          "rule_js": "String(student.value) === String((params.hour12 % 12) + 1) + ':30'",
+          "feedback_vi": "Khi kim ngắn nằm giữa hai số thì nó vừa đi qua số nhỏ hơn (chưa tới số lớn hơn) nên em đọc số giờ vừa đi qua nhé."
+        },
+        {
+          "code": "CLOCK_MINUTE_HAND_READ_AS_FACE_NUM",
+          "mode_id": "READ_EXACT_OR_QUARTER_15",
+          "rule_js": "params.minute === 15 && (String(student.value) === String(params.hour12) + ':03' || String(student.value) === String(params.hour12) + ':3')",
+          "feedback_vi": "Kim dài chỉ số 3 là 15 phút (mỗi khoảng số ứng với 5 phút), không phải 3 phút nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_12",
+      "name": "Chuyển đổi hệ 12 giờ (chiều, tối, đêm) sang hệ 24 giờ và ngược lại",
+      "level": "LV2",
+      "pedagogy_goal": "Vận dụng quy tắc 1 ngày bằng 24 giờ (cộng 12 giờ cho buổi chiều, tối, đêm) để ghép đúng hai cách đọc giờ tương đương",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi cách gọi giờ theo buổi chiều, tối, đêm ở cột trái với cách gọi giờ hệ 24 giờ tương ứng ở cột phải:",
+      "example_mode_id": "MATCH_12H_TO_24H",
+      "public_payload_example": {
+        "leftItems": [
+          {
+            "id": "L_415c",
+            "label": "4 giờ 15 phút chiều"
+          },
+          {
+            "id": "L_130c",
+            "label": "1 giờ 30 phút chiều"
+          },
+          {
+            "id": "L_900t",
+            "label": "9 giờ tối"
+          },
+          {
+            "id": "L_1100d",
+            "label": "11 giờ đêm"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R_2100",
+            "label": "21:00"
+          },
+          {
+            "id": "R_1615",
+            "label": "16:15"
+          },
+          {
+            "id": "R_2300",
+            "label": "23:00"
+          },
+          {
+            "id": "R_1330",
+            "label": "13:30"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L_1100d:R_2300,L_130c:R_1330,L_415c:R_1615,L_900t:R_2100",
+        "solution_prompt_template": "Đổi sang hệ 24 giờ bằng cách cộng thêm 12 giờ: 4 giờ 15 phút chiều là 16:15; 1 giờ 30 phút chiều là 13:30; 9 giờ tối là 21:00; 11 giờ đêm là 23:00."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_12H_TO_24H",
+            "params": {
+              "periods": [
+                "chiều",
+                "tối",
+                "đêm"
+              ],
+              "allowed_minutes": [
+                0,
+                15,
+                30
+              ],
+              "expected_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Nối 4 mốc giờ theo buổi chiều, tối hoặc đêm ở cột trái với cách gọi giờ theo hệ 24 giờ tương ứng ở cột phải:",
+            "answer_formula": "solution.sorted_pair_map"
+          },
+          {
+            "mode_id": "MATCH_24H_TO_12H",
+            "params": {
+              "hours24": {
+                "min": 13,
+                "max": 23
+              },
+              "allowed_minutes": [
+                0,
+                15,
+                30
+              ],
+              "expected_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Nối 4 mốc giờ theo hệ 24 giờ ở cột trái với cách đọc theo buổi chiều, tối hoặc đêm tương ứng ở cột phải:",
+            "answer_formula": "solution.sorted_pair_map"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MATCH_24H_TO_12H' || (params.hours24 >= 13 && params.hours24 <= 23)"
+        ],
+        "solver_spec": {
+          "type": "CLOCK_12H_24H_BIJECTION",
+          "steps": [
+            "Chọn 4 mốc giờ phân biệt thuộc buổi chiều (13–17h), tối (18–21h), đêm (22–24h) với phút thuộc {0, 15, 30}",
+            "Ánh xạ song ánh 1–1 theo quy tắc hour24 = hour12 + 12",
+            "Xáo trộn cột phải bằng Fisher-Yates và khóa khóa ROW_MAP sắp xếp tăng dần theo leftId"
+          ],
+          "invariant": "all_minutes_in_0_15_30 && bijection_1_to_1 && pair_count === 4"
+        },
+        "distractor_rules": [
+          "Xáo trộn thứ tự các mục cột phải và ưu tiên có cặp gây nhầm cộng 10 thay vì cộng 12"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_12H_24H_ADD_10_NOT_12",
+          "mode_id": "MATCH_12H_TO_24H",
+          "rule_js": "Object.keys(params.expected_map).filter(function(k){ return student.map[k] !== params.expected_map[k]; }).length >= 2",
+          "feedback_vi": "Đổi giờ buổi chiều, tối, đêm sang hệ 24 giờ em nhớ CỘNG THÊM 12 giờ (không cộng 10 giờ) nhé."
+        },
+        {
+          "code": "CLOCK_24H_12H_SUB_10_NOT_12",
+          "mode_id": "MATCH_24H_TO_12H",
+          "rule_js": "Object.keys(params.expected_map).filter(function(k){ return student.map[k] !== params.expected_map[k]; }).length >= 2",
+          "feedback_vi": "Đổi giờ từ hệ 24 giờ về buổi chiều, tối, đêm em nhớ TRỪ ĐI 12 giờ (không trừ 10 giờ) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_13",
+      "name": "Quay kim đồng hồ theo thời điểm và tra cứu thời khóa biểu sinh hoạt",
+      "level": "LV1",
+      "pedagogy_goal": "Phân biệt kim ngắn (chỉ giờ) với kim dài (chỉ phút tại 12, 3, 6) để đặt đồng hồ đúng giờ hoặc tra cứu thời khóa biểu",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLOCK_SCHEDULE_BOARD"
+      },
+      "prompt_template": "Chọn vị trí đúng của kim ngắn và kim dài để đồng hồ chỉ đúng 3 giờ 15 phút chiều (15:15):",
+      "example_mode_id": "SET_CLOCK_HANDS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLOCK_SCHEDULE_BOARD",
+        "variantId": "D09_13",
+        "prompt": "Chạm chọn vị trí cho Kim ngắn (giờ) và Kim dài (phút) lúc 3 giờ 15 phút:",
+        "data": {
+          "mode": "SET_CLOCK_HANDS",
+          "targetDisplay": "15:15 (3 giờ 15 phút chiều)",
+          "shortHandOptions": [
+            {
+              "id": "qua_3",
+              "label": "Qua số 3 một chút"
+            },
+            {
+              "id": "so_12",
+              "label": "Chỉ đúng số 12"
+            },
+            {
+              "id": "giua_3_4",
+              "label": "Chính giữa số 3 và số 4"
+            }
+          ],
+          "longHandOptions": [
+            {
+              "id": "so_3",
+              "label": "Chỉ đúng số 3"
+            },
+            {
+              "id": "so_6",
+              "label": "Chỉ đúng số 6"
+            },
+            {
+              "id": "so_12",
+              "label": "Chỉ đúng số 12"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "kim_dai",
+              "label": "Vị trí kim dài"
+            },
+            {
+              "id": "kim_ngan",
+              "label": "Vị trí kim ngắn"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "kim_dai:so_3,kim_ngan:qua_3",
+        "solution_prompt_template": "Lúc 3 giờ 15 phút, kim dài chỉ đúng số 3 (15 phút) và kim ngắn nhích qua số 3 một chút."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SET_CLOCK_HANDS",
+            "params": {
+              "hour12": {
+                "min": 1,
+                "max": 12
+              },
+              "minute": [
+                0,
+                15,
+                30
+              ],
+              "expected_long": {
+                "enum": [
+                  "so_12",
+                  "so_3",
+                  "so_6"
+                ],
+                "derived": "minute === 0 ? 'so_12' : (minute === 15 ? 'so_3' : 'so_6')"
+              },
+              "expected_short": {
+                "type": "string"
+              },
+              "time_label_vi": {
+                "type": "string"
+              }
+            },
+            "prompt_template": "Chọn đúng vị trí kim ngắn và kim dài để đồng hồ chỉ {time_label_vi}:",
+            "answer_formula": "'kim_dai:' + params.expected_long + ',kim_ngan:' + params.expected_short"
+          },
+          {
+            "mode_id": "TIMETABLE_LOOKUP",
+            "params": {
+              "activity_time": [
+                "07:30",
+                "08:15",
+                "09:30",
+                "14:00"
+              ],
+              "expected_activity": [
+                "Toán",
+                "Tiếng Việt",
+                "Âm nhạc",
+                "Mĩ thuật"
+              ],
+              "distractor_activity": [
+                "Toán",
+                "Tiếng Việt",
+                "Âm nhạc",
+                "Mĩ thuật"
+              ]
+            },
+            "prompt_template": "Tra thời khóa biểu và chọn môn học bắt đầu lúc {activity_time}:",
+            "answer_formula": "'mon_hoc:' + params.expected_activity"
+          }
+        ],
+        "constraints": [
+          "mode !== 'SET_CLOCK_HANDS' || ((params.minute === 0 && params.expected_long === 'so_12') || (params.minute === 15 && params.expected_long === 'so_3') || (params.minute === 30 && params.expected_long === 'so_6'))",
+          "mode !== 'TIMETABLE_LOOKUP' || (params.distractor_activity !== params.expected_activity && ((params.activity_time === '07:30' && params.expected_activity === 'Toán') || (params.activity_time === '08:15' && params.expected_activity === 'Tiếng Việt') || (params.activity_time === '09:30' && params.expected_activity === 'Âm nhạc') || (params.activity_time === '14:00' && params.expected_activity === 'Mĩ thuật')))"
+        ],
+        "distractor_rules": [
+          "Đưa vị trí kim của mốc 00, 15, 30 phút làm phương án nhiễu cho kim dài"
+        ],
+        "solver_spec": {
+          "type": "CLOCK_HAND_AND_TIMETABLE_BINDER",
+          "steps": [
+            "Với SET_CLOCK_HANDS: ánh xạ phút {0->so_12, 15->so_3, 30->so_6} sang expected_long, tính expected_short theo hour12 và minute, xuất time_label_vi tự nhiên",
+            "Với TIMETABLE_LOOKUP: tra bảng thời khóa biểu chuẩn để ghép đúng cặp (activity_time, expected_activity) và chọn 1 môn học kề giờ làm distractor_activity",
+            "Khóa timetable_binding_verified = true trước khi xuất payload"
+          ],
+          "invariant": "minute_in_0_15_30 && timetable_binding_verified === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_HAND_DRAW_SWAP",
+          "mode_id": "SET_CLOCK_HANDS",
+          "rule_js": "['so_12', 'so_3', 'so_6'].indexOf(String(student.map.kim_dai)) !== -1 && String(student.map.kim_dai) !== String(params.expected_long)",
+          "feedback_vi": "Kim dài chỉ phút: mốc 00 phút chỉ số 12, mốc 15 phút chỉ số 3, mốc 30 phút chỉ số 6 nhé."
+        },
+        {
+          "code": "TIMETABLE_ADJACENT_ROW_MISREAD",
+          "mode_id": "TIMETABLE_LOOKUP",
+          "rule_js": "String(student.map.mon_hoc) === String(params.distractor_activity)",
+          "feedback_vi": "Em dóng thẳng từ đúng mốc giờ bắt đầu sang cột tên môn học để tránh nhìn nhầm sang tiết học liền kề nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_14",
+      "name": "Quy đổi 1 giờ = 60 phút, 1 ngày = 24 giờ và so sánh thời lượng nhanh, lâu hơn",
+      "level": "LV2",
+      "pedagogy_goal": "Dùng đúng quan hệ 1 giờ = 60 phút và 1 ngày = 24 giờ để so sánh khoảng thời gian (chống lỗi tưởng 1 giờ = 100 phút, chặn đơn vị giây)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D7",
+        "question_type": "comparison"
+      },
+      "prompt_template": "Biết 1 giờ = 60 phút. Điền dấu >, < hoặc = thích hợp vào mỗi dòng sau:",
+      "example_mode_id": "COMPARE_DURATION_WITH_1H",
+      "public_payload_example": {
+        "rows": [
+          {
+            "id": "a",
+            "left": "45 phút",
+            "right": "1 giờ"
+          },
+          {
+            "id": "b",
+            "left": "1 giờ",
+            "right": "60 phút"
+          },
+          {
+            "id": "c",
+            "left": "90 phút",
+            "right": "1 giờ"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:<,b:=,c:>",
+        "solution_prompt_template": "Đổi 1 giờ = 60 phút: 45 phút < 60 phút (<); 60 phút = 60 phút (=); 90 phút > 60 phút (>)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_DURATION_WITH_1H",
+            "params": {
+              "m_low": [
+                30,
+                40,
+                45,
+                50
+              ],
+              "m_eq": [
+                60
+              ],
+              "m_high": [
+                70,
+                75,
+                80,
+                90
+              ]
+            },
+            "prompt_template": "So sánh với 1 giờ: a) {m_low} phút ? 1 giờ; b) 1 giờ ? {m_eq} phút; c) {m_high} phút ? 1 giờ",
+            "answer_formula": "'a:' + (params.m_low < 60 ? '<' : (params.m_low > 60 ? '>' : '=')) + ',b:' + (60 < params.m_eq ? '<' : (60 > params.m_eq ? '>' : '=')) + ',c:' + (params.m_high < 60 ? '<' : (params.m_high > 60 ? '>' : '='))"
+          },
+          {
+            "mode_id": "COMPARE_HOURS_WITH_1DAY",
+            "params": {
+              "h_low": [
+                12,
+                18,
+                20
+              ],
+              "h_eq": [
+                24
+              ],
+              "h_high": [
+                25,
+                30,
+                36
+              ]
+            },
+            "prompt_template": "Biết 1 ngày có 24 giờ. So sánh: a) {h_low} giờ ? 1 ngày; b) 1 ngày ? {h_eq} giờ; c) {h_high} giờ ? 1 ngày",
+            "answer_formula": "'a:' + (params.h_low < 24 ? '<' : (params.h_low > 24 ? '>' : '=')) + ',b:' + (24 < params.h_eq ? '<' : (24 > params.h_eq ? '>' : '=')) + ',c:' + (params.h_high < 24 ? '<' : (params.h_high > 24 ? '>' : '='))"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_DURATION_WITH_1H' || (params.m_low < 60 && params.m_eq === 60 && params.m_high > 60 && params.m_high < 100)",
+          "mode !== 'COMPARE_HOURS_WITH_1DAY' || (params.h_low < 24 && params.h_eq === 24 && params.h_high > 24 && params.h_high <= 48)"
+        ],
+        "distractor_rules": [
+          "Luôn cài mốc phút giữa 61 và 99 (như 90 phút) để kiểm tra lỗi tưởng 1 giờ = 100 phút"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DURATION_1H_100MIN_FALLACY",
+          "mode_id": "COMPARE_DURATION_WITH_1H",
+          "rule_js": "params.m_high > 60 && student.map.c === '<'",
+          "feedback_vi": "1 giờ chỉ bằng 60 phút (không phải 100 phút). Vì số phút lớn hơn 60 nên khoảng thời gian đó lớn hơn 1 giờ nhé."
+        },
+        {
+          "code": "DURATION_1DAY_CONFUSED_12H",
+          "mode_id": "COMPARE_HOURS_WITH_1DAY",
+          "rule_js": "params.h_low > 12 && params.h_low < 24 && student.map.a === '>'",
+          "feedback_vi": "Một ngày có đủ 24 giờ (không phải 12 giờ), nên số giờ nhỏ hơn 24 luôn bé hơn 1 ngày nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_15",
+      "name": "So sánh thời điểm đến với 1 mốc hẹn (đến sớm, đúng giờ, đến muộn) và tính giờ đơn giản",
+      "level": "LV2",
+      "pedagogy_goal": "So sánh các mốc giờ 00/15/30 với giờ hẹn cố định để phân loại chính xác đến sớm, đúng giờ hoặc đến muộn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLOCK_SCHEDULE_BOARD"
+      },
+      "prompt_template": "Cô giáo hẹn vào học lúc 7 giờ 15 phút. Xem giờ đến của Sóc, Rùa, Thỏ rồi phân loại đến sớm, đúng giờ hay muộn:",
+      "example_mode_id": "COMPARE_ARRIVAL_MILESTONE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLOCK_SCHEDULE_BOARD",
+        "variantId": "D09_15",
+        "prompt": "Chạm chọn trạng thái (Đến sớm, Đúng giờ hoặc Đến muộn) cho từng bạn:",
+        "data": {
+          "mode": "COMPARE_ARRIVAL_SINGLE_MILESTONE",
+          "milestoneLabel": "Giờ vào học: 7 giờ 15 phút (07:15)",
+          "milestoneMinutes": 435,
+          "arrivals": [
+            {
+              "id": "soc",
+              "label": "Sóc",
+              "hour12": 7,
+              "minute": 0,
+              "timeText": "07:00"
+            },
+            {
+              "id": "rua",
+              "label": "Rùa",
+              "hour12": 7,
+              "minute": 15,
+              "timeText": "07:15"
+            },
+            {
+              "id": "tho",
+              "label": "Thỏ",
+              "hour12": 7,
+              "minute": 30,
+              "timeText": "07:30"
+            }
+          ],
+          "statusOptions": [
+            {
+              "id": "som",
+              "label": "Đến sớm"
+            },
+            {
+              "id": "dung_gio",
+              "label": "Đúng giờ"
+            },
+            {
+              "id": "muon",
+              "label": "Đến muộn"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "rua",
+              "label": "Bạn Rùa"
+            },
+            {
+              "id": "soc",
+              "label": "Bạn Sóc"
+            },
+            {
+              "id": "tho",
+              "label": "Bạn Thỏ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "rua:dung_gio,soc:som,tho:muon",
+        "solution_prompt_template": "7 giờ trước 7 giờ 15 phút nên Sóc đến sớm; 7 giờ 15 phút trùng giờ hẹn nên Rùa đúng giờ; 7 giờ 30 phút sau 7 giờ 15 phút nên Thỏ đến muộn."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_ARRIVAL_MILESTONE",
+            "params": {
+              "milestone_hour": {
+                "min": 7,
+                "max": 10
+              },
+              "early_id": [
+                "soc"
+              ],
+              "ontime_id": [
+                "rua"
+              ],
+              "late_id": [
+                "tho"
+              ]
+            },
+            "prompt_template": "Giờ hẹn là {milestone_hour} giờ 15 phút. Quan sát giờ đến của từng bạn rồi chọn trạng thái Đến sớm, Đúng giờ hay Đến muộn:",
+            "answer_formula": "solution.arrival_status_map"
+          },
+          {
+            "mode_id": "SIMPLE_INTERVAL_ADD_SUB",
+            "params": {
+              "start_hour": {
+                "min": 7,
+                "max": 10
+              },
+              "duration_h": [
+                1,
+                2
+              ]
+            },
+            "prompt_template": "Tiết học ngoại khóa bắt đầu lúc {start_hour} giờ và kéo dài {duration_h} giờ. Hỏi tiết học kết thúc lúc mấy giờ?",
+            "answer_formula": "'gio_kt:' + String(params.start_hour + params.duration_h)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_ARRIVAL_MILESTONE' || (params.milestone_hour >= 7 && params.milestone_hour <= 10 && params.early_id !== params.ontime_id && params.ontime_id !== params.late_id && params.early_id !== params.late_id)",
+          "mode !== 'SIMPLE_INTERVAL_ADD_SUB' || (params.start_hour + params.duration_h <= 12)"
+        ],
+        "solver_spec": {
+          "type": "MILESTONE_TIME_COMPARATOR",
+          "steps": [
+            "Đặt giờ hẹn có phút bằng 15 (t_milestone = milestone_hour * 60 + 15)",
+            "Gán 3 thời điểm đến là t_milestone - 15 (00 phút -> som), t_milestone (15 phút -> dung_gio), t_milestone + 15 (30 phút -> muon)",
+            "Đảm bảo mọi mốc phút đều thuộc {0, 15, 30}",
+            "Xuất chuỗi ROW_MAP arrival_status_map đã sắp xếp khóa tăng dần từ 3 nhãn (early_id:som, ontime_id:dung_gio, late_id:muon)"
+          ],
+          "invariant": "early_min < milestone_min && milestone_min < late_min"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "ARRIVAL_EARLY_LATE_REVERSED",
+          "mode_id": "COMPARE_ARRIVAL_MILESTONE",
+          "rule_js": "student.map[params.early_id] === 'muon' || student.map[params.late_id] === 'som'",
+          "feedback_vi": "Thời điểm đến nhỏ hơn giờ hẹn là đến SỚM, còn thời điểm đến lớn hơn giờ hẹn là đến MUỘN nhé."
+        },
+        {
+          "code": "INTERVAL_SUBTRACTED_INSTEAD_OF_ADD",
+          "mode_id": "SIMPLE_INTERVAL_ADD_SUB",
+          "rule_js": "Number(student.map.gio_kt) === params.start_hour - params.duration_h",
+          "feedback_vi": "Muốn tìm giờ kết thúc, em lấy giờ bắt đầu CỘNG thêm khoảng thời gian kéo dài, không làm phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_16",
+      "name": "Đọc, viết ngày – tháng và nhận biết số ngày của từng tháng (28/29, 30, 31 ngày)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận biết đúng số ngày của 12 tháng theo dương lịch chuẩn và quan hệ 1 năm = 12 tháng, 1 tuần = 7 ngày",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn đáp án đúng cho câu hỏi về số ngày trong tháng dương lịch sau:",
+      "example_mode_id": "MONTH_DAYS_LOOKUP",
+      "public_payload_example": {
+        "prompt": "Tháng 4 có bao nhiêu ngày?",
+        "options": [
+          {
+            "id": "A",
+            "label": "28 ngày",
+            "val": 28
+          },
+          {
+            "id": "B",
+            "label": "29 ngày",
+            "val": 29
+          },
+          {
+            "id": "C",
+            "label": "30 ngày",
+            "val": 30
+          },
+          {
+            "id": "D",
+            "label": "31 ngày",
+            "val": 31
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Các tháng 4, 6, 9, 11 đều có 30 ngày nên tháng 4 có 30 ngày."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MONTH_DAYS_LOOKUP",
+            "params": {
+              "month": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "expected_days": [
+                30,
+                31
+              ]
+            },
+            "prompt_template": "Tháng {month} có bao nhiêu ngày?",
+            "answer_formula": "solution.correct_option_id"
+          },
+          {
+            "mode_id": "YEAR_MONTH_WEEK_FACTS",
+            "params": {
+              "fact_kind": [
+                "months_in_year",
+                "days_in_week"
+              ],
+              "expected_num": [
+                12,
+                7
+              ],
+              "fact_question_vi": [
+                "Một năm có bao nhiêu tháng?",
+                "Một tuần lễ có bao nhiêu ngày?"
+              ],
+              "swapped_num": [
+                7,
+                12
+              ]
+            },
+            "prompt_template": "{fact_question_vi}",
+            "answer_formula": "solution.correct_option_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MONTH_DAYS_LOOKUP' || (params.month >= 1 && params.month <= 12 && params.month !== 2 && ([4, 6, 9, 11].indexOf(params.month) !== -1 ? params.expected_days === 30 : params.expected_days === 31))",
+          "mode !== 'YEAR_MONTH_WEEK_FACTS' || ((params.fact_kind === 'months_in_year' && params.expected_num === 12 && params.swapped_num === 7 && params.fact_question_vi === 'Một năm có bao nhiêu tháng?') || (params.fact_kind === 'days_in_week' && params.expected_num === 7 && params.swapped_num === 12 && params.fact_question_vi === 'Một tuần lễ có bao nhiêu ngày?'))"
+        ],
+        "distractor_rules": [
+          "Luôn gồm đủ 4 phương án 28 ngày, 29 ngày, 30 ngày, 31 ngày cho dạng hỏi số ngày của tháng"
+        ],
+        "solver_spec": {
+          "type": "GREGORIAN_MONTH_AND_FACT_LOOKUP",
+          "steps": [
+            "Với MONTH_DAYS_LOOKUP: khóa số ngày chuẩn dương lịch (tháng 4, 6, 9, 11 -> 30 ngày; tháng 1, 3, 5, 7, 8, 10, 12 -> 31 ngày)",
+            "Với YEAR_MONTH_WEEK_FACTS: ghép đúng câu hỏi fact_question_vi tương ứng fact_kind với expected_num (12 hoặc 7) và swapped_num tương ứng",
+            "Sinh đủ 4 phương án D4 có val phân biệt và xuất correct_option_id"
+          ],
+          "invariant": "options_count === 4 && gregorian_month_days_exact === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_MONTH_DAYS_30_31_CONFUSION",
+          "mode_id": "MONTH_DAYS_LOOKUP",
+          "rule_js": "Number(student.selected_value) === (params.expected_days === 30 ? 31 : 30)",
+          "feedback_vi": "Em nhớ quy tắc nắm tay: tháng 4, 6, 9, 11 có 30 ngày; tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày nhé."
+        },
+        {
+          "code": "CALENDAR_FACT_SWAPPED_YEAR_WEEK",
+          "mode_id": "YEAR_MONTH_WEEK_FACTS",
+          "rule_js": "Number(student.selected_value) === params.swapped_num",
+          "feedback_vi": "Em nhớ phân biệt rõ: một năm có 12 tháng, còn một tuần lễ có 7 ngày nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_17",
+      "name": "Điền ngày còn thiếu trên tờ lịch tháng và tra cứu ngày lễ, đếm số ngày cùng thứ",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc hiểu lưới tờ lịch 7 cột để điền ngày khuyết, tìm thứ của ngày lễ và đếm số ngày cùng thứ trong tháng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Xem tờ lịch tháng 3 (ngày 1 tháng 3 là Thứ Ba) để tìm ngày Thứ Hai đầu tiên của tháng và thứ của ngày 8 tháng 3:",
+      "example_mode_id": "GRID_FILL_AND_HOLIDAY",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_17",
+        "prompt": "Điền ngày Thứ Hai đầu tiên (số ngày) và chọn thứ của ngày 8 tháng 3:",
+        "data": {
+          "mode": "GRID_FILL_AND_LOOKUP",
+          "month": 3,
+          "daysInMonth": 31,
+          "day1WeekdayIdx": 1,
+          "missingDays": [
+            7,
+            14
+          ],
+          "weekdayOptions": [
+            {
+              "id": "Thu_Hai",
+              "label": "Thứ Hai"
+            },
+            {
+              "id": "Thu_Ba",
+              "label": "Thứ Ba"
+            },
+            {
+              "id": "Thu_Tu",
+              "label": "Thứ Tư"
+            },
+            {
+              "id": "Thu_Nam",
+              "label": "Thứ Năm"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "ngay_t2_dau",
+              "label": "Ngày Thứ Hai đầu tiên"
+            },
+            {
+              "id": "thu_ngay_le",
+              "label": "Ngày 8 tháng 3 là thứ mấy"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ngay_t2_dau:7,thu_ngay_le:Thu_Ba",
+        "solution_prompt_template": "Ngày 1 tháng 3 là Thứ Ba nên ngày 6 tháng 3 là Chủ nhật, ngày 7 tháng 3 là Thứ Hai đầu tiên; ngày 8 tháng 3 (1 + 7) vẫn là Thứ Ba."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "GRID_FILL_AND_HOLIDAY",
+            "params": {
+              "month": [
+                3,
+                4,
+                5,
+                6,
+                11
+              ],
+              "days_in_month": {
+                "enum": [
+                  30,
+                  31
+                ],
+                "derived": "[4, 6, 9, 11].indexOf(month) !== -1 ? 30 : 31"
+              },
+              "day1_widx": {
+                "min": 0,
+                "max": 6
+              },
+              "first_mon_day": {
+                "min": 1,
+                "max": 7,
+                "derived": "((7 - day1_widx) % 7) + 1"
+              },
+              "holiday_weekday": {
+                "enum": [
+                  "Thu_Hai",
+                  "Thu_Ba",
+                  "Thu_Tu",
+                  "Thu_Nam",
+                  "Thu_Sau",
+                  "Thu_Bay",
+                  "Chu_Nhat"
+                ],
+                "derived": "['Thu_Hai', 'Thu_Ba', 'Thu_Tu', 'Thu_Nam', 'Thu_Sau', 'Thu_Bay', 'Chu_Nhat'][(day1_widx + holiday_day - 1) % 7]"
+              },
+              "day1_weekday_vi": {
+                "enum": [
+                  "Thứ Hai",
+                  "Thứ Ba",
+                  "Thứ Tư",
+                  "Thứ Năm",
+                  "Thứ Sáu",
+                  "Thứ Bảy",
+                  "Chủ nhật"
+                ],
+                "derived": "['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][day1_widx]"
+              },
+              "holiday_day": {
+                "enum": [
+                  8,
+                  30,
+                  1,
+                  20
+                ],
+                "derived": "month === 3 ? 8 : (month === 4 ? 30 : (month === 11 ? 20 : 1))"
+              },
+              "holiday_label_vi": {
+                "enum": [
+                  "ngày 8 tháng 3",
+                  "ngày 30 tháng 4",
+                  "ngày 1 tháng 5",
+                  "ngày 1 tháng 6",
+                  "ngày 20 tháng 11"
+                ],
+                "derived": "'ngày ' + holiday_day + ' tháng ' + month"
+              }
+            },
+            "prompt_template": "Quan sát tờ lịch tháng {month} (ngày 1 tháng {month} là {day1_weekday_vi}): tìm ngày Thứ Hai đầu tiên của tháng và thứ của {holiday_label_vi}:",
+            "answer_formula": "'ngay_t2_dau:' + String(params.first_mon_day) + ',thu_ngay_le:' + params.holiday_weekday"
+          },
+          {
+            "mode_id": "COUNT_WEEKDAY_OCCURRENCES",
+            "params": {
+              "month": {
+                "min": 1,
+                "max": 12
+              },
+              "days_in_month": {
+                "enum": [
+                  28,
+                  30,
+                  31
+                ],
+                "derived": "month === 2 ? 28 : ([4, 6, 9, 11].indexOf(month) !== -1 ? 30 : 31)"
+              },
+              "day1_widx": {
+                "min": 0,
+                "max": 6
+              },
+              "target_widx": {
+                "min": 0,
+                "max": 6
+              },
+              "day1_weekday_vi": {
+                "enum": [
+                  "Thứ Hai",
+                  "Thứ Ba",
+                  "Thứ Tư",
+                  "Thứ Năm",
+                  "Thứ Sáu",
+                  "Thứ Bảy",
+                  "Chủ nhật"
+                ],
+                "derived": "['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][day1_widx]"
+              },
+              "target_weekday_vi": {
+                "enum": [
+                  "Thứ Hai",
+                  "Thứ Ba",
+                  "Thứ Tư",
+                  "Thứ Năm",
+                  "Thứ Sáu",
+                  "Thứ Bảy",
+                  "Chủ nhật"
+                ],
+                "derived": "['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][target_widx]"
+              }
+            },
+            "prompt_template": "Quan sát tờ lịch tháng {month} (ngày 1 tháng {month} là {day1_weekday_vi}), đếm xem tháng đó có bao nhiêu ngày {target_weekday_vi}:",
+            "answer_formula": "'so_ngay:' + String(Math.floor((params.days_in_month - 1 - ((params.target_widx - params.day1_widx + 7) % 7)) / 7) + 1)"
+          }
+        ],
+        "constraints": [
+          "params.day1_widx >= 0 && params.day1_widx <= 6",
+          "params.month === 2 ? (params.days_in_month === 28 || params.days_in_month === 29) : ([4, 6, 9, 11].indexOf(params.month) !== -1 ? params.days_in_month === 30 : params.days_in_month === 31)",
+          "mode !== 'GRID_FILL_AND_HOLIDAY' || (params.first_mon_day === ((7 - params.day1_widx) % 7) + 1 && ((params.month === 3 && params.holiday_day === 8 && params.holiday_label_vi === 'ngày 8 tháng 3') || (params.month === 4 && params.holiday_day === 30 && params.holiday_label_vi === 'ngày 30 tháng 4') || (params.month === 5 && params.holiday_day === 1 && params.holiday_label_vi === 'ngày 1 tháng 5') || (params.month === 6 && params.holiday_day === 1 && params.holiday_label_vi === 'ngày 1 tháng 6') || (params.month === 11 && params.holiday_day === 20 && params.holiday_label_vi === 'ngày 20 tháng 11')))"
+        ],
+        "solver_spec": {
+          "type": "GREGORIAN_MONTH_GRID_SOLVER",
+          "steps": [
+            "Lấy số ngày đúng dương lịch theo tháng (28/29/30/31) và gán thứ cho ngày 1 (0=Thứ Hai..6=Chủ nhật)",
+            "Tính thứ của mọi ngày d theo công thức (day1_widx + d - 1) % 7",
+            "Tính ngày Thứ Hai đầu tiên bằng ((7 - day1_widx) % 7) + 1 và đếm số lần xuất hiện của một thứ trong tháng"
+          ],
+          "invariant": "1 <= first_mon_day <= 7 && occurrences_in_month >= 4 && occurrences_in_month <= 5 && holiday_weekday_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_GRID_LOOKUP_OFFSET",
+          "mode_id": "GRID_FILL_AND_HOLIDAY",
+          "rule_js": "Math.abs(Number(student.map.ngay_t2_dau) - params.first_mon_day) === 1 || Number(student.map.ngay_t2_dau) === params.first_mon_day + 7",
+          "feedback_vi": "Em dò đúng cột Thứ Hai từ hàng đầu tiên có ghi số ngày của tờ lịch để tìm ngày Thứ Hai đầu tiên nhé."
+        },
+        {
+          "code": "CALENDAR_WEEKDAY_COUNT_OFF_BY_ONE",
+          "mode_id": "COUNT_WEEKDAY_OCCURRENCES",
+          "rule_js": "Math.abs(Number(student.map.so_ngay) - (Math.floor((params.days_in_month - 1 - ((params.target_widx - params.day1_widx + 7) % 7)) / 7) + 1)) === 1",
+          "feedback_vi": "Em dò từ trên xuống dưới hết cả cột của thứ cần tìm để không bỏ sót ngày ở tuần đầu hoặc tuần cuối tháng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_18",
+      "name": "Suy luận thứ – ngày lân cận (±1 đến ±6 ngày, gồm chuyển giao cuối tháng)",
+      "level": "LV2",
+      "pedagogy_goal": "Dịch ngày và thứ liên tiếp qua ranh giới cuối tháng sang ngày 1 tháng sau đúng chuẩn dương lịch, tuyệt đối không sinh ngày 32",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Biết ngày 31 tháng 1 là Thứ Hai. Xác định ngày tiếp theo là ngày nào, tháng nào và thứ mấy:",
+      "example_mode_id": "MONTH_END_ROLLOVER_NEXT",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_18",
+        "prompt": "Điền ngày, tháng và chọn thứ của ngày ngay sau Thứ Hai ngày 31 tháng 1:",
+        "data": {
+          "mode": "NEARBY_SHIFT_BOUNDARY",
+          "anchorMonth": 1,
+          "anchorDay": 31,
+          "anchorDaysInMonth": 31,
+          "anchorWeekdayLabel": "Thứ Hai",
+          "deltaDays": 1,
+          "weekdayOptions": [
+            {
+              "id": "Thu_Hai",
+              "label": "Thứ Hai"
+            },
+            {
+              "id": "Thu_Ba",
+              "label": "Thứ Ba"
+            },
+            {
+              "id": "Thu_Tu",
+              "label": "Thứ Tư"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "ngay",
+              "label": "Ngày"
+            },
+            {
+              "id": "thang",
+              "label": "Tháng"
+            },
+            {
+              "id": "thu",
+              "label": "Thứ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ngay:1,thang:2,thu:Thu_Ba",
+        "solution_prompt_template": "Tháng 1 có đúng 31 ngày nên ngay sau Thứ Hai ngày 31 tháng 1 là Thứ Ba, ngày 1 tháng 2."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MONTH_END_ROLLOVER_NEXT",
+            "params": {
+              "anchor_month": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "days_in_month": {
+                "enum": [
+                  30,
+                  31
+                ],
+                "derived": "[4, 6, 9, 11].indexOf(anchor_month) !== -1 ? 30 : 31"
+              },
+              "next_weekday": [
+                "Thu_Hai",
+                "Thu_Ba",
+                "Thu_Tu",
+                "Thu_Nam",
+                "Thu_Sau",
+                "Thu_Bay",
+                "Chu_Nhat"
+              ],
+              "anchor_weekday_vi": [
+                "Thứ Hai",
+                "Thứ Ba",
+                "Thứ Tư",
+                "Thứ Năm",
+                "Thứ Sáu",
+                "Thứ Bảy",
+                "Chủ nhật"
+              ]
+            },
+            "prompt_template": "Biết ngày {days_in_month} tháng {anchor_month} là {anchor_weekday_vi} (ngày cuối tháng). Xác định ngày, tháng và thứ của ngày tiếp theo:",
+            "answer_formula": "'ngay:1,thang:' + String(params.anchor_month + 1) + ',thu:' + params.next_weekday"
+          },
+          {
+            "mode_id": "WITHIN_MONTH_SHIFT",
+            "params": {
+              "anchor_month": {
+                "min": 1,
+                "max": 12
+              },
+              "anchor_day": {
+                "min": 7,
+                "max": 22
+              },
+              "anchor_weekday_vi": [
+                "Thứ Hai",
+                "Thứ Ba",
+                "Thứ Tư",
+                "Thứ Năm",
+                "Thứ Sáu",
+                "Thứ Bảy",
+                "Chủ nhật"
+              ],
+              "shift_dir_vi": [
+                "sau",
+                "trước"
+              ],
+              "shift_days": [
+                1,
+                2,
+                3
+              ],
+              "target_weekday": [
+                "Thu_Hai",
+                "Thu_Ba",
+                "Thu_Tu",
+                "Thu_Nam",
+                "Thu_Sau",
+                "Thu_Bay",
+                "Chu_Nhat"
+              ]
+            },
+            "prompt_template": "Biết ngày {anchor_day} tháng {anchor_month} là {anchor_weekday_vi}. Hỏi {shift_days} ngày {shift_dir_vi} đó là ngày nào, tháng nào và thứ mấy?",
+            "answer_formula": "'ngay:' + String(params.shift_dir_vi === 'sau' ? params.anchor_day + params.shift_days : params.anchor_day - params.shift_days) + ',thang:' + String(params.anchor_month) + ',thu:' + params.target_weekday"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MONTH_END_ROLLOVER_NEXT' || (params.anchor_month >= 1 && params.anchor_month <= 11 && params.anchor_month !== 2 && ([4, 6, 9, 11].indexOf(params.anchor_month) !== -1 ? params.days_in_month === 30 : params.days_in_month === 31))",
+          "mode !== 'WITHIN_MONTH_SHIFT' || (params.anchor_month >= 1 && params.anchor_month <= 12 && params.shift_days >= 1 && params.shift_days <= 3 && (params.shift_dir_vi === 'sau' ? params.anchor_day + params.shift_days <= 28 : params.anchor_day - params.shift_days >= 1))"
+        ],
+        "solver_spec": {
+          "type": "GREGORIAN_DATE_SHIFT_SOLVER",
+          "steps": [
+            "Xác thực ngày gốc hợp lệ theo bảng số ngày của 12 tháng dương lịch",
+            "Cộng delta_days; nếu vượt quá days_in_month thì chuyển sang tháng kế tiếp và trừ days_in_month",
+            "Cập nhật thứ theo phép chia dư (weekday_idx + delta_days + 7) % 7"
+          ],
+          "invariant": "target_day >= 1 && target_day <= target_month_days && weekday_shift_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_INVALID_DAY_OVERFLOW",
+          "mode_id": "MONTH_END_ROLLOVER_NEXT",
+          "rule_js": "Number(student.map.ngay) === params.days_in_month + 1",
+          "feedback_vi": "Ngày đó đã là ngày cuối cùng của tháng rồi. Ngày hôm sau phải chuyển sang ngày 1 của tháng kế tiếp nhé."
+        },
+        {
+          "code": "CALENDAR_SHIFT_REVERSED_DIRECTION",
+          "mode_id": "WITHIN_MONTH_SHIFT",
+          "rule_js": "Number(student.map.ngay) === (params.shift_dir_vi === 'sau' ? params.anchor_day - params.shift_days : params.anchor_day + params.shift_days)",
+          "feedback_vi": "Em đọc kỹ hướng thời gian nhé: ngày sau đó thì cộng thêm số ngày, còn ngày trước đó thì trừ bớt số ngày."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_19",
+      "name": "Suy luận ngày cùng thứ theo quy luật tuần ± 7 ngày (tuần trước, tuần sau)",
+      "level": "LV2",
+      "pedagogy_goal": "Vận dụng quy tắc 1 tuần bằng 7 ngày để tính ngày cùng thứ ở tuần trước (-7) và tuần sau (+7)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Thứ Năm tuần này là ngày 16 tháng 6. Tính ngày Thứ Năm tuần trước và Thứ Năm tuần sau:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_19",
+        "prompt": "Nhập số ngày của Thứ Năm tuần trước và Thứ Năm tuần sau (tháng 6):",
+        "data": {
+          "mode": "SAME_WEEKDAY_PLUS_MINUS_7",
+          "month": 6,
+          "daysInMonth": 30,
+          "anchorDay": 16,
+          "anchorWeekdayLabel": "Thứ Năm",
+          "blanks": [
+            {
+              "id": "tuan_sau",
+              "label": "Thứ Năm tuần sau (ngày)"
+            },
+            {
+              "id": "tuan_truoc",
+              "label": "Thứ Năm tuần trước (ngày)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "tuan_sau:23,tuan_truoc:9",
+        "solution_prompt_template": "Một tuần có 7 ngày: Thứ Năm tuần trước là 16 - 7 = 9 (ngày 9 tháng 6), Thứ Năm tuần sau là 16 + 7 = 23 (ngày 23 tháng 6)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SAME_WEEKDAY_PLUS_MINUS_7",
+            "params": {
+              "month": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "days_in_month": [
+                30,
+                31
+              ],
+              "anchor_day": {
+                "min": 8,
+                "max": 23
+              },
+              "anchor_weekday_vi": [
+                "Thứ Hai",
+                "Thứ Ba",
+                "Thứ Tư",
+                "Thứ Năm",
+                "Thứ Sáu",
+                "Thứ Bảy",
+                "Chủ nhật"
+              ],
+              "week_days": [
+                7
+              ]
+            },
+            "prompt_template": "{anchor_weekday_vi} tuần này là ngày {anchor_day} tháng {month}. Tính ngày {anchor_weekday_vi} tuần trước và {anchor_weekday_vi} tuần sau:",
+            "answer_formula": "'tuan_sau:' + String(params.anchor_day + params.week_days) + ',tuan_truoc:' + String(params.anchor_day - params.week_days)"
+          }
+        ],
+        "constraints": [
+          "[4, 6, 9, 11].indexOf(params.month) !== -1 ? params.days_in_month === 30 : params.days_in_month === 31",
+          "params.anchor_day - 7 >= 1 && params.anchor_day + 7 <= params.days_in_month"
+        ],
+        "solver_spec": {
+          "type": "WEEK_SHIFT_7_SOLVER",
+          "steps": [
+            "Chọn ngày mốc anchor_day sao cho anchor_day - 7 >= 1 và anchor_day + 7 <= days_in_month",
+            "Tính tuần trước = anchor_day - 7 và tuần sau = anchor_day + 7",
+            "Kiểm tra cả hai ngày đều nằm gọn trong cùng tháng dương lịch"
+          ],
+          "invariant": "tuan_truoc >= 1 && tuan_sau <= days_in_month"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_WEEK_SHIFT_NOT_7_DAYS",
+          "mode_id": "SAME_WEEKDAY_PLUS_MINUS_7",
+          "rule_js": "Math.abs(Number(student.map.tuan_truoc) - (params.anchor_day - params.week_days)) === 1 || Math.abs(Number(student.map.tuan_sau) - (params.anchor_day + params.week_days)) === 1 || Number(student.map.tuan_truoc) === params.anchor_day - 1 || Number(student.map.tuan_sau) === params.anchor_day + 1",
+          "feedback_vi": "Cùng một thứ ở hai tuần liên tiếp luôn cách nhau đúng 7 ngày: tuần trước trừ 7, tuần sau cộng 7 nhé."
+        }
+      ],
+      "example_mode_id": "SAME_WEEKDAY_PLUS_MINUS_7"
+    },
+    {
+      "variant_id": "D09_20",
+      "name": "Suy luận lịch nâng cao: khoảng thời gian nhiều ngày và vắt qua hai tháng",
+      "level": "LV3",
+      "pedagogy_goal": "Tính ngày kết thúc của sự kiện kéo dài k ngày tính cả ngày đầu (delta = k - 1) vắt ngang ranh giới hai tháng dương lịch",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Kỳ thi kéo dài 3 ngày, bắt đầu từ Thứ Tư ngày 30 tháng 3. Hỏi kỳ thi kết thúc vào thứ mấy, ngày nào, tháng nào?",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_20",
+        "prompt": "Điền ngày, tháng và chọn thứ của ngày kết thúc kỳ thi (kéo dài 3 ngày kể từ ngày 30 tháng 3):",
+        "data": {
+          "mode": "CROSS_MONTH_SPAN",
+          "startMonth": 3,
+          "startDay": 30,
+          "startMonthDays": 31,
+          "startWeekdayLabel": "Thứ Tư",
+          "spanDaysInclusive": 3,
+          "weekdayOptions": [
+            {
+              "id": "Thu_Nam",
+              "label": "Thứ Năm"
+            },
+            {
+              "id": "Thu_Sau",
+              "label": "Thứ Sáu"
+            },
+            {
+              "id": "Thu_Bay",
+              "label": "Thứ Bảy"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "ngay_kt",
+              "label": "Ngày kết thúc"
+            },
+            {
+              "id": "thang_kt",
+              "label": "Tháng kết thúc"
+            },
+            {
+              "id": "thu_kt",
+              "label": "Thứ kết thúc"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ngay_kt:1,thang_kt:4,thu_kt:Thu_Sau",
+        "solution_prompt_template": "3 ngày thi gồm: Thứ Tư (ngày 30 tháng 3), Thứ Năm (ngày 31 tháng 3) và Thứ Sáu (ngày 1 tháng 4). Vậy kỳ thi kết thúc vào Thứ Sáu, ngày 1 tháng 4."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CROSS_MONTH_INCLUSIVE_SPAN",
+            "params": {
+              "start_month": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "start_month_days": {
+                "enum": [
+                  30,
+                  31
+                ],
+                "derived": "[4, 6, 9, 11].indexOf(start_month) !== -1 ? 30 : 31"
+              },
+              "start_day": {
+                "min": 28,
+                "max": 31
+              },
+              "start_weekday_vi": [
+                "Thứ Hai",
+                "Thứ Ba",
+                "Thứ Tư",
+                "Thứ Năm",
+                "Thứ Sáu",
+                "Thứ Bảy",
+                "Chủ nhật"
+              ],
+              "span_days": {
+                "min": 2,
+                "max": 5
+              },
+              "end_weekday": [
+                "Thu_Hai",
+                "Thu_Ba",
+                "Thu_Tu",
+                "Thu_Nam",
+                "Thu_Sau",
+                "Thu_Bay",
+                "Chu_Nhat"
+              ]
+            },
+            "prompt_template": "Sự kiện kéo dài {span_days} ngày, bắt đầu từ {start_weekday_vi} ngày {start_day} tháng {start_month}. Hỏi sự kiện kết thúc vào thứ mấy, ngày nào, tháng nào?",
+            "answer_formula": "'ngay_kt:' + String(params.start_day + params.span_days - 1 - params.start_month_days) + ',thang_kt:' + String(params.start_month + 1) + ',thu_kt:' + params.end_weekday"
+          }
+        ],
+        "constraints": [
+          "params.start_month !== 2 && ([4, 6, 9, 11].indexOf(params.start_month) !== -1 ? params.start_month_days === 30 : params.start_month_days === 31)",
+          "params.start_day + params.span_days - 1 > params.start_month_days && params.start_day <= params.start_month_days"
+        ],
+        "solver_spec": {
+          "type": "CROSS_MONTH_INCLUSIVE_SPAN_SOLVER",
+          "steps": [
+            "Tính bước dịch chuyển delta_days = span_days - 1 vì đã tính cả ngày bắt đầu",
+            "Tính raw_day = start_day + delta_days; vì vắt qua tháng nên end_day = raw_day - start_month_days và end_month = start_month + 1",
+            "Tính thứ kết thúc theo (start_weekday_idx + delta_days) % 7"
+          ],
+          "invariant": "end_day >= 1 && end_day <= 5 && end_month === start_month + 1 && end_weekday_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_SPAN_ADDED_FULL_K",
+          "rule_js": "Number(student.map.ngay_kt) === (params.start_day + params.span_days - params.start_month_days) || Number(student.map.ngay_kt) === (params.start_day + params.span_days - 1)",
+          "feedback_vi": "Ngày bắt đầu đã được tính là ngày thứ nhất rồi, và hết ngày cuối tháng phải chuyển sang ngày 1 tháng sau nhé.",
+          "mode_id": "CROSS_MONTH_INCLUSIVE_SPAN"
+        }
+      ],
+      "example_mode_id": "CROSS_MONTH_INCLUSIVE_SPAN"
+    },
+    {
+      "variant_id": "D09_21",
+      "name": "Nhận diện, đọc và viết 4 mệnh giá tiền Việt Nam (100, 200, 500, 1 000 đồng)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện và nối chính xác cách đọc với số mệnh giá của 4 tờ tiền chuẩn lớp 2 trong HK2 KNTT",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi cách đọc mệnh giá tiền ở cột trái với tờ tiền tương ứng ở cột phải:",
+      "public_payload_example": {
+        "leftItems": [
+          {
+            "id": "L_100",
+            "label": "Một trăm đồng"
+          },
+          {
+            "id": "L_200",
+            "label": "Hai trăm đồng"
+          },
+          {
+            "id": "L_500",
+            "label": "Năm trăm đồng"
+          },
+          {
+            "id": "L_1000",
+            "label": "Một nghìn đồng"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R_500",
+            "label": "500 đồng"
+          },
+          {
+            "id": "R_1000",
+            "label": "1 000 đồng"
+          },
+          {
+            "id": "R_100",
+            "label": "100 đồng"
+          },
+          {
+            "id": "R_200",
+            "label": "200 đồng"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L_100:R_100,L_1000:R_1000,L_200:R_200,L_500:R_500",
+        "solution_prompt_template": "100 đồng có 2 chữ số 0, 200 đồng, 500 đồng và 1 000 đồng có 3 chữ số 0."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_VND_READ_TO_NOTE",
+            "semester_lock": "HK2",
+            "params": {
+              "allowed_denominations": [
+                100,
+                200,
+                500,
+                1000
+              ],
+              "id_100": [
+                "R_100"
+              ],
+              "id_1000": [
+                "R_1000"
+              ]
+            },
+            "prompt_template": "Nối mỗi cách đọc mệnh giá tiền Việt Nam ở cột trái với tờ tiền tương ứng ở cột phải:",
+            "answer_formula": "solution.sorted_pair_map"
+          }
+        ],
+        "constraints": [
+          "params.id_100 !== params.id_1000"
+        ],
+        "solver_spec": {
+          "type": "VND_4_NOTES_BIJECTION",
+          "steps": [
+            "Khởi tạo đủ 4 mệnh giá chuẩn Lớp 2: 100, 200, 500, 1 000 đồng ở cột trái (cách đọc) và cột phải (số tiền)",
+            "Xáo trộn cột phải bằng Fisher-Yates và tạo ánh xạ song ánh 1-1",
+            "Xuất sorted_pair_map đã sắp xếp khóa tăng dần theo bảng chữ cái"
+          ],
+          "invariant": "pair_count === 4 && bijection_1_to_1 === true"
+        },
+        "distractor_rules": [
+          "Xáo trộn vị trí 4 mệnh giá ở cột phải bằng Fisher-Yates"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "VND_ZERO_COUNT_100_VS_1000_ERROR",
+          "rule_js": "student.map.L_1000 === params.id_100 || student.map.L_100 === params.id_1000",
+          "feedback_vi": "Em đếm kỹ số chữ số 0 nhé: Một trăm đồng là 100 đồng (2 chữ số 0), còn Một nghìn đồng là 1 000 đồng (3 chữ số 0).",
+          "mode_id": "MATCH_VND_READ_TO_NOTE"
+        }
+      ],
+      "example_mode_id": "MATCH_VND_READ_TO_NOTE"
+    },
+    {
+      "variant_id": "D09_22",
+      "name": "Kiểm đếm tờ tiền theo loại và sắp xếp thứ tự 4 mệnh giá tiền Việt Nam",
+      "level": "LV1",
+      "pedagogy_goal": "Sắp xếp chính xác 4 mệnh giá tiền Việt Nam (100, 200, 500, 1 000 đồng) từ bé đến lớn hoặc lớn đến bé và kiểm đếm số tờ mỗi loại",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Kéo thả sắp xếp 4 tờ tiền Việt Nam sau theo thứ tự giá trị từ bé đến lớn:",
+      "example_mode_id": "SORT_4_DENOMINATIONS",
+      "public_payload_example": {
+        "mode": "SORT_ORDER",
+        "direction": "ASC",
+        "items": [
+          {
+            "id": "500",
+            "label": "500 đồng"
+          },
+          {
+            "id": "100",
+            "label": "100 đồng"
+          },
+          {
+            "id": "1000",
+            "label": "1 000 đồng"
+          },
+          {
+            "id": "200",
+            "label": "200 đồng"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "100,200,500,1000",
+        "solution_prompt_template": "So sánh giá trị 4 tờ tiền: 100 đồng < 200 đồng < 500 đồng < 1 000 đồng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SORT_4_DENOMINATIONS",
+            "semester_lock": "HK2",
+            "params": {
+              "direction": [
+                "ASC",
+                "DESC"
+              ],
+              "largest_id": [
+                "1000"
+              ],
+              "direction_vi": [
+                "từ bé đến lớn",
+                "từ lớn đến bé"
+              ]
+            },
+            "prompt_template": "Kéo thả sắp xếp 4 mệnh giá tiền Việt Nam (100 đồng, 200 đồng, 500 đồng, 1 000 đồng) theo thứ tự giá trị {direction_vi}:",
+            "answer_formula": "params.direction === 'ASC' ? '100,200,500,1000' : '1000,500,200,100'"
+          },
+          {
+            "mode_id": "COUNT_NOTES_BY_TYPE",
+            "semester_lock": "HK2",
+            "params": {
+              "note_counts": {
+                "type": "array"
+              },
+              "direction": [
+                "ASC",
+                "DESC"
+              ],
+              "direction_vi": [
+                "từ bé đến lớn",
+                "từ lớn đến bé"
+              ],
+              "least_count_id": [
+                "100",
+                "200",
+                "500",
+                "1000"
+              ],
+              "most_count_id": [
+                "100",
+                "200",
+                "500",
+                "1000"
+              ]
+            },
+            "prompt_template": "Đếm số tờ tiền mỗi loại trên hình rồi kéo thả xếp 4 mệnh giá theo thứ tự số lượng {direction_vi}:",
+            "answer_formula": "solution.sorted_ids_csv"
+          }
+        ],
+        "constraints": [
+          "(params.direction === 'ASC' && params.direction_vi === 'từ bé đến lớn') || (params.direction === 'DESC' && params.direction_vi === 'từ lớn đến bé')",
+          "mode !== 'COUNT_NOTES_BY_TYPE' || (params.least_count_id !== params.most_count_id)"
+        ],
+        "distractor_rules": [],
+        "solver_spec": {
+          "type": "VND_DENOM_AND_COUNT_SORTER",
+          "steps": [
+            "Với SORT_4_DENOMINATIONS: lấy đủ 4 tờ 100, 200, 500, 1 000 đồng, xáo trộn ngẫu nhiên khác thứ tự đích",
+            "Với COUNT_NOTES_BY_TYPE: sinh 4 số lượng tờ đôi một khác nhau (1..6), xác định least_count_id và most_count_id",
+            "Sắp xếp theo chiều direction (ASC/DESC) để xuất chuỗi sorted_ids_csv chuẩn ORDERED_SEQ"
+          ],
+          "invariant": "item_count === 4 && distinct_counts_verified === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "VND_SORTED_1000_BEFORE_200",
+          "mode_id": "SORT_4_DENOMINATIONS",
+          "rule_js": "params.direction === 'ASC' && (student.seq[0] === params.largest_id || student.seq[1] === params.largest_id)",
+          "feedback_vi": "1 000 đồng là số có 4 chữ số nên có giá trị LỚN NHẤT trong 4 tờ, phải xếp cuối cùng khi xếp từ bé đến lớn nhé."
+        },
+        {
+          "code": "VND_COUNT_ORDER_REVERSED",
+          "mode_id": "COUNT_NOTES_BY_TYPE",
+          "rule_js": "(params.direction === 'ASC' && (student.seq[0] === params.most_count_id || student.seq[student.seq.length - 1] === params.least_count_id)) || (params.direction === 'DESC' && (student.seq[0] === params.least_count_id || student.seq[student.seq.length - 1] === params.most_count_id))",
+          "feedback_vi": "Em kiểm tra lại chiều sắp xếp số lượng tờ tiền mỗi loại (từ ít đến nhiều hay từ nhiều đến ít) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_23",
+      "name": "Chọn 1 tờ tiền trả vừa đủ món hàng và đổi ngang giá trong phạm vi 1 000 đồng",
+      "level": "LV2",
+      "pedagogy_goal": "Hiểu quan hệ đổi ngang giá 1 000 đồng bằng 2 tờ 500 đồng, 5 tờ 200 đồng hoặc 10 tờ 100 đồng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VND_WALLET_COUNTER"
+      },
+      "prompt_template": "Cho biết 1 tờ tiền 1 000 đồng đổi được mấy tờ tiền mỗi loại (500 đồng, 200 đồng, 100 đồng):",
+      "example_mode_id": "EXCHANGE_1000_EQUIVALENCE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VND_WALLET_COUNTER",
+        "variantId": "D09_23",
+        "prompt": "Nhập số tờ tiền tương ứng khi đổi 1 tờ 1 000 đồng:",
+        "data": {
+          "mode": "EXCHANGE_EQUIVALENCE",
+          "sourceNoteVnd": 1000,
+          "targetDenominations": [
+            500,
+            200,
+            100
+          ],
+          "blanks": [
+            {
+              "id": "to_100",
+              "label": "Số tờ 100 đồng"
+            },
+            {
+              "id": "to_200",
+              "label": "Số tờ 200 đồng"
+            },
+            {
+              "id": "to_500",
+              "label": "Số tờ 500 đồng"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "to_100:10,to_200:5,to_500:2",
+        "solution_prompt_template": "500 + 500 = 1 000 (2 tờ 500 đồng); 200 + 200 + 200 + 200 + 200 = 1 000 (5 tờ 200 đồng); 10 tờ 100 đồng (10 trăm) bằng 1 000 đồng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "EXCHANGE_1000_EQUIVALENCE",
+            "semester_lock": "HK2",
+            "params": {
+              "source_vnd": [
+                1000
+              ]
+            },
+            "prompt_template": "1 tờ {source_vnd} đồng đổi được mấy tờ 500 đồng, mấy tờ 200 đồng và mấy tờ 100 đồng?",
+            "answer_formula": "'to_100:' + String(params.source_vnd / 100) + ',to_200:' + String(params.source_vnd / 200) + ',to_500:' + String(params.source_vnd / 500)"
+          },
+          {
+            "mode_id": "EXACT_SINGLE_NOTE_PAY",
+            "semester_lock": "HK2",
+            "params": {
+              "item_price": [
+                100,
+                200,
+                500,
+                1000
+              ]
+            },
+            "prompt_template": "Món đồ có giá {item_price} đồng. Chọn đúng 1 tờ tiền vừa đủ để mua món đồ đó:",
+            "answer_formula": "'to_tra:' + String(params.item_price)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'EXCHANGE_1000_EQUIVALENCE' || (params.source_vnd % 500 === 0 && params.source_vnd % 200 === 0 && params.source_vnd % 100 === 0)",
+          "mode !== 'EXACT_SINGLE_NOTE_PAY' || ([100, 200, 500, 1000].indexOf(params.item_price) !== -1)"
+        ],
+        "solver_spec": {
+          "type": "VND_EXCHANGE_VERIFIER",
+          "steps": [
+            "Lấy tờ tiền nguồn thuộc {100, 200, 500, 1000}",
+            "Tính số tờ đổi ngang giá cho mỗi mệnh giá nhỏ hơn bằng phép chia hết source_vnd / denom",
+            "Kiểm tra tổng giá trị sau khi đổi bằng đúng source_vnd"
+          ],
+          "invariant": "to_500 * 500 === source_vnd && to_200 * 200 === source_vnd && to_100 * 100 === source_vnd"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "VND_EXCHANGE_COUNT_ERROR",
+          "mode_id": "EXCHANGE_1000_EQUIVALENCE",
+          "rule_js": "Number(student.map.to_500) * 500 !== params.source_vnd || Number(student.map.to_200) * 200 !== params.source_vnd || Number(student.map.to_100) * 100 !== params.source_vnd",
+          "feedback_vi": "Em cộng nhẩm tổng giá trị số tờ vừa đổi để kiểm tra xem đã bằng đúng số tiền ban đầu chưa nhé."
+        },
+        {
+          "code": "VND_SINGLE_NOTE_ZERO_CONFUSION",
+          "mode_id": "EXACT_SINGLE_NOTE_PAY",
+          "rule_js": "Number(student.map.to_tra) === params.item_price * 10 || Number(student.map.to_tra) * 10 === params.item_price",
+          "feedback_vi": "Em đếm kỹ số chữ số 0 trên tờ tiền để tránh nhầm giữa tờ 100 đồng và tờ 1 000 đồng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_24",
+      "name": "Tính tổng số tiền, mua bán và trả lại tiền thừa trong phạm vi 1 000 đồng",
+      "level": "LV2",
+      "pedagogy_goal": "Tính tiền thừa là bội số của 100 đồng trong phạm vi 1 000 đồng và chọn ghép ít tờ tiền nhất để trả lại",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VND_WALLET_COUNTER"
+      },
+      "prompt_template": "Bạn An mua đồ hết 300 đồng và đưa 1 tờ 1 000 đồng. Tính số tiền thừa và số tờ 500 đồng, 200 đồng ít nhất để trả lại:",
+      "example_mode_id": "CHANGE_AND_MIN_NOTES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VND_WALLET_COUNTER",
+        "variantId": "D09_24",
+        "prompt": "Điền số tiền thừa (đồng) và số tờ mỗi mệnh giá ít nhất để trả lại đủ tiền thừa:",
+        "data": {
+          "mode": "SUM_AND_CHANGE_1000",
+          "priceVnd": 300,
+          "paidVnd": 1000,
+          "changeNoteChoices": [
+            500,
+            200,
+            100
+          ],
+          "blanks": [
+            {
+              "id": "tien_thua",
+              "label": "Tiền thừa (đồng)"
+            },
+            {
+              "id": "to_200",
+              "label": "Số tờ 200 đồng"
+            },
+            {
+              "id": "to_500",
+              "label": "Số tờ 500 đồng"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "tien_thua:700,to_200:1,to_500:1",
+        "solution_prompt_template": "Tiền thừa là 1 000 - 300 = 700 đồng. Trả lại bằng ít tờ nhất gồm 1 tờ 500 đồng và 1 tờ 200 đồng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "CHANGE_AND_MIN_NOTES",
+            "semester_lock": "HK2",
+            "params": {
+              "price_vnd": [
+                100,
+                300,
+                500
+              ],
+              "paid_vnd": [
+                1000
+              ]
+            },
+            "prompt_template": "Mua món đồ hết {price_vnd} đồng, đưa {paid_vnd} đồng. Tính số tiền thừa và ghép ít tờ tiền nhất để trả lại:",
+            "answer_formula": "'tien_thua:' + String(params.paid_vnd - params.price_vnd) + ',to_200:' + String(Math.floor(((params.paid_vnd - params.price_vnd) % 500) / 200)) + ',to_500:' + String(Math.floor((params.paid_vnd - params.price_vnd) / 500))"
+          },
+          {
+            "mode_id": "SUM_TWO_ITEMS_VND",
+            "semester_lock": "HK2",
+            "params": {
+              "item1_vnd": [
+                100,
+                200,
+                300,
+                400,
+                500
+              ],
+              "item2_vnd": [
+                100,
+                200,
+                300,
+                400,
+                500
+              ]
+            },
+            "prompt_template": "Mua bút chì hết {item1_vnd} đồng và cục tẩy hết {item2_vnd} đồng. Hỏi mua cả hai món hết tất cả bao nhiêu đồng?",
+            "answer_formula": "'tong_tien:' + String(params.item1_vnd + params.item2_vnd)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CHANGE_AND_MIN_NOTES' || (params.paid_vnd <= 1000 && params.price_vnd < params.paid_vnd && (params.paid_vnd - params.price_vnd) % 100 === 0)",
+          "mode !== 'SUM_TWO_ITEMS_VND' || (params.item1_vnd + params.item2_vnd <= 1000)"
+        ],
+        "solver_spec": {
+          "type": "VND_GREEDY_MIN_NOTES_SOLVER",
+          "steps": [
+            "Tính change = paid_vnd - price_vnd (bảo đảm bội số của 100 và <= 900)",
+            "Dùng thuật toán tham lam theo thứ tự mệnh giá giảm dần [500, 200, 100] để phân tích ít tờ tiền nhất",
+            "Kiểm chứng 500 * to_500 + 200 * to_200 + 100 * to_100 === change"
+          ],
+          "invariant": "change > 0 && change % 100 === 0 && sum_notes_vnd === change"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "VND_CHANGE_CALC_ERROR",
+          "mode_id": "CHANGE_AND_MIN_NOTES",
+          "rule_js": "Math.abs(Number(student.map.tien_thua) - (params.paid_vnd - params.price_vnd)) === 100 || Number(student.map.tien_thua) === params.paid_vnd + params.price_vnd",
+          "feedback_vi": "Muốn tính tiền thừa, em lấy số tiền đưa trừ đi giá tiền món đồ và kiểm tra lại hàng trăm nhé."
+        },
+        {
+          "code": "VND_SUM_SUBTRACTED_INSTEAD_OF_ADD",
+          "mode_id": "SUM_TWO_ITEMS_VND",
+          "rule_js": "params.item1_vnd !== params.item2_vnd && Number(student.map.tong_tien) === Math.abs(params.item1_vnd - params.item2_vnd)",
+          "feedback_vi": "Đề bài hỏi mua cả hai món hết TẤT CẢ bao nhiêu đồng nên em cần làm phép cộng, không làm phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_25",
+      "name": "Quy đổi khối lượng bắc cầu 2 tầng và xếp hạng bảng cân nặng 3–4 đối tượng",
+      "level": "LV3",
+      "pedagogy_goal": "Vận dụng bắc cầu 2 tầng trên cầu thăng bằng (1 thỏ = 2 gà, 1 chó = 2 thỏ suy ra 1 chó = 4 gà) và xếp hạng bảng cân nặng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BALANCE_SCALE_SOLVER"
+      },
+      "prompt_template": "Trên cầu thăng bằng: 1 con thỏ nặng bằng 2 con gà; 1 con chó nặng bằng 2 con thỏ. Tìm số con gà nặng bằng 1 con chó:",
+      "example_mode_id": "TWO_TIER_BALANCE_CHAIN",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BALANCE_SCALE_SOLVER",
+        "variantId": "D09_25",
+        "prompt": "Suy luận qua 2 bước thăng bằng rồi điền số con gà vào ô trống:",
+        "data": {
+          "mode": "TWO_TIER_EQUIVALENCE",
+          "tier1": {
+            "left": "1 con thỏ",
+            "right": "2 con gà",
+            "ratio": 2
+          },
+          "tier2": {
+            "left": "1 con chó",
+            "right": "2 con thỏ",
+            "ratio": 2
+          },
+          "blanks": [
+            {
+              "id": "cho_bang_ga",
+              "label": "1 con chó nặng bằng ? con gà"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cho_bang_ga:4",
+        "solution_prompt_template": "Vì 1 con thỏ nặng bằng 2 con gà nên 2 con thỏ nặng bằng 2 + 2 = 4 con gà. Mà 1 con chó bằng 2 con thỏ nên 1 con chó nặng bằng 4 con gà."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TWO_TIER_BALANCE_CHAIN",
+            "params": {
+              "tier1_ratio": [
+                2,
+                3
+              ],
+              "tier2_ratio": [
+                2,
+                3
+              ]
+            },
+            "prompt_template": "1 con thỏ nặng bằng {tier1_ratio} con gà; 1 con chó nặng bằng {tier2_ratio} con thỏ. Hỏi 1 con chó nặng bằng mấy con gà?",
+            "answer_formula": "'cho_bang_ga:' + String(params.tier1_ratio * params.tier2_ratio)"
+          },
+          {
+            "mode_id": "WEIGHT_RANKING_TABLE",
+            "params": {
+              "heaviest_name": [
+                "Nam",
+                "Việt"
+              ],
+              "lightest_name": [
+                "Rô-bốt",
+                "Mai"
+              ]
+            },
+            "prompt_template": "Quan sát bảng cân nặng của 4 bạn rồi chọn tên bạn nặng nhất và bạn nhẹ nhất:",
+            "answer_formula": "'nang_nhat:' + params.heaviest_name + ',nhe_nhat:' + params.lightest_name"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TWO_TIER_BALANCE_CHAIN' || (params.tier1_ratio >= 2 && params.tier2_ratio >= 2 && params.tier1_ratio * params.tier2_ratio <= 9)",
+          "mode !== 'WEIGHT_RANKING_TABLE' || (params.heaviest_name !== params.lightest_name)"
+        ],
+        "solver_spec": {
+          "type": "TWO_TIER_CHAIN_SUBSTITUTION",
+          "steps": [
+            "Thay 1 đơn vị trung gian bằng tier1_ratio đơn vị cơ sở",
+            "Lặp lại cộng tier1_ratio đủ tier2_ratio lần (tương đương tier1_ratio * tier2_ratio)",
+            "Kiểm tra tổng đơn vị cơ sở <= 9 để phù hợp trực quan lớp 2",
+            "Với bảng xếp hạng cân nặng 4 bạn: bảo đảm 4 giá trị đôi một phân biệt để duy nhất 1 heaviest_name và 1 lightest_name"
+          ],
+          "invariant": "total_ratio === tier1_ratio * tier2_ratio && total_ratio <= 9 && unique_extremes_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "SCALE_TWO_TIER_DID_NOT_MULTIPLY",
+          "mode_id": "TWO_TIER_BALANCE_CHAIN",
+          "rule_js": "Number(student.map.cho_bang_ga) === params.tier1_ratio || Number(student.map.cho_bang_ga) === params.tier1_ratio + 1",
+          "feedback_vi": "Mỗi con thỏ nặng bằng nhiều con gà, nên em cần thay TỪNG con thỏ bằng đúng số con gà rồi cộng tất cả lại nhé."
+        },
+        {
+          "code": "WEIGHT_RANKING_REVERSED_EXTREMES",
+          "mode_id": "WEIGHT_RANKING_TABLE",
+          "rule_js": "String(student.map.nang_nhat) === String(params.lightest_name) || String(student.map.nhe_nhat) === String(params.heaviest_name)",
+          "feedback_vi": "Em bị chọn ngược bạn nặng nhất và bạn nhẹ nhất rồi. Hãy so sánh kỹ số đo ki-lô-gam trong bảng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_26",
+      "name": "Kiểm chứng ước lượng độ dài qua mốc cơ thể (sải tay) và lọc bảng khoảng cách theo ngưỡng (> 100 km)",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc bảng khoảng cách đường bộ (km) theo địa danh chuẩn 2026 và lọc chính xác tất cả các địa phương vượt ngưỡng 100 km",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "LENGTH_MEASURE_LAB"
+      },
+      "prompt_template": "Xem bảng khoảng cách đường bộ từ Hà Nội đến 4 địa phương rồi chọn tất cả những nơi có đường bộ dài hơn 100 km:",
+      "example_mode_id": "DISTANCE_THRESHOLD_FILTER",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "LENGTH_MEASURE_LAB",
+        "variantId": "D09_26",
+        "prompt": "Chạm chọn tất cả các tỉnh, thành phố có khoảng cách đường bộ từ Hà Nội lớn hơn 100 km:",
+        "data": {
+          "mode": "DISTANCE_THRESHOLD_FILTER",
+          "thresholdKm": 100,
+          "op": ">",
+          "provinces": [
+            {
+              "id": "Hung_Yen",
+              "label": "Hưng Yên (58 km)",
+              "km": 58
+            },
+            {
+              "id": "Hai_Phong",
+              "label": "Hải Phòng (105 km)",
+              "km": 105
+            },
+            {
+              "id": "Lang_Son",
+              "label": "Lạng Sơn (155 km)",
+              "km": 155
+            },
+            {
+              "id": "Cao_Bang",
+              "label": "Cao Bằng (280 km)",
+              "km": 280
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "Cao_Bang,Hai_Phong,Lang_Son",
+        "solution_prompt_template": "So sánh với 100 km: 58 < 100; còn 105, 155 và 280 đều lớn hơn 100 km nên chọn Hải Phòng, Lạng Sơn và Cao Bằng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DISTANCE_THRESHOLD_FILTER",
+            "semester_lock": "HK2",
+            "params": {
+              "threshold_km": [
+                100
+              ],
+              "boundary_over_id": [
+                "Hai_Phong",
+                "Ninh_Binh",
+                "Thanh_Hoa"
+              ],
+              "distance_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Từ bảng khoảng cách đường bộ (ngưỡng {threshold_km} km), chọn tất cả các địa phương có khoảng cách lớn hơn {threshold_km} km:",
+            "answer_formula": "solution.matched_ids_csv"
+          },
+          {
+            "mode_id": "BODY_SPAN_CONVERT",
+            "semester_lock": "HK2",
+            "params": {
+              "threshold_dm": [
+                10
+              ],
+              "boundary_over_id": [
+                "bang_lop",
+                "cua_so"
+              ],
+              "length_dm_map": {
+                "type": "object"
+              }
+            },
+            "prompt_template": "Biết 1 sải tay dài khoảng 1 m ({threshold_dm} dm). Quan sát bảng độ dài các đồ vật rồi chọn tất cả những đồ vật dài hơn 1 sải tay:",
+            "answer_formula": "solution.matched_ids_csv"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DISTANCE_THRESHOLD_FILTER' || (params.threshold_km === 100)",
+          "mode !== 'BODY_SPAN_CONVERT' || (params.threshold_dm === 10)"
+        ],
+        "solver_spec": {
+          "type": "DISTANCE_THRESHOLD_VERIFIER",
+          "steps": [
+            "Chọn 4 địa danh nằm trong danh sách approved_2026_place_names kèm khoảng cách thực tế (km)",
+            "Đảm bảo có ít nhất 1 địa danh sát trên ngưỡng 100 km (như Hải Phòng 105 km) để kiểm tra lỗi bỏ sót biên",
+            "Lọc toàn bộ id có km > threshold_km để tạo tập đáp án UNORDERED_SET",
+            "Với chế độ mốc sải tay (1 m = 10 dm): lọc toàn bộ đồ vật có độ dài > 10 dm thành tập UNORDERED_SET matched_ids_csv"
+          ],
+          "invariant": "all_places_in_approved_2026_list && matched_count >= 2 && matched_count <= 3"
+        },
+        "distractor_rules": [
+          "Cài 1 địa phương có khoảng cách sát trên 100 km (VD: 105 km) và 1 địa phương dưới 100 km (VD: 58 km)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DISTANCE_THRESHOLD_MISSED_BOUNDARY",
+          "mode_id": "DISTANCE_THRESHOLD_FILTER",
+          "rule_js": "student.set.indexOf(params.boundary_over_id) === -1",
+          "feedback_vi": "Em kiểm tra kỹ lại các số đo vừa lớn hơn ngưỡng cho trước một chút để không bỏ sót nhé."
+        },
+        {
+          "code": "BODY_SPAN_THRESHOLD_MISSED_BOUNDARY",
+          "mode_id": "BODY_SPAN_CONVERT",
+          "rule_js": "student.set.indexOf(params.boundary_over_id) === -1",
+          "feedback_vi": "Em nhớ đổi 1 sải tay (1 m) bằng 10 dm rồi chọn đủ tất cả các đồ vật có số đo lớn hơn 10 dm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_27",
+      "name": "Thực hành ước lượng rồi đo kiểm chứng độ dài đồ vật thật và ghi bảng số đo",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc thước đo thực tế để hoàn thành cột Đo kiểm tra cho 3 đồ vật quen thuộc (kèm tiêu chí rubric thực hành trên phiếu giấy A4)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "LENGTH_MEASURE_LAB"
+      },
+      "prompt_template": "Quan sát vạch đo thực tế của 3 đồ vật quen thuộc rồi điền số đo kiểm tra tương ứng vào bảng:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "LENGTH_MEASURE_LAB",
+        "variantId": "D09_27",
+        "prompt": "Đọc số đo trên thước minh họa để hoàn thiện cột Đo kiểm tra (cm, dm, m):",
+        "data": {
+          "mode": "PRACTICAL_ESTIMATE_AND_VERIFY",
+          "items": [
+            {
+              "id": "sach_toan",
+              "label": "Chiều dài sách Toán 2",
+              "estimatedText": "25 cm",
+              "measuredTick": 26,
+              "unit": "cm"
+            },
+            {
+              "id": "ban_hoc",
+              "label": "Chiều cao bàn học",
+              "estimatedText": "7 dm",
+              "measuredTick": 7,
+              "unit": "dm"
+            },
+            {
+              "id": "bang_lop",
+              "label": "Chiều dài bảng lớp",
+              "estimatedText": "3 m",
+              "measuredTick": 3,
+              "unit": "m"
+            }
+          ],
+          "a4RubricHints": [
+            "Ước lượng trước khi đặt thước",
+            "Đặt vạch 0 trùng mép đầu đồ vật",
+            "Ghi đúng đơn vị cm, dm, m"
+          ],
+          "blanks": [
+            {
+              "id": "ban_hoc",
+              "label": "Bàn học (dm)"
+            },
+            {
+              "id": "bang_lop",
+              "label": "Bảng lớp (m)"
+            },
+            {
+              "id": "sach_toan",
+              "label": "Sách Toán 2 (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ban_hoc:7,bang_lop:3,sach_toan:26",
+        "solution_prompt_template": "Đọc đúng vạch đo kiểm tra trên thước: sách Toán 2 dài 26 cm, bàn học cao 7 dm, bảng lớp dài 3 m."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "PRACTICAL_ESTIMATE_AND_VERIFY",
+            "semester_lock": "HK2",
+            "params": {
+              "book_est_cm": {
+                "min": 24,
+                "max": 27
+              },
+              "book_real_cm": {
+                "min": 24,
+                "max": 27
+              },
+              "desk_real_dm": {
+                "min": 6,
+                "max": 8
+              },
+              "board_real_m": {
+                "min": 2,
+                "max": 4
+              }
+            },
+            "prompt_template": "Quan sát vạch đo thực tế trên thước của 3 đồ vật quen thuộc (sách Toán 2 ước lượng {book_est_cm} cm) rồi điền số đo kiểm tra tương ứng vào bảng:",
+            "answer_formula": "'ban_hoc:' + String(params.desk_real_dm) + ',bang_lop:' + String(params.board_real_m) + ',sach_toan:' + String(params.book_real_cm)"
+          }
+        ],
+        "constraints": [
+          "params.book_est_cm !== params.book_real_cm"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PRACTICAL_COPIED_ESTIMATE_NOT_MEASURED",
+          "rule_js": "Number(student.map.sach_toan) === params.book_est_cm && params.book_est_cm !== params.book_real_cm",
+          "feedback_vi": "Em vừa chép lại số đo ước lượng ban đầu rồi. Hãy nhìn kỹ vạch đo thực tế trên thước để điền cột Đo kiểm tra nhé.",
+          "mode_id": "PRACTICAL_ESTIMATE_AND_VERIFY"
+        }
+      ],
+      "example_mode_id": "PRACTICAL_ESTIMATE_AND_VERIFY"
+    },
+    {
+      "variant_id": "D09_28",
+      "name": "Suy luận giờ mới khi kim phút di chuyển qua các vạch số trên mặt đồng hồ",
+      "level": "LV2",
+      "pedagogy_goal": "Theo dõi chuyển động liên tục theo chiều kim đồng hồ của kim dài (chỉ dừng tại 12, 3 hoặc 6) để đọc giờ mới chính xác",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Quan sát đồng hồ đang chỉ 3 giờ 15 phút và chọn giờ mới sau khi kim dài quay tiếp:",
+      "example_mode_id": "MOTION_WITHIN_HOUR",
+      "public_payload_example": {
+        "prompt": "Đồng hồ đang chỉ 3 giờ 15 phút. Khi kim dài chạy qua số 4, số 5 đến số 6 thì lúc này đồng hồ chỉ mấy giờ?",
+        "options": [
+          {
+            "id": "A",
+            "label": "3 giờ 30 phút",
+            "val": "3:30"
+          },
+          {
+            "id": "B",
+            "label": "4 giờ 15 phút",
+            "val": "4:15"
+          },
+          {
+            "id": "C",
+            "label": "4 giờ 30 phút",
+            "val": "4:30"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Kim dài đi từ số 3 qua số 4, số 5 đến số 6 (tức 30 phút), chưa vượt qua số 12 nên đồng hồ chỉ 3 giờ 30 phút."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MOTION_WITHIN_HOUR",
+            "params": {
+              "start_h": {
+                "min": 1,
+                "max": 11
+              },
+              "start_min": [
+                0,
+                15
+              ],
+              "end_min": [
+                15,
+                30
+              ],
+              "start_time_vi": {
+                "type": "string"
+              },
+              "target_face_num": [
+                3,
+                6
+              ]
+            },
+            "prompt_template": "Đồng hồ đang chỉ {start_time_vi}. Khi kim dài quay thuận chiều kim đồng hồ tới đúng số {target_face_num} thì lúc này đồng hồ chỉ mấy giờ?",
+            "answer_formula": "solution.correct_option_id"
+          },
+          {
+            "mode_id": "MOTION_CROSSING_12",
+            "params": {
+              "start_h": {
+                "min": 1,
+                "max": 11
+              },
+              "start_min": [
+                30
+              ],
+              "end_min": [
+                0
+              ]
+            },
+            "prompt_template": "Đồng hồ đang chỉ {start_h} giờ 30 phút. Khi kim dài quay tiếp qua số 9 đến đúng số 12 thì lúc này đồng hồ chỉ mấy giờ?",
+            "answer_formula": "solution.correct_option_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MOTION_WITHIN_HOUR' || (params.end_min > params.start_min && ((params.end_min === 15 && params.target_face_num === 3) || (params.end_min === 30 && params.target_face_num === 6)))",
+          "mode !== 'MOTION_CROSSING_12' || (params.start_min === 30 && params.end_min === 0)"
+        ],
+        "solver_spec": {
+          "type": "CLOCK_MINUTE_HAND_MOTION_SOLVER",
+          "steps": [
+            "Khởi tạo mốc giờ bắt đầu với phút thuộc {0, 15, 30}",
+            "Nếu kim dài chưa vượt qua số 12 thì giữ nguyên start_h; nếu quay chạm/vượt số 12 thì tăng giờ thêm 1",
+            "Sinh phương án nhiễu đặc trưng tăng nhầm giờ hoặc quên tăng giờ",
+            "Ánh xạ đáp án đúng sang phương án D4 tương ứng để xuất correct_option_id và khóa options_count = 3"
+          ],
+          "invariant": "end_min === 0 || end_min === 15 || end_min === 30 && options_count === 3"
+        },
+        "distractor_rules": [
+          "Cài phương án nhiễu tăng nhầm 1 giờ khi kim dài mới quay từ số 3 đến số 6"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_HAND_MOTION_WRONG_HOUR_INCREMENT",
+          "mode_id": "MOTION_WITHIN_HOUR",
+          "rule_js": "String(student.selected_value) === String(params.start_h + 1) + ':' + String(params.end_min)",
+          "feedback_vi": "Kim dài chưa quay qua số 12 nên số giờ vẫn giữ nguyên, chưa sang giờ kế tiếp nhé."
+        },
+        {
+          "code": "CLOCK_HAND_MOTION_FORGOT_HOUR_ROLLOVER",
+          "mode_id": "MOTION_CROSSING_12",
+          "rule_js": "String(student.selected_value) === String(params.start_h) + ':00'",
+          "feedback_vi": "Kim dài đã quay hết nửa vòng lên tới số 12 nên số giờ phải tăng thêm 1 giờ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_29",
+      "name": "Kiểm tra thời điểm trong khung giờ mở cửa hoặc khoảng thời gian hợp lệ [t_mở, t_đóng]",
+      "level": "LV3",
+      "pedagogy_goal": "Quy đổi các mốc giờ 12 giờ buổi chiều sang hệ 24 giờ để lọc chính xác các thời điểm nằm trong khung giờ mở cửa",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLOCK_SCHEDULE_BOARD"
+      },
+      "prompt_template": "Bảo tàng mở cửa từ 8 giờ đến 16 giờ 30 phút. Chọn tất cả các bạn đến trong khung giờ được vào thăm bảo tàng:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLOCK_SCHEDULE_BOARD",
+        "variantId": "D09_29",
+        "prompt": "Đổi giờ buổi chiều sang hệ 24 giờ rồi chạm chọn tất cả các bạn được vào thăm bảo tàng:",
+        "data": {
+          "mode": "OPEN_HOURS_WINDOW_FILTER",
+          "openWindowLabel": "Mở cửa: 08:00 – 16:30",
+          "openMin": 480,
+          "closeMin": 990,
+          "visitors": [
+            {
+              "id": "Mai",
+              "label": "Mai (10 giờ 15 phút sáng)",
+              "hour12": 10,
+              "minute": 15,
+              "period": "sáng"
+            },
+            {
+              "id": "Viet",
+              "label": "Việt (11 giờ 30 phút trưa)",
+              "hour12": 11,
+              "minute": 30,
+              "period": "trưa"
+            },
+            {
+              "id": "Nam",
+              "label": "Nam (4 giờ 15 phút chiều)",
+              "hour12": 4,
+              "minute": 15,
+              "period": "chiều"
+            },
+            {
+              "id": "Robot",
+              "label": "Rô-bốt (5 giờ 30 phút chiều)",
+              "hour12": 5,
+              "minute": 30,
+              "period": "chiều"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "Mai,Nam,Viet",
+        "solution_prompt_template": "Đổi giờ chiều sang hệ 24 giờ: Nam đến 4 giờ 15 phút chiều là 16 giờ 15 phút (nằm trong 8 giờ đến 16 giờ 30 phút) nên Mai, Việt và Nam được vào; Rô-bốt đến 5 giờ 30 phút chiều là 17 giờ 30 phút (đã đóng cửa)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "OPEN_HOURS_WINDOW_FILTER",
+            "params": {
+              "open_min": {
+                "min": 420,
+                "max": 540
+              },
+              "close_min": {
+                "min": 960,
+                "max": 1050
+              },
+              "open_label_vi": {
+                "type": "string"
+              },
+              "close_label_vi": {
+                "type": "string"
+              },
+              "pm_admitted_id": [
+                "Nam"
+              ],
+              "pm_rejected_id": [
+                "Robot"
+              ]
+            },
+            "prompt_template": "Địa điểm tham quan mở cửa từ {open_label_vi} đến {close_label_vi}. Chọn tất cả các bạn đến trong khung giờ được vào thăm:",
+            "answer_formula": "solution.admitted_ids_csv"
+          }
+        ],
+        "constraints": [
+          "params.open_min < params.close_min"
+        ],
+        "solver_spec": {
+          "type": "OPEN_WINDOW_24H_FILTER",
+          "steps": [
+            "Quy đổi khung mở cửa [open_min, close_min] và từng khách thăm về phút kể từ 00:00",
+            "Đảm bảo mọi mốc phút đều thuộc {0, 15, 30} và có ít nhất 1 khách buổi chiều được vào (<= close_min) cùng 1 khách quá giờ (> close_min)",
+            "Lọc tập khách thỏa open_min <= visitor_min <= close_min"
+          ],
+          "invariant": "admitted_count >= 2 && rejected_count >= 1"
+        },
+        "distractor_rules": [
+          "Cài 1 mốc buổi chiều ngay trước giờ đóng cửa (VD: 4 giờ 15 phút chiều = 16:15) và 1 mốc sau giờ đóng cửa (5 giờ 30 phút chiều = 17:30)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_OPEN_WINDOW_12H_24H_MISMATCH",
+          "rule_js": "student.set.indexOf(params.pm_rejected_id) !== -1 || student.set.indexOf(params.pm_admitted_id) === -1",
+          "feedback_vi": "Em nhớ đổi giờ buổi chiều sang hệ 24 giờ (cộng thêm 12 giờ) rồi mới so sánh với khung giờ mở cửa nhé.",
+          "mode_id": "OPEN_HOURS_WINDOW_FILTER"
+        }
+      ],
+      "example_mode_id": "OPEN_HOURS_WINDOW_FILTER"
+    },
+    {
+      "variant_id": "D09_30",
+      "name": "Sắp xếp trình tự hoạt động trong ngày và lọc hoạt động trước hoặc sau mốc giờ",
+      "level": "LV2",
+      "pedagogy_goal": "Sắp xếp các hoạt động trong ngày theo thứ tự thời gian tăng dần để nhận biết hoạt động diễn ra trước hay sau một mốc hẹn",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Kéo thả sắp xếp 4 môn học năng khiếu sáng thứ Bảy của Rô-bốt theo thứ tự thời gian từ sớm nhất đến muộn nhất:",
+      "example_mode_id": "CHRONOLOGICAL_SORT_DAY",
+      "public_payload_example": {
+        "mode": "SORT_ORDER",
+        "direction": "ASC",
+        "items": [
+          {
+            "id": "bong_ro",
+            "label": "Bóng rổ (9 giờ 15 phút)"
+          },
+          {
+            "id": "hoc_ve",
+            "label": "Học vẽ (8 giờ 30 phút)"
+          },
+          {
+            "id": "hoc_hat",
+            "label": "Học hát (7 giờ 15 phút)"
+          },
+          {
+            "id": "hoc_vo",
+            "label": "Học võ (10 giờ 30 phút)"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "hoc_hat,hoc_ve,bong_ro,hoc_vo",
+        "solution_prompt_template": "Sắp xếp từ sớm đến muộn: 7 giờ 15 phút (Học hát), 8 giờ 30 phút (Học vẽ), 9 giờ 15 phút (Bóng rổ), 10 giờ 30 phút (Học võ)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CHRONOLOGICAL_SORT_DAY",
+            "params": {
+              "earliest_id": [
+                "hoc_hat"
+              ],
+              "latest_id": [
+                "hoc_vo"
+              ],
+              "activity_count": [
+                4
+              ]
+            },
+            "prompt_template": "Sắp xếp {activity_count} hoạt động trong ngày theo thứ tự thời gian từ sớm nhất đến muộn nhất:",
+            "answer_formula": "solution.sorted_ids_csv"
+          },
+          {
+            "mode_id": "FILTER_BEFORE_AFTER_PIVOT",
+            "params": {
+              "pivot_id": [
+                "bong_ro"
+              ],
+              "relation": [
+                "BEFORE",
+                "AFTER"
+              ],
+              "relation_vi": [
+                "trước",
+                "sau"
+              ],
+              "pivot_label_vi": [
+                "Bóng rổ (9 giờ 15 phút)",
+                "Học vẽ (8 giờ 30 phút)"
+              ]
+            },
+            "prompt_template": "Liệt kê theo thứ tự thời gian từ sớm đến muộn các hoạt động diễn ra {relation_vi} hoạt động {pivot_label_vi}:",
+            "answer_formula": "solution.filtered_ids_csv"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CHRONOLOGICAL_SORT_DAY' || (params.activity_count === 4 && params.earliest_id !== params.latest_id)",
+          "mode !== 'FILTER_BEFORE_AFTER_PIVOT' || ((params.relation === 'BEFORE' && params.relation_vi === 'trước') || (params.relation === 'AFTER' && params.relation_vi === 'sau'))"
+        ],
+        "solver_spec": {
+          "type": "DAILY_TIMELINE_SORTER",
+          "steps": [
+            "Sinh 4 hoạt động có thời điểm phân biệt hoàn toàn (phút thuộc {0, 15, 30})",
+            "Quy đổi từng thời điểm về phút từ 00:00 và sắp xếp tăng dần",
+            "Xuất chuỗi id theo thứ tự thời gian hoặc lọc phần trước/sau mốc pivot"
+          ],
+          "invariant": "strictly_increasing_minutes_array"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CLOCK_SCHEDULE_ORDER_ERROR",
+          "mode_id": "CHRONOLOGICAL_SORT_DAY",
+          "rule_js": "student.seq[0] !== params.earliest_id || student.seq[student.seq.length - 1] !== params.latest_id",
+          "feedback_vi": "Em so sánh số giờ từ nhỏ đến lớn trước, nếu cùng giờ mới so sánh số phút để xếp đúng thứ tự từ sớm nhất đến muộn nhất nhé."
+        },
+        {
+          "code": "CLOCK_FILTER_INCLUDED_PIVOT",
+          "mode_id": "FILTER_BEFORE_AFTER_PIVOT",
+          "rule_js": "student.seq.indexOf(params.pivot_id) !== -1",
+          "feedback_vi": "Đề bài yêu cầu chọn các hoạt động diễn ra trước hoặc sau mốc giờ đã cho, không tính chính hoạt động tại mốc đó nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_31",
+      "name": "Lập lịch theo tuần làm việc (trừ cuối tuần) và chọn tuần 7 ngày tối ưu trên lịch thời tiết",
+      "level": "LV3",
+      "pedagogy_goal": "Duyệt các tuần trọn vẹn (Thứ Hai đến Chủ nhật) trên tờ lịch dự báo thời tiết để chọn tuần duy nhất có nhiều ngày nắng nhất hoặc lập lịch Thứ Hai–Thứ Sáu",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Xem lịch dự báo thời tiết tháng 7 và chọn tuần trọn vẹn (Thứ Hai đến Chủ nhật) có nhiều ngày nắng nhất để đi biển:",
+      "example_mode_id": "OPTIMAL_SUNNY_WEEK_7D",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_31",
+        "prompt": "Nhập ngày bắt đầu (Thứ Hai) và ngày kết thúc (Chủ nhật) của tuần có nhiều ngày nắng nhất trong tháng 7:",
+        "data": {
+          "mode": "OPTIMAL_WEEK_WINDOW",
+          "month": 7,
+          "daysInMonth": 31,
+          "day1WeekdayIdx": 4,
+          "rainDays": [
+            1,
+            2,
+            3,
+            4,
+            9,
+            14,
+            17,
+            27,
+            28,
+            29
+          ],
+          "blanks": [
+            {
+              "id": "ngay_bd",
+              "label": "Từ ngày (Thứ Hai)"
+            },
+            {
+              "id": "ngay_kt",
+              "label": "Đến ngày (Chủ nhật)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ngay_bd:18,ngay_kt:24",
+        "solution_prompt_template": "Các tuần từ Thứ Hai đến Chủ nhật: từ ngày 4 đến ngày 10 (5 nắng), từ ngày 11 đến ngày 17 (5 nắng), từ ngày 18 đến ngày 24 (7 nắng, nhiều nhất), từ ngày 25 đến ngày 31 (4 nắng). Vậy chọn từ ngày 18 đến ngày 24 tháng 7."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "OPTIMAL_SUNNY_WEEK_7D",
+            "params": {
+              "month": [
+                6,
+                7,
+                8
+              ],
+              "days_in_month": {
+                "enum": [
+                  30,
+                  31
+                ],
+                "derived": "[4, 6, 9, 11].indexOf(month) !== -1 ? 30 : 31"
+              },
+              "best_start_day": {
+                "min": 1,
+                "max": 25
+              },
+              "best_end_day": {
+                "min": 7,
+                "max": 31,
+                "derived": "best_start_day + 6"
+              }
+            },
+            "prompt_template": "Xem tờ lịch dự báo thời tiết tháng {month} ({days_in_month} ngày) và tìm tuần trọn vẹn Thứ Hai đến Chủ nhật nhiều ngày nắng nhất:",
+            "answer_formula": "'ngay_bd:' + String(params.best_start_day) + ',ngay_kt:' + String(params.best_end_day)"
+          },
+          {
+            "mode_id": "WORKWEEK_MON_FRI_DAYS",
+            "params": {
+              "month": [
+                9,
+                10,
+                11
+              ],
+              "mon_day": {
+                "min": 1,
+                "max": 24
+              }
+            },
+            "prompt_template": "Tuần học kéo dài 5 ngày từ Thứ Hai ngày {mon_day} tháng {month} đến hết Thứ Sáu (nghỉ Thứ Bảy và Chủ nhật). Ghi ngày bắt đầu và kết thúc tuần học:",
+            "answer_formula": "'ngay_bd:' + String(params.mon_day) + ',ngay_kt:' + String(params.mon_day + 4)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'OPTIMAL_SUNNY_WEEK_7D' || (([4, 6, 9, 11].indexOf(params.month) !== -1 ? params.days_in_month === 30 : params.days_in_month === 31) && params.best_end_day - params.best_start_day === 6 && params.best_end_day <= params.days_in_month)",
+          "mode !== 'WORKWEEK_MON_FRI_DAYS' || (params.mon_day >= 1 && params.mon_day + 4 <= 28)"
+        ],
+        "solver_spec": {
+          "type": "SLIDING_WEEK_WINDOW_SOLVER",
+          "steps": [
+            "Liệt kê toàn bộ các tuần trọn vẹn [mon, mon + 6] nằm trong [1, days_in_month]",
+            "Đếm số ngày nắng (không thuộc rainDays) cho từng tuần trọn vẹn",
+            "Khẳng định tồn tại DUY NHẤT 1 tuần có số ngày nắng đạt giá trị lớn nhất"
+          ],
+          "invariant": "unique_optimal_week_count === 1 && best_end_day - best_start_day === 6"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_OPTIMAL_WEEK_NOT_MAX_SUNNY",
+          "mode_id": "OPTIMAL_SUNNY_WEEK_7D",
+          "rule_js": "(Number(student.map.ngay_kt) - Number(student.map.ngay_bd)) === (params.best_end_day - params.best_start_day) && Number(student.map.ngay_bd) !== params.best_start_day",
+          "feedback_vi": "Em đếm số ngày nắng trong từng tuần trọn vẹn từ Thứ Hai đến Chủ nhật để chọn tuần có nhiều ngày nắng nhất nhé."
+        },
+        {
+          "code": "CALENDAR_WORKWEEK_ADDED_5_NOT_4",
+          "mode_id": "WORKWEEK_MON_FRI_DAYS",
+          "rule_js": "Number(student.map.ngay_kt) === params.mon_day + 5",
+          "feedback_vi": "Từ Thứ Hai đến Thứ Sáu gồm 5 ngày học (tính cả ngày Thứ Hai) nên ngày kết thúc bằng ngày Thứ Hai cộng thêm 4 ngày, không cộng 5 nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D09_32",
+      "name": "Thực hành tra cứu tờ lịch tháng hiện tại và đánh dấu sự kiện cá nhân",
+      "level": "LV1",
+      "pedagogy_goal": "Xác định nhanh hôm qua (-1 ngày) và ngày mai (+1 ngày) từ ngày hôm nay trên tờ lịch tháng, kèm hướng dẫn tự đánh dấu sự kiện trên phiếu A4",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CALENDAR_MONTH_EXPLORER"
+      },
+      "prompt_template": "Xem tờ lịch tháng 12 với mốc hôm nay là Thứ Năm ngày 24 tháng 12. Điền ngày hôm qua và ngày mai:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CALENDAR_MONTH_EXPLORER",
+        "variantId": "D09_32",
+        "prompt": "Nhập số ngày của hôm qua và ngày mai (tháng 12):",
+        "data": {
+          "mode": "PRACTICAL_CURRENT_CALENDAR",
+          "month": 12,
+          "daysInMonth": 31,
+          "todayDay": 24,
+          "todayWeekdayLabel": "Thứ Năm",
+          "a4RubricHints": [
+            "Đọc đúng thứ, ngày, tháng của hôm nay trên tờ lịch thật",
+            "Khoanh tròn và ghi chú 2 sự kiện đặc biệt hợp lệ dương lịch"
+          ],
+          "blanks": [
+            {
+              "id": "hom_qua",
+              "label": "Ngày hôm qua"
+            },
+            {
+              "id": "ngay_mai",
+              "label": "Ngày mai"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "hom_qua:23,ngay_mai:25",
+        "solution_prompt_template": "Hôm nay là ngày 24 tháng 12 nên hôm qua là ngày 23 (24 - 1) và ngày mai là ngày 25 (24 + 1)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PRACTICAL_CURRENT_CALENDAR",
+            "params": {
+              "month": {
+                "min": 1,
+                "max": 12
+              },
+              "days_in_month": [
+                28,
+                30,
+                31
+              ],
+              "today_day": {
+                "min": 2,
+                "max": 27
+              },
+              "today_weekday_vi": [
+                "Thứ Hai",
+                "Thứ Ba",
+                "Thứ Tư",
+                "Thứ Năm",
+                "Thứ Sáu",
+                "Thứ Bảy",
+                "Chủ nhật"
+              ]
+            },
+            "prompt_template": "Xem tờ lịch tháng {month} với mốc hôm nay là {today_weekday_vi} ngày {today_day} tháng {month}. Điền ngày hôm qua và ngày mai:",
+            "answer_formula": "'hom_qua:' + String(params.today_day - 1) + ',ngay_mai:' + String(params.today_day + 1)"
+          }
+        ],
+        "constraints": [
+          "params.month === 2 ? (params.days_in_month === 28 || params.days_in_month === 29) : ([4, 6, 9, 11].indexOf(params.month) !== -1 ? params.days_in_month === 30 : params.days_in_month === 31)",
+          "params.today_day - 1 >= 1 && params.today_day + 1 <= params.days_in_month"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CALENDAR_YESTERDAY_TOMORROW_SWAPPED",
+          "rule_js": "Number(student.map.hom_qua) === params.today_day + 1 && Number(student.map.ngay_mai) === params.today_day - 1",
+          "feedback_vi": "Em bị đổi ngược rồi: hôm qua là ngày đã qua (lùi 1 ngày), còn ngày mai là ngày sắp tới (tiến 1 ngày) nhé.",
+          "mode_id": "PRACTICAL_CURRENT_CALENDAR"
+        }
+      ],
+      "example_mode_id": "PRACTICAL_CURRENT_CALENDAR"
+    },
+    {
+      "variant_id": "D09_33",
+      "name": "So sánh tổng tiền giữa 2–3 ví (đặc trị bẫy nhiều tờ hơn không phải nhiều tiền hơn) và kiểm tra đủ, thiếu tiền mua đồ",
+      "level": "LV3",
+      "pedagogy_goal": "Tính tổng giá trị từng ví (tối đa 1 000 đồng) trước khi so sánh để vượt qua bẫy nhiều tờ tiền hơn và tính số tiền còn thiếu khi mua đồ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VND_WALLET_COUNTER"
+      },
+      "prompt_template": "Mai có 4 tờ 100 đồng, Nam có 1 tờ 500 đồng. Cho biết ai có nhiều tiền hơn và Mai còn thiếu bao nhiêu đồng để mua cục tẩy giá 500 đồng:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VND_WALLET_COUNTER",
+        "variantId": "D09_33",
+        "prompt": "Chọn bạn có nhiều tiền hơn và điền số tiền bạn ít tiền hơn còn thiếu (đồng) để mua cục tẩy 500 đồng:",
+        "data": {
+          "mode": "WALLET_COMPARE_AND_AFFORD",
+          "itemLabel": "Cục tẩy",
+          "itemPriceVnd": 500,
+          "wallets": [
+            {
+              "id": "Mai",
+              "label": "Ví của Mai",
+              "notes": [
+                {
+                  "denom": 100,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "id": "Nam",
+              "label": "Ví của Nam",
+              "notes": [
+                {
+                  "denom": 500,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "ownerOptions": [
+            {
+              "id": "Mai",
+              "label": "Bạn Mai"
+            },
+            {
+              "id": "Nam",
+              "label": "Bạn Nam"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "con_thieu",
+              "label": "Bạn ít tiền hơn còn thiếu (đồng)"
+            },
+            {
+              "id": "nhieu_tien_hon",
+              "label": "Bạn có nhiều tiền hơn"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "con_thieu:100,nhieu_tien_hon:Nam",
+        "solution_prompt_template": "Mai có 4 tờ 100 đồng bằng 400 đồng, Nam có 500 đồng nên Nam nhiều tiền hơn; Mai cần thêm 500 - 400 = 100 đồng mới đủ mua cục tẩy."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "WALLET_COMPARE_AND_AFFORD",
+            "semester_lock": "HK2",
+            "params": {
+              "poorer_id": [
+                "Mai",
+                "Nam",
+                "Việt",
+                "Mi"
+              ],
+              "richest_id": [
+                "Nam",
+                "Mai",
+                "Việt",
+                "Mi"
+              ],
+              "poorer_total": [
+                200,
+                300,
+                400,
+                600,
+                700,
+                800
+              ],
+              "richest_total": [
+                500,
+                1000
+              ],
+              "item_price": [
+                500,
+                1000
+              ],
+              "item_label_vi": [
+                "cục tẩy",
+                "bút chì",
+                "quyển vở nhỏ"
+              ]
+            },
+            "prompt_template": "Quan sát số tờ tiền trong ví của hai bạn. Cho biết bạn nào có nhiều tiền hơn và bạn có ít tiền hơn còn thiếu bao nhiêu đồng để mua {item_label_vi} giá {item_price} đồng:",
+            "answer_formula": "'con_thieu:' + String(params.item_price - params.poorer_total) + ',nhieu_tien_hon:' + params.richest_id"
+          }
+        ],
+        "constraints": [
+          "params.poorer_id !== params.richest_id",
+          "params.poorer_total < params.richest_total",
+          "params.richest_total <= 1000",
+          "params.item_price > params.poorer_total && params.item_price <= params.richest_total"
+        ],
+        "solver_spec": {
+          "type": "WALLET_INVERSE_TRAP_VERIFIER",
+          "steps": [
+            "Xây dựng ví poorer dùng nhiều tờ mệnh giá nhỏ (100 đồng hoặc 200 đồng) sao cho poorer_note_count > richest_note_count",
+            "Xây dựng ví richest dùng ít tờ mệnh giá lớn (500 đồng hoặc 1 000 đồng) sao cho richest_total > poorer_total",
+            "Tính khoản thiếu item_price - poorer_total là bội số dương của 100 đồng"
+          ],
+          "invariant": "poorer_note_count > richest_note_count && poorer_total < richest_total && richest_total <= 1000"
+        },
+        "distractor_rules": [
+          "Luôn tạo bẫy ngược số tờ: ví ít tiền hơn có nhiều tờ tiền hơn ví nhiều tiền hơn"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "VND_MORE_NOTES_EQUATES_MORE_MONEY_TRAP",
+          "rule_js": "String(student.map.nhieu_tien_hon) === String(params.poorer_id)",
+          "feedback_vi": "Nhiều tờ tiền hơn chưa chắc đã nhiều tiền hơn. Em hãy tính tổng số tiền của mỗi bạn trước khi so sánh nhé.",
+          "mode_id": "WALLET_COMPARE_AND_AFFORD"
+        }
+      ],
+      "example_mode_id": "WALLET_COMPARE_AND_AFFORD"
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "1 000 đồng",
+      "read_as": "một nghìn đồng"
+    },
+    {
+      "symbol": "08:00 – 16:30",
+      "read_as": "từ 8 giờ đến 16 giờ 30 phút"
+    },
+    {
+      "symbol": ":00",
+      "read_as": " giờ đúng"
+    },
+    {
+      "symbol": ":15",
+      "read_as": " giờ 15 phút"
+    },
+    {
+      "symbol": ":30",
+      "read_as": " giờ 30 phút"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D09_01_PASS",
+      "variant_id": "D09_01",
+      "mode_id": "NONSTANDARD_CANCEL_SHARED",
+      "example_params": {
+        "left_extra_units": 1,
+        "right_units": 3
+      },
+      "student_input": "tho:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_01_FAIL_SHARED",
+      "variant_id": "D09_01",
+      "mode_id": "NONSTANDARD_CANCEL_SHARED",
+      "example_params": {
+        "left_extra_units": 1,
+        "right_units": 3
+      },
+      "student_input": "tho:3",
+      "expected_grade": false,
+      "expected_hook": "SCALE_IGNORED_SHARED_ITEM"
+    },
+    {
+      "id": "TV_D09_02_PASS",
+      "variant_id": "D09_02",
+      "mode_id": "REVERSE_SAME_PAN_WEIGHT",
+      "example_params": {
+        "same_pan_kg": 1,
+        "opposite_kg": 3
+      },
+      "student_input": "qua_dua:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_02_FAIL_ADD",
+      "variant_id": "D09_02",
+      "mode_id": "REVERSE_SAME_PAN_WEIGHT",
+      "example_params": {
+        "same_pan_kg": 1,
+        "opposite_kg": 3
+      },
+      "student_input": "qua_dua:4",
+      "expected_grade": false,
+      "expected_hook": "SCALE_SAME_PAN_ADDED_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D09_03_PASS",
+      "variant_id": "D09_03",
+      "mode_id": "REMAINING_AFTER_POUR",
+      "example_params": {
+        "tank_l": 10,
+        "cup_l": 2,
+        "cup_count": 2
+      },
+      "student_input": "6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_03_FAIL_ONE_CUP",
+      "variant_id": "D09_03",
+      "mode_id": "REMAINING_AFTER_POUR",
+      "example_params": {
+        "tank_l": 10,
+        "cup_l": 2,
+        "cup_count": 2
+      },
+      "student_input": "8",
+      "expected_grade": false,
+      "expected_hook": "CAPACITY_SUBTRACTED_ONE_CUP_ONLY"
+    },
+    {
+      "id": "TV_D09_04_PASS",
+      "variant_id": "D09_04",
+      "mode_id": "HK2_MULDIV_2_5_KG_L",
+      "example_params": {
+        "base": 2,
+        "factor": 8,
+        "op": "×",
+        "unit": "l",
+        "first_num": 2,
+        "second_num": 8
+      },
+      "student_input": "16",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_04_FAIL_ADD",
+      "variant_id": "D09_04",
+      "mode_id": "HK2_MULDIV_2_5_KG_L",
+      "example_params": {
+        "base": 2,
+        "factor": 8,
+        "op": "×",
+        "unit": "l",
+        "first_num": 2,
+        "second_num": 8
+      },
+      "student_input": "10",
+      "expected_grade": false,
+      "expected_hook": "MEASURE_CALC_ADDED_INSTEAD_OF_MUL"
+    },
+    {
+      "id": "TV_D09_05_PASS",
+      "variant_id": "D09_05",
+      "mode_id": "MAX_LOAD_LEQ_PAIR",
+      "example_params": {
+        "weights": [
+          14,
+          18,
+          16
+        ],
+        "max_load": 31,
+        "weight_map": {
+          "de_14": 14,
+          "de_18": 18,
+          "de_16": 16
+        }
+      },
+      "student_input": "de_14,de_16",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_05_FAIL_OVER",
+      "variant_id": "D09_05",
+      "mode_id": "MAX_LOAD_LEQ_PAIR",
+      "example_params": {
+        "weights": [
+          14,
+          18,
+          16
+        ],
+        "max_load": 31,
+        "weight_map": {
+          "de_14": 14,
+          "de_18": 18,
+          "de_16": 16
+        }
+      },
+      "student_input": "de_14,de_18",
+      "expected_grade": false,
+      "expected_hook": "COMBO_EXCEEDS_CAPACITY_LIMIT"
+    },
+    {
+      "id": "TV_D09_06_PASS",
+      "variant_id": "D09_06",
+      "mode_id": "HK2_LENGTH_UNIT_CHOICE",
+      "example_params": {
+        "object_label": "Quãng đường từ nhà Mai đến trường",
+        "measure_num": 2,
+        "expected_unit": "km"
+      },
+      "student_input": "D",
+      "selected_value": "km",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_06_FAIL_SCALE",
+      "variant_id": "D09_06",
+      "mode_id": "HK2_LENGTH_UNIT_CHOICE",
+      "example_params": {
+        "object_label": "Quãng đường từ nhà Mai đến trường",
+        "measure_num": 2,
+        "expected_unit": "km"
+      },
+      "student_input": "C",
+      "selected_value": "m",
+      "expected_grade": false,
+      "expected_hook": "ESTIMATE_UNIT_SCALE_OFF"
+    },
+    {
+      "id": "TV_D09_07_PASS",
+      "variant_id": "D09_07",
+      "mode_id": "FENCEPOST_GAPS_M",
+      "example_params": {
+        "post_count": 10,
+        "gap_m": 1
+      },
+      "student_input": "cau_ab:9",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_07_FAIL_POSTS",
+      "variant_id": "D09_07",
+      "mode_id": "FENCEPOST_GAPS_M",
+      "example_params": {
+        "post_count": 10,
+        "gap_m": 1
+      },
+      "student_input": "cau_ab:10",
+      "expected_grade": false,
+      "expected_hook": "FENCEPOST_COUNTED_POSTS_NOT_GAPS"
+    },
+    {
+      "id": "TV_D09_08_PASS",
+      "variant_id": "D09_08",
+      "mode_id": "COMPOUND_TWO_STEP_CONVERT",
+      "example_params": {
+        "m_to_cm": 1,
+        "km_to_m": 1,
+        "m_to_dm": 4,
+        "comp_m": 1,
+        "comp_dm": 2
+      },
+      "student_input": "r_a:100,r_b:1000,r_c:40,r_d:12",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_08_FAIL_FACTOR",
+      "variant_id": "D09_08",
+      "mode_id": "COMPOUND_TWO_STEP_CONVERT",
+      "example_params": {
+        "m_to_cm": 1,
+        "km_to_m": 1,
+        "m_to_dm": 4,
+        "comp_m": 1,
+        "comp_dm": 2
+      },
+      "student_input": "r_a:10,r_b:100,r_c:40,r_d:12",
+      "expected_grade": false,
+      "expected_hook": "LENGTH_CONVERT_FACTOR_10_100_1000_ERROR"
+    },
+    {
+      "id": "TV_D09_09_PASS",
+      "variant_id": "D09_09",
+      "mode_id": "COMPARE_MIXED_LENGTH_SIGN",
+      "example_params": {
+        "a_m": 2,
+        "a_dm": 18,
+        "b_km": 1,
+        "b_m": 900,
+        "c_dm": 3,
+        "c_cm_extra": 4,
+        "c_right_cm": 40
+      },
+      "student_input": "a:>,b:>,c:<",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_09_FAIL_RAW",
+      "variant_id": "D09_09",
+      "mode_id": "COMPARE_MIXED_LENGTH_SIGN",
+      "example_params": {
+        "a_m": 2,
+        "a_dm": 18,
+        "b_km": 1,
+        "b_m": 900,
+        "c_dm": 3,
+        "c_cm_extra": 4,
+        "c_right_cm": 40
+      },
+      "student_input": "a:<,b:<,c:<",
+      "expected_grade": false,
+      "expected_hook": "COMPARE_MIXED_UNITS_RAW_NUMBER"
+    },
+    {
+      "id": "TV_D09_10_PASS",
+      "variant_id": "D09_10",
+      "mode_id": "HEIGHT_OR_BRIDGE_DIFF_M",
+      "example_params": {
+        "high_m": 986,
+        "low_m": 705
+      },
+      "student_input": "986 - 705 = 281",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_10_FAIL_ADD",
+      "variant_id": "D09_10",
+      "mode_id": "HEIGHT_OR_BRIDGE_DIFF_M",
+      "example_params": {
+        "high_m": 986,
+        "low_m": 705
+      },
+      "student_input": "986 + 705 = 1691",
+      "expected_grade": false,
+      "expected_hook": "ROUTE_HEIGHT_ADDED_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D09_11_PASS",
+      "variant_id": "D09_11",
+      "mode_id": "READ_HALF_PAST_30",
+      "example_params": {
+        "hour12": 9,
+        "minute": 30
+      },
+      "student_input": "9:30",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_11_FAIL_NEXTH",
+      "variant_id": "D09_11",
+      "mode_id": "READ_HALF_PAST_30",
+      "example_params": {
+        "hour12": 9,
+        "minute": 30
+      },
+      "student_input": "10:30",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_HALF_HOUR_READ_NEXT_HOUR"
+    },
+    {
+      "id": "TV_D09_12_PASS",
+      "variant_id": "D09_12",
+      "mode_id": "MATCH_12H_TO_24H",
+      "example_params": {
+        "periods": [
+          "chiều",
+          "tối",
+          "đêm"
+        ],
+        "allowed_minutes": [
+          0,
+          15,
+          30
+        ],
+        "expected_map": {
+          "L_1100d": "R_2300",
+          "L_130c": "R_1330",
+          "L_415c": "R_1615",
+          "L_900t": "R_2100"
+        }
+      },
+      "student_input": "L_1100d:R_2300,L_130c:R_1330,L_415c:R_1615,L_900t:R_2100",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_12_FAIL_ADD10",
+      "variant_id": "D09_12",
+      "mode_id": "MATCH_12H_TO_24H",
+      "example_params": {
+        "periods": [
+          "chiều",
+          "tối",
+          "đêm"
+        ],
+        "allowed_minutes": [
+          0,
+          15,
+          30
+        ],
+        "expected_map": {
+          "L_1100d": "R_2300",
+          "L_130c": "R_1330",
+          "L_415c": "R_1615",
+          "L_900t": "R_2100"
+        }
+      },
+      "student_input": "L_1100d:R_2300,L_130c:R_1615,L_415c:R_1330,L_900t:R_2100",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_12H_24H_ADD_10_NOT_12"
+    },
+    {
+      "id": "TV_D09_13_PASS",
+      "variant_id": "D09_13",
+      "mode_id": "SET_CLOCK_HANDS",
+      "example_params": {
+        "hour12": 3,
+        "minute": 15,
+        "expected_long": "so_3",
+        "expected_short": "qua_3",
+        "time_label_vi": "3 giờ 15 phút"
+      },
+      "student_input": "kim_dai:so_3,kim_ngan:qua_3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_13_FAIL_HAND",
+      "variant_id": "D09_13",
+      "mode_id": "SET_CLOCK_HANDS",
+      "example_params": {
+        "hour12": 3,
+        "minute": 15,
+        "expected_long": "so_3",
+        "expected_short": "qua_3",
+        "time_label_vi": "3 giờ 15 phút"
+      },
+      "student_input": "kim_dai:so_6,kim_ngan:qua_3",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_HAND_DRAW_SWAP"
+    },
+    {
+      "id": "TV_D09_14_PASS",
+      "variant_id": "D09_14",
+      "mode_id": "COMPARE_DURATION_WITH_1H",
+      "example_params": {
+        "m_low": 45,
+        "m_eq": 60,
+        "m_high": 90
+      },
+      "student_input": "a:<,b:=,c:>",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_14_FAIL_100M",
+      "variant_id": "D09_14",
+      "mode_id": "COMPARE_DURATION_WITH_1H",
+      "example_params": {
+        "m_low": 45,
+        "m_eq": 60,
+        "m_high": 90
+      },
+      "student_input": "a:<,b:=,c:<",
+      "expected_grade": false,
+      "expected_hook": "DURATION_1H_100MIN_FALLACY"
+    },
+    {
+      "id": "TV_D09_15_PASS",
+      "variant_id": "D09_15",
+      "mode_id": "COMPARE_ARRIVAL_MILESTONE",
+      "example_params": {
+        "milestone_hour": 7,
+        "early_id": "soc",
+        "ontime_id": "rua",
+        "late_id": "tho"
+      },
+      "student_input": "rua:dung_gio,soc:som,tho:muon",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_15_FAIL_REV",
+      "variant_id": "D09_15",
+      "mode_id": "COMPARE_ARRIVAL_MILESTONE",
+      "example_params": {
+        "milestone_hour": 7,
+        "early_id": "soc",
+        "ontime_id": "rua",
+        "late_id": "tho"
+      },
+      "student_input": "rua:dung_gio,soc:muon,tho:som",
+      "expected_grade": false,
+      "expected_hook": "ARRIVAL_EARLY_LATE_REVERSED"
+    },
+    {
+      "id": "TV_D09_16_PASS",
+      "variant_id": "D09_16",
+      "mode_id": "MONTH_DAYS_LOOKUP",
+      "example_params": {
+        "month": 4,
+        "expected_days": 30
+      },
+      "student_input": "C",
+      "selected_value": 30,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_16_FAIL_31",
+      "variant_id": "D09_16",
+      "mode_id": "MONTH_DAYS_LOOKUP",
+      "example_params": {
+        "month": 4,
+        "expected_days": 30
+      },
+      "student_input": "D",
+      "selected_value": 31,
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_MONTH_DAYS_30_31_CONFUSION"
+    },
+    {
+      "id": "TV_D09_17_PASS",
+      "variant_id": "D09_17",
+      "mode_id": "GRID_FILL_AND_HOLIDAY",
+      "example_params": {
+        "month": 3,
+        "days_in_month": 31,
+        "day1_widx": 1,
+        "first_mon_day": 7,
+        "holiday_weekday": "Thu_Ba",
+        "day1_weekday_vi": "Thứ Ba",
+        "holiday_day": 8,
+        "holiday_label_vi": "ngày 8 tháng 3"
+      },
+      "student_input": "ngay_t2_dau:7,thu_ngay_le:Thu_Ba",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_17_FAIL_OFF",
+      "variant_id": "D09_17",
+      "mode_id": "GRID_FILL_AND_HOLIDAY",
+      "example_params": {
+        "month": 3,
+        "days_in_month": 31,
+        "day1_widx": 1,
+        "first_mon_day": 7,
+        "holiday_weekday": "Thu_Ba",
+        "day1_weekday_vi": "Thứ Ba",
+        "holiday_day": 8,
+        "holiday_label_vi": "ngày 8 tháng 3"
+      },
+      "student_input": "ngay_t2_dau:8,thu_ngay_le:Thu_Ba",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_GRID_LOOKUP_OFFSET"
+    },
+    {
+      "id": "TV_D09_18_PASS",
+      "variant_id": "D09_18",
+      "mode_id": "MONTH_END_ROLLOVER_NEXT",
+      "example_params": {
+        "anchor_month": 1,
+        "days_in_month": 31,
+        "next_weekday": "Thu_Ba",
+        "anchor_weekday_vi": "Thứ Hai"
+      },
+      "student_input": "ngay:1,thang:2,thu:Thu_Ba",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_18_FAIL_32",
+      "variant_id": "D09_18",
+      "mode_id": "MONTH_END_ROLLOVER_NEXT",
+      "example_params": {
+        "anchor_month": 1,
+        "days_in_month": 31,
+        "next_weekday": "Thu_Ba",
+        "anchor_weekday_vi": "Thứ Hai"
+      },
+      "student_input": "ngay:32,thang:1,thu:Thu_Ba",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_INVALID_DAY_OVERFLOW"
+    },
+    {
+      "id": "TV_D09_19_PASS",
+      "variant_id": "D09_19",
+      "example_params": {
+        "anchor_day": 16,
+        "days_in_month": 30,
+        "week_days": 7,
+        "month": 6,
+        "anchor_weekday_vi": "Thứ Năm"
+      },
+      "student_input": "tuan_sau:23,tuan_truoc:9",
+      "expected_grade": true,
+      "mode_id": "SAME_WEEKDAY_PLUS_MINUS_7"
+    },
+    {
+      "id": "TV_D09_19_FAIL_NOT7",
+      "variant_id": "D09_19",
+      "example_params": {
+        "anchor_day": 16,
+        "days_in_month": 30,
+        "week_days": 7,
+        "month": 6,
+        "anchor_weekday_vi": "Thứ Năm"
+      },
+      "student_input": "tuan_sau:24,tuan_truoc:10",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_WEEK_SHIFT_NOT_7_DAYS",
+      "mode_id": "SAME_WEEKDAY_PLUS_MINUS_7"
+    },
+    {
+      "id": "TV_D09_20_PASS",
+      "variant_id": "D09_20",
+      "example_params": {
+        "start_month": 3,
+        "start_month_days": 31,
+        "start_day": 30,
+        "span_days": 3,
+        "end_weekday": "Thu_Sau",
+        "start_weekday_vi": "Thứ Tư"
+      },
+      "student_input": "ngay_kt:1,thang_kt:4,thu_kt:Thu_Sau",
+      "expected_grade": true,
+      "mode_id": "CROSS_MONTH_INCLUSIVE_SPAN"
+    },
+    {
+      "id": "TV_D09_20_FAIL_FULLK",
+      "variant_id": "D09_20",
+      "example_params": {
+        "start_month": 3,
+        "start_month_days": 31,
+        "start_day": 30,
+        "span_days": 3,
+        "end_weekday": "Thu_Sau",
+        "start_weekday_vi": "Thứ Tư"
+      },
+      "student_input": "ngay_kt:2,thang_kt:4,thu_kt:Thu_Bay",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_SPAN_ADDED_FULL_K",
+      "mode_id": "CROSS_MONTH_INCLUSIVE_SPAN"
+    },
+    {
+      "id": "TV_D09_21_PASS",
+      "variant_id": "D09_21",
+      "example_params": {
+        "allowed_denominations": [
+          100,
+          200,
+          500,
+          1000
+        ],
+        "id_100": "R_100",
+        "id_1000": "R_1000"
+      },
+      "student_input": "L_100:R_100,L_1000:R_1000,L_200:R_200,L_500:R_500",
+      "expected_grade": true,
+      "mode_id": "MATCH_VND_READ_TO_NOTE"
+    },
+    {
+      "id": "TV_D09_21_FAIL_ZERO",
+      "variant_id": "D09_21",
+      "example_params": {
+        "allowed_denominations": [
+          100,
+          200,
+          500,
+          1000
+        ],
+        "id_100": "R_100",
+        "id_1000": "R_1000"
+      },
+      "student_input": "L_100:R_1000,L_1000:R_100,L_200:R_200,L_500:R_500",
+      "expected_grade": false,
+      "expected_hook": "VND_ZERO_COUNT_100_VS_1000_ERROR",
+      "mode_id": "MATCH_VND_READ_TO_NOTE"
+    },
+    {
+      "id": "TV_D09_22_PASS",
+      "variant_id": "D09_22",
+      "mode_id": "SORT_4_DENOMINATIONS",
+      "example_params": {
+        "direction": "ASC",
+        "largest_id": "1000",
+        "direction_vi": "từ bé đến lớn"
+      },
+      "student_input": "100,200,500,1000",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_22_FAIL_LEAD",
+      "variant_id": "D09_22",
+      "mode_id": "SORT_4_DENOMINATIONS",
+      "example_params": {
+        "direction": "ASC",
+        "largest_id": "1000",
+        "direction_vi": "từ bé đến lớn"
+      },
+      "student_input": "100,1000,200,500",
+      "expected_grade": false,
+      "expected_hook": "VND_SORTED_1000_BEFORE_200"
+    },
+    {
+      "id": "TV_D09_23_PASS",
+      "variant_id": "D09_23",
+      "mode_id": "EXCHANGE_1000_EQUIVALENCE",
+      "example_params": {
+        "source_vnd": 1000
+      },
+      "student_input": "to_100:10,to_200:5,to_500:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_23_FAIL_EXCH",
+      "variant_id": "D09_23",
+      "mode_id": "EXCHANGE_1000_EQUIVALENCE",
+      "example_params": {
+        "source_vnd": 1000
+      },
+      "student_input": "to_100:10,to_200:2,to_500:5",
+      "expected_grade": false,
+      "expected_hook": "VND_EXCHANGE_COUNT_ERROR"
+    },
+    {
+      "id": "TV_D09_24_PASS",
+      "variant_id": "D09_24",
+      "mode_id": "CHANGE_AND_MIN_NOTES",
+      "example_params": {
+        "price_vnd": 300,
+        "paid_vnd": 1000
+      },
+      "student_input": "tien_thua:700,to_200:1,to_500:1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_24_FAIL_CHG",
+      "variant_id": "D09_24",
+      "mode_id": "CHANGE_AND_MIN_NOTES",
+      "example_params": {
+        "price_vnd": 300,
+        "paid_vnd": 1000
+      },
+      "student_input": "tien_thua:600,to_200:1,to_500:1",
+      "expected_grade": false,
+      "expected_hook": "VND_CHANGE_CALC_ERROR"
+    },
+    {
+      "id": "TV_D09_25_PASS",
+      "variant_id": "D09_25",
+      "mode_id": "TWO_TIER_BALANCE_CHAIN",
+      "example_params": {
+        "tier1_ratio": 2,
+        "tier2_ratio": 2
+      },
+      "student_input": "cho_bang_ga:4",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_25_FAIL_TIER",
+      "variant_id": "D09_25",
+      "mode_id": "TWO_TIER_BALANCE_CHAIN",
+      "example_params": {
+        "tier1_ratio": 2,
+        "tier2_ratio": 2
+      },
+      "student_input": "cho_bang_ga:2",
+      "expected_grade": false,
+      "expected_hook": "SCALE_TWO_TIER_DID_NOT_MULTIPLY"
+    },
+    {
+      "id": "TV_D09_26_PASS",
+      "variant_id": "D09_26",
+      "mode_id": "DISTANCE_THRESHOLD_FILTER",
+      "example_params": {
+        "threshold_km": 100,
+        "boundary_over_id": "Hai_Phong",
+        "distance_map": {
+          "Hung_Yen": 58,
+          "Hai_Phong": 105,
+          "Lang_Son": 155,
+          "Cao_Bang": 280
+        }
+      },
+      "student_input": "Cao_Bang,Hai_Phong,Lang_Son",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_26_FAIL_BOUND",
+      "variant_id": "D09_26",
+      "mode_id": "DISTANCE_THRESHOLD_FILTER",
+      "example_params": {
+        "threshold_km": 100,
+        "boundary_over_id": "Hai_Phong",
+        "distance_map": {
+          "Hung_Yen": 58,
+          "Hai_Phong": 105,
+          "Lang_Son": 155,
+          "Cao_Bang": 280
+        }
+      },
+      "student_input": "Cao_Bang,Lang_Son",
+      "expected_grade": false,
+      "expected_hook": "DISTANCE_THRESHOLD_MISSED_BOUNDARY"
+    },
+    {
+      "id": "TV_D09_27_PASS",
+      "variant_id": "D09_27",
+      "example_params": {
+        "book_est_cm": 25,
+        "book_real_cm": 26,
+        "desk_real_dm": 7,
+        "board_real_m": 3
+      },
+      "student_input": "ban_hoc:7,bang_lop:3,sach_toan:26",
+      "expected_grade": true,
+      "mode_id": "PRACTICAL_ESTIMATE_AND_VERIFY"
+    },
+    {
+      "id": "TV_D09_27_FAIL_EST",
+      "variant_id": "D09_27",
+      "example_params": {
+        "book_est_cm": 25,
+        "book_real_cm": 26,
+        "desk_real_dm": 7,
+        "board_real_m": 3
+      },
+      "student_input": "ban_hoc:7,bang_lop:3,sach_toan:25",
+      "expected_grade": false,
+      "expected_hook": "PRACTICAL_COPIED_ESTIMATE_NOT_MEASURED",
+      "mode_id": "PRACTICAL_ESTIMATE_AND_VERIFY"
+    },
+    {
+      "id": "TV_D09_28_PASS",
+      "variant_id": "D09_28",
+      "mode_id": "MOTION_WITHIN_HOUR",
+      "example_params": {
+        "start_h": 3,
+        "start_min": 15,
+        "end_min": 30,
+        "start_time_vi": "3 giờ 15 phút",
+        "target_face_num": 6
+      },
+      "student_input": "A",
+      "selected_value": "3:30",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_28_FAIL_INC",
+      "variant_id": "D09_28",
+      "mode_id": "MOTION_WITHIN_HOUR",
+      "example_params": {
+        "start_h": 3,
+        "start_min": 15,
+        "end_min": 30,
+        "start_time_vi": "3 giờ 15 phút",
+        "target_face_num": 6
+      },
+      "student_input": "C",
+      "selected_value": "4:30",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_HAND_MOTION_WRONG_HOUR_INCREMENT"
+    },
+    {
+      "id": "TV_D09_29_PASS",
+      "variant_id": "D09_29",
+      "example_params": {
+        "open_min": 480,
+        "close_min": 990,
+        "pm_admitted_id": "Nam",
+        "pm_rejected_id": "Robot",
+        "open_label_vi": "8 giờ",
+        "close_label_vi": "16 giờ 30 phút"
+      },
+      "student_input": "Mai,Nam,Viet",
+      "expected_grade": true,
+      "mode_id": "OPEN_HOURS_WINDOW_FILTER"
+    },
+    {
+      "id": "TV_D09_29_FAIL_PM",
+      "variant_id": "D09_29",
+      "example_params": {
+        "open_min": 480,
+        "close_min": 990,
+        "pm_admitted_id": "Nam",
+        "pm_rejected_id": "Robot",
+        "open_label_vi": "8 giờ",
+        "close_label_vi": "16 giờ 30 phút"
+      },
+      "student_input": "Mai,Nam,Robot,Viet",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_OPEN_WINDOW_12H_24H_MISMATCH",
+      "mode_id": "OPEN_HOURS_WINDOW_FILTER"
+    },
+    {
+      "id": "TV_D09_30_PASS",
+      "variant_id": "D09_30",
+      "mode_id": "CHRONOLOGICAL_SORT_DAY",
+      "example_params": {
+        "earliest_id": "hoc_hat",
+        "latest_id": "hoc_vo",
+        "activity_count": 4
+      },
+      "student_input": "hoc_hat,hoc_ve,bong_ro,hoc_vo",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_30_FAIL_ORD",
+      "variant_id": "D09_30",
+      "mode_id": "CHRONOLOGICAL_SORT_DAY",
+      "example_params": {
+        "earliest_id": "hoc_hat",
+        "latest_id": "hoc_vo",
+        "activity_count": 4
+      },
+      "student_input": "bong_ro,hoc_ve,hoc_hat,hoc_vo",
+      "expected_grade": false,
+      "expected_hook": "CLOCK_SCHEDULE_ORDER_ERROR"
+    },
+    {
+      "id": "TV_D09_31_PASS",
+      "variant_id": "D09_31",
+      "mode_id": "OPTIMAL_SUNNY_WEEK_7D",
+      "example_params": {
+        "month": 7,
+        "days_in_month": 31,
+        "best_start_day": 18,
+        "best_end_day": 24
+      },
+      "student_input": "ngay_bd:18,ngay_kt:24",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D09_31_FAIL_WK",
+      "variant_id": "D09_31",
+      "mode_id": "OPTIMAL_SUNNY_WEEK_7D",
+      "example_params": {
+        "month": 7,
+        "days_in_month": 31,
+        "best_start_day": 18,
+        "best_end_day": 24
+      },
+      "student_input": "ngay_bd:11,ngay_kt:17",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_OPTIMAL_WEEK_NOT_MAX_SUNNY"
+    },
+    {
+      "id": "TV_D09_32_PASS",
+      "variant_id": "D09_32",
+      "example_params": {
+        "today_day": 24,
+        "days_in_month": 31,
+        "month": 12,
+        "today_weekday_vi": "Thứ Năm"
+      },
+      "student_input": "hom_qua:23,ngay_mai:25",
+      "expected_grade": true,
+      "mode_id": "PRACTICAL_CURRENT_CALENDAR"
+    },
+    {
+      "id": "TV_D09_32_FAIL_SWP",
+      "variant_id": "D09_32",
+      "example_params": {
+        "today_day": 24,
+        "days_in_month": 31,
+        "month": 12,
+        "today_weekday_vi": "Thứ Năm"
+      },
+      "student_input": "hom_qua:25,ngay_mai:23",
+      "expected_grade": false,
+      "expected_hook": "CALENDAR_YESTERDAY_TOMORROW_SWAPPED",
+      "mode_id": "PRACTICAL_CURRENT_CALENDAR"
+    },
+    {
+      "id": "TV_D09_33_PASS",
+      "variant_id": "D09_33",
+      "example_params": {
+        "poorer_id": "Mai",
+        "richest_id": "Nam",
+        "poorer_total": 400,
+        "richest_total": 500,
+        "item_price": 500,
+        "item_label_vi": "cục tẩy"
+      },
+      "student_input": "con_thieu:100,nhieu_tien_hon:Nam",
+      "expected_grade": true,
+      "mode_id": "WALLET_COMPARE_AND_AFFORD"
+    },
+    {
+      "id": "TV_D09_33_FAIL_TRAP",
+      "variant_id": "D09_33",
+      "example_params": {
+        "poorer_id": "Mai",
+        "richest_id": "Nam",
+        "poorer_total": 400,
+        "richest_total": 500,
+        "item_price": 500,
+        "item_label_vi": "cục tẩy"
+      },
+      "student_input": "con_thieu:100,nhieu_tien_hon:Mai",
+      "expected_grade": false,
+      "expected_hook": "VND_MORE_NOTES_EQUATES_MORE_MONEY_TRAP",
+      "mode_id": "WALLET_COMPARE_AND_AFFORD"
+    }
+  ]
+}

@@ -1,0 +1,4265 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D06",
+    "name": "Trắc nghiệm & Xét Đúng/Sai (Đ, S)",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b01",
+      "toan_b02",
+      "toan_b03",
+      "toan_b04",
+      "toan_b05",
+      "toan_b06",
+      "toan_b09",
+      "toan_b12",
+      "toan_b13",
+      "toan_b14",
+      "toan_b15",
+      "toan_b16",
+      "toan_b17",
+      "toan_b18",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b22",
+      "toan_b23",
+      "toan_b24",
+      "toan_b25",
+      "toan_b26",
+      "toan_b27",
+      "toan_b28",
+      "toan_b29",
+      "toan_b30",
+      "toan_b32",
+      "toan_b35",
+      "toan_b36",
+      "toan_b37",
+      "toan_b40",
+      "toan_b42",
+      "toan_b46",
+      "toan_b47",
+      "toan_b50",
+      "toan_b51",
+      "toan_b53",
+      "toan_b54",
+      "toan_b55",
+      "toan_b56",
+      "toan_b58",
+      "toan_b60",
+      "toan_b61",
+      "toan_b63",
+      "toan_b64",
+      "toan_b66",
+      "toan_b68",
+      "toan_b69",
+      "toan_b70",
+      "toan_b74",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "l",
+        "giờ",
+        "phút",
+        "ngày",
+        "tháng",
+        "đồng"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng bài điền bảng cấu tạo số, khai triển tổng và ước lượng đếm chấm của D01",
+        "Không trùng bài điền tia số, kéo thả sắp xếp và mê cung so sánh của D02",
+        "Không trùng bài đặt tính cột dọc và kiểm toán đặt tính lệch hàng trực quan của D03 (D03_17..D03_19)",
+        "Không trùng bài tự tính nhẩm điền ô trống (D04) và điền số khuyết, chữ số ẩn cột dọc, bảng thành phần (D05)",
+        "Không trùng bài nối ghép 1-1 và tô màu phân loại của D07",
+        "Không trùng bài tự luận thực hành hình học (D08), tự đo lường/quay đồng hồ (D09), vẽ biểu đồ (D10), giải toán lời văn viết đầy đủ 3 dòng (D11) và bài toán ngược/tổ hợp/mê cung (D12)"
+      ],
+      "extra_forbidden_regex": [
+        "không\\s+(?:phải|thể|có).{0,25}không\\s+(?:phải|thể|chia\\s+hết|lớn\\s+hơn|bé\\s+hơn|xảy\\s+ra|bằng\\s+nhau)"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "TF_STATEMENT_MATRIX",
+      "covers_variants": [
+        "D06_13",
+        "D06_14",
+        "D06_15",
+        "D06_16",
+        "D06_17",
+        "D06_18",
+        "D06_19",
+        "D06_20",
+        "D06_24"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    },
+    {
+      "template_id": "MULTI_SELECT_QUIZ_BOARD",
+      "covers_variants": [
+        "D06_21",
+        "D06_22"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D06_01",
+      "name": "Trắc nghiệm đọc/viết số, cấu tạo số, số tròn chục & đếm số lập từ thẻ",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện nhanh cách đọc/viết số, giá trị theo hàng và đếm đúng số lập từ thẻ có chữ số 0",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn câu trả lời đúng về cấu tạo số hoặc lập số từ thẻ:",
+      "example_mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+      "public_payload_example": {
+        "prompt": "Ghép hai trong ba thẻ số 3, 0, 5 được tất cả bao nhiêu số có hai chữ số khác nhau?",
+        "options": [
+          {
+            "id": "A",
+            "label": "6 số",
+            "val": 6
+          },
+          {
+            "id": "B",
+            "label": "5 số",
+            "val": 5
+          },
+          {
+            "id": "C",
+            "label": "4 số",
+            "val": 4
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Chữ số 0 không đứng ở hàng chục nên chỉ chọn hàng chục là 3 hoặc 5, lập được 4 số: 30, 35, 50, 53."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_PLACE_VALUE_SPELLING",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              }
+            },
+            "prompt_template": "Số gồm {hundreds} trăm, {tens} chục và {ones} đơn vị được viết là:",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones",
+            "semester_lock": "HK2"
+          },
+          {
+            "mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 8
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              },
+              "zero_card": [
+                0
+              ],
+              "card_count": [
+                3
+              ]
+            },
+            "prompt_template": "Ghép hai trong ba thẻ số {d1}, {zero_card}, {d2} được tất cả bao nhiêu số có hai chữ số khác nhau?",
+            "answer_formula": "(params.card_count - 1) * (params.card_count - 1)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_CARD_COUNT_WITH_ZERO' || (params.d1 !== params.d2 && params.zero_card === 0 && params.card_count === 3)",
+          "mode !== 'MCQ_PLACE_VALUE_SPELLING' || (params.hundreds >= 1 && params.hundreds <= 9 && params.tens !== params.ones)"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu đếm cả chữ số 0 đứng ở hàng chục: card_count * (card_count - 1)",
+          "Cài nhiễu đảo chữ số hàng chục và hàng đơn vị trong cấu tạo số"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_LEADING_ZERO_CARD_COUNT",
+          "mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+          "rule_js": "Number(student.selected_value) === params.card_count * (params.card_count - 1)",
+          "distractor_formula": "params.card_count * (params.card_count - 1)",
+          "feedback_vi": "Chữ số 0 không được đứng ở hàng chục nên em nhớ loại các cách ghép bắt đầu bằng 0 nhé."
+        },
+        {
+          "code": "DIST_PARTIAL_ZERO_ELIMINATION",
+          "mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+          "rule_js": "Number(student.selected_value) === params.card_count * (params.card_count - 1) - 1",
+          "distractor_formula": "params.card_count * (params.card_count - 1) - 1",
+          "feedback_vi": "Có tới hai cách ghép bị số 0 đứng đầu cần loại bỏ, em kiểm tra lại từng cặp thẻ nhé."
+        },
+        {
+          "code": "DIST_SWAP_TENS_ONES",
+          "mode_id": "MCQ_PLACE_VALUE_SPELLING",
+          "rule_js": "Number(student.selected_value) === params.hundreds * 100 + params.ones * 10 + params.tens",
+          "distractor_formula": "params.hundreds * 100 + params.ones * 10 + params.tens",
+          "feedback_vi": "Em chú ý viết đúng thứ tự từ trái sang phải: hàng trăm, hàng chục rồi đến hàng đơn vị nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_02",
+      "name": "Trắc nghiệm tia số, số liền trước/liền sau & sắp xếp thứ tự",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định chính xác số liền trước, số liền sau qua bước suy luận ẩn và sắp xếp thứ tự 4 số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ yêu cầu về tia số hoặc thứ tự số rồi chọn đáp án đúng:",
+      "example_mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+      "public_payload_example": {
+        "prompt": "Số liền trước của số bé nhất có hai chữ số là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "9",
+            "val": 9
+          },
+          {
+            "id": "B",
+            "label": "10",
+            "val": 10
+          },
+          {
+            "id": "C",
+            "label": "11",
+            "val": 11
+          },
+          {
+            "id": "D",
+            "label": "0",
+            "val": 0
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Số bé nhất có hai chữ số là 10. Lùi đi 1 đơn vị ta được số liền trước của 10 là 9."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "base_num": [
+                10,
+                50,
+                99
+              ],
+              "delta": [
+                -1,
+                1
+              ],
+              "base_desc": [
+                "số bé nhất có hai chữ số",
+                "số tròn chục đứng ngay trước 60",
+                "số lớn nhất có hai chữ số"
+              ],
+              "relation_word": [
+                "liền trước",
+                "liền sau"
+              ]
+            },
+            "prompt_template": "Số {relation_word} của {base_desc} là:",
+            "answer_formula": "params.base_num + params.delta"
+          },
+          {
+            "mode_id": "MCQ_ORDER_4_NUMBERS_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "n1": {
+                "min": 110,
+                "max": 350
+              },
+              "n2": {
+                "min": 351,
+                "max": 550
+              },
+              "n3": {
+                "min": 551,
+                "max": 750
+              },
+              "n4": {
+                "min": 751,
+                "max": 990
+              },
+              "order_label": [
+                "từ bé đến lớn",
+                "từ lớn đến bé"
+              ]
+            },
+            "prompt_template": "Dãy nào dưới đây sắp xếp các số {n2}, {n4}, {n1}, {n3} theo thứ tự {order_label}?",
+            "answer_formula": "params.order_label === 'từ bé đến lớn' ? [params.n1, params.n2, params.n3, params.n4].join(',') : [params.n4, params.n3, params.n2, params.n1].join(',')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_HIDDEN_NEIGHBOR_PV100' || ((params.delta === -1 && params.relation_word === 'liền trước') || (params.delta === 1 && params.relation_word === 'liền sau'))",
+          "mode !== 'MCQ_HIDDEN_NEIGHBOR_PV100' || ((params.base_num === 10 && params.base_desc === 'số bé nhất có hai chữ số') || (params.base_num === 50 && params.base_desc === 'số tròn chục đứng ngay trước 60') || (params.base_num === 99 && params.base_desc === 'số lớn nhất có hai chữ số'))",
+          "mode !== 'MCQ_HIDDEN_NEIGHBOR_PV100' || (params.base_num + params.delta >= 0 && params.base_num + params.delta <= 100)",
+          "mode !== 'MCQ_ORDER_4_NUMBERS_PV1000' || (params.n1 < params.n2 && params.n2 < params.n3 && params.n3 < params.n4)"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu dừng ở bước 1 (chọn ngay base_num) và nhiễu đảo chiều liền trước/liền sau (base_num - delta)",
+          "Cài nhiễu sắp xếp ngược thứ tự yêu cầu ở chế độ sắp xếp 4 số"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_STOPPED_AT_BASE_NUMBER",
+          "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+          "rule_js": "Number(student.selected_value) === params.base_num",
+          "distractor_formula": "params.base_num",
+          "feedback_vi": "Em mới tìm được số ban đầu, nhớ thực hiện thêm bước tìm số liền trước hoặc liền sau nữa nhé."
+        },
+        {
+          "code": "DIST_CONFUSED_PREDECESSOR_SUCCESSOR",
+          "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+          "rule_js": "Number(student.selected_value) === params.base_num - params.delta",
+          "distractor_formula": "params.base_num - params.delta",
+          "feedback_vi": "Em bị nhầm giữa số liền trước (bớt 1) và số liền sau (thêm 1), hãy kiểm tra lại chiều nhé."
+        },
+        {
+          "code": "DIST_REVERSED_SORT_ORDER",
+          "mode_id": "MCQ_ORDER_4_NUMBERS_PV1000",
+          "rule_js": "String(student.selected_value) === (params.order_label === 'từ bé đến lớn' ? [params.n4, params.n3, params.n2, params.n1].join(',') : [params.n1, params.n2, params.n3, params.n4].join(','))",
+          "distractor_formula": "params.order_label === 'từ bé đến lớn' ? [params.n4, params.n3, params.n2, params.n1].join(',') : [params.n1, params.n2, params.n3, params.n4].join(',')",
+          "feedback_vi": "Em đang xếp ngược chiều với yêu cầu đề bài, hãy đọc kỹ xem đề hỏi từ bé đến lớn hay từ lớn đến bé nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_03",
+      "name": "Trắc nghiệm nhận diện thành phần phép tính & tính giá trị (1 bước, 2 dấu + / -)",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận biết đúng tên gọi thành phần phép tính và tính chính xác biểu thức 1 bước, 2 dấu từ trái sang phải",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Tính cẩn thận rồi chọn kết quả đúng:",
+      "example_mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+      "public_payload_example": {
+        "prompt": "Kết quả của phép tính 34 + 9 - 27 là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "43",
+            "val": 43
+          },
+          {
+            "id": "B",
+            "label": "26",
+            "val": 26
+          },
+          {
+            "id": "C",
+            "label": "16",
+            "val": 16
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Thực hiện từ trái sang phải: 34 + 9 = 43, sau đó lấy 43 - 27 = 16."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_TERM_AND_1OP",
+            "params": {
+              "a": {
+                "min": 12,
+                "max": 89
+              },
+              "b": {
+                "min": 3,
+                "max": 9
+              },
+              "term_prompt": [
+                "Tổng của",
+                "Hiệu của"
+              ]
+            },
+            "prompt_template": "{term_prompt} {a} và {b} là:",
+            "answer_formula": "params.term_prompt === 'Tổng của' ? params.a + params.b : params.a - params.b"
+          },
+          {
+            "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+            "params": {
+              "a": {
+                "min": 21,
+                "max": 69
+              },
+              "b": {
+                "min": 5,
+                "max": 19
+              },
+              "c": {
+                "min": 12,
+                "max": 39
+              }
+            },
+            "prompt_template": "Kết quả của phép tính {a} + {b} - {c} là:",
+            "answer_formula": "params.a + params.b - params.c"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_TERM_AND_1OP' || ((params.term_prompt === 'Tổng của' && params.a + params.b <= 100) || (params.term_prompt === 'Hiệu của' && params.a - params.b >= 0))",
+          "mode !== 'MCQ_TWO_OP_LTR_ADDSUB' || (params.a + params.b <= 100 && params.a + params.b - params.c >= 0 && ((params.a + params.b) % 10) < (params.c % 10))"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu dừng sau bước đầu tiên (a + b) và nhiễu quên trả 1 chục khi trừ có nhớ (a + b - c + 10)",
+          "Cài nhiễu đặt lệch cột 1 chữ số sang hàng chục (a + b * 10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_STOPPED_AFTER_STEP1",
+          "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+          "rule_js": "Number(student.selected_value) === params.a + params.b",
+          "distractor_formula": "params.a + params.b",
+          "feedback_vi": "Em mới tính xong phép cộng đầu tiên, nhớ trừ tiếp số đứng sau nữa nhé."
+        },
+        {
+          "code": "DIST_FORGOT_BORROW_TEN",
+          "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+          "rule_js": "Number(student.selected_value) === params.a + params.b - params.c + 10",
+          "distractor_formula": "params.a + params.b - params.c + 10",
+          "feedback_vi": "Khi trừ có nhớ ở hàng đơn vị, em nhớ trả 1 chục vào hàng chục trước khi trừ nhé."
+        },
+        {
+          "code": "DIST_COLUMN_ALIGN_LEFT_SHIFT",
+          "mode_id": "MCQ_TERM_AND_1OP",
+          "rule_js": "(params.term_prompt === 'Tổng của' || params.a >= params.b * 10) && Number(student.selected_value) === (params.term_prompt === 'Tổng của' ? params.a + params.b * 10 : params.a - params.b * 10)",
+          "distractor_formula": "params.term_prompt === 'Tổng của' ? params.a + params.b * 10 : (params.a >= params.b * 10 ? params.a - params.b * 10 : params.a - params.b + 1)",
+          "feedback_vi": "Số có một chữ số phải tính thẳng cột với hàng đơn vị, không tính vào hàng chục em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_04",
+      "name": "Trắc nghiệm chọn phép tính đạt cực trị hoặc thỏa khoảng điều kiện ẩn",
+      "level": "LV3",
+      "pedagogy_goal": "Tính giá trị từng biểu thức trong các phương án và đối chiếu điều kiện cực trị hoặc khoảng mở",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Tính kết quả từng phép tính rồi chọn đáp án thỏa mãn điều kiện:",
+      "example_mode_id": "MCQ_STRICT_RANGE_EXPR",
+      "public_payload_example": {
+        "prompt": "Số nhãn vở của Rô-bốt nhiều hơn 15 cái nhưng ít hơn 20 cái. Số nhãn vở của Rô-bốt là kết quả của phép tính nào sau đây?",
+        "options": [
+          {
+            "id": "A",
+            "label": "32 - 17",
+            "val": 15
+          },
+          {
+            "id": "B",
+            "label": "62 - 42",
+            "val": 20
+          },
+          {
+            "id": "C",
+            "label": "51 - 33",
+            "val": 18
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Ta có 32 - 17 = 15, 62 - 42 = 20 và 51 - 33 = 18. Vì 15 < 18 < 20 nên phép tính đúng là 51 - 33."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_EXTREME_EXPR",
+            "params": {
+              "target_val": {
+                "min": 5,
+                "max": 95
+              },
+              "other1_val": {
+                "min": 5,
+                "max": 95
+              },
+              "other2_val": {
+                "min": 5,
+                "max": 95
+              },
+              "extreme_word": [
+                "bé nhất",
+                "lớn nhất"
+              ]
+            },
+            "prompt_template": "Trong các phép tính sau, phép tính nào có kết quả {extreme_word}?",
+            "answer_formula": "params.target_val"
+          },
+          {
+            "mode_id": "MCQ_STRICT_RANGE_EXPR",
+            "params": {
+              "low": {
+                "min": 10,
+                "max": 70
+              },
+              "high": {
+                "min": 15,
+                "max": 80
+              },
+              "target_val": {
+                "min": 11,
+                "max": 79
+              }
+            },
+            "prompt_template": "Số nhãn vở của Rô-bốt nhiều hơn {low} cái nhưng ít hơn {high} cái. Số nhãn vở đó là kết quả của phép tính nào sau đây?",
+            "answer_formula": "params.target_val"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_STRICT_RANGE_EXPR' || (params.low < params.target_val && params.target_val < params.high)",
+          "mode !== 'MCQ_EXTREME_EXPR' || (params.other1_val !== params.other2_val && ((params.extreme_word === 'bé nhất' && params.target_val < params.other1_val && params.target_val < params.other2_val) || (params.extreme_word === 'lớn nhất' && params.target_val > params.other1_val && params.target_val > params.other2_val)))"
+        ],
+        "solver_spec": {
+          "type": "EXPRESSION_FILTER_UNIQUENESS",
+          "steps": [
+            "Sinh biểu thức đích có giá trị target_val thỏa mãn strict inequality (low < target_val < high) hoặc cực trị duy nhất",
+            "Sinh 2-3 biểu thức nhiễu có giá trị nằm đúng tại hai đầu mút low, high hoặc ngoài khoảng",
+            "Kiểm tra tập phương án thỏa mãn điều kiện có đúng 1 phần tử duy nhất"
+          ],
+          "invariant": "matching_options_count === 1 && all_expr_values_distinct === true"
+        },
+        "distractor_rules": [
+          "Gài phương án có giá trị bằng đúng cận dưới low và đúng cận trên high để thử kỹ năng đọc 'nhiều hơn / ít hơn'"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_PICKED_LOWER_BOUNDARY",
+          "mode_id": "MCQ_STRICT_RANGE_EXPR",
+          "rule_js": "Number(student.selected_value) === params.low",
+          "distractor_formula": "params.low",
+          "feedback_vi": "Phép tính này có kết quả bằng đúng mốc dưới, chưa nhiều hơn mốc đề bài yêu cầu em nhé."
+        },
+        {
+          "code": "DIST_PICKED_UPPER_BOUNDARY",
+          "mode_id": "MCQ_STRICT_RANGE_EXPR",
+          "rule_js": "Number(student.selected_value) === params.high",
+          "distractor_formula": "params.high",
+          "feedback_vi": "Phép tính này có kết quả bằng đúng mốc trên, chưa ít hơn mốc đề bài yêu cầu em nhé."
+        },
+        {
+          "code": "DIST_WRONG_EXTREME_DIRECTION",
+          "mode_id": "MCQ_EXTREME_EXPR",
+          "rule_js": "Number(student.selected_value) === params.other1_val || Number(student.selected_value) === params.other2_val",
+          "feedback_vi": "Em hãy tính lại cẩn thận kết quả của cả ba phép tính rồi so sánh lại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_05",
+      "name": "Trắc nghiệm giải toán có lời văn 1 bước (Chọn phép tính hoặc đáp số đúng)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân tích đúng quan hệ bài toán lời văn 1 bước (thêm/bớt, nhiều hơn/ít hơn, ngược, nhân/chia 2 và 5) tránh bẫy từ khóa",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc bài toán có lời văn rồi chọn đáp số đúng:",
+      "example_mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+      "public_payload_example": {
+        "prompt": "Sau khi chú Tùng lấy 18 l nước từ một thùng thì trong thùng còn lại 16 l nước. Hỏi ban đầu trong thùng có bao nhiêu lít nước?",
+        "options": [
+          {
+            "id": "A",
+            "label": "2 l nước",
+            "val": 2
+          },
+          {
+            "id": "B",
+            "label": "34 l nước",
+            "val": 34
+          },
+          {
+            "id": "C",
+            "label": "24 l nước",
+            "val": 24
+          },
+          {
+            "id": "D",
+            "label": "32 l nước",
+            "val": 32
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Muốn tìm số lít nước ban đầu, ta cộng phần đã lấy ra với phần còn lại: 18 + 16 = 34 (l nước)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+            "params": {
+              "taken": {
+                "min": 12,
+                "max": 48
+              },
+              "remain": {
+                "min": 11,
+                "max": 45
+              }
+            },
+            "prompt_template": "Sau khi chú Tùng lấy {taken} l nước từ một thùng thì trong thùng còn lại {remain} l nước. Hỏi ban đầu trong thùng có bao nhiêu lít nước?",
+            "answer_formula": "params.taken + params.remain"
+          },
+          {
+            "mode_id": "MCQ_WP_MULDIV_2_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "per_group": [
+                2,
+                5
+              ],
+              "groups": {
+                "min": 3,
+                "max": 9
+              }
+            },
+            "prompt_template": "Mỗi túi có {per_group} kg gạo. Hỏi {groups} túi như thế có tất cả bao nhiêu ki-lô-gam gạo?",
+            "answer_formula": "params.per_group * params.groups"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_WP_INVERSE_AND_COMPARE' || (params.taken > params.remain && params.taken + params.remain <= 100 && (params.taken % 10) + (params.remain % 10) >= 10)",
+          "mode !== 'MCQ_WP_MULDIV_2_5_HK2' || ((params.per_group === 2 || params.per_group === 5) && params.groups >= 3 && params.groups <= 9)"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu đảo phép tính theo từ khóa 'lấy ra' (taken - remain)",
+          "Cài nhiễu quên nhớ 1 chục (taken + remain - 10) và nhiễu cộng nhầm thay vì nhân (per_group + groups)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_WORD_PROBLEM_OP_REVERSAL",
+          "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+          "rule_js": "Number(student.selected_value) === Math.abs(params.taken - params.remain)",
+          "distractor_formula": "Math.abs(params.taken - params.remain)",
+          "feedback_vi": "Đề hỏi lượng nước ban đầu trước khi lấy ra nên em phải cộng lượng đã lấy với lượng còn lại nhé."
+        },
+        {
+          "code": "DIST_FORGOT_CARRY_TEN",
+          "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+          "rule_js": "Number(student.selected_value) === params.taken + params.remain - 10",
+          "distractor_formula": "params.taken + params.remain - 10",
+          "feedback_vi": "Em đã chọn đúng phép cộng nhưng quên nhớ 1 chục sang hàng chục rồi, tính lại nhé."
+        },
+        {
+          "code": "DIST_ADDED_INSTEAD_OF_MULTIPLY",
+          "mode_id": "MCQ_WP_MULDIV_2_5_HK2",
+          "rule_js": "Number(student.selected_value) === params.per_group + params.groups",
+          "distractor_formula": "params.per_group + params.groups",
+          "feedback_vi": "Mỗi túi đều có số ki-lô-gam bằng nhau nên em dùng phép nhân, không dùng phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_06",
+      "name": "Trắc nghiệm ngoại lệ phủ định đơn ('KHÔNG PHẢI...', 'KHÔNG THỂ...')",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc kỹ từ khóa phủ định đơn được nhấn mạnh để lọc ra phần tử duy nhất không thuộc nhóm tính chất",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chú ý từ khóa in hoa rồi chọn duy nhất một phương án ngoại lệ:",
+      "example_mode_id": "MCQ_NOT_NUMBER_PROP",
+      "public_payload_example": {
+        "prompt": "Số nào dưới đây KHÔNG PHẢI là số tròn chục?",
+        "options": [
+          {
+            "id": "A",
+            "label": "90",
+            "val": 90
+          },
+          {
+            "id": "B",
+            "label": "70",
+            "val": 70
+          },
+          {
+            "id": "C",
+            "label": "20",
+            "val": 20
+          },
+          {
+            "id": "D",
+            "label": "36",
+            "val": 36
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "D",
+        "solution_prompt_template": "Các số 90, 70, 20 đều có chữ số hàng đơn vị là 0 (số tròn chục). Chỉ có 36 không phải số tròn chục."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_NOT_NUMBER_PROP",
+            "params": {
+              "odd_one_out": {
+                "min": 11,
+                "max": 99
+              },
+              "prop_name": [
+                "số tròn chục"
+              ]
+            },
+            "prompt_template": "Số nào dưới đây KHÔNG PHẢI là {prop_name}?",
+            "answer_formula": "params.odd_one_out"
+          },
+          {
+            "mode_id": "MCQ_NOT_GEOM_OR_MEASURE",
+            "params": {
+              "odd_shape": [
+                "Hình tam giác",
+                "Hình tròn"
+              ],
+              "group_prop": [
+                "hình tứ giác"
+              ]
+            },
+            "prompt_template": "Hình nào dưới đây KHÔNG PHẢI là {group_prop}?",
+            "answer_formula": "params.odd_shape"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_NOT_NUMBER_PROP' || (params.odd_one_out % 10 !== 0)",
+          "mode !== 'MCQ_NOT_GEOM_OR_MEASURE' || (params.odd_shape !== params.group_prop)"
+        ],
+        "distractor_rules": [
+          "Sinh 3 phần tử thỏa mãn tính chất khẳng định (số tròn chục chia hết cho 10) để bắt lỗi đọc lướt bỏ qua chữ KHÔNG PHẢI"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_NEGATIVE_STEM_MISREAD",
+          "mode_id": "MCQ_NOT_NUMBER_PROP",
+          "rule_js": "Number(student.selected_value) % 10 === 0",
+          "feedback_vi": "Đọc kỹ chữ KHÔNG PHẢI trong câu hỏi nhé! Số em vừa chọn là số tròn chục có tận cùng bằng 0."
+        },
+        {
+          "code": "DIST_NEGATIVE_GEOM_MISREAD",
+          "mode_id": "MCQ_NOT_GEOM_OR_MEASURE",
+          "rule_js": "String(student.selected_value) !== String(params.odd_shape)",
+          "feedback_vi": "Hình em chọn có đủ 4 cạnh (là hình tứ giác), đề bài đang tìm hình KHÔNG PHẢI hình tứ giác nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_23",
+      "name": "Trắc nghiệm chọn phép nhân / phép chia bảng 2 và 5 từ tình huống nhóm đều",
+      "level": "LV1",
+      "pedagogy_goal": "Chuyển đổi chính xác tình huống nhóm bằng nhau sang phép nhân hoặc phép chia trong bảng 2 và 5",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc tình huống nhóm đều và chọn phép tính tương ứng đúng:",
+      "example_mode_id": "MCQ_MULT_2_5_SCENE",
+      "public_payload_example": {
+        "prompt": "Có 4 đĩa, mỗi đĩa có 2 quả cam. Phép tính đúng để tìm tất cả số quả cam là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "2 × 4 = 8",
+            "val": "2x4"
+          },
+          {
+            "id": "B",
+            "label": "4 × 2 = 8",
+            "val": "4x2"
+          },
+          {
+            "id": "C",
+            "label": "2 + 4 = 6",
+            "val": "2+4"
+          },
+          {
+            "id": "D",
+            "label": "4 - 2 = 2",
+            "val": "4-2"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Mỗi đĩa có 2 quả cam được lấy 4 lần, ta viết phép nhân đúng ý nghĩa là 2 × 4 = 8."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_MULT_2_5_SCENE",
+            "semester_lock": "HK2",
+            "params": {
+              "unit_val": [
+                2,
+                5
+              ],
+              "group_count": {
+                "min": 3,
+                "max": 9
+              }
+            },
+            "prompt_template": "Có {group_count} đĩa, mỗi đĩa có {unit_val} quả cam. Phép tính đúng để tìm tất cả số quả cam là:",
+            "answer_formula": "params.unit_val + 'x' + params.group_count"
+          },
+          {
+            "mode_id": "MCQ_DIV_2_5_SCENE",
+            "semester_lock": "HK2",
+            "params": {
+              "divisor": [
+                2,
+                5
+              ],
+              "quotient": {
+                "min": 2,
+                "max": 9
+              },
+              "dividend": {
+                "min": 4,
+                "max": 45,
+                "derived": "divisor * quotient"
+              }
+            },
+            "prompt_template": "Chia đều {dividend} cái bánh cho {divisor} bạn. Phép tính đúng tìm số bánh của mỗi bạn là:",
+            "answer_formula": "params.dividend + ':' + params.divisor"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_MULT_2_5_SCENE' || (params.unit_val !== params.group_count && (params.unit_val === 2 || params.unit_val === 5))",
+          "mode !== 'MCQ_DIV_2_5_SCENE' || (params.dividend === params.divisor * params.quotient && (params.divisor === 2 || params.divisor === 5))"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu đảo vai trò thừa số (group_count × unit_val) và nhiễu cộng/trừ nhầm thay vì nhân/chia"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_SWAPPED_MULT_FACTORS",
+          "mode_id": "MCQ_MULT_2_5_SCENE",
+          "rule_js": "String(student.selected_value) === params.group_count + 'x' + params.unit_val",
+          "distractor_formula": "params.group_count + 'x' + params.unit_val",
+          "feedback_vi": "Số lượng trong mỗi đĩa viết trước, số đĩa (số lần được lấy) viết sau em nhé."
+        },
+        {
+          "code": "DIST_CONFUSED_MULT_WITH_ADD",
+          "mode_id": "MCQ_MULT_2_5_SCENE",
+          "rule_js": "String(student.selected_value) === params.unit_val + '+' + params.group_count",
+          "distractor_formula": "params.unit_val + '+' + params.group_count",
+          "feedback_vi": "Các đĩa có số quả bằng nhau lặp lại nhiều lần nên em phải dùng phép nhân, không dùng phép cộng nhé."
+        },
+        {
+          "code": "DIST_CONFUSED_DIV_WITH_SUB",
+          "mode_id": "MCQ_DIV_2_5_SCENE",
+          "rule_js": "String(student.selected_value) === params.dividend + '-' + params.divisor",
+          "distractor_formula": "params.dividend + '-' + params.divisor",
+          "feedback_vi": "Bài toán chia đều vào các phần bằng nhau phải dùng phép chia, không dùng phép trừ em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_07",
+      "name": "Trắc nghiệm đếm hình phẳng, nhận dạng khối 3D & quy luật lặp",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm đủ hình phẳng gồm cả hình ghép và xác định đúng hình tiếp theo trong dãy quy luật chu kỳ 3–4 khối",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Quan sát kỹ hình học hoặc dãy quy luật rồi chọn đáp án đúng:",
+      "example_mode_id": "MCQ_3D_CYCLE_PATTERN_HK2",
+      "public_payload_example": {
+        "prompt": "Quan sát dãy khối lặp theo chu kỳ 4 khối: Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, ?. Hình thích hợp đặt vào dấu ? là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "Khối trụ",
+            "val": "KHOI_TRU"
+          },
+          {
+            "id": "B",
+            "label": "Khối cầu",
+            "val": "KHOI_CAU"
+          },
+          {
+            "id": "C",
+            "label": "Khối hộp chữ nhật",
+            "val": "KHOI_HOP_CHU_NHAT"
+          },
+          {
+            "id": "D",
+            "label": "Khối lập phương",
+            "val": "KHOI_LAP_PHUONG"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Dãy lặp theo nhóm 4 khối: Trụ, Cầu, Hộp chữ nhật, Lập phương. Ngay sau Khối cầu là Khối hộp chữ nhật."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_COUNT_QUADS_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "single_pieces": {
+                "min": 2,
+                "max": 4
+              }
+            },
+            "prompt_template": "Một hình chữ nhật lớn được chia thành {single_pieces} mảnh tứ giác nhỏ xếp thẳng hàng. Hỏi trong hình có tất cả bao nhiêu hình tứ giác?",
+            "answer_formula": "params.single_pieces * (params.single_pieces + 1) / 2"
+          },
+          {
+            "mode_id": "MCQ_3D_CYCLE_PATTERN_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "cycle_len": [
+                3,
+                4
+              ],
+              "target_solid": [
+                "KHOI_HOP_CHU_NHAT",
+                "KHOI_LAP_PHUONG",
+                "KHOI_TRU",
+                "KHOI_CAU"
+              ],
+              "prev_solid": [
+                "KHOI_CAU",
+                "KHOI_HOP_CHU_NHAT",
+                "KHOI_LAP_PHUONG",
+                "KHOI_TRU"
+              ],
+              "pattern_seq_vi": {
+                "enum": [
+                  "Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, ?",
+                  "Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, Khối hộp chữ nhật, ?",
+                  "Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, ?",
+                  "Khối lập phương, Khối trụ, Khối cầu, Khối lập phương, Khối trụ, ?"
+                ],
+                "derived": "cycle_len === 3 ? 'Khối lập phương, Khối trụ, Khối cầu, Khối lập phương, Khối trụ, ?' : 'Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, ?'"
+              }
+            },
+            "prompt_template": "Quan sát dãy khối lặp theo chu kỳ {cycle_len} khối: {pattern_seq_vi}. Hình thích hợp đặt vào dấu ? là hình nào?",
+            "answer_formula": "params.target_solid"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_COUNT_QUADS_HK1' || (params.single_pieces >= 2 && params.single_pieces <= 4)",
+          "mode !== 'MCQ_3D_CYCLE_PATTERN_HK2' || (params.target_solid !== params.prev_solid)"
+        ],
+        "solver_spec": {
+          "type": "CYCLE_AND_COMBINED_SHAPE_COUNTER",
+          "steps": [
+            "Với đếm hình phẳng: tính tổng số hình đơn cộng số hình ghép 2 mảnh và ghép toàn bộ",
+            "Với quy luật khối: xác định vị trí k = target_index % cycle_len trong chu kỳ lặp",
+            "Cài phương án nhiễu trùng với mảnh đơn lẻ hoặc khối liền trước trong chu kỳ"
+          ],
+          "invariant": "unique_correct_option === true"
+        },
+        "distractor_rules": [
+          "Cài nhiễu chỉ đếm mảnh đơn (single_pieces) bỏ sót hình ghép",
+          "Cài nhiễu lặp ngay khối liền trước (prev_solid) trong dãy quy luật"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_GEOM_MISSED_COMPOSITE_QUADS",
+          "mode_id": "MCQ_COUNT_QUADS_HK1",
+          "rule_js": "Number(student.selected_value) === params.single_pieces",
+          "distractor_formula": "params.single_pieces",
+          "feedback_vi": "Ngoài các mảnh đơn lẻ, em nhớ ghép 2 mảnh liền kề và cả hình lớn để đếm đủ hình tứ giác nhé."
+        },
+        {
+          "code": "DIST_GEOM_REPEATED_PREV_SOLID",
+          "mode_id": "MCQ_3D_CYCLE_PATTERN_HK2",
+          "rule_js": "String(student.selected_value) === String(params.prev_solid)",
+          "distractor_formula": "params.prev_solid",
+          "feedback_vi": "Em đang chọn lặp lại khối đứng ngay phía trước; hãy tách từng nhóm chu kỳ để tìm đúng khối tiếp theo nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_08",
+      "name": "Trắc nghiệm quan sát tranh cân đĩa, đong lít & đường gấp khúc",
+      "level": "LV1",
+      "pedagogy_goal": "So sánh đúng khối lượng trên cân đĩa, dung tích với mốc 1 l và tính tổng độ dài đường gấp khúc",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Quan sát tình huống đo lường rồi chọn câu đúng:",
+      "example_mode_id": "MCQ_LITER_SCALE_COMPARE",
+      "public_payload_example": {
+        "prompt": "Đổ hết nước từ một ca 1 l được đầy một cái chai và còn thừa đầy thêm một cái cốc nữa. Câu nào sau đây đúng?",
+        "options": [
+          {
+            "id": "A",
+            "label": "Chai đựng 1 l nước.",
+            "val": "EQUAL_TO"
+          },
+          {
+            "id": "B",
+            "label": "Chai đựng ít hơn 1 l nước.",
+            "val": "LESS_THAN"
+          },
+          {
+            "id": "C",
+            "label": "Chai đựng nhiều hơn 1 l nước.",
+            "val": "MORE_THAN"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Vì 1 l nước rót đầy được 1 chai và vẫn còn thừa thêm 1 cốc nên chai đựng ít hơn 1 l nước."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_LITER_SCALE_COMPARE",
+            "params": {
+              "ref_liters": [
+                1
+              ],
+              "expected_rel": [
+                "LESS_THAN",
+                "EQUAL_TO",
+                "MORE_THAN"
+              ],
+              "extra_note": [
+                "còn thừa đầy thêm một cái cốc nữa",
+                "vừa đầy đúng miệng chai",
+                "vẫn chưa đầy chai"
+              ]
+            },
+            "prompt_template": "Đổ hết nước từ một ca {ref_liters} l vào cái chai thấy {extra_note}. Câu nào sau đây đúng?",
+            "answer_formula": "params.expected_rel"
+          },
+          {
+            "mode_id": "MCQ_POLYLINE_LENGTH_CHOICE",
+            "semester_lock": "HK1",
+            "params": {
+              "s1": {
+                "min": 4,
+                "max": 18
+              },
+              "s2": {
+                "min": 5,
+                "max": 18
+              },
+              "s3": {
+                "min": 3,
+                "max": 15
+              }
+            },
+            "prompt_template": "Đường gấp khúc ABCD gồm ba đoạn thẳng có độ dài lần lượt là {s1} cm, {s2} cm và {s3} cm. Độ dài đường gấp khúc ABCD là:",
+            "answer_formula": "params.s1 + params.s2 + params.s3"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_LITER_SCALE_COMPARE' || (params.ref_liters === 1 && ((params.expected_rel === 'LESS_THAN' && params.extra_note === 'còn thừa đầy thêm một cái cốc nữa') || (params.expected_rel === 'EQUAL_TO' && params.extra_note === 'vừa đầy đúng miệng chai') || (params.expected_rel === 'MORE_THAN' && params.extra_note === 'vẫn chưa đầy chai')))",
+          "mode !== 'MCQ_POLYLINE_LENGTH_CHOICE' || (params.s1 + params.s2 + params.s3 <= 100)"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu đảo chiều so sánh dung tích/cân đĩa",
+          "Cài nhiễu bỏ sót đoạn cuối cùng của đường gấp khúc (s1 + s2)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_COMPARE_DIRECTION_REVERSED",
+          "mode_id": "MCQ_LITER_SCALE_COMPARE",
+          "rule_js": "params.expected_rel !== 'EQUAL_TO' && String(student.selected_value) === (params.expected_rel === 'LESS_THAN' ? 'MORE_THAN' : 'LESS_THAN')",
+          "feedback_vi": "Em đọc kỹ kết quả rót từ ca 1 l sang chai: còn thừa nước thì chai ít hơn 1 l, còn chưa đầy chai thì chai nhiều hơn 1 l nhé."
+        },
+        {
+          "code": "DIST_COMPARE_EQUAL_MISREAD",
+          "mode_id": "MCQ_LITER_SCALE_COMPARE",
+          "rule_js": "params.expected_rel === 'EQUAL_TO' && (String(student.selected_value) === 'LESS_THAN' || String(student.selected_value) === 'MORE_THAN')",
+          "feedback_vi": "Khi nước từ ca 1 l rót vừa đầy đúng miệng chai (không thừa, không thiếu) thì chai đựng đúng bằng 1 l nước nhé."
+        },
+        {
+          "code": "DIST_MISSED_LAST_SEGMENT",
+          "mode_id": "MCQ_POLYLINE_LENGTH_CHOICE",
+          "rule_js": "Number(student.selected_value) === params.s1 + params.s2",
+          "distractor_formula": "params.s1 + params.s2",
+          "feedback_vi": "Đường gấp khúc có 3 đoạn thẳng nên em nhớ cộng đủ cả ba đoạn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_09",
+      "name": "Trắc nghiệm ước lượng thực tế & chọn đơn vị đo phù hợp (kg, l, cm, dm, m, km)",
+      "level": "LV1",
+      "pedagogy_goal": "Chọn đúng đơn vị đo phù hợp với bậc độ lớn thực tế đời sống theo đúng phân kỳ HK1 và HK2",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn số đo có đơn vị thích hợp với vật hoặc quãng đường thực tế:",
+      "example_mode_id": "MCQ_EST_UNIT_LENGTH_HK2",
+      "public_payload_example": {
+        "prompt": "Quãng đường từ nhà bạn Mai đến trường dài khoảng:",
+        "options": [
+          {
+            "id": "A",
+            "label": "2 dm",
+            "val": "dm"
+          },
+          {
+            "id": "B",
+            "label": "2 m",
+            "val": "m"
+          },
+          {
+            "id": "C",
+            "label": "2 km",
+            "val": "km"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Quãng đường từ nhà đến trường là khoảng cách lớn, đo bằng ki-lô-mét nên chọn 2 km."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_EST_UNIT_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "item_name": [
+                "Chiếc bút chì",
+                "Quả bưởi",
+                "Xô nước"
+              ],
+              "qty": [
+                15,
+                1,
+                5
+              ],
+              "correct_unit": [
+                "cm",
+                "kg",
+                "l"
+              ]
+            },
+            "prompt_template": "Chọn đơn vị đo phù hợp điền vào chỗ chấm: {item_name} khoảng {qty} ...",
+            "answer_formula": "params.correct_unit"
+          },
+          {
+            "mode_id": "MCQ_EST_UNIT_LENGTH_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "place_desc": [
+                "Quãng đường từ nhà bạn Mai đến trường",
+                "Chiều dài bảng lớp học",
+                "Chiều dài gang tay của em"
+              ],
+              "qty": [
+                2,
+                3,
+                1
+              ],
+              "correct_unit": [
+                "km",
+                "m",
+                "dm"
+              ],
+              "too_small_unit": [
+                "dm",
+                "cm",
+                "cm"
+              ]
+            },
+            "prompt_template": "Chọn đơn vị đo độ dài phù hợp điền vào chỗ chấm: {place_desc} dài khoảng {qty} ...",
+            "answer_formula": "params.correct_unit"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_EST_UNIT_HK1' || ((params.item_name === 'Chiếc bút chì' && params.qty === 15 && params.correct_unit === 'cm') || (params.item_name === 'Quả bưởi' && params.qty === 1 && params.correct_unit === 'kg') || (params.item_name === 'Xô nước' && params.qty === 5 && params.correct_unit === 'l'))",
+          "mode !== 'MCQ_EST_UNIT_LENGTH_HK2' || ((params.place_desc === 'Quãng đường từ nhà bạn Mai đến trường' && params.qty === 2 && params.correct_unit === 'km' && params.too_small_unit === 'dm') || (params.place_desc === 'Chiều dài bảng lớp học' && params.qty === 3 && params.correct_unit === 'm' && params.too_small_unit === 'cm') || (params.place_desc === 'Chiều dài gang tay của em' && params.qty === 1 && params.correct_unit === 'dm' && params.too_small_unit === 'cm'))"
+        ],
+        "distractor_rules": [
+          "Cài đơn vị lệch bậc độ lớn thực tế (dm, m cho quãng đường km; kg/l/cm lệch đại lượng ở HK1)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_MEASURE_UNIT_SCALE_CONFUSION",
+          "mode_id": "MCQ_EST_UNIT_LENGTH_HK2",
+          "rule_js": "String(student.selected_value) !== String(params.correct_unit)",
+          "feedback_vi": "Em hãy hình dung độ dài thực tế: 1 dm bằng khoảng một gang tay, 1 m bằng một sải tay, còn quãng đường xa đo bằng km nhé."
+        },
+        {
+          "code": "DIST_WRONG_MEASURE_DIMENSION_HK1",
+          "mode_id": "MCQ_EST_UNIT_HK1",
+          "rule_js": "String(student.selected_value) !== String(params.correct_unit)",
+          "feedback_vi": "Chú ý phân biệt: cm đo độ dài, kg đo cân nặng, còn l đo lượng chất lỏng em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_10",
+      "name": "Trắc nghiệm xem đồng hồ (12h/24h), chuyển động kim phút & tra cứu lịch tháng",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc đúng đồng hồ mốc 00, 15, 30 phút (hệ 12 giờ và 24 giờ) và suy luận thứ trong tuần theo lịch tháng",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Xem đồng hồ hoặc tra cứu lịch rồi chọn câu trả lời đúng:",
+      "example_mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+      "public_payload_example": {
+        "prompt": "Nếu ngày 19 tháng 12 là thứ Hai thì ngày 22 tháng 12 là thứ mấy?",
+        "options": [
+          {
+            "id": "A",
+            "label": "Thứ Tư",
+            "val": 4
+          },
+          {
+            "id": "B",
+            "label": "Thứ Năm",
+            "val": 5
+          },
+          {
+            "id": "C",
+            "label": "Thứ Sáu",
+            "val": 6
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Đếm tiếp từ ngày 19 (thứ Hai): ngày 20 là thứ Ba, ngày 21 là thứ Tư, ngày 22 là thứ Năm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_CLOCK_00_15_30_24H",
+            "params": {
+              "hour_12": {
+                "min": 1,
+                "max": 9
+              },
+              "minute": [
+                0,
+                15,
+                30
+              ],
+              "period": [
+                "chiều",
+                "tối"
+              ],
+              "time_12_label": {
+                "derived": "hour_12 + ' giờ' + (minute === 0 ? '' : ' ' + minute + ' phút')"
+              }
+            },
+            "prompt_template": "Đồng hồ chỉ {time_12_label} buổi {period}. Theo cách đọc 24 giờ, đó là mấy giờ?",
+            "answer_formula": "(params.hour_12 + 12) * 100 + params.minute"
+          },
+          {
+            "mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 22
+              },
+              "shift_days": {
+                "min": 2,
+                "max": 5
+              },
+              "d2": {
+                "min": 3,
+                "max": 27,
+                "derived": "d1 + shift_days"
+              },
+              "month": {
+                "min": 1,
+                "max": 12
+              },
+              "wd1_num": {
+                "min": 2,
+                "max": 4
+              },
+              "wd1_label": [
+                "thứ Hai",
+                "thứ Ba",
+                "thứ Tư"
+              ]
+            },
+            "prompt_template": "Nếu ngày {d1} tháng {month} là {wd1_label} thì ngày {d2} tháng {month} là thứ mấy?",
+            "answer_formula": "params.wd1_num + params.shift_days"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_CLOCK_00_15_30_24H' || (((params.period === 'chiều' && params.hour_12 >= 1 && params.hour_12 <= 5) || (params.period === 'tối' && params.hour_12 >= 6 && params.hour_12 <= 9)) && params.time_12_label === (params.hour_12 + ' giờ' + (params.minute === 0 ? '' : ' ' + params.minute + ' phút')))",
+          "mode !== 'MCQ_CALENDAR_WEEKDAY_SHIFT' || (params.d2 === params.d1 + params.shift_days && params.d2 <= 28 && params.wd1_num + params.shift_days <= 7 && ((params.wd1_num === 2 && params.wd1_label === 'thứ Hai') || (params.wd1_num === 3 && params.wd1_label === 'thứ Ba') || (params.wd1_num === 4 && params.wd1_label === 'thứ Tư')))"
+        ],
+        "distractor_rules": [
+          "Cài nhiễu lệch lùi 1 thứ do đếm cả ngày ban đầu (wd1_num + shift_days - 1) và lệch tiến 1 thứ (wd1_num + shift_days + 1)",
+          "Cài nhiễu quên cộng 12 giờ khi đổi sang giờ chiều/tối"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_CALENDAR_COUNTED_START_DAY",
+          "mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+          "rule_js": "Number(student.selected_value) === params.wd1_num + params.shift_days - 1",
+          "distractor_formula": "params.wd1_num + params.shift_days - 1",
+          "feedback_vi": "Em bị lệch lùi 1 ngày do đếm gộp ngày ban đầu; hãy bắt đầu đếm từ ngày tiếp theo nhé."
+        },
+        {
+          "code": "DIST_CALENDAR_OVERCOUNTED_DAY",
+          "mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+          "rule_js": "Number(student.selected_value) === params.wd1_num + params.shift_days + 1",
+          "distractor_formula": "params.wd1_num + params.shift_days + 1",
+          "feedback_vi": "Em đếm dư thêm 1 ngày rồi, hãy kiểm tra lại hiệu số ngày giữa hai mốc nhé."
+        },
+        {
+          "code": "DIST_FORGOT_ADD_12_HOURS",
+          "mode_id": "MCQ_CLOCK_00_15_30_24H",
+          "rule_js": "Number(student.selected_value) === params.hour_12 * 100 + params.minute",
+          "distractor_formula": "params.hour_12 * 100 + params.minute",
+          "feedback_vi": "Với giờ buổi chiều hoặc buổi tối, em nhớ cộng thêm 12 giờ khi đọc theo hệ 24 giờ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_11",
+      "name": "Trắc nghiệm nhận diện & chọn tờ tiền Việt Nam đúng mệnh giá (100 – 1 000 đồng)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện chính xác 4 mệnh giá tiền Việt Nam lớp 2 (100, 200, 500 và 1 000 đồng) và không nhầm số chữ số 0",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn tờ tiền Việt Nam có mệnh giá phù hợp với giá món hàng:",
+      "example_mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+      "public_payload_example": {
+        "prompt": "Bạn Mai mua một chiếc kẹo hết 1 000 đồng. Bạn Mai cần chọn tờ tiền nào sau đây để trả vừa đủ?",
+        "options": [
+          {
+            "id": "A",
+            "label": "Tờ tiền 100 đồng",
+            "val": 100
+          },
+          {
+            "id": "B",
+            "label": "Tờ tiền 200 đồng",
+            "val": 200
+          },
+          {
+            "id": "C",
+            "label": "Tờ tiền 500 đồng",
+            "val": 500
+          },
+          {
+            "id": "D",
+            "label": "Tờ tiền 1 000 đồng",
+            "val": 1000
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "D",
+        "solution_prompt_template": "Chiếc kẹo có giá 1 000 đồng nên bạn Mai chọn tờ tiền mệnh giá 1 000 đồng (có 3 chữ số 0)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "price": [
+                100,
+                200,
+                500,
+                1000
+              ],
+              "item_label": [
+                "chiếc kẹo",
+                "viên bi",
+                "chiếc kẹp giấy",
+                "nhãn vở"
+              ]
+            },
+            "prompt_template": "Bạn Mai mua một {item_label} hết {price} đồng. Bạn Mai cần chọn tờ tiền nào sau đây để trả vừa đủ?",
+            "answer_formula": "params.price"
+          }
+        ],
+        "constraints": [
+          "params.price === 100 || params.price === 200 || params.price === 500 || params.price === 1000"
+        ],
+        "distractor_rules": [
+          "Hiển thị đủ cả 4 mệnh giá 100, 200, 500, 1 000 đồng để kiểm tra phân biệt số chữ số 0"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_CURRENCY_ZERO_COUNT_CONFUSION",
+          "mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+          "rule_js": "Number(student.selected_value) * 10 === params.price || Number(student.selected_value) === params.price * 10",
+          "feedback_vi": "Em đếm kỹ các chữ số 0 in trên tờ tiền: 100 đồng có 2 chữ số 0, còn 1 000 đồng có 3 chữ số 0 nhé."
+        },
+        {
+          "code": "DIST_CURRENCY_DENOM_MISMATCH",
+          "mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+          "rule_js": "Number(student.selected_value) !== params.price",
+          "feedback_vi": "Mệnh giá tờ tiền em chọn chưa khớp với giá món hàng, hãy đối chiếu lại số in trên tờ tiền nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_12",
+      "name": "Trắc nghiệm đọc biểu đồ kiểm đếm & lựa chọn khả năng xác suất (3 nhãn cố định)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt chuẩn xác 3 khả năng Chắc chắn, Có thể, Không thể và đọc cực trị trên biểu đồ tranh",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ dữ kiện thống kê hoặc xác suất rồi chọn đáp án đúng:",
+      "example_mode_id": "MCQ_PROB_3_SCALE",
+      "public_payload_example": {
+        "prompt": "Trong hộp có 2 quả bóng xanh và 1 quả bóng đỏ. Không nhìn vào hộp, Rô-bốt lấy ra cùng lúc 2 quả bóng. Khả năng xảy ra của sự kiện \"Trong 2 quả lấy ra, có ít nhất 1 quả bóng xanh\" là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "Chắc chắn",
+            "val": "CHAC_CHAN"
+          },
+          {
+            "id": "B",
+            "label": "Có thể",
+            "val": "CO_THE"
+          },
+          {
+            "id": "C",
+            "label": "Không thể",
+            "val": "KHONG_THE"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Trong hộp chỉ có 1 quả bóng đỏ nên khi lấy ra 2 quả bóng thì tối đa chỉ có 1 quả đỏ, chắc chắn có ít nhất 1 quả bóng xanh."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_PROB_3_SCALE",
+            "semester_lock": "HK2",
+            "params": {
+              "blue_count": {
+                "min": 0,
+                "max": 4
+              },
+              "red_count": {
+                "min": 1,
+                "max": 3
+              },
+              "draw_count": [
+                2
+              ]
+            },
+            "prompt_template": "Trong hộp có {blue_count} quả bóng xanh và {red_count} quả bóng đỏ. Không nhìn vào hộp, lấy cùng lúc {draw_count} quả bóng. Khả năng lấy được ít nhất 1 quả bóng xanh là:",
+            "answer_formula": "params.blue_count === 0 ? 'KHONG_THE' : (params.draw_count > params.red_count ? 'CHAC_CHAN' : 'CO_THE')"
+          },
+          {
+            "mode_id": "MCQ_PICTOGRAPH_EXTREME",
+            "semester_lock": "HK2",
+            "params": {
+              "c_apple": {
+                "min": 3,
+                "max": 8
+              },
+              "c_orange": {
+                "min": 3,
+                "max": 8
+              },
+              "c_mango": {
+                "min": 3,
+                "max": 8
+              },
+              "best_fruit": [
+                "Táo",
+                "Cam",
+                "Xoài"
+              ]
+            },
+            "prompt_template": "Biểu đồ tranh ghi số bạn thích trái cây: Táo có {c_apple} bạn, Cam có {c_orange} bạn, Xoài có {c_mango} bạn. Loại quả được nhiều bạn thích nhất là:",
+            "answer_formula": "params.best_fruit"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_PROB_3_SCALE' || (params.blue_count + params.red_count >= params.draw_count)",
+          "mode !== 'MCQ_PICTOGRAPH_EXTREME' || ((params.best_fruit === 'Táo' && params.c_apple > params.c_orange && params.c_apple > params.c_mango) || (params.best_fruit === 'Cam' && params.c_orange > params.c_apple && params.c_orange > params.c_mango) || (params.best_fruit === 'Xoài' && params.c_mango > params.c_apple && params.c_mango > params.c_orange))"
+        ],
+        "solver_spec": {
+          "type": "FINITE_OUTCOME_EXHAUSTION",
+          "steps": [
+            "Liệt kê tất cả các tổ hợp màu hợp lệ khi rút draw_count quả từ hộp (blue_count, red_count)",
+            "Nếu mọi kết quả đều thỏa biến cố trả về CHAC_CHAN; nếu không kết quả nào thỏa trả về KHONG_THE; ngược lại trả về CO_THE",
+            "Giữ nguyên thứ tự 3 nhãn cố định Chắc chắn, Có thể, Không thể (không xáo trộn)"
+          ],
+          "invariant": "options.length === 3 && unique_correct_option === true"
+        },
+        "distractor_rules": [
+          "Khóa cứng 3 phương án 'Chắc chắn', 'Có thể', 'Không thể' cho câu xác suất"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIST_PROBABILITY_CERTAIN_VS_POSSIBLE",
+          "mode_id": "MCQ_PROB_3_SCALE",
+          "rule_js": "String(student.selected_value) === 'CO_THE' && params.draw_count > params.red_count",
+          "feedback_vi": "Vì số bóng đỏ ít hơn số bóng lấy ra nên dù lấy thế nào cũng phải có bóng xanh, đó là CHẮC CHẮN em nhé."
+        },
+        {
+          "code": "DIST_PROBABILITY_IMPOSSIBLE_MISJUDGED",
+          "mode_id": "MCQ_PROB_3_SCALE",
+          "rule_js": "String(student.selected_value) === 'KHONG_THE' && params.blue_count >= 1",
+          "feedback_vi": "Trong hộp có bóng xanh nên sự kiện có bóng xanh hoàn toàn xảy ra được, không phải 'Không thể' nhé."
+        },
+        {
+          "code": "DIST_PICTOGRAPH_WRONG_EXTREME",
+          "mode_id": "MCQ_PICTOGRAPH_EXTREME",
+          "rule_js": "String(student.selected_value) !== String(params.best_fruit)",
+          "feedback_vi": "Em hãy so sánh lại số lượng bạn ở từng hàng trên biểu đồ để chọn loại quả có số lớn nhất nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_13",
+      "name": "Xét Đúng/Sai (Đ, S) mệnh đề tia số, liền trước/liền sau & ảnh thẻ che số",
+      "level": "LV2",
+      "pedagogy_goal": "Kiểm chứng các mệnh đề đúng/sai về vị trí số trên tia số, bẫy biên số 0 và ảnh thẻ che số PV 1 000",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Chọn Đ (Đúng) hoặc S (Sai) cho mỗi phát biểu về tia số sau:",
+      "example_mode_id": "TF_HIDDEN_CARDS_PV1000",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_13",
+        "prompt": "Trên đoạn tia số từ 359 đến 367, ảnh thẻ của Mai che số 360, Nam che số 362, Việt che số 363, Rô-bốt che số 366.",
+        "data": {
+          "mode": "TF_WITH_VISUAL_CARD",
+          "visualCard": {
+            "type": "NUMBER_LINE_HIDDEN_CARDS",
+            "rangeStart": 359,
+            "rangeEnd": 367,
+            "cards": [
+              {
+                "label": "Mai",
+                "tickOffset": 1
+              },
+              {
+                "label": "Nam",
+                "tickOffset": 3
+              },
+              {
+                "label": "Việt",
+                "tickOffset": 4
+              },
+              {
+                "label": "Rô-bốt",
+                "tickOffset": 7
+              }
+            ]
+          },
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Ảnh thẻ của Nam che số lớn nhất."
+            },
+            {
+              "id": "b",
+              "text": "Ảnh thẻ của Rô-bốt che số lớn nhất."
+            },
+            {
+              "id": "c",
+              "text": "Ảnh thẻ của Việt che số 363."
+            },
+            {
+              "id": "d",
+              "text": "Ảnh thẻ của Mai che số 362."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:S,b:Đ,c:Đ,d:S",
+        "solution_prompt_template": "Vì 360 < 362 < 363 < 366 nên Rô-bốt che số lớn nhất (366), Việt che 363 và Mai che 360. Thứ tự Đúng/Sai là a: S, b: Đ, c: Đ, d: S."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_NEIGHBORS_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "n": {
+                "min": 20,
+                "max": 89
+              },
+              "ans_a": [
+                "S"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Xét Đúng (Đ) hoặc Sai (S) các phát biểu về số liền trước, số liền sau quanh số {n} và số 0:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_HIDDEN_CARDS_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "start_tick": {
+                "min": 120,
+                "max": 980
+              },
+              "ans_a": [
+                "S"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Trên đoạn tia số bắt đầu từ {start_tick}, quan sát vị trí 4 ảnh thẻ che số rồi chọn Đ (Đúng) hoặc S (Sai):",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_HIDDEN_CARDS_PV1000' || (params.start_tick >= 120 && params.start_tick + 8 <= 1000)"
+        ],
+        "solver_spec": {
+          "type": "TF_BALANCE_AND_LINE_VERIFIER",
+          "steps": [
+            "Gán giá trị từng ảnh thẻ theo vị trí start_tick + tickOffset",
+            "Sinh đúng 2 mệnh đề Đúng và 2 mệnh đề Sai (tỷ lệ 50/50, cấm toàn Đ hoặc toàn S)",
+            "Với HK1, đưa bẫy 'Số liền trước của 0 là 1' luôn đánh dấu Sai"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài bẫy nhầm số lớn nhất và hoán đổi vị trí hai ảnh thẻ liền kề"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_HIDDEN_CARD_EXTREME_SWAP",
+          "mode_id": "TF_HIDDEN_CARDS_PV1000",
+          "rule_js": "student.map.a === 'Đ' || student.map.b === 'S'",
+          "feedback_vi": "Trên tia số, số càng nằm về bên phải càng lớn nên ảnh thẻ đứng xa nhất bên phải mới che số lớn nhất em nhé."
+        },
+        {
+          "code": "TF_HIDDEN_CARD_POSITION_SWAP",
+          "mode_id": "TF_HIDDEN_CARDS_PV1000",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Em hãy đếm lần lượt từng vạch từ trái sang phải để xác định đúng số bị từng ảnh thẻ che nhé."
+        },
+        {
+          "code": "TF_ZERO_BOUNDARY_TRAP_HIT",
+          "mode_id": "TF_NEIGHBORS_PV100",
+          "rule_js": "student.map.a === 'Đ'",
+          "feedback_vi": "Số 0 đứng ở vạch đầu tiên của tia số nên không có số liền trước em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_14",
+      "name": "Xét Đúng/Sai (Đ, S) phép so sánh số & nhận xét quy luật số học",
+      "level": "LV2",
+      "pedagogy_goal": "Phát hiện lỗi so sánh số khác số chữ số và nhận biết điều kiện chuyển tổng các số hạng bằng nhau sang phép nhân",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Đánh dấu Đ (Đúng) hoặc S (Sai) cho mỗi phép so sánh và nhận xét sau:",
+      "example_mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_14",
+        "prompt": "Xét tính đúng, sai của từng phép so sánh và cách viết phép nhân dưới đây:",
+        "data": {
+          "mode": "TF_TEXT_ONLY",
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "98 > 102"
+            },
+            {
+              "id": "b",
+              "text": "345 < 354"
+            },
+            {
+              "id": "c",
+              "text": "Tổng 2 + 2 + 2 + 2 viết được thành phép nhân 2 × 4."
+            },
+            {
+              "id": "d",
+              "text": "Tổng 5 + 5 + 4 viết được thành phép nhân 5 × 3."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:S,b:Đ,c:Đ,d:S",
+        "solution_prompt_template": "98 có 2 chữ số nên bé hơn 102 (a: S); 345 < 354 (b: Đ); 4 số hạng 2 bằng nhau viết thành 2 × 4 (c: Đ); 5 + 5 + 4 có số hạng không bằng nhau (d: S)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_COMPARE_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "n_small": {
+                "min": 12,
+                "max": 48
+              },
+              "n_big": {
+                "min": 51,
+                "max": 98
+              },
+              "ans_a": [
+                "S"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Xét Đúng (Đ) hoặc Sai (S) các phép so sánh số quanh cặp {n_small} và {n_big}:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "two_digit": {
+                "min": 85,
+                "max": 99
+              },
+              "three_digit": {
+                "min": 101,
+                "max": 125
+              },
+              "ans_a": [
+                "S"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Xét Đúng (Đ) hoặc Sai (S) phép so sánh {two_digit} với {three_digit} và các nhận xét chuyển tổng sang phép nhân:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_COMPARE_PV100' || (params.n_small < params.n_big && params.n_big <= 100)",
+          "mode !== 'TF_COMPARE_AND_MULT_RULE_HK2' || (params.two_digit < 100 && params.three_digit >= 100)"
+        ],
+        "solver_spec": {
+          "type": "TF_BALANCE_RULE_CHECKER",
+          "steps": [
+            "Kiểm chứng từng bất đẳng thức số học và điều kiện mọi số hạng trong tổng phải bằng nhau",
+            "Đảm bảo bảng 4 mệnh đề luôn có đúng 2 Đ và 2 S"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài bẫy số 2 chữ số bắt đầu bằng 9 lớn hơn số 3 chữ số bắt đầu bằng 1 (98 > 102)",
+          "Cài bẫy tổng có 1 số hạng khác biệt (5 + 5 + 4)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_COMPARE_DIGIT_COUNT_TRAP",
+          "mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+          "rule_js": "student.map.a === 'Đ'",
+          "feedback_vi": "Số có 3 chữ số luôn lớn hơn số có 2 chữ số, em không chỉ so sánh chữ số đầu tiên nhé."
+        },
+        {
+          "code": "TF_UNEQUAL_ADDENDS_TO_MULT",
+          "mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Chỉ khi tất cả các số hạng đều bằng nhau thì tổng mới viết thành phép nhân được em nhé."
+        },
+        {
+          "code": "TF_DIGIT_REVERSAL_COMPARE",
+          "mode_id": "TF_COMPARE_PV100",
+          "rule_js": "student.map.a === 'Đ' || student.map.d === 'Đ'",
+          "feedback_vi": "Khi so sánh số có hai chữ số, em nhớ so sánh hàng chục trước rồi mới đến hàng đơn vị nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_15",
+      "name": "Xét Đúng/Sai (Đ, S) phép tính hàng ngang & thẩm định kết quả có nhớ",
+      "level": "LV2",
+      "pedagogy_goal": "Tự tính kiểm chứng các phép cộng, trừ hàng ngang có nhớ để phát hiện lỗi quên nhớ hoặc quên trả 1 chục",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Kiểm tra kết quả từng phép tính hàng ngang rồi chọn Đ hoặc S:",
+      "example_mode_id": "TF_CALC_HORIZONTAL_PV100",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_15",
+        "prompt": "Xét Đúng (Đ) hoặc Sai (S) cho mỗi kết quả phép tính ghi trên bốn chiếc khinh khí cầu sau:",
+        "data": {
+          "mode": "TF_TEXT_ONLY",
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "67 + 14 = 81"
+            },
+            {
+              "id": "b",
+              "text": "58 + 19 = 67"
+            },
+            {
+              "id": "c",
+              "text": "63 - 28 = 45"
+            },
+            {
+              "id": "d",
+              "text": "49 + 48 = 97"
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:S,c:S,d:Đ",
+        "solution_prompt_template": "67 + 14 = 81 (Đ); 58 + 19 = 77 nên ghi 67 là Sai; 63 - 28 = 35 nên ghi 45 là Sai; 49 + 48 = 97 (Đ)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_CALC_HORIZONTAL_PV100",
+            "params": {
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "Đ"
+              ]
+            },
+            "prompt_template": "Kiểm tra kết quả bốn phép tính cộng, trừ có nhớ trong phạm vi 100 rồi chọn Đ (Đúng) hoặc S (Sai):",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_CALC_HORIZONTAL_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "Đ"
+              ]
+            },
+            "prompt_template": "Kiểm tra kết quả bốn phép tính cộng, trừ trong phạm vi 1 000 rồi chọn Đ (Đúng) hoặc S (Sai):",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)"
+        ],
+        "solver_spec": {
+          "type": "TF_ARITHMETIC_AUDIT_GENERATOR",
+          "steps": [
+            "Sinh 2 phép tính có nhớ kèm kết quả đúng và 2 phép tính có nhớ kèm kết quả sai đúng lỗi quên cộng nhớ 10 / quên trừ mượn 10",
+            "Đảm bảo mọi phép tính PV 1 000 chỉ có tối đa 1 lượt nhớ",
+            "Khóa tỷ lệ cân bằng 2 Đ – 2 S"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Phép sai ở ý b cài đúng lỗi quên nhớ 1 chục (-10); ý c cài đúng lỗi quên trả 1 chục (+10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_MISSED_FORGOT_CARRY_ADD",
+          "mode_id": "TF_CALC_HORIZONTAL_PV100",
+          "rule_js": "student.map.b === 'Đ'",
+          "feedback_vi": "Phép cộng có nhớ 1 chục từ hàng đơn vị sang hàng chục, kết quả ghi thiếu 1 chục nên là Sai em nhé."
+        },
+        {
+          "code": "TF_MISSED_FORGOT_BORROW_SUB",
+          "mode_id": "TF_CALC_HORIZONTAL_PV100",
+          "rule_js": "student.map.c === 'Đ'",
+          "feedback_vi": "Phép trừ có mượn 1 chục ở hàng chục, kết quả ghi quên trả 1 chục nên bị dư 10 và là Sai em nhé."
+        },
+        {
+          "code": "TF_PV1000_REGROUP_MISSED",
+          "mode_id": "TF_CALC_HORIZONTAL_PV1000",
+          "rule_js": "student.map.b === 'Đ' || student.map.c === 'Đ'",
+          "feedback_vi": "Em hãy đặt tính nháp từng phép tính có nhớ trong phạm vi 1 000 để phát hiện lỗi quên nhớ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_16",
+      "name": "Xét Đúng/Sai (Đ, S) chùm mệnh đề khai thác một tình huống số liệu thực tế",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt số lượng đồ vật với mệnh giá/nhãn và kiểm chứng 4 nhận định tổng hợp từ cùng một bối cảnh",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Đọc kỹ tình huống số liệu rồi đánh dấu Đ (Đúng) hoặc S (Sai) cho mỗi nhận định:",
+      "example_mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_16",
+        "prompt": "Trong hộp tiết kiệm của An có 3 tờ 100 đồng, 2 tờ 200 đồng, 4 tờ 500 đồng và 1 tờ 1 000 đồng.",
+        "data": {
+          "mode": "TF_TEXT_ONLY",
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Trong hộp có tất cả 10 tờ tiền."
+            },
+            {
+              "id": "b",
+              "text": "Số tờ tiền 500 đồng là nhiều nhất."
+            },
+            {
+              "id": "c",
+              "text": "Số tờ 100 đồng ít hơn số tờ 200 đồng."
+            },
+            {
+              "id": "d",
+              "text": "Trong hộp có 2 tờ tiền mệnh giá 1 000 đồng."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:Đ,c:S,d:S",
+        "solution_prompt_template": "Tổng số tờ là 3 + 2 + 4 + 1 = 10 tờ (Đ); nhiều nhất là 4 tờ 500 đồng (Đ); 3 tờ 100 nhiều hơn 2 tờ 200 (S); chỉ có 1 tờ 1 000 đồng (S)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_CONTEXT_ITEMS_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "c_pen": {
+                "min": 3,
+                "max": 8
+              },
+              "c_ruler": {
+                "min": 2,
+                "max": 6
+              },
+              "c_eraser": {
+                "min": 4,
+                "max": 9
+              },
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Trên bàn có {c_pen} bút chì, {c_ruler} thước kẻ và {c_eraser} cục tẩy. Xét Đúng (Đ) hoặc Sai (S):",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "n100": {
+                "min": 2,
+                "max": 5
+              },
+              "n200": {
+                "min": 1,
+                "max": 4
+              },
+              "n500": {
+                "min": 3,
+                "max": 6
+              },
+              "n1000": [
+                1,
+                2
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Trong hộp tiết kiệm có {n100} tờ 100 đồng, {n200} tờ 200 đồng, {n500} tờ 500 đồng và {n1000} tờ 1 000 đồng. Xét Đúng (Đ) hoặc Sai (S):",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_CONTEXT_VND_NOTES_HK2' || (params.n500 > params.n100 && params.n100 > params.n200)"
+        ],
+        "solver_spec": {
+          "type": "TF_CONTEXT_BUNDLE_VERIFIER",
+          "steps": [
+            "Tính tổng số lượng, xác định nhóm lớn nhất và kiểm tra bất đẳng thức giữa hai nhóm",
+            "Đảm bảo sinh đúng 2 mệnh đề Đúng và 2 mệnh đề Sai từ dữ liệu bối cảnh"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài mệnh đề đảo chiều so sánh số lượng và mệnh đề ghi sai số lượng của nhóm có mệnh giá lớn nhất"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_REVERSED_QUANTITY_COMPARE",
+          "mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+          "rule_js": "student.map.c === 'Đ'",
+          "feedback_vi": "Em nhớ so sánh SỐ TỜ TIỀN của mỗi loại, không so sánh mệnh giá in trên tờ tiền nhé."
+        },
+        {
+          "code": "TF_MISREAD_NOTE_COUNT",
+          "mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Hãy đọc lại số lượng tờ 1 000 đồng được cho ngay trong câu mở đầu nhé."
+        },
+        {
+          "code": "TF_CONTEXT_ITEMS_MISCOUNT",
+          "mode_id": "TF_CONTEXT_ITEMS_HK1",
+          "rule_js": "student.map.a === 'S' || student.map.c === 'Đ'",
+          "feedback_vi": "Em cộng lại tổng số đồ dùng trên bàn và đối chiếu số lượng từng loại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_17",
+      "name": "Xét Đúng/Sai (Đ, S) mệnh đề hình phẳng (điểm, đoạn/đường thẳng, đường cong, thẳng hàng)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt chính xác đoạn thẳng, đường thẳng, đường cong và tính chất ba điểm thẳng hàng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Quan sát hình vẽ hình học phẳng rồi chọn Đ hoặc S cho mỗi phát biểu:",
+      "example_mode_id": "TF_COLLINEAR_AND_LINES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_17",
+        "prompt": "Quan sát hình vẽ gồm đoạn thẳng BC, đường thẳng MN có ba điểm M, N, P cùng nằm trên đường thẳng đó, điểm Q nằm ngoài đường thẳng và đường cong y.",
+        "data": {
+          "mode": "TF_WITH_VISUAL_CARD",
+          "visualCard": {
+            "type": "PLANE_GEOMETRY_SCENE",
+            "segment": "BC",
+            "collinearPoints": [
+              "M",
+              "N",
+              "P"
+            ],
+            "outsidePoint": "Q",
+            "curveLabel": "y"
+          },
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Trong hình có đoạn thẳng BC."
+            },
+            {
+              "id": "b",
+              "text": "Ba điểm M, N, P thẳng hàng."
+            },
+            {
+              "id": "c",
+              "text": "Ba điểm M, N, Q thẳng hàng."
+            },
+            {
+              "id": "d",
+              "text": "Đường y là một đường thẳng."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:Đ,c:S,d:S",
+        "solution_prompt_template": "BC là đoạn thẳng (Đ); M, N, P cùng nằm trên một đường thẳng nên thẳng hàng (Đ); Q nằm ngoài nên M, N, Q không thẳng hàng (S); y là đường cong (S)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_COLLINEAR_AND_LINES",
+            "params": {
+              "seg_name": [
+                "BC",
+                "AB",
+                "DE"
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Quan sát hình vẽ có đoạn thẳng {seg_name}, các điểm thẳng hàng và đường cong rồi ghi Đ hoặc S:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_POLYLINE_AND_QUADS",
+            "params": {
+              "seg_count": [
+                3,
+                4
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Quan sát đường gấp khúc gồm {seg_count} đoạn thẳng và các hình tứ giác rồi ghi Đ hoặc S:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)"
+        ],
+        "solver_spec": {
+          "type": "TF_PLANE_GEOMETRY_CHECKER",
+          "steps": [
+            "Kiểm tra quan hệ thuộc đường thẳng của các bộ 3 điểm và phân loại đoạn thẳng / đường thẳng / đường cong",
+            "Cân bằng bảng 4 mệnh đề ở mức 2 Đ – 2 S"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài mệnh đề ghép điểm ngoài đường thẳng thành bộ ba thẳng hàng và gọi đường cong là đường thẳng"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_NON_COLLINEAR_TRAP",
+          "mode_id": "TF_COLLINEAR_AND_LINES",
+          "rule_js": "student.map.c === 'Đ'",
+          "feedback_vi": "Ba điểm thẳng hàng phải cùng nằm trên một đường thẳng; điểm nằm ngoài đường thẳng sẽ không tạo thành bộ ba thẳng hàng nhé."
+        },
+        {
+          "code": "TF_CURVE_CONFUSED_WITH_LINE",
+          "mode_id": "TF_COLLINEAR_AND_LINES",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Đường bị uốn cong là đường cong, không phải đường thẳng em nhé."
+        },
+        {
+          "code": "TF_POLYLINE_PROP_ERROR",
+          "mode_id": "TF_POLYLINE_AND_QUADS",
+          "rule_js": "student.map.c === 'Đ' || student.map.d === 'Đ'",
+          "feedback_vi": "Hãy đếm kỹ từng đoạn thẳng nối tiếp của đường gấp khúc và số cạnh của hình tứ giác nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_18",
+      "name": "Xét Đúng/Sai (Đ, S) nhận dạng hình khối 3D trong thực tế & công trình kiến trúc",
+      "level": "LV2",
+      "pedagogy_goal": "Liên hệ chính xác vật thật và công trình kiến trúc với 4 hình khối lớp 2, hiểu đúng tính chất lăn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Xét hình dạng các đồ vật và công trình thực tế rồi chọn Đ hoặc S:",
+      "example_mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_18",
+        "prompt": "Xét Đúng (Đ) hoặc Sai (S) về hình dạng và tính chất của các đồ vật, công trình dưới đây:",
+        "data": {
+          "mode": "TF_WITH_VISUAL_CARD",
+          "visualCard": {
+            "type": "REAL_WORLD_3D_CARDS",
+            "objects": [
+              "Tháp nghiêng Pi-sa",
+              "Quả địa cầu",
+              "Kim tự tháp Ai Cập",
+              "Lon nước ngọt"
+            ]
+          },
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Tháp nghiêng Pi-sa có dạng giống khối trụ."
+            },
+            {
+              "id": "b",
+              "text": "Quả địa cầu có dạng khối cầu."
+            },
+            {
+              "id": "c",
+              "text": "Kim tự tháp Ai Cập có dạng khối cầu."
+            },
+            {
+              "id": "d",
+              "text": "Lon nước ngọt hình trụ có thể lăn theo mọi hướng như quả bóng."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:Đ,c:S,d:S",
+        "solution_prompt_template": "Tháp nghiêng Pi-sa giống khối trụ (Đ); quả địa cầu là khối cầu (Đ); Kim tự tháp có các mặt phẳng chóp nhọn (S); khối trụ chỉ lăn theo một chiều (S)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+            "semester_lock": "HK2",
+            "params": {
+              "sphere_obj": [
+                "Quả địa cầu",
+                "Quả bóng đá",
+                "Viên bi tròn"
+              ],
+              "cylinder_obj": [
+                "Lon nước ngọt",
+                "Cuộn giấy",
+                "Hộp sữa hình trụ"
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "S"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Xét Đúng (Đ) hoặc Sai (S) về hình dạng của {sphere_obj}, {cylinder_obj} và các công trình thực tế:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "params.sphere_obj !== params.cylinder_obj"
+        ],
+        "solver_spec": {
+          "type": "SCIENTIFIC_3D_FACT_CHECKER",
+          "steps": [
+            "Chỉ lấy vật mẫu chuẩn khoa học từ danh sách 4 khối lớp 2 (chặn tuyệt đối ví dụ sai khoa học)",
+            "Kết hợp 2 phát biểu đúng về dạng khối với 2 phát biểu sai về hình khối hoặc hướng lăn"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài bẫy nhầm khối trụ lăn được mọi hướng giống khối cầu"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_3D_ROLLING_DIRECTION_TRAP",
+          "mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Chỉ có khối cầu (như quả bóng) mới lăn được mọi hướng, còn khối trụ chỉ lăn theo một chiều quanh thân cong thôi nhé."
+        },
+        {
+          "code": "TF_3D_REAL_OBJECT_SHAPE_CONFUSION",
+          "mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+          "rule_js": "student.map.c === 'Đ' || student.map.a === 'S'",
+          "feedback_vi": "Quan sát kỹ các mặt: khối cầu tròn đều không có góc cạnh, còn khối trụ có hai mặt đáy hình tròn bằng nhau nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_19",
+      "name": "Xét Đúng/Sai (Đ, S) cân đĩa bắc cầu, dung tích & quy đổi đơn vị độ dài",
+      "level": "LV3",
+      "pedagogy_goal": "Suy luận bắc cầu qua mốc 1 kg trên 3 cân đĩa (HK1) và kiểm chứng quy đổi đơn vị độ dài cm–dm–m (HK2)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Quan sát thông tin đo lường rồi đánh dấu Đ hoặc S cho mỗi nhận định:",
+      "example_mode_id": "TF_TRANSITIVE_SCALE_1KG",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_19",
+        "prompt": "Qua 3 chiếc cân đĩa: quả bóng nhẹ hơn quả cân 1 kg; nải chuối nặng hơn quả cân 1 kg; quả bưởi nặng bằng quả cân 1 kg.",
+        "data": {
+          "mode": "TF_WITH_VISUAL_CARD",
+          "visualCard": {
+            "type": "THREE_SCALES_1KG",
+            "refKg": 1,
+            "scales": [
+              {
+                "left": "Quả bóng",
+                "right": "1 kg",
+                "tilt": "RIGHT_DOWN"
+              },
+              {
+                "left": "Nải chuối",
+                "right": "1 kg",
+                "tilt": "LEFT_DOWN"
+              },
+              {
+                "left": "Quả bưởi",
+                "right": "1 kg",
+                "tilt": "BALANCED"
+              }
+            ]
+          },
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Quả bóng nhẹ hơn 1 kg."
+            },
+            {
+              "id": "b",
+              "text": "Quả bóng nặng bằng quả bưởi."
+            },
+            {
+              "id": "c",
+              "text": "Nải chuối nặng hơn quả bưởi."
+            },
+            {
+              "id": "d",
+              "text": "Quả bưởi nặng hơn nải chuối."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:S,c:Đ,d:S",
+        "solution_prompt_template": "Xếp thứ tự qua mốc 1 kg ta có: Quả bóng < 1 kg = Quả bưởi < Nải chuối. Vậy a, c Đúng và b, d Sai."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_TRANSITIVE_SCALE_1KG",
+            "semester_lock": "HK1",
+            "params": {
+              "ref_kg": [
+                1
+              ],
+              "light_obj": [
+                "Quả bóng",
+                "Hộp bút",
+                "Quyển vở"
+              ],
+              "mid_obj": [
+                "Quả bưởi",
+                "Túi đường"
+              ],
+              "heavy_obj": [
+                "Nải chuối",
+                "Quả dưa hấu"
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Dựa vào 3 chiếc cân đĩa so sánh {light_obj}, {mid_obj}, {heavy_obj} với quả cân {ref_kg} kg, ghi Đ hoặc S:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_LENGTH_CONVERT_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "meters": {
+                "min": 1,
+                "max": 5
+              },
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Xét Đúng (Đ) hoặc Sai (S) các phép quy đổi độ dài từ {meters} m sang dm và cm:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_LENGTH_CONVERT_HK2' || (params.meters >= 1 && params.meters <= 5)"
+        ],
+        "solver_spec": {
+          "type": "TRANSITIVE_ORDER_AND_UNIT_VERIFIER",
+          "steps": [
+            "Áp dụng tính chất bắc cầu light_obj < ref_kg === mid_obj < heavy_obj",
+            "Với HK2, kiểm chứng công thức 1 m = 10 dm = 100 cm",
+            "Đảm bảo 2 mệnh đề Đúng và 2 mệnh đề Sai"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài mệnh đề đảo chiều so sánh giữa hai vật không cân trực tiếp với nhau"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_TRANSITIVE_WEIGHT_LOGIC_ERROR",
+          "mode_id": "TF_TRANSITIVE_SCALE_1KG",
+          "rule_js": "student.map.c === 'S' || student.map.d === 'Đ'",
+          "feedback_vi": "Dùng mốc trung gian 1 kg: vật nặng hơn 1 kg chắc chắn nặng hơn vật nặng bằng 1 kg em nhé."
+        },
+        {
+          "code": "TF_SCALE_EQUALITY_MISREAD",
+          "mode_id": "TF_TRANSITIVE_SCALE_1KG",
+          "rule_js": "student.map.b === 'Đ'",
+          "feedback_vi": "Một vật nhẹ hơn 1 kg còn vật kia nặng bằng 1 kg nên hai vật đó không thể nặng bằng nhau em nhé."
+        },
+        {
+          "code": "TF_UNIT_CONVERSION_M_DM_CM_ERROR",
+          "mode_id": "TF_LENGTH_CONVERT_HK2",
+          "rule_js": "student.map.b === 'Đ' || student.map.d === 'Đ'",
+          "feedback_vi": "Em nhớ quy đổi chuẩn: 1 m = 10 dm và 1 m = 100 cm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_20",
+      "name": "Xét Đúng/Sai (Đ, S) đồng hồ, tờ lịch tháng & biến cố xác suất suy luận",
+      "level": "LV3",
+      "pedagogy_goal": "Kiểm chứng các phát biểu về số ngày trong tháng, thứ tuần sau (HK1) và vét cạn tình huống xác suất (HK2)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Suy luận cẩn thận từ dữ kiện đã cho rồi chọn Đ hoặc S cho từng câu:",
+      "example_mode_id": "TF_PROB_DEDUCTION_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_20",
+        "prompt": "Trên đĩa có 2 chiếc bánh hình tròn và 3 chiếc bánh hình vuông (tổng 5 chiếc). Mẹ chia cho 2 bạn, mỗi bạn 2 chiếc bánh (còn lại 1 chiếc trên đĩa).",
+        "data": {
+          "mode": "TF_TEXT_ONLY",
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Chiếc bánh còn lại chắc chắn là bánh hình vuông."
+            },
+            {
+              "id": "b",
+              "text": "Chiếc bánh còn lại có thể là bánh hình tròn."
+            },
+            {
+              "id": "c",
+              "text": "Chiếc bánh còn lại có thể là bánh hình vuông."
+            },
+            {
+              "id": "d",
+              "text": "Chiếc bánh còn lại có thể là bánh hình tam giác."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:S,b:Đ,c:Đ,d:S",
+        "solution_prompt_template": "Đã chia 4 chiếc nên còn 1 chiếc có thể là tròn (nếu chia 1 tròn + 3 vuông) hoặc vuông (nếu chia 2 tròn + 2 vuông), không thể là tam giác. Vậy a: S, b: Đ, c: Đ, d: S."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TF_CALENDAR_CLOCK_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "month_30": [
+                4,
+                6,
+                9,
+                11
+              ],
+              "start_day": {
+                "min": 5,
+                "max": 18
+              },
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Quan sát tờ lịch tháng {month_30} (bắt đầu tính từ ngày {start_day} tháng {month_30}) rồi ghi Đ hoặc S:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_PROB_DEDUCTION_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "round_cakes": {
+                "min": 2,
+                "max": 3
+              },
+              "square_cakes": {
+                "min": 3,
+                "max": 4
+              },
+              "given_away": {
+                "min": 4,
+                "max": 6,
+                "derived": "round_cakes + square_cakes - 1"
+              },
+              "ans_a": [
+                "S"
+              ],
+              "ans_b": [
+                "Đ"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Trên đĩa có {round_cakes} bánh hình tròn và {square_cakes} bánh hình vuông. Sau khi chia đi {given_away} chiếc bánh, xét Đúng (Đ) hoặc Sai (S) về chiếc bánh còn lại:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_PROB_DEDUCTION_HK2' || (params.round_cakes >= 2 && params.square_cakes >= 2 && params.given_away === params.round_cakes + params.square_cakes - 1)"
+        ],
+        "solver_spec": {
+          "type": "EXHAUSTIVE_REMAINDER_AND_CALENDAR_VERIFIER",
+          "steps": [
+            "Xét mọi cách lấy given_away chiếc từ tập (round_cakes, square_cakes) sao cho còn lại đúng 1 chiếc",
+            "Kiểm chứng cả loại tròn và loại vuông đều có thể còn lại (nên khẳng định 'chắc chắn' là Sai, hai câu 'có thể' là Đúng, hình không có trên đĩa là Sai)",
+            "Với HK1, kiểm chứng quy tắc số ngày của tháng và phép cộng 7 ngày cho cùng thứ tuần sau"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài bẫy nhầm loại nhiều hơn là 'chắc chắn còn lại' và bẫy 'ngày 31' cho tháng chỉ có 30 ngày"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_PROB_CERTAIN_FALLACY",
+          "mode_id": "TF_PROB_DEDUCTION_HK2",
+          "rule_js": "student.map.a === 'Đ'",
+          "feedback_vi": "Dù loại thứ hai nhiều hơn, vẫn có cách chia hết sạch loại đó để còn lại loại thứ nhất, nên không thể nói chắc chắn còn lại loại nhiều hơn nhé."
+        },
+        {
+          "code": "TF_PROB_IMPOSSIBLE_SHAPE_ACCEPTED",
+          "mode_id": "TF_PROB_DEDUCTION_HK2",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Trên đĩa ban đầu không hề có loại bánh hình đó nên chiếc bánh còn lại không thể có dạng đó em nhé."
+        },
+        {
+          "code": "TF_CALENDAR_MONTH_DAYS_TRAP",
+          "mode_id": "TF_CALENDAR_CLOCK_HK1",
+          "rule_js": "student.map.b === 'Đ' || student.map.d === 'Đ'",
+          "feedback_vi": "Các tháng 4, 6, 9, 11 chỉ có 30 ngày và cùng thứ tuần sau phải cộng thêm đúng 7 ngày em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_24",
+      "name": "Xét Đúng/Sai (Đ, S) đọc biểu đồ tranh / bảng kiểm đếm & quãng đường bản đồ 2026",
+      "level": "LV2",
+      "pedagogy_goal": "Khai thác số liệu từ bảng kiểm đếm tỉ lệ 1:1 và bảng khoảng cách ki-lô-mét với địa danh chuẩn 2026",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TF_STATEMENT_MATRIX"
+      },
+      "prompt_template": "Quan sát bảng số liệu rồi chọn Đ (Đúng) hoặc S (Sai) cho mỗi phát biểu:",
+      "example_mode_id": "TF_MAP_DISTANCE_2026_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TF_STATEMENT_MATRIX",
+        "variantId": "D06_24",
+        "prompt": "Bảng khoảng cách đường bộ: Hà Nội – Hải Phòng dài 105 km; Hà Nội – Ninh Bình dài 95 km; Huế – Đà Nẵng dài 100 km.",
+        "data": {
+          "mode": "TF_WITH_DATA_TABLE",
+          "table": {
+            "headers": [
+              "Tuyến đường",
+              "Độ dài"
+            ],
+            "rows": [
+              [
+                "Hà Nội – Hải Phòng",
+                "105 km"
+              ],
+              [
+                "Hà Nội – Ninh Bình",
+                "95 km"
+              ],
+              [
+                "Huế – Đà Nẵng",
+                "100 km"
+              ]
+            ]
+          },
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "statements": [
+            {
+              "id": "a",
+              "text": "Quãng đường Hà Nội – Hải Phòng dài hơn quãng đường Huế – Đà Nẵng."
+            },
+            {
+              "id": "b",
+              "text": "Quãng đường Hà Nội – Ninh Bình dài nhất trong ba tuyến đường."
+            },
+            {
+              "id": "c",
+              "text": "Quãng đường Hà Nội – Hải Phòng dài hơn quãng đường Hà Nội – Ninh Bình 10 km."
+            },
+            {
+              "id": "d",
+              "text": "Tổng độ dài hai quãng đường Hà Nội – Ninh Bình và Huế – Đà Nẵng là 205 km."
+            }
+          ],
+          "shuffleStatements": true
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:Đ,b:S,c:Đ,d:S",
+        "solution_prompt_template": "105 km > 100 km (a: Đ); 95 km ngắn nhất nên không phải dài nhất (b: S); 105 - 95 = 10 km (c: Đ); 95 + 100 = 195 km, không phải 205 km (d: S)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TF_PICTOGRAPH_DATA_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "cat_a": {
+                "min": 4,
+                "max": 9
+              },
+              "cat_b": {
+                "min": 3,
+                "max": 8
+              },
+              "cat_c": {
+                "min": 5,
+                "max": 10
+              },
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Bảng kiểm đếm ghi số lượng của ba nhóm lần lượt là {cat_a}, {cat_b} và {cat_c}. Chọn Đ (Đúng) hoặc S (Sai) cho mỗi phát biểu sau:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          },
+          {
+            "mode_id": "TF_MAP_DISTANCE_2026_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "d_hp": [
+                105,
+                110,
+                115,
+                120
+              ],
+              "d_nb": [
+                90,
+                92,
+                95,
+                97
+              ],
+              "d_dn": [
+                98,
+                100,
+                102,
+                104
+              ],
+              "ans_a": [
+                "Đ"
+              ],
+              "ans_b": [
+                "S"
+              ],
+              "ans_c": [
+                "Đ"
+              ],
+              "ans_d": [
+                "S"
+              ]
+            },
+            "prompt_template": "Dựa vào bảng khoảng cách Hà Nội – Hải Phòng ({d_hp} km), Hà Nội – Ninh Bình ({d_nb} km) và Huế – Đà Nẵng ({d_dn} km), chọn Đ hoặc S:",
+            "answer_formula": "'a:' + params.ans_a + ',b:' + params.ans_b + ',c:' + params.ans_c + ',d:' + params.ans_d"
+          }
+        ],
+        "constraints": [
+          "([params.ans_a, params.ans_b, params.ans_c, params.ans_d].filter(function(x){ return x === 'Đ'; }).length === 2)",
+          "mode !== 'TF_MAP_DISTANCE_2026_HK2' || (params.d_hp > params.d_dn && params.d_dn > params.d_nb && params.d_nb + params.d_dn <= 1000)"
+        ],
+        "solver_spec": {
+          "type": "TABLE_STAT_AND_DISTANCE_VERIFIER",
+          "steps": [
+            "Chọn địa danh hoàn toàn từ danh sách approved_2026_place_names.stable_cities_and_provinces",
+            "Tính so sánh cực trị, hiệu hai tuyến và tổng hai tuyến (<= 1000, tối đa 1 lượt nhớ)",
+            "Khóa cân bằng 2 Đ – 2 S"
+          ],
+          "invariant": "true_count === 2 && false_count === 2"
+        },
+        "distractor_rules": [
+          "Cài mệnh đề nhầm tuyến ngắn nhất thành dài nhất và cộng sai 10 km khi tính tổng hai tuyến"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TF_MAP_SHORTEST_AS_LONGEST",
+          "mode_id": "TF_MAP_DISTANCE_2026_HK2",
+          "rule_js": "student.map.b === 'Đ'",
+          "feedback_vi": "Hãy so sánh lại ba số đo độ dài trong bảng: tuyến có số đo bé nhất là quãng đường ngắn nhất, không phải dài nhất em nhé."
+        },
+        {
+          "code": "TF_MAP_SUM_CALC_ERROR",
+          "mode_id": "TF_MAP_DISTANCE_2026_HK2",
+          "rule_js": "student.map.d === 'Đ'",
+          "feedback_vi": "Em hãy đặt tính cộng lại tổng độ dài hai tuyến đường rồi đối chiếu lại với con số trong câu phát biểu nhé."
+        },
+        {
+          "code": "TF_PICTOGRAPH_TABLE_MISREAD",
+          "mode_id": "TF_PICTOGRAPH_DATA_HK2",
+          "rule_js": "student.map.b === 'Đ' || student.map.d === 'Đ'",
+          "feedback_vi": "Em hãy kiểm tra lại số đếm của từng dòng trên bảng kiểm đếm trước khi kết luận Đúng hay Sai nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_21",
+      "name": "Phản biện câu nói nhân vật ('Bạn nào nói đúng?') & Chọn nhiều đáp án đúng",
+      "level": "LV3",
+      "pedagogy_goal": "Thẩm định độc lập từng phát biểu của các nhân vật trên cùng một dữ kiện và chọn đủ tất cả các phương án đúng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "MULTI_SELECT_QUIZ_BOARD"
+      },
+      "prompt_template": "Đọc kỹ câu nói của từng bạn và chọn TẤT CẢ các bạn nói đúng:",
+      "example_mode_id": "CRITIQUE_MULTI_CHARACTERS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "MULTI_SELECT_QUIZ_BOARD",
+        "variantId": "D06_21",
+        "prompt": "Chiếc bảng lớp dài đúng bằng 2 sải tay của Việt (mỗi sải tay dài khoảng 1 m). Những bạn nào sau đây nói đúng?",
+        "data": {
+          "mode": "CHARACTER_CRITIQUE_MULTI",
+          "allowMultiple": true,
+          "items": [
+            {
+              "id": "Mai",
+              "speaker": "Mai",
+              "claim": "Chiếc bảng dài khoảng 2 m."
+            },
+            {
+              "id": "Nam",
+              "speaker": "Nam",
+              "claim": "Chiếc bảng dài khoảng 2 dm."
+            },
+            {
+              "id": "Rô-bốt",
+              "speaker": "Rô-bốt",
+              "claim": "Chiếc bảng dài khoảng 200 cm."
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "Mai,Rô-bốt",
+        "solution_prompt_template": "Chiếc bảng dài 2 m, mà 2 m = 20 dm = 200 cm. Vậy cả Mai và Rô-bốt cùng nói đúng, còn Nam nói sai."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+            "semester_lock": "HK2",
+            "params": {
+              "meters": {
+                "min": 2,
+                "max": 6
+              },
+              "correct_speaker_1": [
+                "Mai",
+                "Việt"
+              ],
+              "correct_speaker_2": [
+                "Rô-bốt",
+                "Mi"
+              ],
+              "wrong_speaker": [
+                "Nam",
+                "An"
+              ],
+              "expected_count": [
+                2
+              ]
+            },
+            "prompt_template": "Chiếc bảng lớp dài bằng {meters} sải tay của Việt (mỗi sải tay dài khoảng 1 m). Chọn TẤT CẢ các bạn nói đúng:",
+            "answer_formula": "params.correct_speaker_1 + ',' + params.correct_speaker_2"
+          },
+          {
+            "mode_id": "MULTI_SELECT_ALL_TRUE",
+            "params": {
+              "threshold": {
+                "min": 30,
+                "max": 70
+              },
+              "correct_ids": [
+                "A,C",
+                "B,D",
+                "A,D",
+                "B,C"
+              ],
+              "expected_count": [
+                2
+              ]
+            },
+            "prompt_template": "Chọn TẤT CẢ các phép tính có kết quả lớn hơn {threshold}:",
+            "answer_formula": "params.correct_ids"
+          }
+        ],
+        "constraints": [
+          "params.expected_count >= 2",
+          "mode !== 'CRITIQUE_MULTI_CHARACTERS' || (params.meters >= 2 && params.meters <= 6 && params.wrong_speaker !== params.correct_speaker_1 && params.wrong_speaker !== params.correct_speaker_2 && params.correct_speaker_1 !== params.correct_speaker_2)"
+        ],
+        "solver_spec": {
+          "type": "MULTI_CLAIM_EQUIVALENCE_CHECKER",
+          "steps": [
+            "Đánh giá độc lập từng phát biểu nhân vật trên cùng hệ quy đổi chung (VD 2 m = 200 cm !== 2 dm)",
+            "Xác nhận có ít nhất 2 nhân vật/phương án đúng để rèn thói quen không dừng sớm ở 1 đáp án",
+            "Chấm không phân biệt thứ tự bằng UNORDERED_SET"
+          ],
+          "invariant": "expected_set.length === params.expected_count"
+        },
+        "distractor_rules": [
+          "Cài 1 nhân vật sai đơn vị quy đổi (2 dm thay vì 20 dm) bên cạnh 2 nhân vật cùng đúng nhưng khác đơn vị đo"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CRITIQUE_PARTIAL_CORRECT_CHARACTERS",
+          "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+          "rule_js": "student.set.length < params.expected_count && student.set.indexOf(params.wrong_speaker) === -1",
+          "feedback_vi": "Em mới chọn được 1 bạn nói đúng thôi! Hãy kiểm tra tiếp xem còn bạn nào đổi sang cm cũng bằng nhau nữa nhé."
+        },
+        {
+          "code": "CRITIQUE_PICKED_WRONG_UNIT_SPEAKER",
+          "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+          "rule_js": "student.set.indexOf(params.wrong_speaker) !== -1",
+          "feedback_vi": "Nhớ quy đổi chuẩn: 1 m = 10 dm và 1 m = 100 cm, nên nhân vật giữ nguyên số đo mà đổi sang đơn vị dm là nói sai em nhé."
+        },
+        {
+          "code": "MULTI_SELECT_INCOMPLETE",
+          "mode_id": "MULTI_SELECT_ALL_TRUE",
+          "rule_js": "student.set.length < params.expected_count",
+          "feedback_vi": "Bài này có nhiều hơn một đáp án đúng, em hãy tính nốt các phương án còn lại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D06_22",
+      "name": "Cụm luyện tập nhanh Phần I Trắc nghiệm chuẩn Ma trận Đề (4–6 câu đa mạch)",
+      "level": "LV3",
+      "pedagogy_goal": "Rèn kỹ năng làm trọn vẹn cụm 6 câu trắc nghiệm Phần I chuẩn Thông tư 27 phủ đủ các mạch kiến thức theo mốc học kỳ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "MULTI_SELECT_QUIZ_BOARD"
+      },
+      "prompt_template": "Hoàn thành cụm 6 câu trắc nghiệm tổng hợp chuẩn Ma trận Phần I:",
+      "example_mode_id": "BUNDLE_HK2_CK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "MULTI_SELECT_QUIZ_BOARD",
+        "variantId": "D06_22",
+        "prompt": "Luyện nhanh Phần I – Trắc nghiệm ôn tập cuối học kỳ 2 (chọn 1 đáp án đúng cho mỗi câu từ Câu 1 đến Câu 6):",
+        "data": {
+          "mode": "EXAM_PART1_MINI_BUNDLE",
+          "examWindow": "CK2_B01_B75",
+          "questions": [
+            {
+              "id": "q1",
+              "strand": "SO_VA_PHEP_TINH",
+              "stem": "Câu 1: Số gồm 5 trăm, 0 chục và 8 đơn vị viết là:",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "580"
+                },
+                {
+                  "id": "B",
+                  "label": "58"
+                },
+                {
+                  "id": "C",
+                  "label": "508"
+                }
+              ]
+            },
+            {
+              "id": "q2",
+              "strand": "SO_VA_PHEP_TINH",
+              "stem": "Câu 2: Kết quả của phép tính 340 + 50 là:",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "380"
+                },
+                {
+                  "id": "B",
+                  "label": "390"
+                },
+                {
+                  "id": "C",
+                  "label": "840"
+                }
+              ]
+            },
+            {
+              "id": "q3",
+              "strand": "SO_VA_PHEP_TINH",
+              "stem": "Câu 3: Có 5 túi, mỗi túi 2 kg gạo. Tất cả có số ki-lô-gam gạo là:",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "10 kg"
+                },
+                {
+                  "id": "B",
+                  "label": "7 kg"
+                },
+                {
+                  "id": "C",
+                  "label": "3 kg"
+                }
+              ]
+            },
+            {
+              "id": "q4",
+              "strand": "HINH_HOC_DO_LUONG",
+              "stem": "Câu 4: Quãng đường từ nhà đến trường dài khoảng:",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "2 cm"
+                },
+                {
+                  "id": "B",
+                  "label": "2 dm"
+                },
+                {
+                  "id": "C",
+                  "label": "2 km"
+                }
+              ]
+            },
+            {
+              "id": "q5",
+              "strand": "HINH_HOC_DO_LUONG",
+              "stem": "Câu 5: Quả địa cầu có dạng giống hình khối nào?",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Khối cầu"
+                },
+                {
+                  "id": "B",
+                  "label": "Khối trụ"
+                },
+                {
+                  "id": "C",
+                  "label": "Khối lập phương"
+                }
+              ]
+            },
+            {
+              "id": "q6",
+              "strand": "THONG_KE_XAC_SUAT",
+              "stem": "Câu 6: Trong hộp chỉ có 4 quả bóng đỏ. Không nhìn vào hộp, lấy 1 quả bóng màu xanh là sự kiện:",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Chắc chắn"
+                },
+                {
+                  "id": "B",
+                  "label": "Không thể"
+                },
+                {
+                  "id": "C",
+                  "label": "Có thể"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "q1:C,q2:B,q3:A,q4:C,q5:A,q6:B",
+        "solution_prompt_template": "Đáp án đúng lần lượt: Câu 1: C (508); Câu 2: B (390); Câu 3: A (2 × 5 = 10 kg); Câu 4: C (2 km); Câu 5: A (Khối cầu); Câu 6: B (Không thể)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "BUNDLE_HK1_CK1",
+            "semester_lock": "HK1",
+            "params": {
+              "total_q": [
+                6
+              ],
+              "q1_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q2_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q3_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q4_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q5_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q6_ans": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "prompt_template": "Hoàn thành cụm {total_q} câu trắc nghiệm tổng hợp ôn tập cuối học kỳ 1:",
+            "answer_formula": "'q1:' + params.q1_ans + ',q2:' + params.q2_ans + ',q3:' + params.q3_ans + ',q4:' + params.q4_ans + ',q5:' + params.q5_ans + ',q6:' + params.q6_ans"
+          },
+          {
+            "mode_id": "BUNDLE_HK2_CK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_q": [
+                6
+              ],
+              "q1_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q2_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q3_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q4_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q5_ans": [
+                "A",
+                "B",
+                "C"
+              ],
+              "q6_ans": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "prompt_template": "Hoàn thành cụm {total_q} câu trắc nghiệm tổng hợp ôn tập cuối học kỳ 2:",
+            "answer_formula": "'q1:' + params.q1_ans + ',q2:' + params.q2_ans + ',q3:' + params.q3_ans + ',q4:' + params.q4_ans + ',q5:' + params.q5_ans + ',q6:' + params.q6_ans"
+          }
+        ],
+        "constraints": [
+          "params.total_q === 6"
+        ],
+        "solver_spec": {
+          "type": "EXAM_PART1_MATRIX_ASSEMBLER",
+          "steps": [
+            "Chọn đúng 6 câu hỏi ngắn từ các biến thể D06_01..D06_20 phù hợp mốc học kỳ (HK1 cấm dm/m/km/3D/×/:/xác suất)",
+            "Phân bổ mức độ 2 LV1 + 3 LV2 + 1 LV3; ở CK2 đảm bảo 3 câu Số–Phép tính, 2 câu Hình học–Đo lường, 1 câu Thống kê–Xác suất",
+            "Trả về bản đồ đáp án chuẩn ROW_MAP đã sắp xếp q1..q6"
+          ],
+          "invariant": "questions.length === 6 && all_questions_in_semester_scope === true"
+        },
+        "distractor_rules": [
+          "Mỗi câu thành phần kế thừa bộ nhiễu nhận thức chuẩn của biến thể D06 nguồn tương ứng"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "BUNDLE_ARITHMETIC_STRAND_ERROR",
+          "mode_id": "BUNDLE_HK2_CK2",
+          "rule_js": "student.map.q1 !== params.q1_ans || student.map.q2 !== params.q2_ans || student.map.q3 !== params.q3_ans",
+          "feedback_vi": "Em kiểm tra lại các câu mạch Số và Phép tính (Câu 1, Câu 2, Câu 3) nhé."
+        },
+        {
+          "code": "BUNDLE_GEOM_STAT_STRAND_ERROR",
+          "mode_id": "BUNDLE_HK2_CK2",
+          "rule_js": "student.map.q4 !== params.q4_ans || student.map.q5 !== params.q5_ans || student.map.q6 !== params.q6_ans",
+          "feedback_vi": "Em xem lại phần Hình học – Đo lường và Xác suất (Câu 4, Câu 5, Câu 6) nhé."
+        },
+        {
+          "code": "BUNDLE_HK1_STRAND_ERROR",
+          "mode_id": "BUNDLE_HK1_CK1",
+          "rule_js": "student.map.q1 !== params.q1_ans || student.map.q2 !== params.q2_ans || student.map.q3 !== params.q3_ans || student.map.q4 !== params.q4_ans || student.map.q5 !== params.q5_ans || student.map.q6 !== params.q6_ans",
+          "feedback_vi": "Một số câu trong cụm ôn tập Học kỳ 1 chưa chính xác, em rà soát lại từng câu nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "Đ",
+      "read_as": "đúng"
+    },
+    {
+      "symbol": "S",
+      "read_as": "sai"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": ">",
+      "read_as": "lớn hơn"
+    },
+    {
+      "symbol": "<",
+      "read_as": "bé hơn"
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    },
+    {
+      "symbol": "1 000 đồng",
+      "read_as": "một nghìn đồng"
+    },
+    {
+      "symbol": "KHÔNG PHẢI",
+      "read_as": "không phải"
+    },
+    {
+      "symbol": ":00",
+      "read_as": " giờ đúng"
+    },
+    {
+      "symbol": ":15",
+      "read_as": " giờ 15 phút"
+    },
+    {
+      "symbol": ":30",
+      "read_as": " giờ 30 phút"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D06_01_PASS",
+      "variant_id": "D06_01",
+      "mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+      "example_params": {
+        "d1": 3,
+        "d2": 5,
+        "zero_card": 0,
+        "card_count": 3
+      },
+      "student_input": "C",
+      "selected_value": 4,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_01_FAIL_ZERO_LEAD",
+      "variant_id": "D06_01",
+      "mode_id": "MCQ_CARD_COUNT_WITH_ZERO",
+      "example_params": {
+        "d1": 3,
+        "d2": 5,
+        "zero_card": 0,
+        "card_count": 3
+      },
+      "student_input": "A",
+      "selected_value": 6,
+      "expected_grade": false,
+      "expected_hook": "DIST_LEADING_ZERO_CARD_COUNT"
+    },
+    {
+      "id": "TV_D06_02_PASS",
+      "variant_id": "D06_02",
+      "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+      "example_params": {
+        "base_num": 10,
+        "delta": -1,
+        "base_desc": "số bé nhất có hai chữ số",
+        "relation_word": "liền trước"
+      },
+      "student_input": "A",
+      "selected_value": 9,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_02_FAIL_STOP_BASE",
+      "variant_id": "D06_02",
+      "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+      "example_params": {
+        "base_num": 10,
+        "delta": -1,
+        "base_desc": "số bé nhất có hai chữ số",
+        "relation_word": "liền trước"
+      },
+      "student_input": "B",
+      "selected_value": 10,
+      "expected_grade": false,
+      "expected_hook": "DIST_STOPPED_AT_BASE_NUMBER"
+    },
+    {
+      "id": "TV_D06_02_FAIL_SWAP_DIR",
+      "variant_id": "D06_02",
+      "mode_id": "MCQ_HIDDEN_NEIGHBOR_PV100",
+      "example_params": {
+        "base_num": 10,
+        "delta": -1,
+        "base_desc": "số bé nhất có hai chữ số",
+        "relation_word": "liền trước"
+      },
+      "student_input": "C",
+      "selected_value": 11,
+      "expected_grade": false,
+      "expected_hook": "DIST_CONFUSED_PREDECESSOR_SUCCESSOR"
+    },
+    {
+      "id": "TV_D06_03_PASS",
+      "variant_id": "D06_03",
+      "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+      "example_params": {
+        "a": 34,
+        "b": 9,
+        "c": 27
+      },
+      "student_input": "C",
+      "selected_value": 16,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_03_FAIL_STEP1",
+      "variant_id": "D06_03",
+      "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+      "example_params": {
+        "a": 34,
+        "b": 9,
+        "c": 27
+      },
+      "student_input": "A",
+      "selected_value": 43,
+      "expected_grade": false,
+      "expected_hook": "DIST_STOPPED_AFTER_STEP1"
+    },
+    {
+      "id": "TV_D06_03_FAIL_BORROW",
+      "variant_id": "D06_03",
+      "mode_id": "MCQ_TWO_OP_LTR_ADDSUB",
+      "example_params": {
+        "a": 34,
+        "b": 9,
+        "c": 27
+      },
+      "student_input": "B",
+      "selected_value": 26,
+      "expected_grade": false,
+      "expected_hook": "DIST_FORGOT_BORROW_TEN"
+    },
+    {
+      "id": "TV_D06_04_PASS",
+      "variant_id": "D06_04",
+      "mode_id": "MCQ_STRICT_RANGE_EXPR",
+      "example_params": {
+        "low": 15,
+        "high": 20,
+        "target_val": 18
+      },
+      "student_input": "C",
+      "selected_value": 18,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_04_FAIL_LOW_BOUND",
+      "variant_id": "D06_04",
+      "mode_id": "MCQ_STRICT_RANGE_EXPR",
+      "example_params": {
+        "low": 15,
+        "high": 20,
+        "target_val": 18
+      },
+      "student_input": "A",
+      "selected_value": 15,
+      "expected_grade": false,
+      "expected_hook": "DIST_PICKED_LOWER_BOUNDARY"
+    },
+    {
+      "id": "TV_D06_04_FAIL_HIGH_BOUND",
+      "variant_id": "D06_04",
+      "mode_id": "MCQ_STRICT_RANGE_EXPR",
+      "example_params": {
+        "low": 15,
+        "high": 20,
+        "target_val": 18
+      },
+      "student_input": "B",
+      "selected_value": 20,
+      "expected_grade": false,
+      "expected_hook": "DIST_PICKED_UPPER_BOUNDARY"
+    },
+    {
+      "id": "TV_D06_05_PASS",
+      "variant_id": "D06_05",
+      "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+      "example_params": {
+        "taken": 18,
+        "remain": 16
+      },
+      "student_input": "B",
+      "selected_value": 34,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_05_FAIL_OP_REV",
+      "variant_id": "D06_05",
+      "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+      "example_params": {
+        "taken": 18,
+        "remain": 16
+      },
+      "student_input": "A",
+      "selected_value": 2,
+      "expected_grade": false,
+      "expected_hook": "DIST_WORD_PROBLEM_OP_REVERSAL"
+    },
+    {
+      "id": "TV_D06_05_FAIL_CARRY",
+      "variant_id": "D06_05",
+      "mode_id": "MCQ_WP_INVERSE_AND_COMPARE",
+      "example_params": {
+        "taken": 18,
+        "remain": 16
+      },
+      "student_input": "C",
+      "selected_value": 24,
+      "expected_grade": false,
+      "expected_hook": "DIST_FORGOT_CARRY_TEN"
+    },
+    {
+      "id": "TV_D06_06_PASS",
+      "variant_id": "D06_06",
+      "mode_id": "MCQ_NOT_NUMBER_PROP",
+      "example_params": {
+        "odd_one_out": 36,
+        "prop_name": "số tròn chục"
+      },
+      "student_input": "D",
+      "selected_value": 36,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_06_FAIL_NEG_MISREAD",
+      "variant_id": "D06_06",
+      "mode_id": "MCQ_NOT_NUMBER_PROP",
+      "example_params": {
+        "odd_one_out": 36,
+        "prop_name": "số tròn chục"
+      },
+      "student_input": "A",
+      "selected_value": 90,
+      "expected_grade": false,
+      "expected_hook": "DIST_NEGATIVE_STEM_MISREAD"
+    },
+    {
+      "id": "TV_D06_23_PASS",
+      "variant_id": "D06_23",
+      "mode_id": "MCQ_MULT_2_5_SCENE",
+      "example_params": {
+        "unit_val": 2,
+        "group_count": 4
+      },
+      "student_input": "A",
+      "selected_value": "2x4",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_23_FAIL_SWAP",
+      "variant_id": "D06_23",
+      "mode_id": "MCQ_MULT_2_5_SCENE",
+      "example_params": {
+        "unit_val": 2,
+        "group_count": 4
+      },
+      "student_input": "B",
+      "selected_value": "4x2",
+      "expected_grade": false,
+      "expected_hook": "DIST_SWAPPED_MULT_FACTORS"
+    },
+    {
+      "id": "TV_D06_23_FAIL_ADD",
+      "variant_id": "D06_23",
+      "mode_id": "MCQ_MULT_2_5_SCENE",
+      "example_params": {
+        "unit_val": 2,
+        "group_count": 4
+      },
+      "student_input": "C",
+      "selected_value": "2+4",
+      "expected_grade": false,
+      "expected_hook": "DIST_CONFUSED_MULT_WITH_ADD"
+    },
+    {
+      "id": "TV_D06_07_PASS",
+      "variant_id": "D06_07",
+      "mode_id": "MCQ_3D_CYCLE_PATTERN_HK2",
+      "example_params": {
+        "cycle_len": 4,
+        "target_solid": "KHOI_HOP_CHU_NHAT",
+        "prev_solid": "KHOI_CAU",
+        "pattern_seq_vi": "Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, ?"
+      },
+      "student_input": "C",
+      "selected_value": "KHOI_HOP_CHU_NHAT",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_07_FAIL_REPEAT_PREV",
+      "variant_id": "D06_07",
+      "mode_id": "MCQ_3D_CYCLE_PATTERN_HK2",
+      "example_params": {
+        "cycle_len": 4,
+        "target_solid": "KHOI_HOP_CHU_NHAT",
+        "prev_solid": "KHOI_CAU",
+        "pattern_seq_vi": "Khối trụ, Khối cầu, Khối hộp chữ nhật, Khối lập phương, Khối trụ, Khối cầu, ?"
+      },
+      "student_input": "B",
+      "selected_value": "KHOI_CAU",
+      "expected_grade": false,
+      "expected_hook": "DIST_GEOM_REPEATED_PREV_SOLID"
+    },
+    {
+      "id": "TV_D06_08_PASS",
+      "variant_id": "D06_08",
+      "mode_id": "MCQ_LITER_SCALE_COMPARE",
+      "example_params": {
+        "ref_liters": 1,
+        "expected_rel": "LESS_THAN",
+        "extra_note": "còn thừa đầy thêm một cái cốc nữa"
+      },
+      "student_input": "B",
+      "selected_value": "LESS_THAN",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_08_FAIL_REV_DIR",
+      "variant_id": "D06_08",
+      "mode_id": "MCQ_LITER_SCALE_COMPARE",
+      "example_params": {
+        "ref_liters": 1,
+        "expected_rel": "LESS_THAN",
+        "extra_note": "còn thừa đầy thêm một cái cốc nữa"
+      },
+      "student_input": "C",
+      "selected_value": "MORE_THAN",
+      "expected_grade": false,
+      "expected_hook": "DIST_COMPARE_DIRECTION_REVERSED"
+    },
+    {
+      "id": "TV_D06_09_PASS",
+      "variant_id": "D06_09",
+      "mode_id": "MCQ_EST_UNIT_LENGTH_HK2",
+      "example_params": {
+        "place_desc": "Quãng đường từ nhà bạn Mai đến trường",
+        "qty": 2,
+        "correct_unit": "km",
+        "too_small_unit": "dm"
+      },
+      "student_input": "C",
+      "selected_value": "km",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_09_FAIL_SCALE",
+      "variant_id": "D06_09",
+      "mode_id": "MCQ_EST_UNIT_LENGTH_HK2",
+      "example_params": {
+        "place_desc": "Quãng đường từ nhà bạn Mai đến trường",
+        "qty": 2,
+        "correct_unit": "km",
+        "too_small_unit": "dm"
+      },
+      "student_input": "A",
+      "selected_value": "dm",
+      "expected_grade": false,
+      "expected_hook": "DIST_MEASURE_UNIT_SCALE_CONFUSION"
+    },
+    {
+      "id": "TV_D06_10_PASS",
+      "variant_id": "D06_10",
+      "mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+      "example_params": {
+        "d1": 19,
+        "shift_days": 3,
+        "d2": 22,
+        "month": 12,
+        "wd1_num": 2,
+        "wd1_label": "thứ Hai"
+      },
+      "student_input": "B",
+      "selected_value": 5,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_10_FAIL_START_DAY",
+      "variant_id": "D06_10",
+      "mode_id": "MCQ_CALENDAR_WEEKDAY_SHIFT",
+      "example_params": {
+        "d1": 19,
+        "shift_days": 3,
+        "d2": 22,
+        "month": 12,
+        "wd1_num": 2,
+        "wd1_label": "thứ Hai"
+      },
+      "student_input": "A",
+      "selected_value": 4,
+      "expected_grade": false,
+      "expected_hook": "DIST_CALENDAR_COUNTED_START_DAY"
+    },
+    {
+      "id": "TV_D06_11_PASS",
+      "variant_id": "D06_11",
+      "mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+      "example_params": {
+        "price": 1000,
+        "item_label": "chiếc kẹo"
+      },
+      "student_input": "D",
+      "selected_value": 1000,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_11_FAIL_ZERO_COUNT",
+      "variant_id": "D06_11",
+      "mode_id": "MCQ_VND_EXACT_NOTE_HK2",
+      "example_params": {
+        "price": 1000,
+        "item_label": "chiếc kẹo"
+      },
+      "student_input": "A",
+      "selected_value": 100,
+      "expected_grade": false,
+      "expected_hook": "DIST_CURRENCY_ZERO_COUNT_CONFUSION"
+    },
+    {
+      "id": "TV_D06_12_PASS",
+      "variant_id": "D06_12",
+      "mode_id": "MCQ_PROB_3_SCALE",
+      "example_params": {
+        "blue_count": 2,
+        "red_count": 1,
+        "draw_count": 2
+      },
+      "student_input": "A",
+      "selected_value": "CHAC_CHAN",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_12_FAIL_CERTAIN_VS_POSS",
+      "variant_id": "D06_12",
+      "mode_id": "MCQ_PROB_3_SCALE",
+      "example_params": {
+        "blue_count": 2,
+        "red_count": 1,
+        "draw_count": 2
+      },
+      "student_input": "B",
+      "selected_value": "CO_THE",
+      "expected_grade": false,
+      "expected_hook": "DIST_PROBABILITY_CERTAIN_VS_POSSIBLE"
+    },
+    {
+      "id": "TV_D06_13_PASS",
+      "variant_id": "D06_13",
+      "mode_id": "TF_HIDDEN_CARDS_PV1000",
+      "example_params": {
+        "start_tick": 359,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:S,b:Đ,c:Đ,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_13_FAIL_EXTREME",
+      "variant_id": "D06_13",
+      "mode_id": "TF_HIDDEN_CARDS_PV1000",
+      "example_params": {
+        "start_tick": 359,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:S,c:Đ,d:S",
+      "expected_grade": false,
+      "expected_hook": "TF_HIDDEN_CARD_EXTREME_SWAP"
+    },
+    {
+      "id": "TV_D06_14_PASS",
+      "variant_id": "D06_14",
+      "mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+      "example_params": {
+        "two_digit": 98,
+        "three_digit": 102,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:S,b:Đ,c:Đ,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_14_FAIL_DIGIT_COUNT",
+      "variant_id": "D06_14",
+      "mode_id": "TF_COMPARE_AND_MULT_RULE_HK2",
+      "example_params": {
+        "two_digit": 98,
+        "three_digit": 102,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:Đ,d:S",
+      "expected_grade": false,
+      "expected_hook": "TF_COMPARE_DIGIT_COUNT_TRAP"
+    },
+    {
+      "id": "TV_D06_15_PASS",
+      "variant_id": "D06_15",
+      "mode_id": "TF_CALC_HORIZONTAL_PV100",
+      "example_params": {
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "S",
+        "ans_d": "Đ"
+      },
+      "student_input": "a:Đ,b:S,c:S,d:Đ",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_15_FAIL_CARRY",
+      "variant_id": "D06_15",
+      "mode_id": "TF_CALC_HORIZONTAL_PV100",
+      "example_params": {
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "S",
+        "ans_d": "Đ"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:Đ",
+      "expected_grade": false,
+      "expected_hook": "TF_MISSED_FORGOT_CARRY_ADD"
+    },
+    {
+      "id": "TV_D06_16_PASS",
+      "variant_id": "D06_16",
+      "mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+      "example_params": {
+        "n100": 3,
+        "n200": 2,
+        "n500": 4,
+        "n1000": 1,
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_16_FAIL_COMPARE",
+      "variant_id": "D06_16",
+      "mode_id": "TF_CONTEXT_VND_NOTES_HK2",
+      "example_params": {
+        "n100": 3,
+        "n200": 2,
+        "n500": 4,
+        "n1000": 1,
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:Đ,d:S",
+      "expected_grade": false,
+      "expected_hook": "TF_REVERSED_QUANTITY_COMPARE"
+    },
+    {
+      "id": "TV_D06_17_PASS",
+      "variant_id": "D06_17",
+      "mode_id": "TF_COLLINEAR_AND_LINES",
+      "example_params": {
+        "seg_name": "BC",
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_17_FAIL_CURVE",
+      "variant_id": "D06_17",
+      "mode_id": "TF_COLLINEAR_AND_LINES",
+      "example_params": {
+        "seg_name": "BC",
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:Đ",
+      "expected_grade": false,
+      "expected_hook": "TF_CURVE_CONFUSED_WITH_LINE"
+    },
+    {
+      "id": "TV_D06_18_PASS",
+      "variant_id": "D06_18",
+      "mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+      "example_params": {
+        "sphere_obj": "Quả địa cầu",
+        "cylinder_obj": "Lon nước ngọt",
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_18_FAIL_ROLLING",
+      "variant_id": "D06_18",
+      "mode_id": "TF_3D_OBJECTS_AND_ROLLING",
+      "example_params": {
+        "sphere_obj": "Quả địa cầu",
+        "cylinder_obj": "Lon nước ngọt",
+        "ans_a": "Đ",
+        "ans_b": "Đ",
+        "ans_c": "S",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:S,d:Đ",
+      "expected_grade": false,
+      "expected_hook": "TF_3D_ROLLING_DIRECTION_TRAP"
+    },
+    {
+      "id": "TV_D06_19_PASS",
+      "variant_id": "D06_19",
+      "mode_id": "TF_TRANSITIVE_SCALE_1KG",
+      "example_params": {
+        "ref_kg": 1,
+        "light_obj": "Quả bóng",
+        "mid_obj": "Quả bưởi",
+        "heavy_obj": "Nải chuối",
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:S,c:Đ,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_19_FAIL_TRANSITIVE",
+      "variant_id": "D06_19",
+      "mode_id": "TF_TRANSITIVE_SCALE_1KG",
+      "example_params": {
+        "ref_kg": 1,
+        "light_obj": "Quả bóng",
+        "mid_obj": "Quả bưởi",
+        "heavy_obj": "Nải chuối",
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:S,c:S,d:Đ",
+      "expected_grade": false,
+      "expected_hook": "TF_TRANSITIVE_WEIGHT_LOGIC_ERROR"
+    },
+    {
+      "id": "TV_D06_20_PASS",
+      "variant_id": "D06_20",
+      "mode_id": "TF_PROB_DEDUCTION_HK2",
+      "example_params": {
+        "round_cakes": 2,
+        "square_cakes": 3,
+        "given_away": 4,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:S,b:Đ,c:Đ,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_20_FAIL_CERTAIN",
+      "variant_id": "D06_20",
+      "mode_id": "TF_PROB_DEDUCTION_HK2",
+      "example_params": {
+        "round_cakes": 2,
+        "square_cakes": 3,
+        "given_away": 4,
+        "ans_a": "S",
+        "ans_b": "Đ",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:Đ,c:Đ,d:S",
+      "expected_grade": false,
+      "expected_hook": "TF_PROB_CERTAIN_FALLACY"
+    },
+    {
+      "id": "TV_D06_24_PASS",
+      "variant_id": "D06_24",
+      "mode_id": "TF_MAP_DISTANCE_2026_HK2",
+      "example_params": {
+        "d_hp": 105,
+        "d_nb": 95,
+        "d_dn": 100,
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:S,c:Đ,d:S",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_24_FAIL_SUM",
+      "variant_id": "D06_24",
+      "mode_id": "TF_MAP_DISTANCE_2026_HK2",
+      "example_params": {
+        "d_hp": 105,
+        "d_nb": 95,
+        "d_dn": 100,
+        "ans_a": "Đ",
+        "ans_b": "S",
+        "ans_c": "Đ",
+        "ans_d": "S"
+      },
+      "student_input": "a:Đ,b:S,c:Đ,d:Đ",
+      "expected_grade": false,
+      "expected_hook": "TF_MAP_SUM_CALC_ERROR"
+    },
+    {
+      "id": "TV_D06_21_PASS",
+      "variant_id": "D06_21",
+      "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+      "example_params": {
+        "meters": 2,
+        "correct_speaker_1": "Mai",
+        "correct_speaker_2": "Rô-bốt",
+        "wrong_speaker": "Nam",
+        "expected_count": 2
+      },
+      "student_input": "Rô-bốt,Mai",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_21_FAIL_PARTIAL",
+      "variant_id": "D06_21",
+      "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+      "example_params": {
+        "meters": 2,
+        "correct_speaker_1": "Mai",
+        "correct_speaker_2": "Rô-bốt",
+        "wrong_speaker": "Nam",
+        "expected_count": 2
+      },
+      "student_input": "Mai",
+      "expected_grade": false,
+      "expected_hook": "CRITIQUE_PARTIAL_CORRECT_CHARACTERS"
+    },
+    {
+      "id": "TV_D06_21_FAIL_WRONG_SPEAKER",
+      "variant_id": "D06_21",
+      "mode_id": "CRITIQUE_MULTI_CHARACTERS",
+      "example_params": {
+        "meters": 2,
+        "correct_speaker_1": "Mai",
+        "correct_speaker_2": "Rô-bốt",
+        "wrong_speaker": "Nam",
+        "expected_count": 2
+      },
+      "student_input": "Mai,Nam",
+      "expected_grade": false,
+      "expected_hook": "CRITIQUE_PICKED_WRONG_UNIT_SPEAKER"
+    },
+    {
+      "id": "TV_D06_22_PASS",
+      "variant_id": "D06_22",
+      "mode_id": "BUNDLE_HK2_CK2",
+      "example_params": {
+        "total_q": 6,
+        "q1_ans": "C",
+        "q2_ans": "B",
+        "q3_ans": "A",
+        "q4_ans": "C",
+        "q5_ans": "A",
+        "q6_ans": "B"
+      },
+      "student_input": "q1:C,q2:B,q3:A,q4:C,q5:A,q6:B",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D06_22_FAIL_ARITH",
+      "variant_id": "D06_22",
+      "mode_id": "BUNDLE_HK2_CK2",
+      "example_params": {
+        "total_q": 6,
+        "q1_ans": "C",
+        "q2_ans": "B",
+        "q3_ans": "A",
+        "q4_ans": "C",
+        "q5_ans": "A",
+        "q6_ans": "B"
+      },
+      "student_input": "q1:A,q2:B,q3:A,q4:C,q5:A,q6:B",
+      "expected_grade": false,
+      "expected_hook": "BUNDLE_ARITHMETIC_STRAND_ERROR"
+    },
+    {
+      "id": "TV_D06_22_FAIL_STAT",
+      "variant_id": "D06_22",
+      "mode_id": "BUNDLE_HK2_CK2",
+      "example_params": {
+        "total_q": 6,
+        "q1_ans": "C",
+        "q2_ans": "B",
+        "q3_ans": "A",
+        "q4_ans": "C",
+        "q5_ans": "A",
+        "q6_ans": "B"
+      },
+      "student_input": "q1:C,q2:B,q3:A,q4:C,q5:A,q6:C",
+      "expected_grade": false,
+      "expected_hook": "BUNDLE_GEOM_STAT_STRAND_ERROR"
+    }
+  ]
+}

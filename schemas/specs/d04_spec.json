@@ -1,0 +1,4323 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D04",
+    "name": "Tính nhẩm, Biểu thức 2 dấu & Bảng nhân/chia 2 và 5",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b03",
+      "toan_b05",
+      "toan_b07",
+      "toan_b08",
+      "toan_b11",
+      "toan_b12",
+      "toan_b14",
+      "toan_b16",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b22",
+      "toan_b23",
+      "toan_b24",
+      "toan_b33",
+      "toan_b35",
+      "toan_b36",
+      "toan_b37",
+      "toan_b38",
+      "toan_b39",
+      "toan_b40",
+      "toan_b41",
+      "toan_b42",
+      "toan_b43",
+      "toan_b44",
+      "toan_b45",
+      "toan_b55",
+      "toan_b59",
+      "toan_b60",
+      "toan_b61",
+      "toan_b62",
+      "toan_b63",
+      "toan_b69",
+      "toan_b70",
+      "toan_b71",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "l"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng khai triển số theo hàng và so sánh số với tổng khai triển của D01",
+        "Không trùng điền số trên tia số đếm thêm 2, 5, 10, 100 và gắn bóng lên tia số của D02",
+        "Không trùng đặt tính rồi tính cộng/trừ cột dọc và kiểm toán đặt tính của D03",
+        "Không trùng tìm thành phần chưa biết, điền số khuyết vế trái và điền chữ số ẩn cột dọc của D05",
+        "Không trùng chuỗi xét Đúng/Sai tổng hợp đa mạch của D06 và nối phép tính với kết quả của D07",
+        "Không trùng đổi đơn vị đo lường của D09, bài toán có lời văn 1 bước của D11 và bài toán ngược/mê cung của D12",
+        "Phân định với D09_04: D04_20 và D04_25 là trắc nghiệm D4 bẫy quên/nhầm đơn vị đo lường; D09_04 là tính nhẩm điền số trực tiếp (mental) trong mạch đo lường"
+      ],
+      "extra_forbidden_regex": [
+        "\\(\\s*\\d+\\s*[+\\-×*:]\\s*\\d+\\s*\\)",
+        "\\d+\\s*[+\\-]\\s*\\d+\\s*[×*:]\\s*\\d+|\\d+\\s*[×*:]\\s*\\d+\\s*[+\\-]\\s*\\d+",
+        "\\b0\\s*[×*:]\\s*\\d+|\\b\\d+\\s*[×*:]\\s*0\\b",
+        "\\b(?:cm|dm|m|km|kg|l)\\s*[×*]\\s*\\d+\\s*(?:cm|dm|m|km|kg|l)\\b"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "STEP_EXPR_BOARD",
+      "covers_variants": [
+        "D04_01",
+        "D04_03",
+        "D04_09",
+        "D04_10",
+        "D04_11",
+        "D04_13",
+        "D04_21",
+        "D04_26"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D04_01",
+      "name": "Tách số làm tròn 10 tính Phép cộng qua 10 (PV 20)",
+      "level": "LV1",
+      "pedagogy_goal": "Biết tách số hạng thứ hai để gộp với số hạng thứ nhất thành 10 rồi cộng nhẩm phần còn lại",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Điền số thích hợp vào các ô trống theo bước tách số làm tròn 10:",
+      "example_mode_id": "SPLIT_ADD_9_8",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_01",
+        "prompt": "Tách số 5 để làm tròn 10 rồi tính: 9 + 5",
+        "data": {
+          "mode": "SPLIT_MAKE_TEN_ADD",
+          "baseExpr": "9 + 5",
+          "firstAddend": 9,
+          "secondAddend": 5,
+          "steps": [
+            {
+              "label": "Tách 5 gồm",
+              "tokens": [
+                {
+                  "slotId": "s1",
+                  "editable": true
+                },
+                "và",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            },
+            {
+              "label": "Gộp đủ 10 rồi cộng",
+              "tokens": [
+                "10 +",
+                {
+                  "slotId": "s3",
+                  "editable": true
+                },
+                "=",
+                {
+                  "slotId": "s4",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:1,s2:4,s3:4,s4:14",
+        "solution_prompt_template": "Tách 5 = 1 + 4; gộp 9 + 1 = 10; rồi lấy 10 + 4 = 14."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SPLIT_ADD_9_8",
+            "params": {
+              "a": [
+                8,
+                9
+              ],
+              "b": {
+                "min": 3,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tách số {b} để làm tròn 10 rồi tính: {a} + {b}",
+            "answer_formula": "'s1:' + (10 - params.a) + ',s2:' + (params.b - (10 - params.a)) + ',s3:' + (params.b - (10 - params.a)) + ',s4:' + (params.a + params.b)"
+          },
+          {
+            "mode_id": "SPLIT_ADD_7_6",
+            "params": {
+              "a": [
+                6,
+                7
+              ],
+              "b": {
+                "min": 4,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tách số {b} để gộp với {a} thành 10 rồi tính: {a} + {b}",
+            "answer_formula": "'s1:' + (10 - params.a) + ',s2:' + (params.b - (10 - params.a)) + ',s3:' + (params.b - (10 - params.a)) + ',s4:' + (params.a + params.b)"
+          },
+          {
+            "mode_id": "MAKE_TEN_TRIPLE",
+            "params": {
+              "a": {
+                "min": 6,
+                "max": 9
+              },
+              "c": {
+                "min": 2,
+                "max": 8
+              },
+              "make_ten": {
+                "min": 1,
+                "max": 4,
+                "derived": "10 - a"
+              }
+            },
+            "prompt_template": "Tính nhẩm theo bước gộp tròn 10: {a} + {make_ten} + {c}",
+            "answer_formula": "'s1:10,s2:' + (10 + params.c)"
+          }
+        ],
+        "constraints": [
+          "mode === 'MAKE_TEN_TRIPLE' || (params.a + params.b > 10 && params.a + params.b <= 18 && params.b > 10 - params.a)",
+          "mode !== 'MAKE_TEN_TRIPLE' || (params.make_ten === 10 - params.a && params.a + params.make_ten + params.c <= 18)"
+        ],
+        "solver_spec": {
+          "type": "MAKE_TEN_DECOMPOSITION",
+          "steps": [
+            "Tính phần bù tròn chục need = 10 - params.a",
+            "Tính phần còn lại rem = params.b - need (đảm bảo rem >= 1)",
+            "Tính tổng cuối total = 10 + rem và kiểm tra total === params.a + params.b"
+          ],
+          "invariant": "need + rem === params.b && params.a + need === 10 && total <= 18"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "WRONG_MAKE_TEN_COMPLEMENT",
+          "mode_id": "SPLIT_ADD_9_8",
+          "rule_js": "Number(student.map.s1) !== 10 - params.a",
+          "feedback_vi": "Em kiểm tra lại xem số đầu tiên cần thêm mấy để tròn 10 nhé."
+        },
+        {
+          "code": "FORGOT_SUBTRACT_COMPLEMENT_FROM_SECOND",
+          "mode_id": "SPLIT_ADD_9_8",
+          "rule_js": "Number(student.map.s1) === 10 - params.a && Number(student.map.s4) === 10 + params.b",
+          "feedback_vi": "Em đã tách một phần của số hạng thứ hai để gộp đủ 10 nên chỉ cộng phần còn lại thôi nhé."
+        },
+        {
+          "code": "WRONG_MAKE_TEN_COMPLEMENT_7_6",
+          "mode_id": "SPLIT_ADD_7_6",
+          "rule_js": "Number(student.map.s1) !== 10 - params.a",
+          "feedback_vi": "Hãy tìm đúng số cần thêm vào số hạng thứ nhất để được 10 nhé."
+        },
+        {
+          "code": "TRIPLE_WRONG_SUM",
+          "mode_id": "MAKE_TEN_TRIPLE",
+          "rule_js": "Number(student.map.s2) !== 10 + params.c",
+          "feedback_vi": "Hai số đầu gộp thành 10, sau đó cộng thêm số thứ ba nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_02",
+      "name": "Tính nhẩm Bảng cộng qua 10 trong PV 20 (9+, 8+, 7+, 6+, 5+)",
+      "level": "LV1",
+      "pedagogy_goal": "Thuộc và tính nhẩm nhanh, chính xác bảng cộng qua 10 trong phạm vi 20",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm kết quả phép cộng qua 10 sau:",
+      "example_mode_id": "ADD_OVER10_7_6_5",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 6 + 7 = ?",
+        "expression": "6 + 7"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "13",
+        "solution_prompt_template": "6 + 7 = 6 + 4 + 3 = 10 + 3 = 13."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_OVER10_9_8",
+            "params": {
+              "a": [
+                8,
+                9
+              ],
+              "b": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tính nhẩm: {a} + {b} = ?",
+            "answer_formula": "String(params.a + params.b)"
+          },
+          {
+            "mode_id": "ADD_OVER10_7_6_5",
+            "params": {
+              "a": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "b": {
+                "min": 5,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tính nhẩm: {a} + {b} = ?",
+            "answer_formula": "String(params.a + params.b)"
+          }
+        ],
+        "constraints": [
+          "params.a + params.b >= 11 && params.a + params.b <= 18"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_TEN_CARRY_PV20",
+          "rule_js": "Number(student.value) === (params.a + params.b) - 10",
+          "feedback_vi": "Tổng hai số vượt quá 10 nên kết quả phải là số có hai chữ số từ 11 đến 18 nhé."
+        },
+        {
+          "code": "OFF_BY_ONE_COUNT_ON",
+          "rule_js": "Math.abs(Number(student.value) - (params.a + params.b)) === 1",
+          "feedback_vi": "Em bị đếm lệch 1 đơn vị. Hãy tách số để gộp tròn 10 rồi kiểm tra lại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_03",
+      "name": "Tách số tính Phép trừ qua 10 trong PV 20 (11− đến 18−)",
+      "level": "LV1",
+      "pedagogy_goal": "Thực hiện được bước tách số bị trừ hoặc tách số trừ về 10 để tính nhẩm phép trừ qua 10",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Hoàn thành các bước tách số để tính phép trừ qua 10:",
+      "example_mode_id": "SPLIT_MINUEND_KNTT",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_03",
+        "prompt": "Tách 12 = 10 + 2 rồi tính: 12 - 4",
+        "data": {
+          "mode": "SPLIT_MAKE_TEN_SUB",
+          "baseExpr": "12 - 4",
+          "minuend": 12,
+          "subtrahend": 4,
+          "steps": [
+            {
+              "label": "Lấy 10 trừ",
+              "tokens": [
+                "10 - 4 =",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                }
+              ]
+            },
+            {
+              "label": "Cộng phần lẻ",
+              "tokens": [
+                {
+                  "slotId": "s2",
+                  "editable": true
+                },
+                "+ 2 =",
+                {
+                  "slotId": "s3",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:6,s2:6,s3:8",
+        "solution_prompt_template": "Tách 12 = 10 + 2; tính 10 - 4 = 6; rồi lấy 6 + 2 = 8."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SPLIT_MINUEND_KNTT",
+            "params": {
+              "a": {
+                "min": 11,
+                "max": 18
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 8,
+                "derived": "a - 10"
+              }
+            },
+            "prompt_template": "Tách {a} = 10 + {ones} rồi tính: {a} - {b}",
+            "answer_formula": "'s1:' + (10 - params.b) + ',s2:' + (10 - params.b) + ',s3:' + (params.a - params.b)"
+          },
+          {
+            "mode_id": "SPLIT_SUBTRAHEND_CTST",
+            "params": {
+              "a": {
+                "min": 11,
+                "max": 18
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Trừ để được 10 rồi trừ tiếp số còn lại: {a} - {b}",
+            "answer_formula": "'s1:' + (params.a - 10) + ',s2:' + (params.b - (params.a - 10)) + ',s3:' + (params.a - params.b)"
+          }
+        ],
+        "constraints": [
+          "params.a >= 11 && params.a <= 18",
+          "params.b > (params.a - 10) && params.b <= 9",
+          "params.a - params.b >= 2 && params.a - params.b <= 9",
+          "mode !== 'SPLIT_MINUEND_KNTT' || params.ones === params.a - 10"
+        ],
+        "solver_spec": {
+          "type": "MAKE_TEN_SUBTRACTION",
+          "steps": [
+            "Xác định chữ số hàng đơn vị ones = params.a - 10",
+            "Kiểm tra điều kiện trừ qua 10: params.b > ones",
+            "Với KNTT: tính 10 - params.b rồi cộng thêm ones; với CTST: trừ ones về 10 rồi trừ tiếp (params.b - ones)"
+          ],
+          "invariant": "params.a - params.b >= 2 && params.a - params.b <= 9"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "SUB_FORGOT_ADD_ONES_BACK",
+          "mode_id": "SPLIT_MINUEND_KNTT",
+          "rule_js": "Number(student.map.s1) === 10 - params.b && Number(student.map.s3) === 10 - params.b",
+          "feedback_vi": "Sau khi lấy 10 trừ số trừ, em nhớ cộng thêm phần hàng đơn vị đã tách ra nhé."
+        },
+        {
+          "code": "SUB_SUBTRACTED_ONES_INSTEAD_OF_ADDING",
+          "mode_id": "SPLIT_MINUEND_KNTT",
+          "rule_js": "Number(student.map.s3) === (10 - params.b) - (params.a - 10)",
+          "feedback_vi": "Ở bước cuối, em phải CỘNG phần lẻ vào hiệu vừa tìm được chứ không trừ tiếp nhé."
+        },
+        {
+          "code": "CTST_WRONG_FIRST_SUB_TO_TEN",
+          "mode_id": "SPLIT_SUBTRAHEND_CTST",
+          "rule_js": "Number(student.map.s1) !== params.a - 10",
+          "feedback_vi": "Em cần trừ đúng chữ số hàng đơn vị của số bị trừ để hạ về tròn 10 trước nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_04",
+      "name": "Tính nhẩm Bảng trừ qua 10 & Hỗn hợp Cộng–Trừ trong PV 20",
+      "level": "LV1",
+      "pedagogy_goal": "Thuộc bảng trừ qua 10 và phản xạ linh hoạt giữa cộng, trừ qua 10 trong phạm vi 20",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm nhanh kết quả phép tính sau:",
+      "example_mode_id": "SUB_OVER10_TABLE",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 15 - 8 = ?",
+        "expression": "15 - 8"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "7",
+        "solution_prompt_template": "15 - 8 = 7 (vì 8 + 7 = 15)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_OVER10_TABLE",
+            "params": {
+              "a": {
+                "min": 11,
+                "max": 18
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tính nhẩm: {a} - {b} = ?",
+            "answer_formula": "String(params.a - params.b)"
+          },
+          {
+            "mode_id": "MIXED_ADDSUB_PV20",
+            "params": {
+              "a": {
+                "min": 6,
+                "max": 18
+              },
+              "b": {
+                "min": 3,
+                "max": 9
+              },
+              "op": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính nhẩm: {a} {op} {b} = ?",
+            "answer_formula": "String(params.op === '+' ? params.a + params.b : params.a - params.b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'SUB_OVER10_TABLE' || (params.a >= 11 && params.a <= 18 && params.b > params.a - 10 && params.a - params.b >= 2 && params.a - params.b <= 9)",
+          "mode !== 'MIXED_ADDSUB_PV20' || (params.op === '+' ? (params.a <= 9 && params.a + params.b >= 11 && params.a + params.b <= 18) : (params.a >= 11 && params.b > params.a - 10 && params.a - params.b >= 2 && params.a - params.b <= 9))"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "INVERTED_ONES_IN_TEEN_SUB",
+          "mode_id": "SUB_OVER10_TABLE",
+          "rule_js": "Number(student.value) === 10 + (params.b - (params.a - 10))",
+          "feedback_vi": "Em không được giữ 1 chục rồi lấy chữ số lớn trừ ngược chữ số bé nhé! Hãy tách 10 trừ đi rồi cộng phần lẻ."
+        },
+        {
+          "code": "SUB_OFF_BY_ONE",
+          "mode_id": "SUB_OVER10_TABLE",
+          "rule_js": "Math.abs(Number(student.value) - (params.a - params.b)) === 1",
+          "feedback_vi": "Em nhẩm lệch 1 đơn vị. Hãy thử cộng ngược kết quả với số trừ để kiểm tra nhé."
+        },
+        {
+          "code": "MIXED_WRONG_OPERATOR_SIGN",
+          "mode_id": "MIXED_ADDSUB_PV20",
+          "rule_js": "Number(student.value) === (params.op === '+' ? Math.abs(params.a - params.b) : params.a + params.b)",
+          "feedback_vi": "Em nhìn kỹ dấu phép tính là dấu cộng hay dấu trừ trước khi nhẩm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_05",
+      "name": "Tính nhẩm số tròn chục & gộp/tách chục–đơn vị trong PV 100",
+      "level": "LV1",
+      "pedagogy_goal": "Tính nhẩm nhanh cộng/trừ các số tròn chục (đến 100) và gộp, tách chục với đơn vị không nhớ",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm nhanh các số tròn chục trong phạm vi 100:",
+      "example_mode_id": "ROUND_TENS_PV100",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 40 + 60 = ?",
+        "expression": "40 + 60"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "100",
+        "solution_prompt_template": "4 chục + 6 chục = 10 chục = 100."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ROUND_TENS_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "a": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ],
+              "b": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "op": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính nhẩm: {a} {op} {b} = ?",
+            "answer_formula": "String(params.op === '+' ? params.a + params.b : params.a - params.b)"
+          },
+          {
+            "mode_id": "COMPOSE_DECOMPOSE_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "tens": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "op": [
+                "+",
+                "-"
+              ],
+              "left": {
+                "min": 10,
+                "max": 99,
+                "derived": "op === '+' ? tens : tens + ones"
+              },
+              "right": {
+                "min": 1,
+                "max": 9,
+                "derived": "ones"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {left} {op} {right} = ?",
+            "answer_formula": "String(params.op === '+' ? params.tens + params.ones : params.tens)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ROUND_TENS_PV100' || (params.op === '+' ? (params.a + params.b <= 100) : (params.a >= params.b))",
+          "mode !== 'COMPOSE_DECOMPOSE_PV100' || (params.right === params.ones && params.left === (params.op === '+' ? params.tens : params.tens + params.ones) && params.tens + params.ones <= 100)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DROPPED_TRAILING_ZERO_TENS",
+          "mode_id": "ROUND_TENS_PV100",
+          "rule_js": "Number(student.value) === (params.op === '+' ? params.a + params.b : params.a - params.b) / 10",
+          "feedback_vi": "Em đang tính theo số chục nên nhớ viết đủ chữ số 0 ở hàng đơn vị nhé."
+        },
+        {
+          "code": "WRONG_OP_ROUND_TENS",
+          "mode_id": "ROUND_TENS_PV100",
+          "rule_js": "Number(student.value) === (params.op === '+' ? Math.abs(params.a - params.b) : params.a + params.b)",
+          "feedback_vi": "Em bị nhầm giữa dấu cộng và dấu trừ rồi."
+        },
+        {
+          "code": "MISALIGNED_ONES_AS_TENS",
+          "mode_id": "COMPOSE_DECOMPOSE_PV100",
+          "rule_js": "params.op === '+' && Number(student.value) === params.tens + params.ones * 10",
+          "feedback_vi": "Chữ số đơn vị chỉ cộng vào hàng đơn vị, không cộng dồn sang hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_06",
+      "name": "Tính nhẩm Cộng/Trừ số tròn trăm trong PV 1 000 (gồm mốc 1 000)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhẩm nhanh cộng, trừ các số tròn trăm dựa vào đơn vị trăm và làm quen phép trừ từ 1 000",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm các số tròn trăm trong phạm vi 1 000:",
+      "example_mode_id": "COMPLEMENT_TO_1000",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 1000 - 400 = ?",
+        "expression": "1000 - 400"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "600",
+        "solution_prompt_template": "10 trăm - 4 trăm = 6 trăm = 600."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "ROUND_HUNDREDS_ADDSUB",
+            "params": {
+              "a": [
+                100,
+                200,
+                300,
+                400,
+                500,
+                600,
+                700,
+                800,
+                900
+              ],
+              "b": [
+                100,
+                200,
+                300,
+                400,
+                500,
+                600,
+                700,
+                800
+              ],
+              "op": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính nhẩm: {a} {op} {b} = ?",
+            "answer_formula": "String(params.op === '+' ? params.a + params.b : params.a - params.b)"
+          },
+          {
+            "mode_id": "COMPLEMENT_TO_1000",
+            "params": {
+              "b": [
+                100,
+                200,
+                300,
+                400,
+                500,
+                600,
+                700,
+                800,
+                900
+              ]
+            },
+            "prompt_template": "Tính nhẩm: 1000 - {b} = ?",
+            "answer_formula": "String(1000 - params.b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ROUND_HUNDREDS_ADDSUB' || (params.op === '+' ? (params.a + params.b <= 1000) : (params.a - params.b >= 100))",
+          "mode !== 'COMPLEMENT_TO_1000' || (params.b >= 100 && params.b <= 900)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MISSING_ONE_ZERO_HUNDREDS",
+          "mode_id": "COMPLEMENT_TO_1000",
+          "rule_js": "Number(student.value) === (1000 - params.b) / 10",
+          "feedback_vi": "Số tròn trăm phải có đủ hai chữ số 0 ở tận cùng nhé."
+        },
+        {
+          "code": "MISSING_TWO_ZEROS_HUNDREDS",
+          "mode_id": "COMPLEMENT_TO_1000",
+          "rule_js": "Number(student.value) === (1000 - params.b) / 100",
+          "feedback_vi": "Em mới viết số trăm, nhớ thêm hai chữ số 0 để thành số tròn trăm nhé."
+        },
+        {
+          "code": "ROUND_HUNDREDS_DROPPED_ZERO",
+          "mode_id": "ROUND_HUNDREDS_ADDSUB",
+          "rule_js": "Number(student.value) === (params.op === '+' ? params.a + params.b : params.a - params.b) / 10",
+          "feedback_vi": "Số tròn trăm cần đủ hai chữ số 0 ở hàng chục và hàng đơn vị nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_07",
+      "name": "Tính nhẩm số tròn chục & cấu tạo hàng trong PV 1 000",
+      "level": "LV2",
+      "pedagogy_goal": "Nhẩm nhanh phép cộng, trừ không nhớ giữa số tròn trăm, số tròn chục và số có 3 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Dựa vào cấu tạo hàng trăm, chục, đơn vị để tính nhẩm:",
+      "example_mode_id": "ROUND_TENS_PV1000",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 320 + 50 = ?",
+        "expression": "320 + 50"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "370",
+        "solution_prompt_template": "Giữ nguyên 3 trăm, nhẩm 20 + 50 = 70 nên 320 + 50 = 370."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "HUNDRED_PLUS_TENS_ONES",
+            "params": {
+              "hundreds": [
+                100,
+                200,
+                300,
+                400,
+                500,
+                600,
+                700,
+                800,
+                900
+              ],
+              "tail": {
+                "min": 10,
+                "max": 95
+              },
+              "op": [
+                "+",
+                "-"
+              ],
+              "expr": {
+                "derived": "op === '+' ? hundreds + ' + ' + tail : (hundreds + tail) + ' - ' + tail"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {expr} = ?",
+            "answer_formula": "String(params.op === '+' ? params.hundreds + params.tail : params.hundreds)"
+          },
+          {
+            "mode_id": "ROUND_TENS_PV1000",
+            "params": {
+              "a": {
+                "min": 110,
+                "max": 940,
+                "step": 10
+              },
+              "b": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80
+              ],
+              "op": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính nhẩm: {a} {op} {b} = ?",
+            "answer_formula": "String(params.op === '+' ? params.a + params.b : params.a - params.b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ROUND_TENS_PV1000' || (params.op === '+' ? (((Math.floor(params.a / 10) % 10) + (params.b / 10)) <= 9 && params.a + params.b <= 990) : (((Math.floor(params.a / 10) % 10) - (params.b / 10)) >= 0 && params.a - params.b >= 100))",
+          "mode !== 'HUNDRED_PLUS_TENS_ONES' || (params.hundreds + params.tail <= 999)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "ADDED_TENS_TO_HUNDREDS",
+          "mode_id": "ROUND_TENS_PV1000",
+          "rule_js": "params.op === '+' && Number(student.value) === params.a + params.b * 10",
+          "feedback_vi": "Em đang cộng nhầm số tròn chục vào hàng trăm! Hãy cộng hàng chục với hàng chục nhé."
+        },
+        {
+          "code": "DROPPED_TRAILING_ZERO_PV1000",
+          "mode_id": "ROUND_TENS_PV1000",
+          "rule_js": "Number(student.value) === (params.op === '+' ? params.a + params.b : params.a - params.b) / 10",
+          "feedback_vi": "Kết quả là số tròn chục có ba chữ số, em đừng bỏ quên chữ số 0 ở cuối nhé."
+        },
+        {
+          "code": "WRONG_HUNDRED_DECOMPOSE",
+          "mode_id": "HUNDRED_PLUS_TENS_ONES",
+          "rule_js": "params.op === '-' && Number(student.value) === params.tail",
+          "feedback_vi": "Bớt phần chục và đơn vị đi thì còn lại đúng phần số tròn trăm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_08",
+      "name": "Tính nhẩm nhanh 3 số hạng cộng nhờ ghép cặp tròn chục / tròn trăm",
+      "level": "LV3",
+      "pedagogy_goal": "Phát hiện cặp số hạng bù tròn 10, tròn chục hoặc tròn trăm để tính nhẩm nhanh tổng 3 số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Quan sát cặp số gộp tròn chục hoặc tròn trăm rồi tính nhẩm nhanh:",
+      "example_mode_id": "GROUP_PAIR_PV20",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm thuận tiện: 7 + 5 + 3 = ?",
+        "expression": "7 + 5 + 3"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "15",
+        "solution_prompt_template": "Ghép 7 + 3 = 10, sau đó lấy 10 + 5 = 15."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "GROUP_PAIR_PV20",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 1,
+                "max": 9
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              },
+              "c": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tính nhẩm thuận tiện: {a} + {b} + {c} = ?",
+            "answer_formula": "String(params.a + params.b + params.c)"
+          },
+          {
+            "mode_id": "GROUP_PAIR_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 11,
+                "max": 49
+              },
+              "b": {
+                "min": 10,
+                "max": 40
+              },
+              "c": {
+                "min": 1,
+                "max": 39
+              }
+            },
+            "prompt_template": "Tính nhẩm thuận tiện: {a} + {b} + {c} = ?",
+            "answer_formula": "String(params.a + params.b + params.c)"
+          },
+          {
+            "mode_id": "GROUP_PAIR_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "a": [
+                100,
+                200,
+                300,
+                400,
+                150,
+                250
+              ],
+              "b": {
+                "min": 21,
+                "max": 299
+              },
+              "c": [
+                100,
+                200,
+                300,
+                400,
+                50,
+                150
+              ]
+            },
+            "prompt_template": "Tính nhẩm thuận tiện: {a} + {b} + {c} = ?",
+            "answer_formula": "String(params.a + params.b + params.c)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'GROUP_PAIR_PV20' || (params.a + params.c === 10 && params.a + params.b + params.c <= 20)",
+          "mode !== 'GROUP_PAIR_PV100' || ((params.a + params.c) % 10 === 0 && params.a + params.b + params.c <= 100)",
+          "mode !== 'GROUP_PAIR_PV1000' || ((params.a + params.c) % 100 === 0 && params.a + params.b + params.c <= 999)"
+        ],
+        "solver_spec": {
+          "type": "CONVENIENT_PAIR_GROUPING",
+          "steps": [
+            "Sinh cặp đầu-cuối (params.a, params.c) sao cho tổng a + c bằng 10 (PV 20), bội 10 (PV 100) hoặc bội 100 (PV 1 000)",
+            "Sinh số ở giữa params.b sao cho (a + c) + b không nhớ và nằm trong trần học kỳ",
+            "Tính đáp án bằng params.a + params.b + params.c"
+          ],
+          "invariant": "(params.a + params.c) % 10 === 0 && solution.answer <= 1000"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_THIRD_ADDEND",
+          "rule_js": "Number(student.value) === params.a + params.b || Number(student.value) === params.a + params.c",
+          "feedback_vi": "Em mới cộng 2 số thôi, nhớ cộng đủ cả 3 số hạng trong biểu thức nhé."
+        },
+        {
+          "code": "OFF_BY_TEN_GROUPING",
+          "rule_js": "Math.abs(Number(student.value) - (params.a + params.b + params.c)) === 10",
+          "feedback_vi": "Em kiểm tra lại phần chục khi ghép cặp số đầu và số cuối nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_09",
+      "name": "Tính giá trị biểu thức 2 dấu cộng/trừ trong PV 20 (2 bước trái → phải)",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hiện đúng quy tắc tính biểu thức 2 dấu cộng, trừ từ trái sang phải qua 2 dấu bằng trong PV 20",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Điền kết quả bước 1 và kết quả cuối theo thứ tự từ trái sang phải:",
+      "example_mode_id": "EXPR_PV20_MIXED",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_09",
+        "prompt": "Tính giá trị biểu thức: 10 - 2 + 5",
+        "data": {
+          "mode": "TWO_STEP_LTR",
+          "rawExpr": "10 - 2 + 5",
+          "steps": [
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                },
+                "+ 5"
+              ]
+            },
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:8,s2:13",
+        "solution_prompt_template": "Tính từ trái sang phải: 10 - 2 + 5 = 8 + 5 = 13."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "EXPR_PV20_ADD_ADD",
+            "params": {
+              "a": {
+                "min": 4,
+                "max": 9
+              },
+              "b": {
+                "min": 3,
+                "max": 8
+              },
+              "c": {
+                "min": 2,
+                "max": 7
+              }
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} + {b} + {c}",
+            "answer_formula": "'s1:' + (params.a + params.b) + ',s2:' + (params.a + params.b + params.c)"
+          },
+          {
+            "mode_id": "EXPR_PV20_MIXED",
+            "params": {
+              "a": {
+                "min": 8,
+                "max": 16
+              },
+              "b": {
+                "min": 2,
+                "max": 8
+              },
+              "c": {
+                "min": 2,
+                "max": 9
+              },
+              "op1": [
+                "-",
+                "+"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {op1} {b} {op2} {c}",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.a + params.b : params.a - params.b) + ',s2:' + ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))"
+          },
+          {
+            "mode_id": "EXPR_PV20_SUB_SUB",
+            "params": {
+              "a": {
+                "min": 13,
+                "max": 20
+              },
+              "b": {
+                "min": 4,
+                "max": 9
+              },
+              "c": {
+                "min": 2,
+                "max": 6
+              }
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} - {b} - {c}",
+            "answer_formula": "'s1:' + (params.a - params.b) + ',s2:' + (params.a - params.b - params.c)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'EXPR_PV20_ADD_ADD' || (params.a + params.b <= 20 && params.a + params.b + params.c <= 20)",
+          "mode !== 'EXPR_PV20_MIXED' || (params.op1 !== params.op2 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) >= 0 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) <= 20 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) >= 0 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) <= 20)",
+          "mode !== 'EXPR_PV20_SUB_SUB' || (params.a - params.b >= 0 && params.a - params.b - params.c >= 0)"
+        ],
+        "solver_spec": {
+          "type": "TWO_STEP_LTR_PV20_VALIDATOR",
+          "steps": [
+            "Tính bước 1 từ trái sang phải (solution.step1) và kiểm tra thuộc đoạn [0, 20]",
+            "Tính tiếp bước 2 từ solution.step1 với số hạng thứ ba (solution.final_val) và kiểm tra thuộc đoạn [0, 20]",
+            "Xuất bản đồ đáp án ROW_MAP dạng s1:step1,s2:final_val"
+          ],
+          "invariant": "solution.step1 >= 0 && solution.step1 <= 20 && solution.final_val >= 0 && solution.final_val <= 20"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "EXPR_RIGHT_TO_LEFT_EVAL_ERROR",
+          "mode_id": "EXPR_PV20_MIXED",
+          "rule_js": "params.op1 === '-' && params.op2 === '+' && Number(student.map.s2) === params.a - (params.b + params.c)",
+          "feedback_vi": "Biểu thức cộng, trừ không có dấu ngoặc phải tính tuần tự từ TRÁI sang PHẢI nhé."
+        },
+        {
+          "code": "EXPR_SUB_SUB_RIGHT_TO_LEFT",
+          "mode_id": "EXPR_PV20_SUB_SUB",
+          "rule_js": "Number(student.map.s2) === params.a - Math.abs(params.b - params.c)",
+          "feedback_vi": "Với hai dấu trừ liên tiếp, em phải trừ từ trái sang phải từng bước một nhé."
+        },
+        {
+          "code": "EXPR_STEP1_ERROR",
+          "mode_id": "EXPR_PV20_ADD_ADD",
+          "rule_js": "Number(student.map.s1) !== params.a + params.b",
+          "feedback_vi": "Em kiểm tra lại kết quả bước đầu tiên trước khi cộng tiếp số thứ ba nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_10",
+      "name": "Tính giá trị biểu thức 2 dấu cộng–trừ trong PV 100 (không nhớ & có nhớ)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đúng giá trị biểu thức 2 dấu cộng, trừ từ trái sang phải trong phạm vi 100",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Thực hiện lần lượt từ trái sang phải để tính giá trị biểu thức:",
+      "example_mode_id": "EXPR_PV100_REGROUP",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_10",
+        "prompt": "Tính giá trị biểu thức: 90 - 40 - 26",
+        "data": {
+          "mode": "TWO_STEP_LTR",
+          "rawExpr": "90 - 40 - 26",
+          "steps": [
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                },
+                "- 26"
+              ]
+            },
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:50,s2:24",
+        "solution_prompt_template": "Tính từ trái sang phải: 90 - 40 - 26 = 50 - 26 = 24."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EXPR_PV100_NO_REGROUP",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 20,
+                "max": 75
+              },
+              "b": {
+                "min": 4,
+                "max": 35
+              },
+              "c": {
+                "min": 3,
+                "max": 30
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {op1} {b} {op2} {c}",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.a + params.b : params.a - params.b) + ',s2:' + ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))"
+          },
+          {
+            "mode_id": "EXPR_PV100_REGROUP",
+            "params": {
+              "a": {
+                "min": 35,
+                "max": 95
+              },
+              "b": {
+                "min": 12,
+                "max": 45
+              },
+              "c": {
+                "min": 14,
+                "max": 38
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {op1} {b} {op2} {c}",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.a + params.b : params.a - params.b) + ',s2:' + ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))"
+          }
+        ],
+        "constraints": [
+          "(params.op1 === '+' ? params.a + params.b : params.a - params.b) >= 0 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) <= 100",
+          "((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) >= 0 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) <= 100",
+          "mode !== 'EXPR_PV100_NO_REGROUP' || ((params.op1 === '+' ? ((params.a % 10) + (params.b % 10) <= 9) : ((params.a % 10) >= (params.b % 10))) && (params.op2 === '+' ? ((((params.op1 === '+' ? params.a + params.b : params.a - params.b) % 10) + (params.c % 10)) <= 9) : ((((params.op1 === '+' ? params.a + params.b : params.a - params.b) % 10)) >= (params.c % 10))))",
+          "!(params.op2 === '-' && (params.op1 === '+' ? params.a + params.b : params.a - params.b) === 100 && params.c % 10 !== 0)"
+        ],
+        "solver_spec": {
+          "type": "TWO_STEP_LTR_PV100_VALIDATOR",
+          "steps": [
+            "Tính bước 1 từ trái sang phải (solution.step1) và kiểm tra thuộc đoạn [0, 100]",
+            "Với EXPR_PV100_NO_REGROUP xác nhận cả bước 1 và bước 2 không phát sinh nhớ hoặc mượn ở hàng đơn vị",
+            "Tính bước 2 (solution.final_val), chặn ca 100 trừ số không tròn chục (2 lượt mượn) và xuất ROW_MAP s1, s2"
+          ],
+          "invariant": "solution.step1 >= 0 && solution.step1 <= 100 && solution.final_val >= 0 && solution.final_val <= 100"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "EXPR_PV100_RIGHT_TO_LEFT",
+          "mode_id": "EXPR_PV100_REGROUP",
+          "rule_js": "params.op1 === '-' && params.op2 === '-' && Number(student.map.s2) === params.a - Math.abs(params.b - params.c)",
+          "feedback_vi": "Không tính hai số đứng sau trước! Em phải tính phép trừ đầu tiên từ trái sang phải nhé."
+        },
+        {
+          "code": "EXPR_PV100_STEP2_FORGOT_BORROW",
+          "mode_id": "EXPR_PV100_REGROUP",
+          "rule_js": "params.op2 === '-' && Number(student.map.s1) === (params.op1 === '+' ? params.a + params.b : params.a - params.b) && Number(student.map.s2) === ((params.op1 === '+' ? params.a + params.b : params.a - params.b) - params.c) + 10",
+          "feedback_vi": "Bước 1 đúng rồi nhưng ở bước 2 em quên trả 1 chục khi trừ có nhớ nhé."
+        },
+        {
+          "code": "EXPR_PV100_STEP1_WRONG",
+          "mode_id": "EXPR_PV100_NO_REGROUP",
+          "rule_js": "Number(student.map.s1) !== (params.op1 === '+' ? params.a + params.b : params.a - params.b)",
+          "feedback_vi": "Em kiểm tra lại kết quả bước tính thứ nhất ở bên trái nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_11",
+      "name": "Tính giá trị biểu thức 2 dấu cộng–trừ trong PV 1 000 (mỗi bước tối đa 1 lượt nhớ)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đúng giá trị biểu thức 2 dấu cộng, trừ trong phạm vi 1 000 tuân thủ chuẩn tối đa 1 lượt nhớ mỗi bước",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Tính giá trị biểu thức trong phạm vi 1 000 từ trái sang phải:",
+      "example_mode_id": "EXPR_PV1000_MAX1_REGROUP",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_11",
+        "prompt": "Tính giá trị biểu thức: 350 + 42 - 105",
+        "data": {
+          "mode": "TWO_STEP_LTR",
+          "rawExpr": "350 + 42 - 105",
+          "steps": [
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                },
+                "- 105"
+              ]
+            },
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:392,s2:287",
+        "solution_prompt_template": "Tính từ trái sang phải: 350 + 42 - 105 = 392 - 105 = 287."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "EXPR_PV1000_ROUND",
+            "params": {
+              "a": [
+                100,
+                200,
+                300,
+                400,
+                500,
+                600,
+                700,
+                800
+              ],
+              "b": [
+                100,
+                200,
+                300,
+                400,
+                500
+              ],
+              "c": [
+                100,
+                200,
+                300,
+                400
+              ],
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {op1} {b} {op2} {c}",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.a + params.b : params.a - params.b) + ',s2:' + ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))"
+          },
+          {
+            "mode_id": "EXPR_PV1000_MAX1_REGROUP",
+            "params": {
+              "a": {
+                "min": 200,
+                "max": 750
+              },
+              "b": {
+                "min": 25,
+                "max": 350
+              },
+              "c": {
+                "min": 30,
+                "max": 350
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {op1} {b} {op2} {c}",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.a + params.b : params.a - params.b) + ',s2:' + ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))"
+          }
+        ],
+        "constraints": [
+          "(params.op1 === '+' ? params.a + params.b : params.a - params.b) >= 0 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) <= 1000",
+          "((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) >= 0 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) <= 1000",
+          "mode !== 'EXPR_PV1000_MAX1_REGROUP' || ((params.op1 === '+' ? (Number((params.a % 10) + (params.b % 10) >= 10) + Number((Math.floor(params.a / 10) % 10) + (Math.floor(params.b / 10) % 10) + ((params.a % 10) + (params.b % 10) >= 10 ? 1 : 0) >= 10)) : (Number((params.a % 10) < (params.b % 10)) + Number(((Math.floor(params.a / 10) % 10) - ((params.a % 10) < (params.b % 10) ? 1 : 0)) < (Math.floor(params.b / 10) % 10)))) <= 1)",
+          "mode !== 'EXPR_PV1000_MAX1_REGROUP' || ((params.op2 === '+' ? (Number((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) + (params.c % 10) >= 10) + Number((Math.floor((params.op1 === '+' ? params.a + params.b : params.a - params.b) / 10) % 10) + (Math.floor(params.c / 10) % 10) + ((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) + (params.c % 10) >= 10 ? 1 : 0) >= 10)) : (Number((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) < (params.c % 10)) + Number(((Math.floor((params.op1 === '+' ? params.a + params.b : params.a - params.b) / 10) % 10) - ((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) < (params.c % 10) ? 1 : 0)) < (Math.floor(params.c / 10) % 10)))) <= 1)"
+        ],
+        "solver_spec": {
+          "type": "MAX_ONE_REGROUP_TWO_STEP_VALIDATOR",
+          "steps": [
+            "Tính bước 1 (a op1 b) và đếm số lượt nhớ/mượn step1_regroup_count",
+            "Kiểm tra 0 <= step1 <= 1000 và step1_regroup_count <= 1",
+            "Tính bước 2 (step1 op2 c), đếm step2_regroup_count và kiểm tra 0 <= final_val <= 1000 cùng step2_regroup_count <= 1"
+          ],
+          "invariant": "step1_regroup_count <= 1 && step2_regroup_count <= 1 && final_val >= 0 && final_val <= 1000"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "PV1000_STEP2_FORGOT_BORROW_TEN",
+          "mode_id": "EXPR_PV1000_MAX1_REGROUP",
+          "rule_js": "params.op2 === '-' && Number(student.map.s1) === (params.op1 === '+' ? params.a + params.b : params.a - params.b) && Number(student.map.s2) === ((params.op1 === '+' ? params.a + params.b : params.a - params.b) - params.c) + 10",
+          "feedback_vi": "Bước 1 đúng rồi nhưng ở bước 2 em quên trả 1 chục đã mượn nhé."
+        },
+        {
+          "code": "PV1000_STEP1_CARRY_MISSED",
+          "mode_id": "EXPR_PV1000_MAX1_REGROUP",
+          "rule_js": "params.op1 === '+' && Number(student.map.s1) === (params.a + params.b) - 10",
+          "feedback_vi": "Em kiểm tra lại bước 1 xem đã cộng thêm 1 chục nhớ sang chưa nhé."
+        },
+        {
+          "code": "PV1000_ROUND_DROPPED_ZERO",
+          "mode_id": "EXPR_PV1000_ROUND",
+          "rule_js": "Number(student.map.s2) === ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) / 10",
+          "feedback_vi": "Kết quả là số tròn trăm nên em nhớ viết đủ chữ số 0 ở cuối nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_12",
+      "name": "Tính giá trị biểu thức 2 dấu cộng–trừ kèm đơn vị đo lường",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đúng biểu thức 2 dấu có cùng một đơn vị đo lường và ghi đủ đơn vị ở kết quả",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn kết quả đúng kèm đơn vị đo cho biểu thức sau:",
+      "example_mode_id": "EXPR_UNIT_HK1_KG_L_CM",
+      "public_payload_example": {
+        "prompt": "Tính giá trị biểu thức: 15 l + 8 l + 30 l = ?",
+        "options": [
+          {
+            "id": "A",
+            "label": "53 l",
+            "val": "53 l"
+          },
+          {
+            "id": "B",
+            "label": "53",
+            "val": "53"
+          },
+          {
+            "id": "C",
+            "label": "43 l",
+            "val": "43 l"
+          },
+          {
+            "id": "D",
+            "label": "53 kg",
+            "val": "53 kg"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "15 l + 8 l + 30 l = 23 l + 30 l = 53 l."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EXPR_UNIT_HK1_KG_L_CM",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 10,
+                "max": 50
+              },
+              "b": {
+                "min": 5,
+                "max": 25
+              },
+              "c": {
+                "min": 5,
+                "max": 30
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ],
+              "unit": [
+                "kg",
+                "l",
+                "cm"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {unit} {op1} {b} {unit} {op2} {c} {unit} = ?",
+            "answer_formula": "String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) + ' ' + params.unit"
+          },
+          {
+            "mode_id": "EXPR_UNIT_HK2_DM_M_KM",
+            "semester_lock": "HK2",
+            "params": {
+              "a": {
+                "min": 15,
+                "max": 200
+              },
+              "b": {
+                "min": 10,
+                "max": 100
+              },
+              "c": {
+                "min": 5,
+                "max": 80
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ],
+              "unit": [
+                "dm",
+                "m",
+                "km"
+              ]
+            },
+            "prompt_template": "Tính giá trị biểu thức: {a} {unit} {op1} {b} {unit} {op2} {c} {unit} = ?",
+            "answer_formula": "String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) + ' ' + params.unit"
+          }
+        ],
+        "constraints": [
+          "mode !== 'EXPR_UNIT_HK1_KG_L_CM' || ((params.op1 === '+' ? params.a + params.b : params.a - params.b) >= 0 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) <= 100 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) >= 0 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) <= 100)",
+          "mode !== 'EXPR_UNIT_HK2_DM_M_KM' || ((params.op1 === '+' ? params.a + params.b : params.a - params.b) >= 0 && (params.op1 === '+' ? params.a + params.b : params.a - params.b) <= 1000 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) >= 0 && ((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) <= 1000)",
+          "mode !== 'EXPR_UNIT_HK2_DM_M_KM' || ((params.op1 === '+' ? (Number((params.a % 10) + (params.b % 10) >= 10) + Number((Math.floor(params.a / 10) % 10) + (Math.floor(params.b / 10) % 10) + ((params.a % 10) + (params.b % 10) >= 10 ? 1 : 0) >= 10)) : (Number((params.a % 10) < (params.b % 10)) + Number(((Math.floor(params.a / 10) % 10) - ((params.a % 10) < (params.b % 10) ? 1 : 0)) < (Math.floor(params.b / 10) % 10)))) <= 1)",
+          "mode !== 'EXPR_UNIT_HK2_DM_M_KM' || ((params.op2 === '+' ? (Number((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) + (params.c % 10) >= 10) + Number((Math.floor((params.op1 === '+' ? params.a + params.b : params.a - params.b) / 10) % 10) + (Math.floor(params.c / 10) % 10) + ((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) + (params.c % 10) >= 10 ? 1 : 0) >= 10)) : (Number((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) < (params.c % 10)) + Number(((Math.floor((params.op1 === '+' ? params.a + params.b : params.a - params.b) / 10) % 10) - ((((params.op1 === '+' ? params.a + params.b : params.a - params.b)) % 10) < (params.c % 10) ? 1 : 0)) < (Math.floor(params.c / 10) % 10)))) <= 1)"
+        ],
+        "solver_spec": {
+          "type": "UNIT_EXPRESSION_EVAL",
+          "steps": [
+            "Chọn đơn vị đo đúng học kỳ (HK1: kg, l, cm; HK2: dm, m, km)",
+            "Tính giá trị từ trái sang phải đảm bảo trung gian >= 0 và tối đa 1 lượt nhớ mỗi bước",
+            "Tạo 3 nhiễu: bỏ đơn vị, lệch 10 (quên nhớ/trả), và gắn nhầm đơn vị khác"
+          ],
+          "invariant": "options.length === 4 && unique_correct_option === true"
+        },
+        "distractor_rules": [
+          "Bỏ quên đơn vị đo sau kết quả số",
+          "Lệch 10 do quên nhớ hoặc quên trả 1 chục",
+          "Đúng giá trị số nhưng sai tên đơn vị đo"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "EXPR_MEASURE_UNIT_DROPPED",
+          "rule_js": "String(student.selected_value) === String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))",
+          "distractor_formula": "String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c))",
+          "feedback_vi": "Em tính đúng số nhưng quên viết kèm đơn vị đo vào kết quả nhé."
+        },
+        {
+          "code": "EXPR_MEASURE_WRONG_UNIT_NAME",
+          "rule_js": "String(student.selected_value).indexOf(String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) + ' ') === 0 && String(student.selected_value) !== String((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) + ' ' + params.unit",
+          "feedback_vi": "Các số hạng dùng cùng một đơn vị đo nào thì kết quả phải giữ nguyên đúng đơn vị đo đó nhé."
+        },
+        {
+          "code": "EXPR_MEASURE_CARRY_OFF_BY_TEN",
+          "rule_js": "String(student.selected_value) === String(((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) - 10) + ' ' + params.unit || String(student.selected_value) === String(((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) + 10) + ' ' + params.unit",
+          "distractor_formula": "String(((params.op1 === '+' ? params.a + params.b : params.a - params.b) + (params.op2 === '+' ? params.c : -params.c)) - 10) + ' ' + params.unit",
+          "feedback_vi": "Em kiểm tra lại bước cộng nhớ hoặc trừ mượn 1 chục ở hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_13",
+      "name": "Tính tổng nhiều số hạng bằng nhau (3–5 số hạng — bước đệm phép nhân)",
+      "level": "LV2",
+      "pedagogy_goal": "Cộng dồn nhiều số hạng bằng nhau từ trái sang phải làm bước đệm hình thành khái niệm phép nhân",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Cộng dồn từ trái sang phải để tính tổng các số hạng bằng nhau:",
+      "example_mode_id": "EQUAL_ADDENDS_2D",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_13",
+        "prompt": "Tính tổng các số hạng bằng nhau: 24 + 24 + 24",
+        "data": {
+          "mode": "EQUAL_ADDENDS_CHAIN",
+          "addend": 24,
+          "count": 3,
+          "rawExpr": "24 + 24 + 24",
+          "steps": [
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                },
+                "+ 24"
+              ]
+            },
+            {
+              "tokens": [
+                "=",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:48,s2:72",
+        "solution_prompt_template": "24 + 24 = 48; sau đó 48 + 24 = 72."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EQUAL_ADDENDS_1D",
+            "semester_lock": "HK1",
+            "params": {
+              "addend": {
+                "min": 2,
+                "max": 9
+              },
+              "count": [
+                3
+              ]
+            },
+            "prompt_template": "Tính tổng {count} số hạng đều bằng {addend}: {addend} + {addend} + {addend}",
+            "answer_formula": "'s1:' + (params.addend * 2) + ',s2:' + (params.addend * 3)"
+          },
+          {
+            "mode_id": "EQUAL_ADDENDS_1D_4TERMS",
+            "semester_lock": "HK1",
+            "params": {
+              "addend": {
+                "min": 2,
+                "max": 9
+              },
+              "count": [
+                4
+              ]
+            },
+            "prompt_template": "Tính tổng {count} số hạng đều bằng {addend}: {addend} + {addend} + {addend} + {addend}",
+            "answer_formula": "'s1:' + (params.addend * 2) + ',s2:' + (params.addend * 3) + ',s3:' + (params.addend * 4)"
+          },
+          {
+            "mode_id": "EQUAL_ADDENDS_2D",
+            "params": {
+              "addend": {
+                "min": 11,
+                "max": 33
+              },
+              "count": [
+                3
+              ]
+            },
+            "prompt_template": "Tính tổng các số hạng bằng nhau: {addend} + {addend} + {addend}",
+            "answer_formula": "'s1:' + (params.addend * 2) + ',s2:' + (params.addend * 3)"
+          }
+        ],
+        "constraints": [
+          "params.addend * params.count <= 100",
+          "mode !== 'EQUAL_ADDENDS_1D' || params.count === 3",
+          "mode !== 'EQUAL_ADDENDS_1D_4TERMS' || params.count === 4",
+          "mode !== 'EQUAL_ADDENDS_2D' || params.count === 3"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "EQUAL_ADDENDS_COUNT_DRIFT",
+          "mode_id": "EQUAL_ADDENDS_2D",
+          "rule_js": "Number(student.map.s2) === params.addend * (params.count - 1) || Number(student.map.s2) === params.addend * (params.count + 1)",
+          "feedback_vi": "Em đếm lại xem trong tổng có bao nhiêu số hạng giống nhau để không cộng thiếu hoặc thừa 1 lần nhé."
+        },
+        {
+          "code": "EQUAL_ADDENDS_FORGOT_CARRY",
+          "mode_id": "EQUAL_ADDENDS_2D",
+          "rule_js": "Number(student.map.s1) === params.addend * 2 && Number(student.map.s2) === params.addend * 3 - 10",
+          "feedback_vi": "Ở bước cộng cuối, hàng đơn vị vượt 10 nên em nhớ cộng thêm 1 chục nhé."
+        },
+        {
+          "code": "EQUAL_ADDENDS_1D_COUNT_DRIFT",
+          "mode_id": "EQUAL_ADDENDS_1D",
+          "rule_js": "Number(student.map.s2) === params.addend * 2 || Number(student.map.s2) === params.addend * 4",
+          "feedback_vi": "Em đếm lại đúng 3 số hạng giống nhau để cộng đủ từ trái sang phải nhé."
+        },
+        {
+          "code": "EQUAL_ADDENDS_4T_COUNT_DRIFT",
+          "mode_id": "EQUAL_ADDENDS_1D_4TERMS",
+          "rule_js": "Number(student.map.s3) === params.addend * 3 || Number(student.map.s3) === params.addend * 5",
+          "feedback_vi": "Tổng có đủ 4 số hạng giống nhau, em nhớ cộng thêm đủ cả 4 số hạng ở bước cuối nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_14",
+      "name": "So sánh hai biểu thức tính nhẩm, biểu thức 2 dấu & nhân/chia 2–5 (>, <, =)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính giá trị hai vế biểu thức rồi điền chính xác dấu so sánh >, < hoặc =",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D7",
+        "question_type": "comparison"
+      },
+      "prompt_template": "Tính giá trị mỗi vế rồi điền dấu >, < hoặc = vào chỗ chấm:",
+      "example_mode_id": "COMPARE_MULDIV_2_5",
+      "public_payload_example": {
+        "prompt": "So sánh giá trị hai biểu thức ở mỗi dòng:",
+        "rows": [
+          {
+            "id": "r1",
+            "left": "2 × 5",
+            "right": "5 × 2"
+          },
+          {
+            "id": "r2",
+            "left": "16 : 2",
+            "right": "45 : 5"
+          },
+          {
+            "id": "r3",
+            "left": "5 × 4",
+            "right": "2 × 9"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "r1:=,r2:<,r3:>",
+        "solution_prompt_template": "2 × 5 = 10 và 5 × 2 = 10 (=); 16 : 2 = 8 < 45 : 5 = 9 (<); 5 × 4 = 20 > 2 × 9 = 18 (>)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_EXPR_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "l1": {
+                "min": 5,
+                "max": 60
+              },
+              "r1": {
+                "min": 5,
+                "max": 60
+              },
+              "l2": {
+                "min": 5,
+                "max": 60
+              },
+              "r2": {
+                "min": 5,
+                "max": 60
+              },
+              "l3": {
+                "min": 5,
+                "max": 60
+              },
+              "r3": {
+                "min": 5,
+                "max": 60
+              }
+            },
+            "prompt_template": "Tính giá trị từng biểu thức rồi điền dấu >, <, = thích hợp",
+            "answer_formula": "'r1:' + (params.l1 > params.r1 ? '>' : (params.l1 < params.r1 ? '<' : '=')) + ',r2:' + (params.l2 > params.r2 ? '>' : (params.l2 < params.r2 ? '<' : '=')) + ',r3:' + (params.l3 > params.r3 ? '>' : (params.l3 < params.r3 ? '<' : '='))"
+          },
+          {
+            "mode_id": "COMPARE_EXPR_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "l1": {
+                "min": 100,
+                "max": 900
+              },
+              "r1": {
+                "min": 100,
+                "max": 900
+              },
+              "l2": {
+                "min": 100,
+                "max": 900
+              },
+              "r2": {
+                "min": 100,
+                "max": 900
+              },
+              "l3": {
+                "min": 100,
+                "max": 900
+              },
+              "r3": {
+                "min": 100,
+                "max": 900
+              }
+            },
+            "prompt_template": "Tính nhẩm các biểu thức trong phạm vi 1 000 rồi điền dấu >, <, =",
+            "answer_formula": "'r1:' + (params.l1 > params.r1 ? '>' : (params.l1 < params.r1 ? '<' : '=')) + ',r2:' + (params.l2 > params.r2 ? '>' : (params.l2 < params.r2 ? '<' : '=')) + ',r3:' + (params.l3 > params.r3 ? '>' : (params.l3 < params.r3 ? '<' : '='))"
+          },
+          {
+            "mode_id": "COMPARE_MULDIV_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "l1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "r1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "l2": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "r2": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "l3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "r3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "prompt_template": "Tính giá trị các phép nhân, chia trong bảng 2 và 5 rồi điền dấu >, <, =",
+            "answer_formula": "'r1:' + (params.l1 > params.r1 ? '>' : (params.l1 < params.r1 ? '<' : '=')) + ',r2:' + (params.l2 > params.r2 ? '>' : (params.l2 < params.r2 ? '<' : '=')) + ',r3:' + (params.l3 > params.r3 ? '>' : (params.l3 < params.r3 ? '<' : '='))"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_EXPR_HK1' || (params.l1 <= 100 && params.r1 <= 100 && params.l2 <= 100 && params.r2 <= 100 && params.l3 <= 100 && params.r3 <= 100)",
+          "mode !== 'COMPARE_EXPR_PV1000' || (params.l1 <= 1000 && params.r1 <= 1000 && params.l2 <= 1000 && params.r2 <= 1000 && params.l3 <= 1000 && params.r3 <= 1000)",
+          "mode !== 'COMPARE_MULDIV_2_5' || (params.l1 <= 50 && params.r1 <= 50 && params.l2 <= 50 && params.r2 <= 50 && params.l3 <= 50 && params.r3 <= 50)"
+        ],
+        "solver_spec": {
+          "type": "DUAL_EXPR_COMPARISON",
+          "steps": [
+            "Sinh 3 cặp biểu thức có ít nhất 1 cặp bằng nhau (=), 1 cặp nhỏ hơn (<) và 1 cặp lớn hơn (>)",
+            "Tính chính xác giá trị vế trái và vế phải mỗi dòng (l1..r3)",
+            "Ánh xạ dấu so sánh về chuỗi ROW_MAP theo thứ tự r1, r2, r3"
+          ],
+          "invariant": "rows.length === 3 && all_expr_results_within_semester_range === true && valid_signs_only === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "REVERSED_COMPARISON_SIGN_ROW2",
+          "rule_js": "(params.l2 < params.r2 && student.map.r2 === '>') || (params.l2 > params.r2 && student.map.r2 === '<')",
+          "feedback_vi": "Em bị đặt ngược chiều dấu ở dòng 2 rồi. Hãy tính lại giá trị hai vế rồi so sánh nhé."
+        },
+        {
+          "code": "MISSED_EQUAL_COMMUTATIVE_ROW1",
+          "mode_id": "COMPARE_MULDIV_2_5",
+          "rule_js": "params.l1 === params.r1 && student.map.r1 !== '='",
+          "feedback_vi": "Hai vế ở dòng 1 có kết quả bằng nhau nên phải điền dấu = nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_15",
+      "name": "Chọn biểu thức đạt cực trị, cùng kết quả hoặc tìm chữ số trong bất đẳng thức phép tính",
+      "level": "LV3",
+      "pedagogy_goal": "Tính nhẩm đồng thời nhiều phép tính để tìm cực trị, lọc cùng kết quả hoặc tìm chữ số thỏa bất đẳng thức",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Tính giá trị biểu thức rồi chọn đáp án chính xác nhất:",
+      "example_mode_id": "FIND_DIGIT_EXPR_INEQ",
+      "public_payload_example": {
+        "prompt": "Tính vế trái rồi chọn chữ số duy nhất điền vào dấu ? để phép so sánh đúng: 954 - 141 < ?11",
+        "options": [
+          {
+            "id": "A",
+            "label": "6",
+            "val": 6
+          },
+          {
+            "id": "B",
+            "label": "7",
+            "val": 7
+          },
+          {
+            "id": "C",
+            "label": "8",
+            "val": 8
+          },
+          {
+            "id": "D",
+            "label": "9",
+            "val": 9
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "D",
+        "solution_prompt_template": "954 - 141 = 813. Vì 813 < 911 (còn 813 > 811) nên chữ số duy nhất điền vào ? là 9."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PICK_EXTREME_EXPR",
+            "semester_lock": "HK1",
+            "params": {
+              "target_val": {
+                "min": 10,
+                "max": 95
+              },
+              "extreme": [
+                "min",
+                "max"
+              ],
+              "extreme_label": {
+                "derived": "extreme === 'min' ? 'bé nhất' : 'lớn nhất'"
+              }
+            },
+            "prompt_template": "Trong các phép tính sau, phép tính nào có kết quả {extreme_label}?",
+            "answer_formula": "String(params.target_val)"
+          },
+          {
+            "mode_id": "PICK_SAME_VALUE_EXPR",
+            "semester_lock": "HK1",
+            "params": {
+              "target_val": {
+                "min": 11,
+                "max": 18
+              }
+            },
+            "prompt_template": "Phép tính nào dưới đây có kết quả bằng {target_val}?",
+            "answer_formula": "String(params.target_val)"
+          },
+          {
+            "mode_id": "FIND_DIGIT_EXPR_INEQ",
+            "semester_lock": "HK2",
+            "params": {
+              "left_val": {
+                "min": 801,
+                "max": 898
+              },
+              "right_tail": {
+                "min": 0,
+                "max": 98
+              },
+              "unique_digit": [
+                9
+              ]
+            },
+            "prompt_template": "Tính vế trái rồi chọn chữ số duy nhất điền vào dấu ? để bất đẳng thức đúng",
+            "answer_formula": "String(params.unique_digit)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'PICK_EXTREME_EXPR' || ((params.extreme === 'min' && params.extreme_label === 'bé nhất') || (params.extreme === 'max' && params.extreme_label === 'lớn nhất'))",
+          "mode !== 'FIND_DIGIT_EXPR_INEQ' || (params.left_val >= (params.unique_digit - 1) * 100 + params.right_tail && params.left_val < params.unique_digit * 100 + params.right_tail)"
+        ],
+        "solver_spec": {
+          "type": "EXPRESSION_FILTER_AND_UNIQUE_DIGIT_SCAN",
+          "steps": [
+            "Tính chính xác giá trị vế trái (hoặc giá trị từng phương án phép tính)",
+            "Với FIND_DIGIT_EXPR_INEQ: với bất đẳng thức dạng left_val < ?tail, chỉ chữ số hàng trăm d = 9 mới bảo đảm nghiệm duy nhất (mọi d' > d cũng thỏa <); duyệt d từ 1..9 xác nhận valid_digits.length === 1",
+            "Tạo 3 phương án nhiễu sát biên (ví dụ unique_digit - 1 gây ngược chiều dấu)"
+          ],
+          "invariant": "all_options_unique === true && unique_digit_solution_count === 1 && valid_digits.length === 1 && options.length === 4"
+        },
+        "distractor_rules": [
+          "Cài phương án biên lệch đúng 1 ở hàng trăm (d = 8 tạo 811 < 813)",
+          "Với cực trị: cài 1 phương án rất gần giá trị cực trị (lệch 1–2 đơn vị)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "COMPARE_DIGIT_BOUNDARY_ERROR",
+          "mode_id": "FIND_DIGIT_EXPR_INEQ",
+          "rule_js": "Number(student.selected_value) === params.unique_digit - 1",
+          "distractor_formula": "params.unique_digit - 1",
+          "feedback_vi": "Nếu điền chữ số đó, hàng trăm bằng nhau nhưng hàng chục/đơn vị bị ngược chiều dấu so sánh nhé."
+        },
+        {
+          "code": "COMPARE_DIGIT_TOO_SMALL",
+          "mode_id": "FIND_DIGIT_EXPR_INEQ",
+          "rule_js": "Number(student.selected_value) < params.unique_digit - 1",
+          "feedback_vi": "Hãy tính chính xác vế trái trước rồi thử thay chữ số em chọn vào vế phải để kiểm tra nhé."
+        },
+        {
+          "code": "PICKED_NON_EXTREME_VALUE",
+          "mode_id": "PICK_EXTREME_EXPR",
+          "rule_js": "Number(student.selected_value) !== params.target_val",
+          "feedback_vi": "Em hãy nhẩm kết quả của cả 4 phép tính rồi so sánh lại nhé."
+        },
+        {
+          "code": "PICKED_WRONG_SUM_TARGET",
+          "mode_id": "PICK_SAME_VALUE_EXPR",
+          "rule_js": "Number(student.selected_value) !== params.target_val",
+          "feedback_vi": "Em tính lại kết quả từng phép tính xem phép nào đúng bằng số đề bài cho nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_16",
+      "name": "Chuyển đổi hai chiều Tổng các số hạng bằng nhau ↔ Phép nhân (Bài 37–38)",
+      "level": "LV1",
+      "pedagogy_goal": "Hiểu ý nghĩa phép nhân là tổng các số hạng bằng nhau và viết đúng thứ tự giá trị mỗi nhóm × số lần lấy",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn phép tính biểu diễn đúng theo yêu cầu sau:",
+      "example_mode_id": "SUM_TO_MULT_CONCEPT",
+      "public_payload_example": {
+        "prompt": "Viết tổng các số hạng bằng nhau sau thành phép nhân: 6 + 6 + 6",
+        "options": [
+          {
+            "id": "A",
+            "label": "6 × 3",
+            "val": "6x3"
+          },
+          {
+            "id": "B",
+            "label": "3 × 6",
+            "val": "3x6"
+          },
+          {
+            "id": "C",
+            "label": "6 + 3",
+            "val": "6+3"
+          },
+          {
+            "id": "D",
+            "label": "6 × 6",
+            "val": "6x6"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Số 6 được lấy 3 lần nên viết thành phép nhân 6 × 3."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "exempt_rules": [
+          "NO_NON_GRADE2_MULT_TABLES"
+        ],
+        "sub_modes": [
+          {
+            "mode_id": "SUM_TO_MULT_CONCEPT",
+            "params": {
+              "unit_val": {
+                "min": 2,
+                "max": 8
+              },
+              "repeat_count": {
+                "min": 3,
+                "max": 6
+              }
+            },
+            "prompt_template": "Viết tổng gồm {repeat_count} số hạng đều bằng {unit_val} thành phép nhân đúng thứ tự:",
+            "answer_formula": "params.unit_val + 'x' + params.repeat_count"
+          },
+          {
+            "mode_id": "MULT_TO_SUM_EVAL",
+            "params": {
+              "unit_val": {
+                "min": 2,
+                "max": 7
+              },
+              "repeat_count": {
+                "min": 3,
+                "max": 5
+              }
+            },
+            "prompt_template": "Chuyển phép nhân {unit_val} × {repeat_count} thành tổng rồi tính kết quả:",
+            "answer_formula": "String(params.unit_val * params.repeat_count)"
+          },
+          {
+            "mode_id": "ARRAY_ROW_COL_MULT",
+            "params": {
+              "rows": {
+                "min": 2,
+                "max": 5
+              },
+              "cols": {
+                "min": 3,
+                "max": 6
+              }
+            },
+            "prompt_template": "Một hình chữ nhật xếp gồm {rows} hàng, mỗi hàng {cols} chấm tròn. Phép nhân nào tính tổng số chấm theo từng hàng?",
+            "answer_formula": "params.cols + 'x' + params.rows"
+          }
+        ],
+        "constraints": [
+          "mode === 'ARRAY_ROW_COL_MULT' || (params.unit_val !== params.repeat_count && params.unit_val * params.repeat_count <= 50)",
+          "mode !== 'ARRAY_ROW_COL_MULT' || (params.rows !== params.cols && params.rows * params.cols <= 50)"
+        ],
+        "solver_spec": {
+          "type": "MULT_CONCEPT_ORDER_CHECK",
+          "steps": [
+            "Chọn unit_val khác repeat_count để phân biệt rạch ròi thứ tự thừa số",
+            "Với Bài 37–38: thừa số thứ nhất là giá trị mỗi nhóm (unit_val), thừa số thứ hai là số lần lấy (repeat_count)",
+            "Tạo 3 phương án nhiễu: đảo thứ tự thừa số, đổi sang phép cộng, và nhân chính nó"
+          ],
+          "invariant": "params.unit_val !== params.repeat_count && options.length === 4"
+        },
+        "distractor_rules": [
+          "Đảo vị trí hai thừa số (repeat_count × unit_val)",
+          "Dùng nhầm dấu cộng (unit_val + repeat_count)",
+          "Nhân lặp cùng số hạng (unit_val × unit_val)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "SWAPPED_MULT_ORDER_CONCEPT",
+          "mode_id": "SUM_TO_MULT_CONCEPT",
+          "rule_js": "String(student.selected_value) === params.repeat_count + 'x' + params.unit_val",
+          "distractor_formula": "params.repeat_count + 'x' + params.unit_val",
+          "feedback_vi": "Số được lặp lại viết trước, số lần lấy viết sau nhé."
+        },
+        {
+          "code": "CONFUSED_MULT_WITH_ADD_CONCEPT",
+          "mode_id": "SUM_TO_MULT_CONCEPT",
+          "rule_js": "String(student.selected_value) === params.unit_val + '+' + params.repeat_count",
+          "distractor_formula": "params.unit_val + '+' + params.repeat_count",
+          "feedback_vi": "Nhiều số hạng bằng nhau cộng lại thì chuyển thành phép NHÂN, không phải cộng hai số đó nhé."
+        },
+        {
+          "code": "MULT_TO_SUM_ADDED_FACTORS",
+          "mode_id": "MULT_TO_SUM_EVAL",
+          "rule_js": "Number(student.selected_value) === params.unit_val + params.repeat_count",
+          "distractor_formula": "params.unit_val + params.repeat_count",
+          "feedback_vi": "Em phải viết thành tổng các số hạng bằng nhau rồi cộng dồn chứ không lấy hai thừa số cộng với nhau nhé."
+        },
+        {
+          "code": "ARRAY_SWAPPED_ROW_COL",
+          "mode_id": "ARRAY_ROW_COL_MULT",
+          "rule_js": "String(student.selected_value) === params.rows + 'x' + params.cols",
+          "distractor_formula": "params.rows + 'x' + params.cols",
+          "feedback_vi": "Tính theo từng hàng thì lấy số chấm của 1 hàng nhân với số hàng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_17",
+      "name": "Nhận diện Thừa số, Tích & Tính tích từ tên gọi thành phần",
+      "level": "LV1",
+      "pedagogy_goal": "Gọi đúng tên thừa số, tích trong phép nhân và tính được tích khi biết hai thừa số (bảng 2 và 5)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ yêu cầu về thừa số, tích và chọn đáp án đúng:",
+      "example_mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+      "public_payload_example": {
+        "prompt": "Biết hai thừa số là 2 và 8. Tích là bao nhiêu?",
+        "options": [
+          {
+            "id": "A",
+            "label": "10",
+            "val": 10
+          },
+          {
+            "id": "B",
+            "label": "16",
+            "val": 16
+          },
+          {
+            "id": "C",
+            "label": "6",
+            "val": 6
+          },
+          {
+            "id": "D",
+            "label": "14",
+            "val": 14
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Tích của hai thừa số 2 và 8 là: 2 × 8 = 16."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "IDENTIFY_FACTOR_PRODUCT",
+            "params": {
+              "f1": [
+                2,
+                5
+              ],
+              "f2": {
+                "min": 3,
+                "max": 9
+              },
+              "prod": {
+                "min": 6,
+                "max": 45,
+                "derived": "f1 * f2"
+              }
+            },
+            "prompt_template": "Trong phép nhân {f1} × {f2} = {prod}, số nào là tích?",
+            "answer_formula": "String(params.f1 * params.f2)"
+          },
+          {
+            "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+            "params": {
+              "f1": [
+                2,
+                5
+              ],
+              "f2": {
+                "min": 3,
+                "max": 10
+              }
+            },
+            "prompt_template": "Biết hai thừa số là {f1} và {f2}. Tích là bao nhiêu?",
+            "answer_formula": "String(params.f1 * params.f2)"
+          }
+        ],
+        "constraints": [
+          "params.f1 === 2 || params.f1 === 5",
+          "params.f2 >= 3 && params.f2 <= 10",
+          "mode !== 'IDENTIFY_FACTOR_PRODUCT' || (params.prod === params.f1 * params.f2 && params.f1 !== params.f2)"
+        ],
+        "distractor_rules": [
+          "Cộng hai thừa số thay vì nhân (f1 + f2)",
+          "Trừ hai thừa số (Math.abs(f2 - f1))",
+          "Lệch 1 bước trong bảng nhân (f1 * (f2 - 1))"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CONFUSED_PRODUCT_WITH_SUM",
+          "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+          "rule_js": "Number(student.selected_value) === params.f1 + params.f2",
+          "distractor_formula": "params.f1 + params.f2",
+          "feedback_vi": "Tích là kết quả của phép NHÂN hai thừa số, không phải phép cộng nhé."
+        },
+        {
+          "code": "CONFUSED_PRODUCT_WITH_DIFF",
+          "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+          "rule_js": "Number(student.selected_value) === Math.abs(params.f2 - params.f1)",
+          "distractor_formula": "Math.abs(params.f2 - params.f1)",
+          "feedback_vi": "Muốn tìm tích ta lấy hai thừa số nhân với nhau, không làm phép trừ nhé."
+        },
+        {
+          "code": "PICKED_FACTOR_INSTEAD_OF_PRODUCT",
+          "mode_id": "IDENTIFY_FACTOR_PRODUCT",
+          "rule_js": "Number(student.selected_value) === params.f1 || Number(student.selected_value) === params.f2",
+          "feedback_vi": "Số đó là thừa số; còn TÍCH là kết quả nằm sau dấu bằng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_18",
+      "name": "Tính nhẩm Bảng nhân 2 (2 × 1 đến 2 × 10 & giao hoán n × 2)",
+      "level": "LV1",
+      "pedagogy_goal": "Thuộc và tính nhẩm chính xác bảng nhân 2 cũng như phép nhân đảo thừa số n × 2",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm nhanh phép tính trong bảng nhân 2:",
+      "example_mode_id": "MULT_TABLE_2_STD",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 2 × 7 = ?",
+        "expression": "2 × 7"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "14",
+        "solution_prompt_template": "Theo bảng nhân 2: 2 × 7 = 14."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MULT_TABLE_2_STD",
+            "params": {
+              "n": {
+                "min": 1,
+                "max": 10
+              }
+            },
+            "prompt_template": "Tính nhẩm: 2 × {n} = ?",
+            "answer_formula": "String(2 * params.n)"
+          },
+          {
+            "mode_id": "MULT_TABLE_2_COMMUTED",
+            "params": {
+              "n": {
+                "min": 3,
+                "max": 10
+              }
+            },
+            "prompt_template": "Tính nhẩm: {n} × 2 = ?",
+            "answer_formula": "String(params.n * 2)"
+          }
+        ],
+        "constraints": [
+          "params.n >= 1 && params.n <= 10"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MULT2_CONFUSED_WITH_ADD",
+          "rule_js": "params.n !== 2 && Number(student.value) === 2 + params.n",
+          "feedback_vi": "Đây là phép NHÂN với 2 chứ không phải cộng thêm 2 nhé."
+        },
+        {
+          "code": "MULT2_OFF_BY_ONE_STEP",
+          "rule_js": "Number(student.value) === 2 * (params.n - 1) || Number(student.value) === 2 * (params.n + 1)",
+          "feedback_vi": "Em đọc nhẩm lại bảng nhân 2 theo nhịp đếm thêm 2 nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_19",
+      "name": "Tính nhẩm Bảng nhân 5 (5 × 1 đến 5 × 10) & Hỗn hợp Bảng nhân 2–5",
+      "level": "LV1",
+      "pedagogy_goal": "Thuộc bảng nhân 5 và tính nhẩm linh hoạt khi trộn bảng nhân 2 và bảng nhân 5",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm nhanh kết quả phép nhân trong bảng 2 và bảng 5:",
+      "example_mode_id": "MULT_TABLE_5_STD",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 5 × 9 = ?",
+        "expression": "5 × 9"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "45",
+        "solution_prompt_template": "Theo bảng nhân 5: 5 × 9 = 45."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MULT_TABLE_5_STD",
+            "params": {
+              "n": {
+                "min": 1,
+                "max": 10
+              }
+            },
+            "prompt_template": "Tính nhẩm: 5 × {n} = ?",
+            "answer_formula": "String(5 * params.n)"
+          },
+          {
+            "mode_id": "MULT_TABLES_2_AND_5_MIX",
+            "params": {
+              "base": [
+                2,
+                5
+              ],
+              "n": {
+                "min": 1,
+                "max": 10
+              }
+            },
+            "prompt_template": "Tính nhẩm: {base} × {n} = ?",
+            "answer_formula": "String(params.base * params.n)"
+          }
+        ],
+        "constraints": [
+          "params.n >= 1 && params.n <= 10"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MULT5_CONFUSED_WITH_ADD",
+          "mode_id": "MULT_TABLE_5_STD",
+          "rule_js": "Number(student.value) === 5 + params.n",
+          "feedback_vi": "Em đang làm phép cộng thay vì phép nhân trong bảng nhân 5 rồi."
+        },
+        {
+          "code": "MULT5_OFF_BY_FIVE",
+          "mode_id": "MULT_TABLE_5_STD",
+          "rule_js": "Number(student.value) === 5 * (params.n - 1) || Number(student.value) === 5 * (params.n + 1)",
+          "feedback_vi": "Em đếm nhẩm lệch 1 bước trong bảng nhân 5 rồi. Kiểm tra lại số lần lấy nhé."
+        },
+        {
+          "code": "MULT_MIX_CONFUSED_WITH_ADD",
+          "mode_id": "MULT_TABLES_2_AND_5_MIX",
+          "rule_js": "!(params.base === 2 && params.n === 2) && Number(student.value) === params.base + params.n",
+          "feedback_vi": "Nhớ đây là phép nhân (dấu ×), không phải phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_20",
+      "name": "Tính nhẩm Phép nhân 2 và 5 kèm đơn vị đo lường (cm, dm, m, kg, l)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đúng tích trong bảng nhân 2 và 5 có kèm đơn vị đo lường và ghi đủ tên đơn vị",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn kết quả đúng có kèm đơn vị đo cho phép nhân sau:",
+      "example_mode_id": "MULT_2_WITH_UNIT",
+      "public_payload_example": {
+        "prompt": "Tính: 2 kg × 6 = ?",
+        "options": [
+          {
+            "id": "A",
+            "label": "12",
+            "val": "12"
+          },
+          {
+            "id": "B",
+            "label": "8 kg",
+            "val": "8 kg"
+          },
+          {
+            "id": "C",
+            "label": "12 kg",
+            "val": "12 kg"
+          },
+          {
+            "id": "D",
+            "label": "10 kg",
+            "val": "10 kg"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "2 × 6 = 12, giữ nguyên đơn vị kg nên 2 kg × 6 = 12 kg."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MULT_2_WITH_UNIT",
+            "params": {
+              "base": [
+                2
+              ],
+              "n": {
+                "min": 3,
+                "max": 10
+              },
+              "unit": [
+                "cm",
+                "dm",
+                "m",
+                "kg",
+                "l"
+              ]
+            },
+            "prompt_template": "Tính: {base} {unit} × {n} = ?",
+            "answer_formula": "String(params.base * params.n) + ' ' + params.unit"
+          },
+          {
+            "mode_id": "MULT_5_WITH_UNIT",
+            "params": {
+              "base": [
+                5
+              ],
+              "n": {
+                "min": 2,
+                "max": 10
+              },
+              "unit": [
+                "cm",
+                "dm",
+                "m",
+                "kg",
+                "l"
+              ]
+            },
+            "prompt_template": "Tính: {base} {unit} × {n} = ?",
+            "answer_formula": "String(params.base * params.n) + ' ' + params.unit"
+          }
+        ],
+        "constraints": [
+          "params.base === 2 || params.base === 5",
+          "params.n >= 2 && params.n <= 10"
+        ],
+        "distractor_rules": [
+          "Bỏ quên đơn vị đo",
+          "Cộng hai số thay vì nhân",
+          "Nhẩm lệch 1 bước trong bảng nhân"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MULT_UNIT_DROPPED",
+          "rule_js": "String(student.selected_value) === String(params.base * params.n)",
+          "distractor_formula": "String(params.base * params.n)",
+          "feedback_vi": "Em tính đúng số nhưng quên viết kèm đơn vị đo ở kết quả nhé."
+        },
+        {
+          "code": "MULT_UNIT_ADDED_INSTEAD",
+          "rule_js": "String(student.selected_value) === String(params.base + params.n) + ' ' + params.unit",
+          "distractor_formula": "String(params.base + params.n) + ' ' + params.unit",
+          "feedback_vi": "Đây là phép nhân chứ không phải phép cộng nhé."
+        },
+        {
+          "code": "MULT_UNIT_OFF_BY_ONE_STEP",
+          "rule_js": "String(student.selected_value) === String(params.base * (params.n - 1)) + ' ' + params.unit",
+          "distractor_formula": "String(params.base * (params.n - 1)) + ' ' + params.unit",
+          "feedback_vi": "Em đọc lại bảng nhân để không nhẩm thiếu một bước nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_21",
+      "name": "Liên hệ Nhân–Chia (từ 1 phép nhân / 3 thẻ số viết phép chia trong bảng 2 và 5)",
+      "level": "LV2",
+      "pedagogy_goal": "Hiểu quan hệ nghịch đảo giữa phép nhân và phép chia trong bảng 2 và bảng 5",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Dựa vào mối liên hệ giữa phép nhân và phép chia, điền số thích hợp vào ô trống:",
+      "example_mode_id": "MULT_TO_DIV_PAIR_2_5",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_21",
+        "prompt": "Từ phép nhân 2 × 5 = 10, hãy hoàn thành hai phép chia tương ứng:",
+        "data": {
+          "mode": "FACT_FAMILY_MULDIV",
+          "sourceExpr": "2 × 5 = 10",
+          "steps": [
+            {
+              "tokens": [
+                "10 : 2 =",
+                {
+                  "slotId": "s1",
+                  "editable": true
+                }
+              ]
+            },
+            {
+              "tokens": [
+                "10 : 5 =",
+                {
+                  "slotId": "s2",
+                  "editable": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:5,s2:2",
+        "solution_prompt_template": "Vì 2 × 5 = 10 nên 10 : 2 = 5 và 10 : 5 = 2."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MULT_TO_DIV_PAIR_2_5",
+            "params": {
+              "f1": [
+                2
+              ],
+              "f2": [
+                5
+              ],
+              "prod": [
+                10
+              ]
+            },
+            "prompt_template": "Từ phép nhân {f1} × {f2} = {prod}, hoàn thành hai phép chia tương ứng:",
+            "answer_formula": "'s1:' + params.f2 + ',s2:' + params.f1"
+          },
+          {
+            "mode_id": "CARDS_TO_DIV_2_5",
+            "params": {
+              "divisor": [
+                2,
+                5
+              ],
+              "quotient": {
+                "min": 2,
+                "max": 10
+              },
+              "dividend": {
+                "min": 4,
+                "max": 50,
+                "derived": "divisor * quotient"
+              }
+            },
+            "prompt_template": "Từ phép nhân {divisor} × {quotient} = {dividend}, viết phép chia cho {divisor}:",
+            "answer_formula": "'s1:' + (params.divisor * params.quotient) + ',s2:' + params.quotient"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MULT_TO_DIV_PAIR_2_5' || (params.f1 === 2 && params.f2 === 5 && params.prod === params.f1 * params.f2)",
+          "mode !== 'CARDS_TO_DIV_2_5' || ((params.divisor === 2 || params.divisor === 5) && params.dividend === params.divisor * params.quotient)"
+        ],
+        "solver_spec": {
+          "type": "FACT_FAMILY_2_5_GUARD",
+          "steps": [
+            "Khóa chặt số chia trong tập {2, 5} để mọi phép chia đều thuộc bảng chia 2 và bảng chia 5 lớp 2",
+            "Với cặp 2 phép chia nghịch đảo, dùng cặp {2, 5} (tích 10)",
+            "Với 1 phép chia từ phép nhân hoặc 3 thẻ, chia tích cho đúng thừa số thuộc {2, 5}"
+          ],
+          "invariant": "all_divisors_in_2_or_5 === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "SWAPPED_QUOTIENTS_IN_PAIR",
+          "mode_id": "MULT_TO_DIV_PAIR_2_5",
+          "rule_js": "Number(student.map.s1) === params.f1 && Number(student.map.s2) === params.f2",
+          "feedback_vi": "Lấy tích chia cho thừa số này thì được thừa số kia, em bị đảo hai thương rồi nhé."
+        },
+        {
+          "code": "PUT_DIVISOR_AS_DIVIDEND",
+          "mode_id": "CARDS_TO_DIV_2_5",
+          "rule_js": "Number(student.map.s1) === params.quotient",
+          "feedback_vi": "Trong phép chia tương ứng, TÍCH (số lớn nhất) phải đứng ở vị trí số bị chia đầu tiên nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_22",
+      "name": "Nhận diện Số bị chia, Số chia, Thương & Tính thương từ tên gọi thành phần",
+      "level": "LV1",
+      "pedagogy_goal": "Phân biệt số bị chia, số chia, thương và tính thương khi biết số bị chia, số chia (bảng 2 và 5)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ yêu cầu về số bị chia, số chia, thương rồi chọn đáp án đúng:",
+      "example_mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+      "public_payload_example": {
+        "prompt": "Biết số bị chia là 35 và số chia là 5. Thương là bao nhiêu?",
+        "options": [
+          {
+            "id": "A",
+            "label": "30",
+            "val": 30
+          },
+          {
+            "id": "B",
+            "label": "40",
+            "val": 40
+          },
+          {
+            "id": "C",
+            "label": "7",
+            "val": 7
+          },
+          {
+            "id": "D",
+            "label": "6",
+            "val": 6
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "C",
+        "solution_prompt_template": "Thương = Số bị chia : Số chia = 35 : 5 = 7."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "IDENTIFY_DIV_TERMS",
+            "params": {
+              "divisor": [
+                2,
+                5
+              ],
+              "quotient": {
+                "min": 3,
+                "max": 9
+              },
+              "dividend": {
+                "min": 6,
+                "max": 45,
+                "derived": "divisor * quotient"
+              }
+            },
+            "prompt_template": "Trong phép chia {dividend} : {divisor} = {quotient}, số nào là số bị chia?",
+            "answer_formula": "String(params.divisor * params.quotient)"
+          },
+          {
+            "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+            "params": {
+              "divisor": [
+                2,
+                5
+              ],
+              "quotient": {
+                "min": 2,
+                "max": 10
+              },
+              "dividend": {
+                "min": 4,
+                "max": 50,
+                "derived": "divisor * quotient"
+              }
+            },
+            "prompt_template": "Biết số bị chia là {dividend} và số chia là {divisor}. Thương là bao nhiêu?",
+            "answer_formula": "String(params.quotient)"
+          }
+        ],
+        "constraints": [
+          "params.divisor === 2 || params.divisor === 5",
+          "params.quotient >= 2 && params.quotient <= 10",
+          "params.divisor !== params.quotient",
+          "params.dividend === params.divisor * params.quotient"
+        ],
+        "distractor_rules": [
+          "Trừ hai số (dividend - divisor)",
+          "Cộng hai số (dividend + divisor)",
+          "Lệch 1 đơn vị ở thương (quotient - 1)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CONFUSED_QUOTIENT_WITH_DIFF",
+          "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+          "rule_js": "Number(student.selected_value) === params.divisor * params.quotient - params.divisor",
+          "distractor_formula": "params.divisor * params.quotient - params.divisor",
+          "feedback_vi": "Thương là kết quả của phép CHIA, không phải lấy số bị chia trừ đi số chia nhé."
+        },
+        {
+          "code": "CONFUSED_QUOTIENT_WITH_SUM",
+          "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+          "rule_js": "Number(student.selected_value) === params.divisor * params.quotient + params.divisor",
+          "distractor_formula": "params.divisor * params.quotient + params.divisor",
+          "feedback_vi": "Muốn tìm thương em lấy số bị chia chia cho số chia nhé."
+        },
+        {
+          "code": "CONFUSED_DIVIDEND_WITH_DIVISOR",
+          "mode_id": "IDENTIFY_DIV_TERMS",
+          "rule_js": "Number(student.selected_value) === params.divisor",
+          "distractor_formula": "params.divisor",
+          "feedback_vi": "Số đứng ngay sau dấu chia là số chia; số đứng ĐẦU TIÊN trước dấu chia mới là số bị chia nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_23",
+      "name": "Tính nhẩm Bảng chia 2 (2 : 2 đến 20 : 2)",
+      "level": "LV1",
+      "pedagogy_goal": "Thuộc và tính nhẩm nhanh, chính xác toàn bộ bảng chia 2 dựa vào bảng nhân 2",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm kết quả phép tính trong bảng chia 2:",
+      "example_mode_id": "DIV_TABLE_2_HIGH",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 14 : 2 = ?",
+        "expression": "14 : 2"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "7",
+        "solution_prompt_template": "Vì 2 × 7 = 14 nên 14 : 2 = 7."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DIV_TABLE_2_LOW",
+            "params": {
+              "q": {
+                "min": 1,
+                "max": 5
+              },
+              "dividend": {
+                "derived": "2 * q"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {dividend} : 2 = ?",
+            "answer_formula": "String(params.q)"
+          },
+          {
+            "mode_id": "DIV_TABLE_2_HIGH",
+            "params": {
+              "q": {
+                "min": 6,
+                "max": 10
+              },
+              "dividend": {
+                "derived": "2 * q"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {dividend} : 2 = ?",
+            "answer_formula": "String(params.q)"
+          }
+        ],
+        "constraints": [
+          "params.q >= 1 && params.q <= 10",
+          "params.dividend === 2 * params.q"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIV2_SUBTRACTED_TWO",
+          "rule_js": "params.q > 2 && Number(student.value) === 2 * params.q - 2",
+          "feedback_vi": "Em đang lấy số đó trừ đi 2 chứ không phải chia cho 2 nhé."
+        },
+        {
+          "code": "DIV2_SELF_EQUAL_ZERO",
+          "mode_id": "DIV_TABLE_2_LOW",
+          "rule_js": "params.q === 1 && Number(student.value) === 0",
+          "feedback_vi": "2 chia 2 bằng 1 (vì 2 × 1 = 2), không phải bằng 0 nhé."
+        },
+        {
+          "code": "DIV2_MULTIPLIED_INSTEAD",
+          "rule_js": "Number(student.value) === 4 * params.q",
+          "feedback_vi": "Đây là phép CHIA cho 2, không phải nhân đôi lên nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_24",
+      "name": "Tính nhẩm Bảng chia 5 (5 : 5 đến 50 : 5) & Hỗn hợp 4 bảng Nhân/Chia 2 và 5",
+      "level": "LV2",
+      "pedagogy_goal": "Thuộc bảng chia 5 và tính nhẩm chính xác hỗn hợp cả 4 bảng nhân, chia 2 và 5",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhẩm nhanh phép tính trong bảng chia 5 và bảng nhân, chia 2 và 5:",
+      "example_mode_id": "DIV_TABLE_5_STD",
+      "public_payload_example": {
+        "prompt": "Tính nhẩm: 30 : 5 = ?",
+        "expression": "30 : 5"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "6",
+        "solution_prompt_template": "Vì 5 × 6 = 30 nên 30 : 5 = 6."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DIV_TABLE_5_STD",
+            "params": {
+              "q": {
+                "min": 1,
+                "max": 10
+              },
+              "dividend": {
+                "derived": "5 * q"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {dividend} : 5 = ?",
+            "answer_formula": "String(params.q)"
+          },
+          {
+            "mode_id": "MIXED_MULDIV_2_5",
+            "params": {
+              "base": [
+                2,
+                5
+              ],
+              "k": {
+                "min": 1,
+                "max": 10
+              },
+              "op": [
+                "×",
+                ":"
+              ],
+              "expr": {
+                "derived": "op === '×' ? base + ' × ' + k : (base * k) + ' : ' + base"
+              }
+            },
+            "prompt_template": "Tính nhẩm: {expr} = ?",
+            "answer_formula": "String(params.op === '×' ? params.base * params.k : params.k)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DIV_TABLE_5_STD' || (params.q >= 1 && params.q <= 10 && params.dividend === 5 * params.q)",
+          "mode !== 'MIXED_MULDIV_2_5' || ((params.base === 2 || params.base === 5) && params.k >= 1 && params.k <= 10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIV5_SUBTRACTED_FIVE",
+          "mode_id": "DIV_TABLE_5_STD",
+          "rule_js": "params.q > 1 && Number(student.value) === 5 * params.q - 5",
+          "feedback_vi": "Em đang làm phép trừ cho 5 thay vì phép chia cho 5 nhé."
+        },
+        {
+          "code": "DIV5_SELF_EQUAL_ZERO",
+          "mode_id": "DIV_TABLE_5_STD",
+          "rule_js": "params.q === 1 && Number(student.value) === 0",
+          "feedback_vi": "5 chia 5 bằng 1 (vì 5 × 1 = 5), không phải bằng 0 nhé."
+        },
+        {
+          "code": "MIXED_CONFUSED_DIV2_AND_DIV5",
+          "mode_id": "MIXED_MULDIV_2_5",
+          "rule_js": "params.op === ':' && (params.base * params.k) % 10 === 0 && Number(student.value) === (params.base === 2 ? (params.base * params.k) / 5 : (params.base * params.k) / 2)",
+          "feedback_vi": "Em nhìn kỹ số chia là 2 hay 5 nhé (ví dụ 10 : 2 = 5 nhưng 10 : 5 = 2)."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_25",
+      "name": "Tính nhẩm Phép chia 2 và 5 kèm đơn vị đo lường (cm, dm, m, kg, l)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đúng thương trong bảng chia 2 và 5 có kèm đơn vị đo lường và viết đủ tên đơn vị",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Chọn kết quả đúng kèm đơn vị đo cho phép chia sau:",
+      "example_mode_id": "DIV_5_WITH_UNIT",
+      "public_payload_example": {
+        "prompt": "Tính: 20 kg : 5 = ?",
+        "options": [
+          {
+            "id": "A",
+            "label": "4",
+            "val": "4"
+          },
+          {
+            "id": "B",
+            "label": "4 kg",
+            "val": "4 kg"
+          },
+          {
+            "id": "C",
+            "label": "15 kg",
+            "val": "15 kg"
+          },
+          {
+            "id": "D",
+            "label": "5 kg",
+            "val": "5 kg"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "20 : 5 = 4, giữ nguyên đơn vị kg nên 20 kg : 5 = 4 kg."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DIV_2_WITH_UNIT",
+            "params": {
+              "divisor": [
+                2
+              ],
+              "q": {
+                "min": 4,
+                "max": 10
+              },
+              "unit": [
+                "cm",
+                "dm",
+                "m",
+                "kg",
+                "l"
+              ],
+              "dividend": {
+                "derived": "divisor * q"
+              }
+            },
+            "prompt_template": "Tính: {dividend} {unit} : {divisor} = ?",
+            "answer_formula": "String(params.q) + ' ' + params.unit"
+          },
+          {
+            "mode_id": "DIV_5_WITH_UNIT",
+            "params": {
+              "divisor": [
+                5
+              ],
+              "q": {
+                "min": 2,
+                "max": 10
+              },
+              "unit": [
+                "cm",
+                "dm",
+                "m",
+                "kg",
+                "l"
+              ],
+              "dividend": {
+                "derived": "divisor * q"
+              }
+            },
+            "prompt_template": "Tính: {dividend} {unit} : {divisor} = ?",
+            "answer_formula": "String(params.q) + ' ' + params.unit"
+          }
+        ],
+        "constraints": [
+          "params.divisor === 2 || params.divisor === 5",
+          "params.dividend === params.divisor * params.q",
+          "mode !== 'DIV_2_WITH_UNIT' || params.q >= 4"
+        ],
+        "distractor_rules": [
+          "Bỏ quên đơn vị đo sau thương",
+          "Trừ đi số chia thay vì chia",
+          "Lệch thương 1 đơn vị"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DIV_UNIT_DROPPED",
+          "rule_js": "String(student.selected_value) === String(params.q)",
+          "distractor_formula": "String(params.q)",
+          "feedback_vi": "Em tính đúng số nhưng nhớ ghi đủ đơn vị đo vào kết quả nhé."
+        },
+        {
+          "code": "DIV_UNIT_SUBTRACTED_INSTEAD",
+          "rule_js": "String(student.selected_value) === String(params.divisor * params.q - params.divisor) + ' ' + params.unit",
+          "distractor_formula": "String(params.divisor * params.q - params.divisor) + ' ' + params.unit",
+          "feedback_vi": "Đây là phép chia, em không lấy số bị chia trừ đi số chia nhé."
+        },
+        {
+          "code": "DIV_UNIT_OFF_BY_ONE",
+          "rule_js": "String(student.selected_value) === String(params.q + 1) + ' ' + params.unit",
+          "distractor_formula": "String(params.q + 1) + ' ' + params.unit",
+          "feedback_vi": "Em nhẩm lại bảng chia để tìm thương thật chính xác nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D04_26",
+      "name": "Chuỗi tính nhẩm xuôi 2 bước theo mũi tên (Cộng/Trừ & Nhân/Chia 2, 5)",
+      "level": "LV3",
+      "pedagogy_goal": "Thực hiện liên hoàn 2 phép tính nhẩm nối tiếp theo sơ đồ mũi tên xuôi cùng nhóm phép tính",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "STEP_EXPR_BOARD"
+      },
+      "prompt_template": "Tính nhẩm liên tiếp theo chiều mũi tên và điền số vào hai ô trống:",
+      "example_mode_id": "ARROW_MULDIV_2_5_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "STEP_EXPR_BOARD",
+        "variantId": "D04_26",
+        "prompt": "Hoàn thành chuỗi mũi tên chia liên tiếp từ 16:",
+        "data": {
+          "mode": "ARROW_CHAIN_2STEP",
+          "startVal": 16,
+          "arrows": [
+            {
+              "label": ": 2",
+              "targetSlotId": "s1"
+            },
+            {
+              "label": ": 2",
+              "targetSlotId": "s2"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "s1"
+            },
+            {
+              "id": "s2"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "s1:8,s2:4",
+        "solution_prompt_template": "16 : 2 = 8; tiếp tục lấy 8 : 2 = 4."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ARROW_ADDSUB_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "start": {
+                "min": 6,
+                "max": 18
+              },
+              "d1": {
+                "min": 3,
+                "max": 9
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              },
+              "op1": [
+                "+",
+                "-"
+              ],
+              "op2": [
+                "+",
+                "-"
+              ]
+            },
+            "prompt_template": "Tính liên tiếp theo mũi tên từ {start} qua {op1} {d1} rồi {op2} {d2}:",
+            "answer_formula": "'s1:' + (params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) + ',s2:' + ((params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) + (params.op2 === '+' ? params.d2 : -params.d2))"
+          },
+          {
+            "mode_id": "ARROW_MULDIV_2_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "start": [
+                4,
+                8,
+                12,
+                16,
+                20,
+                40
+              ],
+              "k1": [
+                2,
+                5
+              ],
+              "k2": [
+                2,
+                5
+              ],
+              "op1": [
+                "×",
+                ":"
+              ],
+              "op2": [
+                "×",
+                ":"
+              ]
+            },
+            "prompt_template": "Tính liên tiếp theo mũi tên từ {start} qua {op1} {k1} rồi {op2} {k2}:",
+            "answer_formula": "'s1:' + (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) + ',s2:' + (params.op2 === '×' ? (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) * params.k2 : (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) / params.k2)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ARROW_ADDSUB_HK1' || ((params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) >= 1 && (params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) <= 20 && ((params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) + (params.op2 === '+' ? params.d2 : -params.d2)) >= 1 && ((params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) + (params.op2 === '+' ? params.d2 : -params.d2)) <= 20)",
+          "mode !== 'ARROW_MULDIV_2_5_HK2' || ((params.op1 === '×' ? (params.start <= 10 && params.start * params.k1 <= 50) : (params.start % params.k1 === 0 && params.start / params.k1 >= 1 && params.start / params.k1 <= 10)) && (params.op2 === '×' ? ((params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) <= 10 && (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) * params.k2 <= 50) : ((params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) % params.k2 === 0 && (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) / params.k2 >= 1 && (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) / params.k2 <= 10)))"
+        ],
+        "solver_spec": {
+          "type": "ARROW_CHAIN_INTEGRITY_VALIDATOR",
+          "steps": [
+            "Không trộn phép cộng/trừ với phép nhân/chia trong cùng một chuỗi mũi tên",
+            "Với ARROW_MULDIV_2_5_HK2: kiểm tra cả hai bước đều thuộc bảng nhân/chia 2 hoặc 5, chia hết tuyệt đối và tích <= 50",
+            "Với ARROW_ADDSUB_HK1: kiểm tra kết quả hai bước đều nằm trong [1, 20]"
+          ],
+          "invariant": "Number.isInteger(step1) && Number.isInteger(step2) && step1 >= 1 && step2 >= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ARROW_APPLIED_STEP2_TO_START",
+          "mode_id": "ARROW_MULDIV_2_5_HK2",
+          "rule_js": "Number(student.map.s1) === (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1) && Number(student.map.s2) === (params.op2 === '×' ? params.start * params.k2 : params.start / params.k2)",
+          "feedback_vi": "Ở ô thứ hai, em phải lấy kết quả của ô thứ nhất để tính tiếp chứ không quay lại lấy số ban đầu nhé."
+        },
+        {
+          "code": "ARROW_STEP1_MULDIV_WRONG",
+          "mode_id": "ARROW_MULDIV_2_5_HK2",
+          "rule_js": "Number(student.map.s1) !== (params.op1 === '×' ? params.start * params.k1 : params.start / params.k1)",
+          "feedback_vi": "Em tính lại bước mũi tên thứ nhất trước nhé."
+        },
+        {
+          "code": "ARROW_HK1_APPLIED_STEP2_TO_START",
+          "mode_id": "ARROW_ADDSUB_HK1",
+          "rule_js": "Number(student.map.s1) === (params.op1 === '+' ? params.start + params.d1 : params.start - params.d1) && Number(student.map.s2) === (params.op2 === '+' ? params.start + params.d2 : params.start - params.d2)",
+          "feedback_vi": "Hãy lấy kết quả vừa tìm được ở ô thứ nhất rồi thực hiện tiếp mũi tên thứ hai nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "+",
+      "read_as": "cộng"
+    },
+    {
+      "symbol": "-",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "=",
+      "read_as": "bằng"
+    },
+    {
+      "symbol": ">",
+      "read_as": "lớn hơn"
+    },
+    {
+      "symbol": "<",
+      "read_as": "bé hơn"
+    },
+    {
+      "symbol": "?",
+      "read_as": "ô trống"
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D04_01_PASS",
+      "variant_id": "D04_01",
+      "mode_id": "SPLIT_ADD_9_8",
+      "example_params": {
+        "a": 9,
+        "b": 5
+      },
+      "student_input": "s1:1,s2:4,s3:4,s4:14",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_01_FAIL_COMPLEMENT",
+      "variant_id": "D04_01",
+      "mode_id": "SPLIT_ADD_9_8",
+      "example_params": {
+        "a": 9,
+        "b": 5
+      },
+      "student_input": "s1:2,s2:3,s3:3,s4:13",
+      "expected_grade": false,
+      "expected_hook": "WRONG_MAKE_TEN_COMPLEMENT"
+    },
+    {
+      "id": "TV_D04_01_FAIL_ADD_FULL",
+      "variant_id": "D04_01",
+      "mode_id": "SPLIT_ADD_9_8",
+      "example_params": {
+        "a": 9,
+        "b": 5
+      },
+      "student_input": "s1:1,s2:5,s3:5,s4:15",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_SUBTRACT_COMPLEMENT_FROM_SECOND"
+    },
+    {
+      "id": "TV_D04_02_PASS",
+      "variant_id": "D04_02",
+      "mode_id": "ADD_OVER10_7_6_5",
+      "example_params": {
+        "a": 6,
+        "b": 7
+      },
+      "student_input": "13",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_02_FAIL_NO_TEN",
+      "variant_id": "D04_02",
+      "mode_id": "ADD_OVER10_7_6_5",
+      "example_params": {
+        "a": 6,
+        "b": 7
+      },
+      "student_input": "3",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_TEN_CARRY_PV20"
+    },
+    {
+      "id": "TV_D04_02_FAIL_OFF1",
+      "variant_id": "D04_02",
+      "mode_id": "ADD_OVER10_7_6_5",
+      "example_params": {
+        "a": 6,
+        "b": 7
+      },
+      "student_input": "12",
+      "expected_grade": false,
+      "expected_hook": "OFF_BY_ONE_COUNT_ON"
+    },
+    {
+      "id": "TV_D04_03_PASS",
+      "variant_id": "D04_03",
+      "mode_id": "SPLIT_MINUEND_KNTT",
+      "example_params": {
+        "a": 12,
+        "b": 4,
+        "ones": 2
+      },
+      "student_input": "s1:6,s2:6,s3:8",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_03_FAIL_NO_ADD_ONES",
+      "variant_id": "D04_03",
+      "mode_id": "SPLIT_MINUEND_KNTT",
+      "example_params": {
+        "a": 12,
+        "b": 4,
+        "ones": 2
+      },
+      "student_input": "s1:6,s2:6,s3:6",
+      "expected_grade": false,
+      "expected_hook": "SUB_FORGOT_ADD_ONES_BACK"
+    },
+    {
+      "id": "TV_D04_03_FAIL_SUB_ONES",
+      "variant_id": "D04_03",
+      "mode_id": "SPLIT_MINUEND_KNTT",
+      "example_params": {
+        "a": 12,
+        "b": 4,
+        "ones": 2
+      },
+      "student_input": "s1:6,s2:6,s3:4",
+      "expected_grade": false,
+      "expected_hook": "SUB_SUBTRACTED_ONES_INSTEAD_OF_ADDING"
+    },
+    {
+      "id": "TV_D04_04_PASS",
+      "variant_id": "D04_04",
+      "mode_id": "SUB_OVER10_TABLE",
+      "example_params": {
+        "a": 15,
+        "b": 8
+      },
+      "student_input": "7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_04_FAIL_INVERTED",
+      "variant_id": "D04_04",
+      "mode_id": "SUB_OVER10_TABLE",
+      "example_params": {
+        "a": 15,
+        "b": 8
+      },
+      "student_input": "13",
+      "expected_grade": false,
+      "expected_hook": "INVERTED_ONES_IN_TEEN_SUB"
+    },
+    {
+      "id": "TV_D04_04_FAIL_OFF1",
+      "variant_id": "D04_04",
+      "mode_id": "SUB_OVER10_TABLE",
+      "example_params": {
+        "a": 15,
+        "b": 8
+      },
+      "student_input": "6",
+      "expected_grade": false,
+      "expected_hook": "SUB_OFF_BY_ONE"
+    },
+    {
+      "id": "TV_D04_05_PASS",
+      "variant_id": "D04_05",
+      "mode_id": "ROUND_TENS_PV100",
+      "example_params": {
+        "a": 40,
+        "b": 60,
+        "op": "+"
+      },
+      "student_input": "100",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_05_FAIL_DROP0",
+      "variant_id": "D04_05",
+      "mode_id": "ROUND_TENS_PV100",
+      "example_params": {
+        "a": 40,
+        "b": 60,
+        "op": "+"
+      },
+      "student_input": "10",
+      "expected_grade": false,
+      "expected_hook": "DROPPED_TRAILING_ZERO_TENS"
+    },
+    {
+      "id": "TV_D04_05_FAIL_OP",
+      "variant_id": "D04_05",
+      "mode_id": "ROUND_TENS_PV100",
+      "example_params": {
+        "a": 40,
+        "b": 60,
+        "op": "+"
+      },
+      "student_input": "20",
+      "expected_grade": false,
+      "expected_hook": "WRONG_OP_ROUND_TENS"
+    },
+    {
+      "id": "TV_D04_06_PASS",
+      "variant_id": "D04_06",
+      "mode_id": "COMPLEMENT_TO_1000",
+      "example_params": {
+        "b": 400
+      },
+      "student_input": "600",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_06_FAIL_DROP1",
+      "variant_id": "D04_06",
+      "mode_id": "COMPLEMENT_TO_1000",
+      "example_params": {
+        "b": 400
+      },
+      "student_input": "60",
+      "expected_grade": false,
+      "expected_hook": "MISSING_ONE_ZERO_HUNDREDS"
+    },
+    {
+      "id": "TV_D04_06_FAIL_DROP2",
+      "variant_id": "D04_06",
+      "mode_id": "COMPLEMENT_TO_1000",
+      "example_params": {
+        "b": 400
+      },
+      "student_input": "6",
+      "expected_grade": false,
+      "expected_hook": "MISSING_TWO_ZEROS_HUNDREDS"
+    },
+    {
+      "id": "TV_D04_07_PASS",
+      "variant_id": "D04_07",
+      "mode_id": "ROUND_TENS_PV1000",
+      "example_params": {
+        "a": 320,
+        "b": 50,
+        "op": "+"
+      },
+      "student_input": "370",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_07_FAIL_HUNDRED",
+      "variant_id": "D04_07",
+      "mode_id": "ROUND_TENS_PV1000",
+      "example_params": {
+        "a": 320,
+        "b": 50,
+        "op": "+"
+      },
+      "student_input": "820",
+      "expected_grade": false,
+      "expected_hook": "ADDED_TENS_TO_HUNDREDS"
+    },
+    {
+      "id": "TV_D04_07_FAIL_DROP0",
+      "variant_id": "D04_07",
+      "mode_id": "ROUND_TENS_PV1000",
+      "example_params": {
+        "a": 320,
+        "b": 50,
+        "op": "+"
+      },
+      "student_input": "37",
+      "expected_grade": false,
+      "expected_hook": "DROPPED_TRAILING_ZERO_PV1000"
+    },
+    {
+      "id": "TV_D04_08_PASS",
+      "variant_id": "D04_08",
+      "mode_id": "GROUP_PAIR_PV20",
+      "example_params": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "student_input": "15",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_08_FAIL_FORGOT_THIRD",
+      "variant_id": "D04_08",
+      "mode_id": "GROUP_PAIR_PV20",
+      "example_params": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "student_input": "12",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_THIRD_ADDEND"
+    },
+    {
+      "id": "TV_D04_09_PASS",
+      "variant_id": "D04_09",
+      "mode_id": "EXPR_PV20_MIXED",
+      "example_params": {
+        "a": 10,
+        "b": 2,
+        "c": 5,
+        "op1": "-",
+        "op2": "+"
+      },
+      "student_input": "s1:8,s2:13",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_09_FAIL_RTL",
+      "variant_id": "D04_09",
+      "mode_id": "EXPR_PV20_MIXED",
+      "example_params": {
+        "a": 10,
+        "b": 2,
+        "c": 5,
+        "op1": "-",
+        "op2": "+"
+      },
+      "student_input": "s1:7,s2:3",
+      "expected_grade": false,
+      "expected_hook": "EXPR_RIGHT_TO_LEFT_EVAL_ERROR"
+    },
+    {
+      "id": "TV_D04_10_PASS",
+      "variant_id": "D04_10",
+      "mode_id": "EXPR_PV100_REGROUP",
+      "example_params": {
+        "a": 90,
+        "b": 40,
+        "c": 26,
+        "op1": "-",
+        "op2": "-"
+      },
+      "student_input": "s1:50,s2:24",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_10_FAIL_RTL",
+      "variant_id": "D04_10",
+      "mode_id": "EXPR_PV100_REGROUP",
+      "example_params": {
+        "a": 90,
+        "b": 40,
+        "c": 26,
+        "op1": "-",
+        "op2": "-"
+      },
+      "student_input": "s1:14,s2:76",
+      "expected_grade": false,
+      "expected_hook": "EXPR_PV100_RIGHT_TO_LEFT"
+    },
+    {
+      "id": "TV_D04_10_FAIL_BORROW",
+      "variant_id": "D04_10",
+      "mode_id": "EXPR_PV100_REGROUP",
+      "example_params": {
+        "a": 90,
+        "b": 40,
+        "c": 26,
+        "op1": "-",
+        "op2": "-"
+      },
+      "student_input": "s1:50,s2:34",
+      "expected_grade": false,
+      "expected_hook": "EXPR_PV100_STEP2_FORGOT_BORROW"
+    },
+    {
+      "id": "TV_D04_11_PASS",
+      "variant_id": "D04_11",
+      "mode_id": "EXPR_PV1000_MAX1_REGROUP",
+      "example_params": {
+        "a": 350,
+        "b": 42,
+        "c": 105,
+        "op1": "+",
+        "op2": "-"
+      },
+      "student_input": "s1:392,s2:287",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_11_FAIL_BORROW",
+      "variant_id": "D04_11",
+      "mode_id": "EXPR_PV1000_MAX1_REGROUP",
+      "example_params": {
+        "a": 350,
+        "b": 42,
+        "c": 105,
+        "op1": "+",
+        "op2": "-"
+      },
+      "student_input": "s1:392,s2:297",
+      "expected_grade": false,
+      "expected_hook": "PV1000_STEP2_FORGOT_BORROW_TEN"
+    },
+    {
+      "id": "TV_D04_12_PASS",
+      "variant_id": "D04_12",
+      "mode_id": "EXPR_UNIT_HK1_KG_L_CM",
+      "example_params": {
+        "a": 15,
+        "b": 8,
+        "c": 30,
+        "op1": "+",
+        "op2": "+",
+        "unit": "l"
+      },
+      "student_input": "A",
+      "selected_value": "53 l",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_12_FAIL_DROP_UNIT",
+      "variant_id": "D04_12",
+      "mode_id": "EXPR_UNIT_HK1_KG_L_CM",
+      "example_params": {
+        "a": 15,
+        "b": 8,
+        "c": 30,
+        "op1": "+",
+        "op2": "+",
+        "unit": "l"
+      },
+      "student_input": "B",
+      "selected_value": "53",
+      "expected_grade": false,
+      "expected_hook": "EXPR_MEASURE_UNIT_DROPPED"
+    },
+    {
+      "id": "TV_D04_12_FAIL_WRONG_UNIT",
+      "variant_id": "D04_12",
+      "mode_id": "EXPR_UNIT_HK1_KG_L_CM",
+      "example_params": {
+        "a": 15,
+        "b": 8,
+        "c": 30,
+        "op1": "+",
+        "op2": "+",
+        "unit": "l"
+      },
+      "student_input": "D",
+      "selected_value": "53 kg",
+      "expected_grade": false,
+      "expected_hook": "EXPR_MEASURE_WRONG_UNIT_NAME"
+    },
+    {
+      "id": "TV_D04_13_PASS",
+      "variant_id": "D04_13",
+      "mode_id": "EQUAL_ADDENDS_2D",
+      "example_params": {
+        "addend": 24,
+        "count": 3
+      },
+      "student_input": "s1:48,s2:72",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_13_FAIL_COUNT_DRIFT",
+      "variant_id": "D04_13",
+      "mode_id": "EQUAL_ADDENDS_2D",
+      "example_params": {
+        "addend": 24,
+        "count": 3
+      },
+      "student_input": "s1:48,s2:48",
+      "expected_grade": false,
+      "expected_hook": "EQUAL_ADDENDS_COUNT_DRIFT"
+    },
+    {
+      "id": "TV_D04_13_FAIL_CARRY",
+      "variant_id": "D04_13",
+      "mode_id": "EQUAL_ADDENDS_2D",
+      "example_params": {
+        "addend": 24,
+        "count": 3
+      },
+      "student_input": "s1:48,s2:62",
+      "expected_grade": false,
+      "expected_hook": "EQUAL_ADDENDS_FORGOT_CARRY"
+    },
+    {
+      "id": "TV_D04_14_PASS",
+      "variant_id": "D04_14",
+      "mode_id": "COMPARE_MULDIV_2_5",
+      "example_params": {
+        "l1": 10,
+        "r1": 10,
+        "l2": 8,
+        "r2": 9,
+        "l3": 20,
+        "r3": 18
+      },
+      "student_input": "r1:=,r2:<,r3:>",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_14_FAIL_SIGN2",
+      "variant_id": "D04_14",
+      "mode_id": "COMPARE_MULDIV_2_5",
+      "example_params": {
+        "l1": 10,
+        "r1": 10,
+        "l2": 8,
+        "r2": 9,
+        "l3": 20,
+        "r3": 18
+      },
+      "student_input": "r1:=,r2:>,r3:>",
+      "expected_grade": false,
+      "expected_hook": "REVERSED_COMPARISON_SIGN_ROW2"
+    },
+    {
+      "id": "TV_D04_14_FAIL_EQ1",
+      "variant_id": "D04_14",
+      "mode_id": "COMPARE_MULDIV_2_5",
+      "example_params": {
+        "l1": 10,
+        "r1": 10,
+        "l2": 8,
+        "r2": 9,
+        "l3": 20,
+        "r3": 18
+      },
+      "student_input": "r1:>,r2:<,r3:>",
+      "expected_grade": false,
+      "expected_hook": "MISSED_EQUAL_COMMUTATIVE_ROW1"
+    },
+    {
+      "id": "TV_D04_15_PASS",
+      "variant_id": "D04_15",
+      "mode_id": "FIND_DIGIT_EXPR_INEQ",
+      "example_params": {
+        "left_val": 813,
+        "right_tail": 11,
+        "unique_digit": 9
+      },
+      "student_input": "D",
+      "selected_value": 9,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_15_FAIL_BOUNDARY",
+      "variant_id": "D04_15",
+      "mode_id": "FIND_DIGIT_EXPR_INEQ",
+      "example_params": {
+        "left_val": 813,
+        "right_tail": 11,
+        "unique_digit": 9
+      },
+      "student_input": "C",
+      "selected_value": 8,
+      "expected_grade": false,
+      "expected_hook": "COMPARE_DIGIT_BOUNDARY_ERROR"
+    },
+    {
+      "id": "TV_D04_16_PASS",
+      "variant_id": "D04_16",
+      "mode_id": "SUM_TO_MULT_CONCEPT",
+      "example_params": {
+        "unit_val": 6,
+        "repeat_count": 3
+      },
+      "student_input": "A",
+      "selected_value": "6x3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_16_FAIL_SWAPPED",
+      "variant_id": "D04_16",
+      "mode_id": "SUM_TO_MULT_CONCEPT",
+      "example_params": {
+        "unit_val": 6,
+        "repeat_count": 3
+      },
+      "student_input": "B",
+      "selected_value": "3x6",
+      "expected_grade": false,
+      "expected_hook": "SWAPPED_MULT_ORDER_CONCEPT"
+    },
+    {
+      "id": "TV_D04_16_FAIL_ADD",
+      "variant_id": "D04_16",
+      "mode_id": "SUM_TO_MULT_CONCEPT",
+      "example_params": {
+        "unit_val": 6,
+        "repeat_count": 3
+      },
+      "student_input": "C",
+      "selected_value": "6+3",
+      "expected_grade": false,
+      "expected_hook": "CONFUSED_MULT_WITH_ADD_CONCEPT"
+    },
+    {
+      "id": "TV_D04_17_PASS",
+      "variant_id": "D04_17",
+      "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+      "example_params": {
+        "f1": 2,
+        "f2": 8
+      },
+      "student_input": "B",
+      "selected_value": 16,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_17_FAIL_SUM",
+      "variant_id": "D04_17",
+      "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+      "example_params": {
+        "f1": 2,
+        "f2": 8
+      },
+      "student_input": "A",
+      "selected_value": 10,
+      "expected_grade": false,
+      "expected_hook": "CONFUSED_PRODUCT_WITH_SUM"
+    },
+    {
+      "id": "TV_D04_17_FAIL_DIFF",
+      "variant_id": "D04_17",
+      "mode_id": "COMPUTE_PRODUCT_FROM_TERMS",
+      "example_params": {
+        "f1": 2,
+        "f2": 8
+      },
+      "student_input": "C",
+      "selected_value": 6,
+      "expected_grade": false,
+      "expected_hook": "CONFUSED_PRODUCT_WITH_DIFF"
+    },
+    {
+      "id": "TV_D04_18_PASS",
+      "variant_id": "D04_18",
+      "mode_id": "MULT_TABLE_2_STD",
+      "example_params": {
+        "n": 7
+      },
+      "student_input": "14",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_18_FAIL_ADD",
+      "variant_id": "D04_18",
+      "mode_id": "MULT_TABLE_2_STD",
+      "example_params": {
+        "n": 7
+      },
+      "student_input": "9",
+      "expected_grade": false,
+      "expected_hook": "MULT2_CONFUSED_WITH_ADD"
+    },
+    {
+      "id": "TV_D04_18_FAIL_STEP",
+      "variant_id": "D04_18",
+      "mode_id": "MULT_TABLE_2_STD",
+      "example_params": {
+        "n": 7
+      },
+      "student_input": "12",
+      "expected_grade": false,
+      "expected_hook": "MULT2_OFF_BY_ONE_STEP"
+    },
+    {
+      "id": "TV_D04_19_PASS",
+      "variant_id": "D04_19",
+      "mode_id": "MULT_TABLE_5_STD",
+      "example_params": {
+        "n": 9
+      },
+      "student_input": "45",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_19_FAIL_ADD",
+      "variant_id": "D04_19",
+      "mode_id": "MULT_TABLE_5_STD",
+      "example_params": {
+        "n": 9
+      },
+      "student_input": "14",
+      "expected_grade": false,
+      "expected_hook": "MULT5_CONFUSED_WITH_ADD"
+    },
+    {
+      "id": "TV_D04_19_FAIL_STEP",
+      "variant_id": "D04_19",
+      "mode_id": "MULT_TABLE_5_STD",
+      "example_params": {
+        "n": 9
+      },
+      "student_input": "40",
+      "expected_grade": false,
+      "expected_hook": "MULT5_OFF_BY_FIVE"
+    },
+    {
+      "id": "TV_D04_20_PASS",
+      "variant_id": "D04_20",
+      "mode_id": "MULT_2_WITH_UNIT",
+      "example_params": {
+        "base": 2,
+        "n": 6,
+        "unit": "kg"
+      },
+      "student_input": "C",
+      "selected_value": "12 kg",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_20_FAIL_DROP",
+      "variant_id": "D04_20",
+      "mode_id": "MULT_2_WITH_UNIT",
+      "example_params": {
+        "base": 2,
+        "n": 6,
+        "unit": "kg"
+      },
+      "student_input": "A",
+      "selected_value": "12",
+      "expected_grade": false,
+      "expected_hook": "MULT_UNIT_DROPPED"
+    },
+    {
+      "id": "TV_D04_20_FAIL_ADD",
+      "variant_id": "D04_20",
+      "mode_id": "MULT_2_WITH_UNIT",
+      "example_params": {
+        "base": 2,
+        "n": 6,
+        "unit": "kg"
+      },
+      "student_input": "B",
+      "selected_value": "8 kg",
+      "expected_grade": false,
+      "expected_hook": "MULT_UNIT_ADDED_INSTEAD"
+    },
+    {
+      "id": "TV_D04_21_PASS",
+      "variant_id": "D04_21",
+      "mode_id": "MULT_TO_DIV_PAIR_2_5",
+      "example_params": {
+        "f1": 2,
+        "f2": 5,
+        "prod": 10
+      },
+      "student_input": "s1:5,s2:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_21_FAIL_SWAP",
+      "variant_id": "D04_21",
+      "mode_id": "MULT_TO_DIV_PAIR_2_5",
+      "example_params": {
+        "f1": 2,
+        "f2": 5,
+        "prod": 10
+      },
+      "student_input": "s1:2,s2:5",
+      "expected_grade": false,
+      "expected_hook": "SWAPPED_QUOTIENTS_IN_PAIR"
+    },
+    {
+      "id": "TV_D04_22_PASS",
+      "variant_id": "D04_22",
+      "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+      "example_params": {
+        "divisor": 5,
+        "quotient": 7,
+        "dividend": 35
+      },
+      "student_input": "C",
+      "selected_value": 7,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_22_FAIL_DIFF",
+      "variant_id": "D04_22",
+      "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+      "example_params": {
+        "divisor": 5,
+        "quotient": 7,
+        "dividend": 35
+      },
+      "student_input": "A",
+      "selected_value": 30,
+      "expected_grade": false,
+      "expected_hook": "CONFUSED_QUOTIENT_WITH_DIFF"
+    },
+    {
+      "id": "TV_D04_22_FAIL_SUM",
+      "variant_id": "D04_22",
+      "mode_id": "COMPUTE_QUOTIENT_FROM_TERMS",
+      "example_params": {
+        "divisor": 5,
+        "quotient": 7,
+        "dividend": 35
+      },
+      "student_input": "B",
+      "selected_value": 40,
+      "expected_grade": false,
+      "expected_hook": "CONFUSED_QUOTIENT_WITH_SUM"
+    },
+    {
+      "id": "TV_D04_23_PASS",
+      "variant_id": "D04_23",
+      "mode_id": "DIV_TABLE_2_HIGH",
+      "example_params": {
+        "q": 7,
+        "dividend": 14
+      },
+      "student_input": "7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_23_FAIL_SUB",
+      "variant_id": "D04_23",
+      "mode_id": "DIV_TABLE_2_HIGH",
+      "example_params": {
+        "q": 7,
+        "dividend": 14
+      },
+      "student_input": "12",
+      "expected_grade": false,
+      "expected_hook": "DIV2_SUBTRACTED_TWO"
+    },
+    {
+      "id": "TV_D04_23_FAIL_MULT",
+      "variant_id": "D04_23",
+      "mode_id": "DIV_TABLE_2_HIGH",
+      "example_params": {
+        "q": 7,
+        "dividend": 14
+      },
+      "student_input": "28",
+      "expected_grade": false,
+      "expected_hook": "DIV2_MULTIPLIED_INSTEAD"
+    },
+    {
+      "id": "TV_D04_24_PASS",
+      "variant_id": "D04_24",
+      "mode_id": "DIV_TABLE_5_STD",
+      "example_params": {
+        "q": 6,
+        "dividend": 30
+      },
+      "student_input": "6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_24_FAIL_SUB",
+      "variant_id": "D04_24",
+      "mode_id": "DIV_TABLE_5_STD",
+      "example_params": {
+        "q": 6,
+        "dividend": 30
+      },
+      "student_input": "25",
+      "expected_grade": false,
+      "expected_hook": "DIV5_SUBTRACTED_FIVE"
+    },
+    {
+      "id": "TV_D04_25_PASS",
+      "variant_id": "D04_25",
+      "mode_id": "DIV_5_WITH_UNIT",
+      "example_params": {
+        "divisor": 5,
+        "q": 4,
+        "unit": "kg",
+        "dividend": 20
+      },
+      "student_input": "B",
+      "selected_value": "4 kg",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_25_FAIL_DROP",
+      "variant_id": "D04_25",
+      "mode_id": "DIV_5_WITH_UNIT",
+      "example_params": {
+        "divisor": 5,
+        "q": 4,
+        "unit": "kg",
+        "dividend": 20
+      },
+      "student_input": "A",
+      "selected_value": "4",
+      "expected_grade": false,
+      "expected_hook": "DIV_UNIT_DROPPED"
+    },
+    {
+      "id": "TV_D04_25_FAIL_SUB",
+      "variant_id": "D04_25",
+      "mode_id": "DIV_5_WITH_UNIT",
+      "example_params": {
+        "divisor": 5,
+        "q": 4,
+        "unit": "kg",
+        "dividend": 20
+      },
+      "student_input": "C",
+      "selected_value": "15 kg",
+      "expected_grade": false,
+      "expected_hook": "DIV_UNIT_SUBTRACTED_INSTEAD"
+    },
+    {
+      "id": "TV_D04_26_PASS",
+      "variant_id": "D04_26",
+      "mode_id": "ARROW_MULDIV_2_5_HK2",
+      "example_params": {
+        "start": 16,
+        "k1": 2,
+        "k2": 2,
+        "op1": ":",
+        "op2": ":"
+      },
+      "student_input": "s1:8,s2:4",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D04_26_FAIL_START",
+      "variant_id": "D04_26",
+      "mode_id": "ARROW_MULDIV_2_5_HK2",
+      "example_params": {
+        "start": 16,
+        "k1": 2,
+        "k2": 2,
+        "op1": ":",
+        "op2": ":"
+      },
+      "student_input": "s1:8,s2:8",
+      "expected_grade": false,
+      "expected_hook": "ARROW_APPLIED_STEP2_TO_START"
+    }
+  ]
+}

@@ -1,0 +1,5263 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D08",
+    "name": "Nhận dạng, Đếm hình, Quy luật & Đường gấp khúc",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b10",
+      "toan_b25",
+      "toan_b26",
+      "toan_b27",
+      "toan_b28",
+      "toan_b34",
+      "toan_b36",
+      "toan_b46",
+      "toan_b47",
+      "toan_b58",
+      "toan_b63",
+      "toan_b64",
+      "toan_b72",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "cạnh ô vuông"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Tách sang D04: Các bài tính biểu thức thuần số học không gắn bối cảnh hình học; D08_23 và D08_24 chỉ dùng phép tính bảng 2, 5 hoặc cộng/trừ tối đa 1 lượt nhớ làm cầu nối nhận dạng hình/nhân bản khối 3D.",
+        "Tách sang D06: Chuỗi 4 mệnh đề Đúng/Sai tổng hợp đa mạch và trắc nghiệm hình học thuần chữ không có canvas tương tác thuộc D06; D08 giữ tương tác trực quan trên hình vẽ, đếm mảnh tô sáng, đường gấp khúc và dựng/cắt hình.",
+        "Tách sang D07: Bài tô màu phân loại hình theo bảng mã màu và mê cung kết quả phép tính/tính chất số (D07_21) thuộc D07; D08_22 giữ nối mặt khối 3D với hình phẳng 2D và D08_29 giữ độc quyền mê cung nhận dạng hình khối 3D.",
+        "Tách sang D09: Ranh giới #7 (D08_25 ↔ D09_07) — D08_25 (BRIDGE_POST_INTERVALS_M) giữ độc quyền cầu gỗ dạng đường gấp khúc hở 3 nhịp (cọc cách 1 m), còn D09_07 (FENCEPOST_GAPS_M) giữ độc quyền đoạn cầu thẳng AB đơn nhịp (post_count 4..11, gap_m trong {1, 2, 5}); đổi đơn vị độ dài thuần túy và ước lượng độ dài đồ vật thuộc D09; D08_09 giữ đo đoạn thẳng bằng thước cm và D08_13 giữ 1 bước đổi đơn vị liền kề gắn vào đường gấp khúc HK2.",
+        "Tách sang D10: Toàn bộ bài lập bảng kiểm đếm gạch chéo (toan_b64 phần bảng) và khai thác biểu đồ tranh (toan_b65, toan_b74) thuộc D10.",
+        "Tách sang D11: Bài toán lời văn 1 bước có đầy đủ tóm tắt, lời giải và đáp số thuộc D11; D08 chỉ giữ tính trực tiếp trên hình vẽ đường gấp khúc.",
+        "Tách sang D12: Mê cung số học, Sudoku số, ma phương số 3×3 và đếm số đường đi tổ hợp thuộc D12; D08_26 chỉ giữ lưới 3×3 hình phẳng và D08_29 chỉ giữ mê cung nhận dạng khối 3D."
+      ],
+      "extra_forbidden_regex": [
+        "góc\\s+(?:nhọn|tù|bẹt)|(?:đường\\s+thẳng|đoạn\\s+thẳng|cạnh)\\s+song\\s+song|song\\s+song|vuông\\s+góc",
+        "hình\\s+bình\\s+hành|hình\\s+thoi|(?:hình|khối)\\s+(?:nón|chóp)|thể\\s+tích",
+        "đường\\s+gấp\\s+khúc\\s+(?:khép\\s+)?kín",
+        "(?:quả\\s+)?trứng(?:\\s+(?:gà|vịt))?|(?:quả|hình|dạng)\\s+bầu\\s+dục"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "GEOM_LINE_POINT_CANVAS",
+      "covers_variants": [
+        "D08_01",
+        "D08_02",
+        "D08_27"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    },
+    {
+      "template_id": "SHAPE_COUNTING_BOARD",
+      "covers_variants": [
+        "D08_05",
+        "D08_06",
+        "D08_07",
+        "D08_08",
+        "D08_24"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "POLYLINE_LAB_CANVAS",
+      "covers_variants": [
+        "D08_10",
+        "D08_11",
+        "D08_12",
+        "D08_13",
+        "D08_25"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "GEOM_PATTERN_SEQUENCE",
+      "covers_variants": [
+        "D08_14",
+        "D08_15",
+        "D08_16",
+        "D08_26"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "GEOM_CONSTRUCT_TRANSFORM",
+      "covers_variants": [
+        "D08_17",
+        "D08_18",
+        "D08_20",
+        "D08_21"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": true
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D08_01",
+      "name": "Nhận diện và phân loại điểm, đoạn thẳng, đường thẳng, đường cong, đường gấp khúc",
+      "level": "LV1",
+      "pedagogy_goal": "Phân biệt chính xác điểm, đoạn thẳng (có hai đầu mút), đường thẳng (kéo thẳng không uốn lượn), đường cong và đường gấp khúc",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_LINE_POINT_CANVAS"
+      },
+      "prompt_template": "Quan sát hình vẽ và phân loại các đường thẳng, đường cong có trong hình:",
+      "example_mode_id": "LINE_VS_CURVE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_LINE_POINT_CANVAS",
+        "variantId": "D08_01",
+        "prompt": "Chạm vào từng nhãn để xếp đúng vào nhóm Đường thẳng hoặc Đường cong:",
+        "data": {
+          "mode": "IDENTIFY_ELEMENTS",
+          "items": [
+            {
+              "id": "BC",
+              "kind": "LINE",
+              "coords": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  90,
+                  20
+                ]
+              ],
+              "label": "BC"
+            },
+            {
+              "id": "DE",
+              "kind": "LINE",
+              "coords": [
+                [
+                  15,
+                  55
+                ],
+                [
+                  85,
+                  35
+                ]
+              ],
+              "label": "DE"
+            },
+            {
+              "id": "x",
+              "kind": "CURVE",
+              "control": [
+                [
+                  10,
+                  75
+                ],
+                [
+                  45,
+                  60
+                ],
+                [
+                  85,
+                  80
+                ]
+              ],
+              "label": "x"
+            },
+            {
+              "id": "y",
+              "kind": "CURVE",
+              "control": [
+                [
+                  15,
+                  92
+                ],
+                [
+                  55,
+                  82
+                ],
+                [
+                  90,
+                  95
+                ]
+              ],
+              "label": "y"
+            }
+          ],
+          "categories": [
+            {
+              "id": "duong_thang",
+              "label": "Đường thẳng"
+            },
+            {
+              "id": "duong_cong",
+              "label": "Đường cong"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "BC",
+              "label": "Loại của BC"
+            },
+            {
+              "id": "DE",
+              "label": "Loại của DE"
+            },
+            {
+              "id": "x",
+              "label": "Loại của x"
+            },
+            {
+              "id": "y",
+              "label": "Loại của y"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "BC:duong_thang,DE:duong_thang,x:duong_cong,y:duong_cong",
+        "solution_prompt_template": "BC và DE kéo thẳng đều không uốn lượn nên là đường thẳng; x và y uốn lượn nên là đường cong."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "LINE_VS_CURVE",
+            "params": {
+              "line_count": {
+                "min": 1,
+                "max": 3
+              },
+              "curve_count": {
+                "min": 1,
+                "max": 3
+              },
+              "first_line_id": [
+                "BC",
+                "AB",
+                "MN"
+              ],
+              "first_curve_id": [
+                "x",
+                "m",
+                "t"
+              ]
+            },
+            "prompt_template": "Quan sát các đường vẽ trên hình và xếp từng nhãn vào đúng nhóm Đường thẳng hoặc Đường cong:",
+            "answer_formula": "solution.item_category_map"
+          },
+          {
+            "mode_id": "LINE_CURVE_POLYLINE",
+            "params": {
+              "total_items": {
+                "min": 3,
+                "max": 5
+              },
+              "polyline_id": [
+                "ABCD",
+                "MNPQ",
+                "DEG"
+              ],
+              "segment_id": [
+                "AB",
+                "MN",
+                "HK"
+              ]
+            },
+            "prompt_template": "Quan sát {total_items} đường trên hình rồi phân loại đúng đoạn thẳng, đường cong và đường gấp khúc:",
+            "answer_formula": "solution.item_category_map"
+          }
+        ],
+        "constraints": [
+          "mode !== 'LINE_VS_CURVE' || (params.line_count + params.curve_count >= 3 && params.line_count + params.curve_count <= 6)",
+          "mode !== 'LINE_CURVE_POLYLINE' || (params.total_items >= 3 && params.total_items <= 5)"
+        ],
+        "distractor_rules": [
+          "mix_tilted_straight_line_with_smooth_curve",
+          "contrast_single_segment_with_open_polyline"
+        ],
+        "solver_spec": {
+          "type": "LINE_CURVE_ELEMENT_CLASSIFIER",
+          "steps": [
+            "Sinh danh sách 3–6 đối tượng hình học (đường thẳng, đoạn thẳng, đường cong hoặc đường gấp khúc hở) không giao đè nhãn trên canvas",
+            "Ánh xạ từng mã đối tượng (id) sang mã nhóm chuẩn (duong_thang, duong_cong, doan_thang, duong_gap_khuc) theo kiểu hình học",
+            "Sắp xếp các cặp id:nhom theo thứ tự bảng chữ cái tạo chuỗi solution.item_category_map và đồng bộ blanks[]"
+          ],
+          "invariant": "solution.item_count >= 3 && solution.item_count <= 6"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "GEOM_CURVE_MARKED_AS_LINE",
+          "mode_id": "LINE_VS_CURVE",
+          "rule_js": "student.map[params.first_curve_id] === 'duong_thang'",
+          "feedback_vi": "Đường thẳng chạy thẳng tắp không uốn lượn, còn đường bị uốn cong là đường cong em nhé."
+        },
+        {
+          "code": "GEOM_TILTED_LINE_MARKED_AS_CURVE",
+          "mode_id": "LINE_VS_CURVE",
+          "rule_js": "student.map[params.first_line_id] === 'duong_cong'",
+          "feedback_vi": "Đường kẻ nằm nghiêng nhưng vẫn chạy thẳng tắp không uốn cong nên vẫn là đường thẳng nhé."
+        },
+        {
+          "code": "GEOM_POLYLINE_CONFUSED_WITH_SEGMENT",
+          "mode_id": "LINE_CURVE_POLYLINE",
+          "rule_js": "student.map[params.polyline_id] === 'doan_thang' || student.map[params.segment_id] === 'duong_gap_khuc'",
+          "feedback_vi": "Đoạn thẳng chỉ có một nét thẳng nối hai điểm, còn đường gấp khúc gồm từ hai đoạn thẳng nối tiếp gấp khúc với nhau nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_02",
+      "name": "Nhận diện ba điểm thẳng hàng và bài toán trồng cây thẳng hàng",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận biết bộ ba điểm cùng nằm trên một đường thẳng (gồm cả đường chéo đi qua tâm chung) và vận dụng giao điểm chung trong bài toán trồng cây",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_LINE_POINT_CANVAS"
+      },
+      "prompt_template": "Quan sát các điểm trên hình vẽ và chọn đủ các bộ ba điểm thẳng hàng:",
+      "example_mode_id": "FIND_COLLINEAR_TRIPLES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_LINE_POINT_CANVAS",
+        "variantId": "D08_02",
+        "prompt": "Chạm chọn tất cả các bộ ba điểm cùng nằm trên một đường kẻ thẳng:",
+        "data": {
+          "mode": "COLLINEAR_AND_PLANTING",
+          "points": [
+            {
+              "id": "M",
+              "x": 10,
+              "y": 15
+            },
+            {
+              "id": "R",
+              "x": 50,
+              "y": 15
+            },
+            {
+              "id": "N",
+              "x": 90,
+              "y": 15
+            },
+            {
+              "id": "S",
+              "x": 90,
+              "y": 50
+            },
+            {
+              "id": "P",
+              "x": 90,
+              "y": 85
+            },
+            {
+              "id": "Q",
+              "x": 10,
+              "y": 85
+            },
+            {
+              "id": "O",
+              "x": 50,
+              "y": 50
+            }
+          ],
+          "drawnLines": [
+            [
+              "M",
+              "N"
+            ],
+            [
+              "N",
+              "P"
+            ],
+            [
+              "Q",
+              "N"
+            ],
+            [
+              "M",
+              "P"
+            ]
+          ],
+          "candidateTriples": [
+            {
+              "id": "M_R_N",
+              "label": "M, R, N"
+            },
+            {
+              "id": "N_S_P",
+              "label": "N, S, P"
+            },
+            {
+              "id": "Q_O_N",
+              "label": "Q, O, N"
+            },
+            {
+              "id": "M_O_P",
+              "label": "M, O, P"
+            },
+            {
+              "id": "M_O_S",
+              "label": "M, O, S"
+            },
+            {
+              "id": "Q_R_P",
+              "label": "Q, R, P"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "M_O_P,M_R_N,N_S_P,Q_O_N",
+        "solution_prompt_template": "Có 4 bộ ba điểm thẳng hàng: M, R, N và N, S, P trên hai cạnh; Q, O, N và M, O, P đi qua điểm O ở giữa."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "FIND_COLLINEAR_TRIPLES",
+            "params": {
+              "collinear_count": {
+                "min": 2,
+                "max": 4
+              },
+              "distractor_count": {
+                "min": 1,
+                "max": 2
+              },
+              "diagonal_triple_id": [
+                "M_O_P",
+                "A_O_C",
+                "E_O_G"
+              ],
+              "bent_triple_id": [
+                "M_O_S",
+                "A_O_D",
+                "Q_R_P"
+              ]
+            },
+            "prompt_template": "Quan sát các đường thẳng trên hình và chọn đủ tất cả các bộ ba điểm thẳng hàng:",
+            "answer_formula": "solution.collinear_triple_set"
+          },
+          {
+            "mode_id": "PLANT_TREES_INTERSECTION",
+            "params": {
+              "tree_count": [
+                5,
+                7
+              ],
+              "row_count": [
+                2,
+                3
+              ],
+              "shared_center_id": [
+                "O",
+                "I"
+              ]
+            },
+            "prompt_template": "Chọn các vị trí để trồng {tree_count} cây thành {row_count} hàng thẳng, mỗi hàng có đúng 3 cây:",
+            "answer_formula": "solution.planting_positions_set"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FIND_COLLINEAR_TRIPLES' || (params.collinear_count + params.distractor_count >= 4 && params.collinear_count + params.distractor_count <= 6)",
+          "mode !== 'PLANT_TREES_INTERSECTION' || ((params.tree_count === 5 && params.row_count === 2) || (params.tree_count === 7 && params.row_count === 3))"
+        ],
+        "solver_spec": {
+          "type": "COLLINEARITY_CROSS_PRODUCT_CHECK",
+          "steps": [
+            "Duyệt tất cả bộ ba điểm ứng viên (P1, P2, P3) theo tọa độ (x, y) trên canvas",
+            "Kiểm tra điều kiện thẳng hàng chính xác bằng tích có hướng (x2 - x1)*(y3 - y1) === (y2 - y1)*(x3 - x1)",
+            "Với bài trồng cây, kiểm tra đúng số cây và mỗi hàng có đúng 3 điểm thẳng hàng đi qua giao điểm chung"
+          ],
+          "invariant": "solution.collinear_count >= 2 && solution.non_collinear_distractors >= 1"
+        },
+        "distractor_rules": [
+          "bent_triple_sharing_one_vertex_not_collinear"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "COLLINEAR_MISSED_DIAGONAL",
+          "mode_id": "FIND_COLLINEAR_TRIPLES",
+          "rule_js": "student.set.length < params.collinear_count && !student.set.includes(params.diagonal_triple_id)",
+          "feedback_vi": "Ngoài các cạnh bên ngoài, em hãy rà thêm các đường chéo đi qua điểm giao ở giữa để tìm đủ bộ ba điểm thẳng hàng nhé."
+        },
+        {
+          "code": "COLLINEAR_PICKED_BENT_TRIPLE",
+          "mode_id": "FIND_COLLINEAR_TRIPLES",
+          "rule_js": "student.set.includes(params.bent_triple_id)",
+          "feedback_vi": "Ba điểm thẳng hàng phải cùng nằm trên một đường thẳng không gấp khúc, em đặt thước kiểm tra lại nhé."
+        },
+        {
+          "code": "PLANTING_MISSED_SHARED_CENTER",
+          "mode_id": "PLANT_TREES_INTERSECTION",
+          "rule_js": "!student.set.includes(params.shared_center_id)",
+          "feedback_vi": "Để trồng đủ hàng với số cây ít hơn, phải có một cây trồng ngay tại giao điểm chung của các hàng thẳng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_03",
+      "name": "Nhận diện hình tứ giác (gồm hình xoay nghiêng và loại trừ phản ví dụ)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận dạng chính xác hình tứ giác có đúng 4 cạnh thẳng khép kín ở mọi góc xoay và phân biệt với tam giác, ngũ giác, hình có cạnh cong",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D5",
+        "question_type": "geometry",
+        "e04Approved": true
+      },
+      "prompt_template": "Quan sát các hình sau và chọn tất cả những hình là hình tứ giác:",
+      "example_mode_id": "ROTATED_QUAD_FILTER",
+      "public_payload_example": {
+        "mode": "SELECT_SHAPES",
+        "targetName": "hình tứ giác",
+        "shapes": [
+          {
+            "id": "H_A",
+            "kind": "trapezoid",
+            "edges": 4,
+            "rotationDeg": 15
+          },
+          {
+            "id": "H_B",
+            "kind": "triangle",
+            "edges": 3,
+            "rotationDeg": 0
+          },
+          {
+            "id": "H_C",
+            "kind": "pentagon",
+            "edges": 5,
+            "rotationDeg": 0
+          },
+          {
+            "id": "H_D",
+            "kind": "tilted_quad",
+            "edges": 4,
+            "rotationDeg": 35
+          },
+          {
+            "id": "H_E",
+            "kind": "curved_sector",
+            "edges": 3,
+            "hasCurve": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "H_A,H_D",
+        "solution_prompt_template": "Hình A và hình D đều có đúng 4 cạnh thẳng khép kín nên là hình tứ giác; hình B có 3 cạnh, hình C có 5 cạnh và hình E có cạnh cong."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ROTATED_QUAD_FILTER",
+            "params": {
+              "shape_count": {
+                "min": 4,
+                "max": 6
+              },
+              "quad_count": {
+                "min": 1,
+                "max": 3
+              },
+              "tilted_quad_id": [
+                "H_D",
+                "H_B"
+              ],
+              "curved_or_pentagon_id": [
+                "H_C",
+                "H_E"
+              ]
+            },
+            "prompt_template": "Trong {shape_count} hình vẽ sau, hãy chọn tất cả những hình là hình tứ giác:",
+            "answer_formula": "solution.quad_id_set"
+          },
+          {
+            "mode_id": "REAL_OBJECTS_QUAD",
+            "params": {
+              "object_count": {
+                "min": 4,
+                "max": 5
+              },
+              "non_quad_id": [
+                "OBJ_CLOCK",
+                "OBJ_SIGN_TRI"
+              ]
+            },
+            "prompt_template": "Trong {object_count} đồ vật quen thuộc sau, chọn những đồ vật có mặt dạng hình tứ giác:",
+            "answer_formula": "solution.quad_object_set"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ROTATED_QUAD_FILTER' || (params.quad_count >= 1 && params.quad_count < params.shape_count)",
+          "mode !== 'REAL_OBJECTS_QUAD' || (params.object_count >= 4 && params.object_count <= 5)"
+        ],
+        "distractor_rules": [
+          "include_triangle_pentagon_and_curved_edge_shape",
+          "include_rotated_quadrilateral"
+        ],
+        "solver_spec": {
+          "type": "QUADRILATERAL_EDGE_AND_CURVE_FILTER",
+          "steps": [
+            "Sinh 4–6 hình phẳng hoặc đồ vật thực tế gồm tối thiểu 1 hình tứ giác xoay nghiêng và các phản ví dụ (tam giác, ngũ giác, hình có cạnh cong)",
+            "Lọc chính xác các phần tử có edges === 4 và hasCurve !== true để tạo tập solution.quad_id_set hoặc solution.quad_object_set",
+            "Đảm bảo tập đáp án không rỗng và nhỏ hơn tổng số hình hiển thị"
+          ],
+          "invariant": "solution.quad_count >= 1 && solution.quad_count < solution.total_shapes"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "QUAD_ROTATED_MISSED",
+          "mode_id": "ROTATED_QUAD_FILTER",
+          "rule_js": "!student.set.includes(params.tilted_quad_id)",
+          "feedback_vi": "Hình tứ giác dù xoay nghiêng vẫn có đúng 4 cạnh thẳng khép kín, em đếm lại đủ các cạnh của từng hình nhé."
+        },
+        {
+          "code": "QUAD_PICKED_NON_FOUR_OR_CURVED",
+          "mode_id": "ROTATED_QUAD_FILTER",
+          "rule_js": "student.set.includes(params.curved_or_pentagon_id)",
+          "feedback_vi": "Hình tứ giác chỉ có đúng 4 cạnh đều là đoạn thẳng, không có cạnh cong và không có 5 cạnh nhé."
+        },
+        {
+          "code": "QUAD_OBJECT_PICKED_ROUND_OR_TRI",
+          "mode_id": "REAL_OBJECTS_QUAD",
+          "rule_js": "student.set.includes(params.non_quad_id)",
+          "feedback_vi": "Em đếm lại số cạnh viền thẳng của đồ vật đó: hình tứ giác phải có đúng 4 cạnh thẳng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_04",
+      "name": "Nhận diện và phân loại hình khối 3D (khối trụ, khối cầu, khối hộp chữ nhật, khối lập phương) trong thực tế",
+      "level": "LV1",
+      "pedagogy_goal": "Phân loại đúng các đồ vật, công trình thực tế theo 4 dạng hình khối 3D chuẩn lớp 2 (chặn tuyệt đối ví dụ sai khoa học)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Kéo thả mỗi đồ vật thực tế vào đúng nhóm hình khối 3D tương ứng:",
+      "example_mode_id": "SORT_4_SOLIDS_OBJECTS",
+      "public_payload_example": {
+        "mode": "CATEGORY_BUCKETS",
+        "buckets": [
+          {
+            "id": "khoi_tru",
+            "label": "Khối trụ"
+          },
+          {
+            "id": "khoi_cau",
+            "label": "Khối cầu"
+          },
+          {
+            "id": "khoi_hop",
+            "label": "Khối hộp chữ nhật"
+          },
+          {
+            "id": "khoi_lap_phuong",
+            "label": "Khối lập phương"
+          }
+        ],
+        "items": [
+          {
+            "id": "lon_nuoc",
+            "label": "Lon nước ngọt"
+          },
+          {
+            "id": "qua_dia_cau",
+            "label": "Quả địa cầu"
+          },
+          {
+            "id": "hop_sua",
+            "label": "Hộp sữa tươi chữ nhật"
+          },
+          {
+            "id": "rubik",
+            "label": "Khối ru-bích 6 mặt vuông"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "hop_sua:khoi_hop,lon_nuoc:khoi_tru,qua_dia_cau:khoi_cau,rubik:khoi_lap_phuong",
+        "solution_prompt_template": "Lon nước có 2 đáy tròn là khối trụ; quả địa cầu tròn đều là khối cầu; hộp sữa là khối hộp chữ nhật; ru-bích 6 mặt vuông là khối lập phương."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SORT_4_SOLIDS_OBJECTS",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": {
+                "min": 4,
+                "max": 6
+              },
+              "cube_item_id": [
+                "rubik",
+                "xuc_xac"
+              ],
+              "cuboid_item_id": [
+                "hop_sua",
+                "vien_gach"
+              ]
+            },
+            "prompt_template": "Kéo thả {item_count} đồ vật thực tế sau vào đúng nhóm hình khối 3D tương ứng:",
+            "answer_formula": "solution.solid_bucket_map"
+          },
+          {
+            "mode_id": "CLASSIFY_CYLINDER_SPHERE_SCENE",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": {
+                "min": 4,
+                "max": 6
+              },
+              "cylinder_item_id": [
+                "lon_nuoc",
+                "ong_nhua",
+                "thap_pisa"
+              ],
+              "sphere_item_id": [
+                "qua_dia_cau",
+                "qua_bong_da",
+                "vien_bi"
+              ]
+            },
+            "prompt_template": "Phân loại {item_count} vật thể quen thuộc sau vào đúng hai nhóm Khối trụ và Khối cầu:",
+            "answer_formula": "solution.solid_bucket_map"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 4 && params.item_count <= 6"
+        ],
+        "distractor_rules": [
+          "pair_cube_and_cuboid_to_test_square_faces",
+          "contrast_cylinder_with_sphere"
+        ],
+        "solver_spec": {
+          "type": "SCIENTIFIC_3D_SOLID_BUCKET_MAPPER",
+          "steps": [
+            "Chọn 4–6 đồ vật/công trình chuẩn thực tế từ kho vật thể đã xác minh khoa học (loại bỏ tuyệt đối quả trứng, quả bầu dục, hình nón)",
+            "Ánh xạ từng vật thể sang đúng nhóm khối 3D chuẩn Lớp 2 (khoi_tru, khoi_cau, khoi_hop, khoi_lap_phuong)",
+            "Sắp xếp khóa theo bảng chữ cái để tạo chuỗi ROW_MAP solution.solid_bucket_map"
+          ],
+          "invariant": "solution.has_scientifically_valid_solids === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "SOLID_CUBE_CUBOID_SWAP",
+          "mode_id": "SORT_4_SOLIDS_OBJECTS",
+          "rule_js": "student.map[params.cube_item_id] === 'khoi_hop' || student.map[params.cuboid_item_id] === 'khoi_lap_phuong'",
+          "feedback_vi": "Khối lập phương có 6 mặt đều là hình vuông bằng nhau, còn khối hộp chữ nhật có các mặt hình chữ nhật em nhé."
+        },
+        {
+          "code": "SOLID_CYLINDER_SPHERE_SWAP",
+          "mode_id": "CLASSIFY_CYLINDER_SPHERE_SCENE",
+          "rule_js": "student.map[params.cylinder_item_id] === 'khoi_cau' || student.map[params.sphere_item_id] === 'khoi_tru'",
+          "feedback_vi": "Khối cầu tròn đều mọi phía và lăn theo mọi hướng, còn khối trụ có hai mặt đáy phẳng hình tròn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_05",
+      "name": "Đếm số đoạn thẳng và đường cong trong hình tổ hợp có nhiều điểm thẳng hàng",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm đầy đủ cả đoạn thẳng đơn và đoạn thẳng ghép tạo bởi 3–4 điểm thẳng hàng, không bỏ sót đoạn lớn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "SHAPE_COUNTING_BOARD"
+      },
+      "prompt_template": "Quan sát hình vẽ có các điểm thẳng hàng rồi đếm tổng số đoạn thẳng:",
+      "example_mode_id": "COUNT_SEGMENTS_COLLINEAR",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "SHAPE_COUNTING_BOARD",
+        "variantId": "D08_05",
+        "prompt": "Chạm vào ô ? rồi nhập tổng số đoạn thẳng có trong hình:",
+        "data": {
+          "mode": "COUNT_SEGMENTS_CURVES",
+          "vertices": [
+            {
+              "id": "A",
+              "x": 50,
+              "y": 15
+            },
+            {
+              "id": "B",
+              "x": 15,
+              "y": 80
+            },
+            {
+              "id": "D",
+              "x": 55,
+              "y": 80
+            },
+            {
+              "id": "C",
+              "x": 85,
+              "y": 80
+            }
+          ],
+          "collinearGroups": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "A",
+              "D"
+            ],
+            [
+              "B",
+              "D",
+              "C"
+            ]
+          ],
+          "curveCountShown": 0,
+          "blanks": [
+            {
+              "id": "seg_total",
+              "label": "số đoạn thẳng"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "seg_total:6",
+        "solution_prompt_template": "Các đoạn thẳng gồm: AB, AC, AD, BD, DC và đoạn ghép lớn BC. Tất cả có 6 đoạn thẳng."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COUNT_SEGMENTS_COLLINEAR",
+            "params": {
+              "base_points": {
+                "min": 3,
+                "max": 4
+              },
+              "side_rays": {
+                "min": 2,
+                "max": 3
+              },
+              "atomic_segments": {
+                "min": 3,
+                "max": 7,
+                "derived": "side_rays + base_points - 1"
+              }
+            },
+            "prompt_template": "Quan sát hình vẽ có cạnh đáy gồm {base_points} điểm thẳng hàng và {side_rays} đoạn nối từ đỉnh xuống cạnh đáy. Đếm tất cả các đoạn thẳng (gồm cả đoạn nhỏ và đoạn ghép) trong hình:",
+            "answer_formula": "'seg_total:' + (params.side_rays + (params.base_points * (params.base_points - 1)) / 2)"
+          },
+          {
+            "mode_id": "COUNT_SEGMENTS_AND_CURVES",
+            "params": {
+              "base_points": {
+                "min": 3,
+                "max": 3
+              },
+              "side_rays": {
+                "min": 2,
+                "max": 3
+              },
+              "curve_count": {
+                "min": 1,
+                "max": 3
+              }
+            },
+            "prompt_template": "Quan sát hình vẽ và đếm xem có bao nhiêu đoạn thẳng và bao nhiêu đường cong:",
+            "answer_formula": "'curve_total:' + params.curve_count + ',seg_total:' + (params.side_rays + (params.base_points * (params.base_points - 1)) / 2)"
+          }
+        ],
+        "constraints": [
+          "params.side_rays + (params.base_points * (params.base_points - 1)) / 2 >= 3",
+          "params.side_rays + (params.base_points * (params.base_points - 1)) / 2 <= 10",
+          "mode !== 'COUNT_SEGMENTS_COLLINEAR' || (params.atomic_segments === params.side_rays + params.base_points - 1)"
+        ],
+        "solver_spec": {
+          "type": "COLLINEAR_SEGMENT_ENUMERATOR",
+          "steps": [
+            "Với mỗi nhóm thẳng hàng có k điểm trên cùng một đường kẻ, sinh tất cả cặp điểm phân biệt tạo thành k*(k-1)/2 đoạn thẳng",
+            "Hợp nhất tập đoạn thẳng (không trùng cặp đầu mút) từ mọi nhóm đường thẳng trên hình",
+            "Cộng số đường cong hiển thị độc lập nếu ở tiểu dạng COUNT_SEGMENTS_AND_CURVES",
+            "Đồng bộ blanks[] theo sub_mode: COUNT_SEGMENTS_COLLINEAR xuất [seg_total]; COUNT_SEGMENTS_AND_CURVES xuất [curve_total, seg_total]"
+          ],
+          "invariant": "solution.seg_total >= 3 && solution.seg_total <= 10"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "COUNT_SEGMENTS_MISSED_COMPOSITE",
+          "mode_id": "COUNT_SEGMENTS_COLLINEAR",
+          "rule_js": "Number(student.map.seg_total) === params.atomic_segments",
+          "feedback_vi": "Em mới đếm các đoạn thẳng nhỏ rời nhau mà quên tính thêm đoạn thẳng ghép lớn nối qua điểm ở giữa rồi nhé!"
+        },
+        {
+          "code": "COUNT_SEGMENTS_CURVES_SWAPPED",
+          "mode_id": "COUNT_SEGMENTS_AND_CURVES",
+          "rule_js": "Number(student.map.seg_total) === params.curve_count || Number(student.map.curve_total) === params.side_rays + (params.base_points * (params.base_points - 1)) / 2",
+          "feedback_vi": "Em kiểm tra lại ô nhập: đoạn thẳng là nét thẳng nối hai điểm, còn đường cong là nét uốn lượn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_06",
+      "name": "Đếm số hình tam giác trong hình ghép (mảnh đơn + ghép 2, 3 mảnh)",
+      "level": "LV2",
+      "pedagogy_goal": "Biết đánh số các mảnh đơn (1), (2), (3) và đếm có hệ thống từng tầng ghép 1 mảnh, 2 mảnh, 3 mảnh",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "SHAPE_COUNTING_BOARD"
+      },
+      "prompt_template": "Đếm tất cả các hình tam giác (cả hình đơn và hình ghép) có trong hình sau:",
+      "example_mode_id": "FAN_TRIANGLES_2_TO_4",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "SHAPE_COUNTING_BOARD",
+        "variantId": "D08_06",
+        "prompt": "Em có thể chạm tô sáng từng mảnh (1), (2), (3) để đếm rồi điền tổng số hình tam giác:",
+        "data": {
+          "mode": "COUNT_TRIANGLES_PIECES",
+          "targetShape": "TRIANGLE",
+          "pieces": [
+            {
+              "id": "P1",
+              "label": "1",
+              "polygon": [
+                [
+                  50,
+                  12
+                ],
+                [
+                  12,
+                  85
+                ],
+                [
+                  38,
+                  85
+                ]
+              ]
+            },
+            {
+              "id": "P2",
+              "label": "2",
+              "polygon": [
+                [
+                  50,
+                  12
+                ],
+                [
+                  38,
+                  85
+                ],
+                [
+                  64,
+                  85
+                ]
+              ]
+            },
+            {
+              "id": "P3",
+              "label": "3",
+              "polygon": [
+                [
+                  50,
+                  12
+                ],
+                [
+                  64,
+                  85
+                ],
+                [
+                  88,
+                  85
+                ]
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "tri_total",
+              "label": "tổng số hình tam giác"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "tri_total:6",
+        "solution_prompt_template": "Đơn: (1), (2), (3) có 3 hình; ghép 2 mảnh: (1+2), (2+3) có 2 hình; ghép 3 mảnh: (1+2+3) có 1 hình. Tổng 3 + 2 + 1 = 6 hình tam giác."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "FAN_TRIANGLES_2_TO_4",
+            "params": {
+              "fan_pieces": {
+                "min": 2,
+                "max": 4
+              }
+            },
+            "prompt_template": "Hình tam giác lớn được chia từ một đỉnh thành {fan_pieces} mảnh nhỏ. Hỏi có tất cả bao nhiêu hình tam giác?",
+            "answer_formula": "'tri_total:' + ((params.fan_pieces * (params.fan_pieces + 1)) / 2)"
+          },
+          {
+            "mode_id": "GRID_SPLIT_TRIANGLES",
+            "params": {
+              "atomic_triangles": {
+                "min": 2,
+                "max": 4
+              },
+              "composite_triangles": {
+                "min": 1,
+                "max": 4
+              }
+            },
+            "prompt_template": "Quan sát hình ghép dưới đây rồi đếm tổng số hình tam giác (cả hình đơn và hình ghép) có trong hình:",
+            "answer_formula": "'tri_total:' + (params.atomic_triangles + params.composite_triangles)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FAN_TRIANGLES_2_TO_4' || (params.fan_pieces >= 2 && params.fan_pieces <= 4)",
+          "mode !== 'GRID_SPLIT_TRIANGLES' || (params.atomic_triangles + params.composite_triangles <= 10)"
+        ],
+        "solver_spec": {
+          "type": "POLYGON_UNION_TRIANGLE_COUNTER",
+          "steps": [
+            "Đánh số các mảnh đa giác cơ sở từ 1 đến n",
+            "Duyệt tất cả tập con mảnh liên thông kề cạnh (1 mảnh, 2 mảnh, ..., n mảnh) và tính bao hợp đa giác",
+            "Rút gọn các đỉnh thẳng hàng trên biên hợp và đếm chính xác những đa giác hợp có đúng 3 cạnh thẳng"
+          ],
+          "invariant": "solution.tri_total >= 3 && solution.tri_total <= 10"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "COUNT_TRIANGLES_ONLY_ATOMIC",
+          "mode_id": "FAN_TRIANGLES_2_TO_4",
+          "rule_js": "Number(student.map.tri_total) === params.fan_pieces",
+          "feedback_vi": "Số em nhập mới chỉ là các hình tam giác đơn lẻ! Em nhớ ghép thêm 2 mảnh liền nhau và ghép tất cả các mảnh nữa nhé."
+        },
+        {
+          "code": "COUNT_TRIANGLES_MISSED_WHOLE",
+          "mode_id": "FAN_TRIANGLES_2_TO_4",
+          "rule_js": "Number(student.map.tri_total) === (params.fan_pieces * (params.fan_pieces + 1)) / 2 - 1",
+          "feedback_vi": "Em đã ghép khá đủ rồi nhưng còn thiếu hình tam giác lớn bao trọn tất cả các mảnh nhỏ bên ngoài nhé."
+        },
+        {
+          "code": "COUNT_GRID_TRIANGLES_ONLY_ATOMIC",
+          "mode_id": "GRID_SPLIT_TRIANGLES",
+          "rule_js": "Number(student.map.tri_total) === params.atomic_triangles",
+          "feedback_vi": "Ngoài các mảnh tam giác đơn, em hãy ghép các mảnh kề nhau để tìm thêm những hình tam giác lớn hơn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_07",
+      "name": "Đếm số hình tứ giác trong hình tổ hợp (gồm ca biên 0 tứ giác đơn Bài 75 KNTT)",
+      "level": "LV3",
+      "pedagogy_goal": "Phát hiện cả hình tứ giác đơn lẫn hình tứ giác tạo ra từ việc ghép 2–3 mảnh tam giác liền kề",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "SHAPE_COUNTING_BOARD"
+      },
+      "prompt_template": "Quan sát hình thang được chia thành các mảnh tam giác nhỏ và đếm xem có tất cả bao nhiêu hình tứ giác:",
+      "example_mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "SHAPE_COUNTING_BOARD",
+        "variantId": "D08_07",
+        "prompt": "Hãy thử ghép 2 hoặc 3 mảnh liền kề nhau rồi nhập tổng số hình tứ giác vào ô ?:",
+        "data": {
+          "mode": "COUNT_QUADS_PIECES",
+          "targetShape": "QUADRILATERAL",
+          "pieces": [
+            {
+              "id": "P1",
+              "label": "1",
+              "polygon": [
+                [
+                  15,
+                  80
+                ],
+                [
+                  35,
+                  25
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            },
+            {
+              "id": "P2",
+              "label": "2",
+              "polygon": [
+                [
+                  35,
+                  25
+                ],
+                [
+                  65,
+                  25
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            },
+            {
+              "id": "P3",
+              "label": "3",
+              "polygon": [
+                [
+                  65,
+                  25
+                ],
+                [
+                  85,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "quad_total",
+              "label": "tổng số hình tứ giác"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "quad_total:3",
+        "solution_prompt_template": "Không có tứ giác đơn nào, nhưng ghép (1+2), (2+3) được 2 tứ giác và ghép (1+2+3) được 1 hình thang lớn nên có tất cả 3 hình tứ giác."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+            "params": {
+              "tri_pieces": [
+                3,
+                4
+              ],
+              "composite_quads": [
+                3,
+                5
+              ]
+            },
+            "prompt_template": "Một hình tứ giác lớn được chia thành {tri_pieces} mảnh tam giác nhỏ. Hỏi trong hình có tất cả bao nhiêu hình tứ giác?",
+            "answer_formula": "'quad_total:' + params.composite_quads"
+          },
+          {
+            "mode_id": "MIXED_ATOMIC_COMPOSITE_QUADS",
+            "params": {
+              "atomic_quads": {
+                "min": 1,
+                "max": 3
+              },
+              "composite_quads": {
+                "min": 1,
+                "max": 3
+              }
+            },
+            "prompt_template": "Quan sát hình vẽ gồm cả mảnh đơn và mảnh ghép rồi đếm tổng số hình tứ giác có trong hình:",
+            "answer_formula": "'quad_total:' + (params.atomic_quads + params.composite_quads)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ZERO_ATOMIC_TRAP_QUADS' || ((params.tri_pieces === 3 && params.composite_quads === 3) || (params.tri_pieces === 4 && params.composite_quads === 5))",
+          "mode !== 'MIXED_ATOMIC_COMPOSITE_QUADS' || (params.atomic_quads + params.composite_quads <= 8)"
+        ],
+        "solver_spec": {
+          "type": "POLYGON_UNION_QUAD_COUNTER",
+          "steps": [
+            "Duyệt mọi tập con liên thông kề cạnh từ 1 đến n mảnh đa giác trên hình vẽ",
+            "Hợp nhất biên đa giác và khử các đỉnh thẳng hàng (góc 180 độ) dọc theo cạnh chung",
+            "Đếm chính xác số tập con có biên hợp là đa giác đơn đúng 4 cạnh thẳng"
+          ],
+          "invariant": "solution.quad_total >= 2 && solution.quad_total <= 8"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "COUNT_QUADS_ZERO_ATOMIC_TRAP",
+          "mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+          "rule_js": "Number(student.map.quad_total) === 0",
+          "feedback_vi": "Tuy không có mảnh lẻ nào là hình tứ giác, nhưng khi ghép 2 mảnh liền nhau hoặc ghép tất cả các mảnh lại sẽ tạo thành các hình tứ giác đấy!"
+        },
+        {
+          "code": "COUNT_QUADS_ONLY_OUTER_FRAME",
+          "mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+          "rule_js": "Number(student.map.quad_total) === 1",
+          "feedback_vi": "Em mới đếm khung hình lớn ngoài cùng, hãy thử ghép thêm từng cặp 2 mảnh tam giác liền kề để tìm đủ hình tứ giác nhé."
+        },
+        {
+          "code": "COUNT_QUADS_ONLY_ATOMIC",
+          "mode_id": "MIXED_ATOMIC_COMPOSITE_QUADS",
+          "rule_js": "Number(student.map.quad_total) === params.atomic_quads",
+          "feedback_vi": "Em mới đếm các hình tứ giác đơn, hãy ghép thêm các mảnh kề nhau để không bỏ sót hình tứ giác lớn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_08",
+      "name": "Đếm số khối lập phương nhỏ xếp chồng theo từng tầng (gồm khối đỡ khuất)",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm chính xác khối lập phương nhỏ xếp chồng theo từng tầng (tính cả khối đỡ bị che khuất ở tầng dưới, không có khối lơ lửng)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "SHAPE_COUNTING_BOARD"
+      },
+      "prompt_template": "Đếm số khối lập phương nhỏ xếp thành mỗi hình rồi tính tổng số khối:",
+      "example_mode_id": "STACKED_3_FIGURES_TOTAL",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "SHAPE_COUNTING_BOARD",
+        "variantId": "D08_08",
+        "prompt": "Nhập số khối lập phương nhỏ của từng hình A, B, C và tổng cả 3 hình:",
+        "data": {
+          "mode": "COUNT_3D_STACKED_CUBES",
+          "figures": [
+            {
+              "id": "fig_a",
+              "label": "Hình A",
+              "cubes": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "fig_b",
+              "label": "Hình B",
+              "cubes": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "fig_c",
+              "label": "Hình C",
+              "cubes": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "fig_a",
+              "label": "Hình A"
+            },
+            {
+              "id": "fig_b",
+              "label": "Hình B"
+            },
+            {
+              "id": "fig_c",
+              "label": "Hình C"
+            },
+            {
+              "id": "tong",
+              "label": "Tổng cả 3 hình"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "fig_a:8,fig_b:6,fig_c:4,tong:18",
+        "solution_prompt_template": "Hình A có 8 khối (mỗi tầng 4 khối, 2 tầng là 4 + 4 = 8 khối), hình B có 6 khối, hình C có 4 khối. Cả ba hình có 8 + 6 + 4 = 18 khối."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "STACKED_2_FIGURES_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "fig_a_total": {
+                "min": 4,
+                "max": 10
+              },
+              "fig_a_hidden": {
+                "min": 1,
+                "max": 2
+              },
+              "fig_b_total": {
+                "min": 3,
+                "max": 10
+              }
+            },
+            "prompt_template": "Đếm số khối lập phương nhỏ ở Hình A, Hình B rồi tính tổng số khối của cả hai hình:",
+            "answer_formula": "'fig_a:' + params.fig_a_total + ',fig_b:' + params.fig_b_total + ',tong:' + (params.fig_a_total + params.fig_b_total)"
+          },
+          {
+            "mode_id": "STACKED_3_FIGURES_TOTAL",
+            "params": {
+              "fig_a_total": {
+                "min": 4,
+                "max": 12
+              },
+              "fig_a_hidden": {
+                "min": 1,
+                "max": 2
+              },
+              "fig_b_total": {
+                "min": 3,
+                "max": 10
+              },
+              "fig_c_total": {
+                "min": 3,
+                "max": 8
+              }
+            },
+            "prompt_template": "Đếm số khối lập phương nhỏ xếp thành từng hình A, B, C rồi tính tổng cả ba hình:",
+            "answer_formula": "'fig_a:' + params.fig_a_total + ',fig_b:' + params.fig_b_total + ',fig_c:' + params.fig_c_total + ',tong:' + (params.fig_a_total + params.fig_b_total + params.fig_c_total)"
+          }
+        ],
+        "constraints": [
+          "params.fig_a_total > params.fig_a_hidden",
+          "mode !== 'STACKED_2_FIGURES_HK1' || (params.fig_a_total + params.fig_b_total <= 20)",
+          "mode !== 'STACKED_3_FIGURES_TOTAL' || (params.fig_a_total + params.fig_b_total + params.fig_c_total <= 30)"
+        ],
+        "solver_spec": {
+          "type": "VOXEL_GRAVITY_SUPPORT_VALIDATOR",
+          "steps": [
+            "Kiểm tra mọi khối tọa độ (x, y, z) với z > 0 đều tồn tại khối đỡ (x, y, z - 1) để đảm bảo không có khối lơ lửng",
+            "Chiếu isometric để xác định số khối nhìn thấy trực tiếp và số khối đỡ bị khuất phía sau",
+            "Cộng số khối theo từng tầng để thu được số khối từng hình và tổng số khối",
+            "Đồng bộ blanks[] theo sub_mode: STACKED_2_FIGURES_HK1 xuất [fig_a, fig_b, tong]; STACKED_3_FIGURES_TOTAL xuất [fig_a, fig_b, fig_c, tong]"
+          ],
+          "invariant": "solution.all_cubes_supported === true && solution.total_cubes <= 30"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "STACKED_CUBES_MISSED_HIDDEN",
+          "mode_id": "STACKED_3_FIGURES_TOTAL",
+          "rule_js": "Number(student.map.fig_a) === params.fig_a_total - params.fig_a_hidden",
+          "feedback_vi": "Khối ở tầng trên phải đứng trên một khối đỡ bên dưới nên mô hình có khối bị che khuất ở góc sau tầng đáy, em đếm theo từng tầng nhé."
+        },
+        {
+          "code": "STACKED_CUBES_TOTAL_SUM_ERROR",
+          "mode_id": "STACKED_3_FIGURES_TOTAL",
+          "rule_js": "Number(student.map.tong) !== Number(student.map.fig_a) + Number(student.map.fig_b) + Number(student.map.fig_c)",
+          "feedback_vi": "Tổng số khối phải bằng số khối của tất cả các hình thành phần cộng lại em nhé."
+        },
+        {
+          "code": "STACKED_2FIG_MISSED_HIDDEN",
+          "mode_id": "STACKED_2_FIGURES_HK1",
+          "rule_js": "Number(student.map.fig_a) === params.fig_a_total - params.fig_a_hidden",
+          "feedback_vi": "Em nhớ đếm cả khối lập phương bị che khuất đang đỡ tầng trên của mô hình đầu tiên nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_09",
+      "name": "Đo độ dài đoạn thẳng bằng thước cm, so sánh đoạn thẳng và tính đoạn thành phần",
+      "level": "LV1",
+      "pedagogy_goal": "Đọc đúng số đo trên thước kẻ cm từ vạch 0 và tính độ dài đoạn lớn (AB + BC) hoặc đoạn còn lại (AC - AB)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D8",
+        "question_type": "measurement"
+      },
+      "prompt_template": "Quan sát thước kẻ xăng-ti-mét và cho biết độ dài của đoạn thẳng MN:",
+      "example_mode_id": "READ_RULER_CM",
+      "public_payload_example": {
+        "tool": "RULER_CM",
+        "maxCm": 15,
+        "segmentLabel": "MN",
+        "startTickCm": 0,
+        "endTickCm": 7,
+        "unit": "cm"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "7",
+        "solution_prompt_template": "Đầu M trùng vạch 0 và đầu N trùng vạch 7 nên đoạn thẳng MN dài 7 cm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "READ_RULER_CM",
+            "semester_lock": "HK1",
+            "params": {
+              "start_tick": [
+                0
+              ],
+              "end_tick": {
+                "min": 2,
+                "max": 15
+              },
+              "seg_name": [
+                "MN",
+                "AB",
+                "CD",
+                "PQ"
+              ]
+            },
+            "prompt_template": "Quan sát thước kẻ xăng-ti-mét đặt từ vạch {start_tick} và ghi lại độ dài của đoạn thẳng {seg_name} (cm):",
+            "answer_formula": "params.end_tick - params.start_tick"
+          },
+          {
+            "mode_id": "SEGMENT_ADD_SUB_CM",
+            "params": {
+              "ab_cm": {
+                "min": 3,
+                "max": 12
+              },
+              "bc_cm": {
+                "min": 3,
+                "max": 12
+              }
+            },
+            "prompt_template": "Ba điểm A, B, C thẳng hàng với điểm B nằm giữa A và C. Biết AB = {ab_cm} cm và BC = {bc_cm} cm. Tính độ dài đoạn thẳng AC (cm):",
+            "answer_formula": "params.ab_cm + params.bc_cm"
+          },
+          {
+            "mode_id": "SEGMENT_DIFF_M_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_m": {
+                "min": 60,
+                "max": 100
+              },
+              "part_m": {
+                "min": 20,
+                "max": 55
+              }
+            },
+            "prompt_template": "Đoạn đường thẳng AC dài {total_m} m, trong đó đoạn AB dài {part_m} m (B nằm giữa A và C). Tính độ dài đoạn BC (m):",
+            "answer_formula": "params.total_m - params.part_m"
+          }
+        ],
+        "constraints": [
+          "mode !== 'READ_RULER_CM' || (params.start_tick === 0 && params.end_tick >= 2 && params.end_tick <= 15)",
+          "mode !== 'SEGMENT_ADD_SUB_CM' || (params.ab_cm + params.bc_cm <= 24)",
+          "mode !== 'SEGMENT_DIFF_M_HK2' || (params.total_m > params.part_m)"
+        ],
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "RULER_OFF_BY_ONE_CM",
+          "mode_id": "READ_RULER_CM",
+          "rule_js": "Number(student.value) === params.end_tick + 1 || Number(student.value) === params.end_tick - 1",
+          "feedback_vi": "Em nhìn thẳng từ đầu mút cuối của đoạn thẳng xuống đúng vạch số ghi trên thước kẻ nhé."
+        },
+        {
+          "code": "SEGMENT_SUBTRACTED_INSTEAD_OF_ADDED",
+          "mode_id": "SEGMENT_ADD_SUB_CM",
+          "rule_js": "Number(student.value) === Math.abs(params.ab_cm - params.bc_cm)",
+          "feedback_vi": "Điểm nằm giữa chia đoạn thẳng lớn thành hai đoạn thẳng nhỏ, nên độ dài đoạn lớn bằng tổng độ dài hai đoạn thành phần cộng lại nhé."
+        },
+        {
+          "code": "SEGMENT_ADDED_INSTEAD_OF_SUBTRACTED",
+          "mode_id": "SEGMENT_DIFF_M_HK2",
+          "rule_js": "Number(student.value) === params.total_m + params.part_m",
+          "feedback_vi": "Biết độ dài cả đoạn lớn và một đoạn thành phần, muốn tìm đoạn còn lại ta làm phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_10",
+      "name": "Tính độ dài đường gấp khúc hở cơ bản (2–4 đoạn thẳng, cùng đơn vị)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính tổng độ dài đường gấp khúc hở gồm 2–4 đoạn thẳng cùng đơn vị (chặn tuyệt đối vòng khép kín)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "POLYLINE_LAB_CANVAS"
+      },
+      "prompt_template": "Quan sát đường gấp khúc hở ABCD và tính độ dài đường gấp khúc đó theo đơn vị cm:",
+      "example_mode_id": "OPEN_POLY_CM_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "POLYLINE_LAB_CANVAS",
+        "variantId": "D08_10",
+        "prompt": "Nhập độ dài đường gấp khúc ABCD vào ô ?:",
+        "data": {
+          "mode": "SUM_OPEN_POLYLINE",
+          "unit": "cm",
+          "polylines": [
+            {
+              "id": "ABCD",
+              "isOpen": true,
+              "vertices": [
+                {
+                  "id": "A",
+                  "x": 10,
+                  "y": 70
+                },
+                {
+                  "id": "B",
+                  "x": 38,
+                  "y": 25
+                },
+                {
+                  "id": "C",
+                  "x": 65,
+                  "y": 65
+                },
+                {
+                  "id": "D",
+                  "x": 90,
+                  "y": 30
+                }
+              ],
+              "segments": [
+                {
+                  "id": "AB",
+                  "len": 5,
+                  "unit": "cm"
+                },
+                {
+                  "id": "BC",
+                  "len": 4,
+                  "unit": "cm"
+                },
+                {
+                  "id": "CD",
+                  "len": 4,
+                  "unit": "cm"
+                }
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "len_abcd",
+              "label": "độ dài đường gấp khúc ABCD (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "len_abcd:13",
+        "solution_prompt_template": "Độ dài đường gấp khúc ABCD bằng tổng độ dài 3 đoạn thẳng: 5 + 4 + 4 = 13 (cm)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "OPEN_POLY_CM_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "seg1": {
+                "min": 2,
+                "max": 35
+              },
+              "seg2": {
+                "min": 2,
+                "max": 30
+              },
+              "seg3": {
+                "min": 2,
+                "max": 30
+              }
+            },
+            "prompt_template": "Tính độ dài đường gấp khúc hở ABCD có ba đoạn thẳng dài lần lượt {seg1} cm, {seg2} cm và {seg3} cm:",
+            "answer_formula": "'len_abcd:' + (params.seg1 + params.seg2 + params.seg3)"
+          },
+          {
+            "mode_id": "OPEN_POLY_DM_M_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "seg1": {
+                "min": 10,
+                "max": 45
+              },
+              "seg2": {
+                "min": 10,
+                "max": 45
+              },
+              "seg3": {
+                "min": 10,
+                "max": 45
+              },
+              "unit_label": [
+                "dm",
+                "m"
+              ]
+            },
+            "prompt_template": "Tính độ dài đường gấp khúc hở ABCD có ba đoạn thẳng dài lần lượt {seg1} {unit_label}, {seg2} {unit_label} và {seg3} {unit_label}:",
+            "answer_formula": "'len_abcd:' + (params.seg1 + params.seg2 + params.seg3)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'OPEN_POLY_CM_HK1' || (params.seg1 + params.seg2 + params.seg3 <= 100)",
+          "mode !== 'OPEN_POLY_DM_M_HK2' || (params.seg1 + params.seg2 + params.seg3 <= 200)"
+        ],
+        "distractor_rules": [],
+        "solver_spec": {
+          "type": "OPEN_POLYLINE_LENGTH_BUILDER",
+          "steps": [
+            "Sinh đường gấp khúc hở gồm 3 đoạn thẳng liên tiếp sao cho đỉnh đầu khác đỉnh cuối (solution.is_open_polyline === true)",
+            "Đảm bảo các đoạn thẳng dùng cùng một đơn vị đo theo học kỳ (HK1: cm tổng <= 100; HK2: dm hoặc m tổng <= 200)",
+            "Tính tổng độ dài các đoạn thẳng thành phần để đối chiếu ô len_abcd"
+          ],
+          "invariant": "solution.is_open_polyline === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "POLYLINE_MISSED_LAST_SEGMENT",
+          "mode_id": "OPEN_POLY_CM_HK1",
+          "rule_js": "Number(student.map.len_abcd) === params.seg1 + params.seg2",
+          "feedback_vi": "Đường gấp khúc gồm đủ 3 đoạn thẳng nối tiếp nhau. Em nhớ cộng thêm cả đoạn cuối cùng nữa nhé."
+        },
+        {
+          "code": "POLYLINE_MISSED_FIRST_SEGMENT",
+          "mode_id": "OPEN_POLY_DM_M_HK2",
+          "rule_js": "Number(student.map.len_abcd) === params.seg2 + params.seg3 || Number(student.map.len_abcd) === params.seg1 + params.seg2",
+          "feedback_vi": "Muốn tính độ dài đường gấp khúc, em cần cộng đủ độ dài cả 3 đoạn thẳng tạo nên đường gấp khúc đó nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_11",
+      "name": "So sánh độ dài hai đường gấp khúc (theo số đo hoặc đếm cạnh lưới ô vuông)",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm đúng số cạnh ô vuông (không đếm số chấm giao điểm) hoặc tính tổng 2 đường gấp khúc để tìm đường ngắn hơn và độ chênh lệch",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "POLYLINE_LAB_CANVAS"
+      },
+      "prompt_template": "Đếm số cạnh ô vuông (mỗi cạnh 1 cm) của đường đi kiến vàng và kiến đỏ rồi cho biết độ dài mỗi đường và đường nào ngắn hơn:",
+      "example_mode_id": "COMPARE_GRID_EDGES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "POLYLINE_LAB_CANVAS",
+        "variantId": "D08_11",
+        "prompt": "Nhập độ dài đường đi của hai chú kiến rồi chọn đường ngắn hơn:",
+        "data": {
+          "mode": "COMPARE_PATHS_OR_GRID",
+          "unit": "cm",
+          "gridCellCm": 1,
+          "polylines": [
+            {
+              "id": "kien_vang",
+              "label": "Kiến vàng (MNPQO)",
+              "isOpen": true,
+              "gridStepLengths": [
+                1,
+                5,
+                7,
+                3
+              ]
+            },
+            {
+              "id": "kien_do",
+              "label": "Kiến đỏ (ABCDEGHO)",
+              "isOpen": true,
+              "gridStepLengths": [
+                2,
+                4,
+                2,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "choiceOptions": [
+            {
+              "id": "kien_vang",
+              "label": "Kiến vàng"
+            },
+            {
+              "id": "kien_do",
+              "label": "Kiến đỏ"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "len_do",
+              "label": "Kiến đỏ (cm)"
+            },
+            {
+              "id": "len_vang",
+              "label": "Kiến vàng (cm)"
+            },
+            {
+              "id": "ngan_hon",
+              "label": "Đường ngắn hơn"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "len_do:15,len_vang:16,ngan_hon:kien_do",
+        "solution_prompt_template": "Kiến vàng đi 1 + 5 + 7 + 3 = 16 cm; Kiến đỏ đi 2 + 4 + 2 + 1 + 1 + 2 + 3 = 15 cm. Vì 15 < 16 nên đường đi của Kiến đỏ ngắn hơn."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_GRID_EDGES",
+            "params": {
+              "len_vang": {
+                "min": 6,
+                "max": 24
+              },
+              "len_do": {
+                "min": 6,
+                "max": 24
+              }
+            },
+            "prompt_template": "Trên lưới ô vuông (mỗi cạnh 1 cm), đếm độ dài đường đi của Kiến vàng và Kiến đỏ rồi chọn đường ngắn hơn:",
+            "answer_formula": "'len_do:' + params.len_do + ',len_vang:' + params.len_vang + ',ngan_hon:' + (params.len_do < params.len_vang ? 'kien_do' : 'kien_vang')"
+          },
+          {
+            "mode_id": "COMPARE_TWO_PATHS_DIFF",
+            "params": {
+              "path1_a": {
+                "min": 10,
+                "max": 35
+              },
+              "path1_b": {
+                "min": 10,
+                "max": 35
+              },
+              "path2_a": {
+                "min": 10,
+                "max": 35
+              },
+              "path2_b": {
+                "min": 10,
+                "max": 35
+              }
+            },
+            "prompt_template": "Tính độ dài đường MAN ({path1_a} cm và {path1_b} cm), đường MBN ({path2_a} cm và {path2_b} cm) rồi tìm hiệu độ dài giữa hai đường (cm):",
+            "answer_formula": "'hieu:' + Math.abs((params.path1_a + params.path1_b) - (params.path2_a + params.path2_b)) + ',len_man:' + (params.path1_a + params.path1_b) + ',len_mbn:' + (params.path2_a + params.path2_b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_GRID_EDGES' || (params.len_vang !== params.len_do)",
+          "mode !== 'COMPARE_TWO_PATHS_DIFF' || ((params.path1_a + params.path1_b) !== (params.path2_a + params.path2_b) && params.path1_a + params.path1_b <= 90 && params.path2_a + params.path2_b <= 90)"
+        ],
+        "solver_spec": {
+          "type": "DUAL_POLYLINE_COMPARATOR",
+          "steps": [
+            "Tính tổng độ dài từng đường gấp khúc hở theo số cạnh ô vuông (mỗi đoạn nối 2 giao điểm kề tính 1 cm) hoặc theo số đo cm",
+            "So sánh hai tổng độ dài đảm bảo khác nhau hoàn toàn để chọn duy nhất đường ngắn hơn",
+            "Tính hiệu độ dài dương bằng cách lấy tổng lớn trừ tổng bé",
+            "Đồng bộ blanks[] theo sub_mode: COMPARE_GRID_EDGES xuất [len_do, len_vang, ngan_hon]; COMPARE_TWO_PATHS_DIFF xuất [hieu, len_man, len_mbn]"
+          ],
+          "invariant": "solution.len_first !== solution.len_second"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "GRID_COUNTED_DOTS_NOT_EDGES",
+          "mode_id": "COMPARE_GRID_EDGES",
+          "rule_js": "Number(student.map.len_vang) === params.len_vang + 1 || Number(student.map.len_do) === params.len_do + 1",
+          "feedback_vi": "Em nhớ đếm số cạnh ô vuông (đoạn nối giữa hai chấm kề nhau), đừng đếm số dấu chấm giao điểm nhé."
+        },
+        {
+          "code": "GRID_PICKED_LONGER_AS_SHORTER",
+          "mode_id": "COMPARE_GRID_EDGES",
+          "rule_js": "student.map.ngan_hon === (params.len_do < params.len_vang ? 'kien_vang' : 'kien_do')",
+          "feedback_vi": "Đường ngắn hơn là đường có số xăng-ti-mét bé hơn, em so sánh lại hai số đo vừa tìm nhé."
+        },
+        {
+          "code": "COMPARE_PATHS_ADDED_FOR_DIFF",
+          "mode_id": "COMPARE_TWO_PATHS_DIFF",
+          "rule_js": "Number(student.map.hieu) === (params.path1_a + params.path1_b) + (params.path2_a + params.path2_b)",
+          "feedback_vi": "Muốn biết đường này dài hơn đường kia bao nhiêu xăng-ti-mét, ta lấy độ dài đường lớn trừ đi độ dài đường bé nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_12",
+      "name": "Bài toán ngược đường gấp khúc: Tìm độ dài 1 đoạn thẳng khuyết",
+      "level": "LV3",
+      "pedagogy_goal": "Biết tổng độ dài đường gấp khúc hở và độ dài phần nhánh còn lại, vận dụng phép trừ tìm 1 đoạn thẳng khuyết",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "POLYLINE_LAB_CANVAS"
+      },
+      "prompt_template": "Cây cầu là đường gấp khúc hở ABCD dài 160 m, biết đoạn cầu BCD dài 110 m. Tính độ dài đoạn cầu AB:",
+      "example_mode_id": "REVERSE_SEG_M_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "POLYLINE_LAB_CANVAS",
+        "variantId": "D08_12",
+        "prompt": "Chạm vào ô ? rồi điền độ dài đoạn cầu AB (tính theo mét):",
+        "data": {
+          "mode": "REVERSE_MISSING_SEGMENT",
+          "unit": "m",
+          "polylineName": "ABCD",
+          "isOpen": true,
+          "totalLength": 160,
+          "knownBranchLabel": "BCD",
+          "knownBranchLength": 110,
+          "blanks": [
+            {
+              "id": "seg_ab",
+              "label": "độ dài đoạn AB (m)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "seg_ab:50",
+        "solution_prompt_template": "Độ dài đoạn cầu AB là: 160 - 110 = 50 (m)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "REVERSE_SEG_CM_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "total_len": {
+                "min": 25,
+                "max": 95
+              },
+              "known_branch": {
+                "min": 10,
+                "max": 70
+              }
+            },
+            "prompt_template": "Đường gấp khúc hở ABCD dài {total_len} cm, biết phần đường BCD dài {known_branch} cm. Tính độ dài đoạn AB (cm):",
+            "answer_formula": "'seg_ab:' + (params.total_len - params.known_branch)"
+          },
+          {
+            "mode_id": "REVERSE_SEG_M_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_len": {
+                "min": 120,
+                "max": 500
+              },
+              "known_branch": {
+                "min": 50,
+                "max": 350
+              }
+            },
+            "prompt_template": "Cây cầu là đường gấp khúc hở ABCD dài {total_len} m, biết đoạn cầu BCD dài {known_branch} m. Tính độ dài đoạn cầu AB (m):",
+            "answer_formula": "'seg_ab:' + (params.total_len - params.known_branch)"
+          }
+        ],
+        "constraints": [
+          "params.total_len > params.known_branch",
+          "params.total_len - params.known_branch >= 5",
+          "((params.total_len % 10 < params.known_branch % 10 ? 1 : 0) + (Math.floor(params.total_len / 10) % 10 - (params.total_len % 10 < params.known_branch % 10 ? 1 : 0) < Math.floor(params.known_branch / 10) % 10 ? 1 : 0)) <= 1"
+        ],
+        "distractor_rules": [],
+        "solver_spec": {
+          "type": "REVERSE_OPEN_POLYLINE_SUBTRACTOR",
+          "steps": [
+            "Sinh tổng độ dài đường gấp khúc hở total_len và độ dài nhánh đã biết known_branch cùng đơn vị (cm ở HK1, m ở HK2)",
+            "Kiểm tra phép trừ total_len - known_branch tạo kết quả dương >= 5 và có tối đa 1 lượt mượn (regroup_count <= 1)",
+            "Xuất đáp án độ dài đoạn khuyết seg_ab và kiểm tra không trùng phương án cộng nhầm"
+          ],
+          "invariant": "solution.regroup_count <= 1 && solution.missing_seg >= 5"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "POLYLINE_REVERSE_ADDED",
+          "mode_id": "REVERSE_SEG_M_HK2",
+          "rule_js": "Number(student.map.seg_ab) === params.total_len + params.known_branch",
+          "feedback_vi": "Độ dài đã cho là tổng chiều dài cả đường gấp khúc. Muốn tìm riêng đoạn còn thiếu, em lấy tổng độ dài trừ đi phần nhánh đã biết nhé."
+        },
+        {
+          "code": "POLYLINE_REVERSE_ADDED_HK1",
+          "mode_id": "REVERSE_SEG_CM_HK1",
+          "rule_js": "Number(student.map.seg_ab) === params.total_len + params.known_branch",
+          "feedback_vi": "Để tìm một đoạn thẳng còn thiếu khi biết tổng độ dài đường gấp khúc, ta thực hiện phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_13",
+      "name": "Tính độ dài đường gấp khúc có 1 bước đổi đơn vị độ dài liền kề (HK2)",
+      "level": "LV3",
+      "pedagogy_goal": "Đổi 1 bước đơn vị liền kề (dm sang cm hoặc m sang dm, chỉ kích hoạt HK2 KNTT) trước khi cộng tổng các đoạn thẳng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "POLYLINE_LAB_CANVAS"
+      },
+      "prompt_template": "Đổi về cùng đơn vị xăng-ti-mét rồi tính độ dài đường gấp khúc hở MNPQ:",
+      "example_mode_id": "CONVERT_DM_TO_CM_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "POLYLINE_LAB_CANVAS",
+        "variantId": "D08_13",
+        "prompt": "Đổi 1 dm sang cm rồi điền tổng độ dài đường gấp khúc MNPQ (cm):",
+        "data": {
+          "mode": "UNIT_CONVERT_POLYLINE",
+          "resultUnit": "cm",
+          "polylines": [
+            {
+              "id": "MNPQ",
+              "isOpen": true,
+              "segments": [
+                {
+                  "id": "MN",
+                  "len": 1,
+                  "unit": "dm"
+                },
+                {
+                  "id": "NP",
+                  "len": 15,
+                  "unit": "cm"
+                },
+                {
+                  "id": "PQ",
+                  "len": 8,
+                  "unit": "cm"
+                }
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "conv_mn",
+              "label": "1 dm = ? cm"
+            },
+            {
+              "id": "len_mnpq",
+              "label": "độ dài MNPQ (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "conv_mn:10,len_mnpq:33",
+        "solution_prompt_template": "Đổi 1 dm = 10 cm. Độ dài đường gấp khúc MNPQ là: 10 + 15 + 8 = 33 (cm)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "CONVERT_DM_TO_CM_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "seg1_dm": {
+                "min": 1,
+                "max": 3
+              },
+              "seg2_cm": {
+                "min": 5,
+                "max": 30
+              },
+              "seg3_cm": {
+                "min": 5,
+                "max": 25
+              }
+            },
+            "prompt_template": "Đường gấp khúc hở MNPQ có MN = {seg1_dm} dm, NP = {seg2_cm} cm và PQ = {seg3_cm} cm. Đổi đoạn MN sang cm rồi tính độ dài MNPQ (cm):",
+            "answer_formula": "'conv_mn:' + (params.seg1_dm * 10) + ',len_mnpq:' + (params.seg1_dm * 10 + params.seg2_cm + params.seg3_cm)"
+          },
+          {
+            "mode_id": "CONVERT_M_TO_DM_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "seg1_m": {
+                "min": 1,
+                "max": 4
+              },
+              "seg2_dm": {
+                "min": 5,
+                "max": 25
+              },
+              "seg3_dm": {
+                "min": 5,
+                "max": 25
+              }
+            },
+            "prompt_template": "Đường gấp khúc hở MNPQ có MN = {seg1_m} m, NP = {seg2_dm} dm và PQ = {seg3_dm} dm. Đổi đoạn MN sang dm rồi tính độ dài MNPQ (dm):",
+            "answer_formula": "'conv_mn:' + (params.seg1_m * 10) + ',len_mnpq:' + (params.seg1_m * 10 + params.seg2_dm + params.seg3_dm)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CONVERT_DM_TO_CM_HK2' || (params.seg1_dm * 10 + params.seg2_cm + params.seg3_cm <= 100)",
+          "mode !== 'CONVERT_M_TO_DM_HK2' || (params.seg1_m * 10 + params.seg2_dm + params.seg3_dm <= 100)"
+        ],
+        "solver_spec": {
+          "type": "ADJACENT_UNIT_CONVERSION_SUM",
+          "steps": [
+            "Xác định 1 bước đổi đơn vị liền kề tỉ lệ 10 (1 dm = 10 cm hoặc 1 m = 10 dm)",
+            "Quy đổi đoạn có đơn vị lớn sang đơn vị nhỏ rồi điền vào ô trung gian",
+            "Cộng tất cả các đoạn đã cùng đơn vị và kiểm tra tổng không vượt quá 100"
+          ],
+          "invariant": "solution.conversion_ratio === 10 && solution.total_converted <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "POLYLINE_ADDED_WITHOUT_CONVERT",
+          "mode_id": "CONVERT_DM_TO_CM_HK2",
+          "rule_js": "Number(student.map.len_mnpq) === params.seg1_dm + params.seg2_cm + params.seg3_cm",
+          "feedback_vi": "Em chưa đổi đề-xi-mét sang xăng-ti-mét! Nhớ quy tắc 1 dm = 10 cm trước khi cộng các đoạn thẳng nhé."
+        },
+        {
+          "code": "POLYLINE_ADDED_WITHOUT_CONVERT_M",
+          "mode_id": "CONVERT_M_TO_DM_HK2",
+          "rule_js": "Number(student.map.len_mnpq) === params.seg1_m + params.seg2_dm + params.seg3_dm",
+          "feedback_vi": "Em cần đổi mét sang đề-xi-mét (1 m = 10 dm) để các đoạn cùng đơn vị đo rồi mới cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_14",
+      "name": "Tìm hình theo quy luật lặp tuần hoàn 1 thuộc tính (chu kỳ 3–4 hình)",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận diện chu kỳ lặp 3–4 hình phẳng hoặc khối 3D (hiển thị tối thiểu 1 chu kỳ đủ + phần đầu chu kỳ tiếp theo) để chọn hình tiếp theo",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_PATTERN_SEQUENCE"
+      },
+      "prompt_template": "Quan sát quy luật lặp lại của dãy khối 3D rồi chọn hình thích hợp đặt vào dấu ?:",
+      "example_mode_id": "PERIODIC_3D_CYCLE_3_4",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_PATTERN_SEQUENCE",
+        "variantId": "D08_14",
+        "prompt": "Chạm vào khối thích hợp đặt vào vị trí dấu ?:",
+        "data": {
+          "mode": "PERIODIC_SINGLE",
+          "sequence": [
+            "SPHERE",
+            "CYLINDER",
+            "CUBOID",
+            "SPHERE",
+            "CYLINDER",
+            "CUBOID",
+            "SPHERE",
+            null
+          ],
+          "options": [
+            {
+              "id": "SPHERE",
+              "label": "Khối cầu"
+            },
+            {
+              "id": "CYLINDER",
+              "label": "Khối trụ"
+            },
+            {
+              "id": "CUBOID",
+              "label": "Khối hộp chữ nhật"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "CYLINDER",
+        "solution_prompt_template": "Dãy lặp theo nhóm 3 khối: Khối cầu, Khối trụ, Khối hộp chữ nhật. Sau Khối cầu ở vị trí thứ 7 là Khối trụ."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PERIODIC_2D_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "cycle_len": [
+                3,
+                4
+              ],
+              "blank_pos": {
+                "min": 6,
+                "max": 8
+              },
+              "prev_shape": [
+                "CIRCLE",
+                "SQUARE",
+                "TRIANGLE"
+              ]
+            },
+            "prompt_template": "Quan sát quy luật lặp lại của dãy hình phẳng và chọn hình thích hợp đặt vào vị trí dấu ? thứ {blank_pos}:",
+            "answer_formula": "solution.expected_item_id"
+          },
+          {
+            "mode_id": "PERIODIC_3D_CYCLE_3_4",
+            "semester_lock": "HK2",
+            "params": {
+              "cycle_len": [
+                3,
+                4
+              ],
+              "blank_pos": {
+                "min": 6,
+                "max": 9
+              },
+              "prev_solid": [
+                "SPHERE",
+                "CYLINDER",
+                "CUBOID"
+              ]
+            },
+            "prompt_template": "Quan sát quy luật lặp lại của dãy khối 3D rồi chọn khối thích hợp đặt vào vị trí dấu ? thứ {blank_pos}:",
+            "answer_formula": "solution.expected_item_id"
+          }
+        ],
+        "constraints": [
+          "params.blank_pos >= params.cycle_len + 2"
+        ],
+        "distractor_rules": [
+          "other_shapes_in_same_cycle"
+        ],
+        "solver_spec": {
+          "type": "PERIODIC_CYCLE_PHASE_SOLVER",
+          "steps": [
+            "Sinh chu kỳ cơ sở gồm cycle_len hình phân biệt (3 hoặc 4 hình phẳng ở HK1, khối 3D ở HK2)",
+            "Trải dài dãy tối thiểu 1 chu kỳ đủ cộng phần đầu chu kỳ tiếp theo (blank_pos >= cycle_len + 2) rồi ẩn duy nhất vị trí blank_pos",
+            "Tính chính xác solution.expected_item_id = cycle[(blank_pos - 1) % cycle_len] và tạo options gồm đủ các phần tử trong chu kỳ"
+          ],
+          "invariant": "solution.options_count >= 3 && solution.expected_item_id !== params.prev_solid"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "PATTERN_REPEATED_PREVIOUS_SOLID",
+          "mode_id": "PERIODIC_3D_CYCLE_3_4",
+          "rule_js": "student.value === params.prev_solid",
+          "feedback_vi": "Em chia dãy thành từng nhóm đều nhau theo chu kỳ, vị trí dấu ? nối tiếp ngay sau khối vừa đứng trước chứ không lặp lại chính nó nhé."
+        },
+        {
+          "code": "PATTERN_CYCLE_PHASE_DRIFT",
+          "mode_id": "PERIODIC_3D_CYCLE_3_4",
+          "rule_js": "student.value !== solution.expected_item_id && student.value !== params.prev_solid",
+          "feedback_vi": "Em đếm lại thứ tự từng khối trong một nhóm chu kỳ để tìm đúng khối đứng liền sau nhé."
+        },
+        {
+          "code": "PATTERN_2D_REPEATED_PREVIOUS",
+          "mode_id": "PERIODIC_2D_HK1",
+          "rule_js": "student.value === params.prev_shape",
+          "feedback_vi": "Em tách dãy thành từng nhóm hình giống hệt nhau để xem hình nào đứng kế tiếp nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_15",
+      "name": "Tìm hình theo quy luật kép (màu sắc xen kẽ và kích thước biến đổi)",
+      "level": "LV3",
+      "pedagogy_goal": "Xét đồng thời hai thuộc tính độc lập (màu sắc xen kẽ và kích thước thu nhỏ dần) để chọn đúng khối trên đỉnh tháp",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_PATTERN_SEQUENCE"
+      },
+      "prompt_template": "Quan sát tháp khối trụ xếp từ dưới lên trên và chọn khối trụ thích hợp đặt lên tầng trên cùng:",
+      "example_mode_id": "TOWER_COLOR_SIZE_SHRINK",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_PATTERN_SEQUENCE",
+        "variantId": "D08_15",
+        "prompt": "Chọn khối trụ vừa đúng màu sắc xen kẽ vừa đúng kích thước nhỏ dần:",
+        "data": {
+          "mode": "DUAL_COLOR_SIZE",
+          "towerBottomToTop": [
+            {
+              "color": "BLUE",
+              "sizeRank": 5
+            },
+            {
+              "color": "RED",
+              "sizeRank": 4
+            },
+            {
+              "color": "BLUE",
+              "sizeRank": 3
+            },
+            {
+              "color": "RED",
+              "sizeRank": 2
+            },
+            null
+          ],
+          "options": [
+            {
+              "id": "OPT_A",
+              "color": "BLUE",
+              "sizeRank": 1,
+              "label": "Khối trụ xanh, nhỏ nhất"
+            },
+            {
+              "id": "OPT_B",
+              "color": "RED",
+              "sizeRank": 1,
+              "label": "Khối trụ đỏ, nhỏ nhất"
+            },
+            {
+              "id": "OPT_C",
+              "color": "BLUE",
+              "sizeRank": 3,
+              "label": "Khối trụ xanh, cỡ vừa"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "OPT_A",
+        "solution_prompt_template": "Màu xen kẽ Xanh – Đỏ – Xanh – Đỏ nên tầng 5 màu Xanh; kích thước nhỏ dần 5 -> 4 -> 3 -> 2 -> 1. Chọn khối trụ xanh, nhỏ nhất."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TOWER_COLOR_SIZE_SHRINK",
+            "semester_lock": "HK2",
+            "params": {
+              "tower_height": [
+                4,
+                5
+              ],
+              "wrong_color_opt_id": [
+                "OPT_B"
+              ],
+              "wrong_size_opt_id": [
+                "OPT_C"
+              ]
+            },
+            "prompt_template": "Quan sát tháp {tower_height} tầng khối trụ xếp thu nhỏ dần từ dưới lên trên và chọn khối đặt lên tầng đỉnh:",
+            "answer_formula": "solution.dual_match_opt_id"
+          },
+          {
+            "mode_id": "ROW_SHAPE_COLOR_DUAL",
+            "semester_lock": "HK2",
+            "params": {
+              "row_len": [
+                5,
+                6
+              ],
+              "wrong_color_opt_id": [
+                "OPT_B"
+              ],
+              "wrong_shape_opt_id": [
+                "OPT_C"
+              ]
+            },
+            "prompt_template": "Quan sát dãy {row_len} khối 3D thay đổi đồng thời cả dạng khối và màu sắc để chọn khối thích hợp cho dấu ?:",
+            "answer_formula": "solution.dual_match_opt_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TOWER_COLOR_SIZE_SHRINK' || (params.tower_height >= 4 && params.tower_height <= 5)",
+          "mode !== 'ROW_SHAPE_COLOR_DUAL' || (params.row_len >= 5 && params.row_len <= 6)"
+        ],
+        "solver_spec": {
+          "type": "DUAL_ATTRIBUTE_PATTERN_SOLVER",
+          "steps": [
+            "Xác định quy luật thuộc tính 1 (màu sắc xen kẽ theo chu kỳ 2) tại vị trí dấu ?",
+            "Xác định quy luật thuộc tính 2 (kích thước giảm dần nghiêm ngặt hoặc chu kỳ dạng khối) tại vị trí dấu ?",
+            "Sinh 1 phương án đúng cả 2 thuộc tính và 2 phương án nhiễu chỉ đúng đúng 1 thuộc tính"
+          ],
+          "invariant": "solution.unique_dual_match === true"
+        },
+        "distractor_rules": [
+          "correct_color_wrong_size",
+          "correct_size_wrong_color"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PATTERN_DUAL_WRONG_COLOR",
+          "mode_id": "TOWER_COLOR_SIZE_SHRINK",
+          "rule_js": "student.value === params.wrong_color_opt_id",
+          "feedback_vi": "Kích thước đã nhỏ nhất rồi nhưng màu sắc chưa đổi xen kẽ với tầng ngay bên dưới em nhé."
+        },
+        {
+          "code": "PATTERN_DUAL_WRONG_SIZE",
+          "mode_id": "TOWER_COLOR_SIZE_SHRINK",
+          "rule_js": "student.value === params.wrong_size_opt_id",
+          "feedback_vi": "Màu sắc đã đúng nhưng tháp khối trụ thu nhỏ dần từ dưới lên trên nên tầng đỉnh phải có cỡ nhỏ nhất nhé."
+        },
+        {
+          "code": "PATTERN_ROW_DUAL_MISSED_ONE",
+          "mode_id": "ROW_SHAPE_COLOR_DUAL",
+          "rule_js": "student.value === params.wrong_color_opt_id || student.value === params.wrong_shape_opt_id",
+          "feedback_vi": "Em cần kiểm tra đồng thời cả hai quy luật: dạng khối và màu sắc nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_16",
+      "name": "Quy luật tăng trưởng số lượng hình khối theo bậc tam giác (1, 3, 6, 10...)",
+      "level": "LV3",
+      "pedagogy_goal": "Phát hiện quy luật tăng thêm từng hàng đáy (+2, +3, +4) từ 3 hình đầu (1, 3, 6) để tính số hộp ở hình thứ 4 (10) hoặc thứ 5 (15)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_PATTERN_SEQUENCE"
+      },
+      "prompt_template": "Quan sát cách xếp các hộp khối trụ ở Hình A (1 hộp), Hình B (3 hộp), Hình C (6 hộp). Hỏi Hình D cần bao nhiêu hộp?",
+      "example_mode_id": "TRI_GROWTH_STEP4",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_PATTERN_SEQUENCE",
+        "variantId": "D08_16",
+        "prompt": "Nhập số hộp khối trụ cần cho Hình D vào ô ?:",
+        "data": {
+          "mode": "TRIANGULAR_GROWTH",
+          "figures": [
+            {
+              "id": "A",
+              "rows": [
+                1
+              ]
+            },
+            {
+              "id": "B",
+              "rows": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "C",
+              "rows": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "targetFigureId": "D",
+          "blanks": [
+            {
+              "id": "fig_target",
+              "label": "số hộp ở Hình D"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "fig_target:10",
+        "solution_prompt_template": "Hình A có 1, Hình B thêm 2 (1 + 2 = 3), Hình C thêm 3 (3 + 3 = 6), vậy Hình D thêm hàng đáy 4 hộp: 6 + 4 = 10 hộp."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TRI_GROWTH_STEP4",
+            "semester_lock": "HK2",
+            "params": {
+              "target_n": [
+                4
+              ],
+              "prev_total": [
+                6
+              ],
+              "prev_step": [
+                3
+              ]
+            },
+            "prompt_template": "Quan sát 3 hình đầu xếp chồng hộp khối trụ theo quy luật tăng dần. Hỏi hình thứ {target_n} cần bao nhiêu hộp khối trụ?",
+            "answer_formula": "'fig_target:' + ((params.target_n * (params.target_n + 1)) / 2)"
+          },
+          {
+            "mode_id": "TRI_GROWTH_STEP5",
+            "semester_lock": "HK2",
+            "params": {
+              "target_n": [
+                5
+              ],
+              "prev_total": [
+                10
+              ],
+              "prev_step": [
+                4
+              ]
+            },
+            "prompt_template": "Quan sát 4 hình đầu xếp chồng hộp khối trụ theo quy luật tăng dần. Hỏi hình thứ {target_n} cần bao nhiêu hộp khối trụ?",
+            "answer_formula": "'fig_target:' + ((params.target_n * (params.target_n + 1)) / 2)"
+          }
+        ],
+        "constraints": [
+          "params.target_n === 4 || params.target_n === 5",
+          "params.prev_total === (params.prev_step * (params.prev_step + 1)) / 2"
+        ],
+        "solver_spec": {
+          "type": "TRIANGULAR_NUMBER_SEQUENCE",
+          "steps": [
+            "Tính số lượng hộp ở mỗi hình đã cho bằng tổng số hộp các hàng 1 + 2 + ... + k",
+            "Xác định hàng đáy mới của hình thứ target_n tăng thêm đúng target_n hộp",
+            "Cộng số hộp hình liền trước với target_n để được đáp án"
+          ],
+          "invariant": "solution.target_total === (params.target_n * (params.target_n + 1)) / 2"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "GROWTH_LINEAR_INSTEAD_TRIANGULAR",
+          "mode_id": "TRI_GROWTH_STEP4",
+          "rule_js": "Number(student.map.fig_target) === params.prev_total + params.prev_step",
+          "feedback_vi": "Số hộp tăng thêm không giữ nguyên ở bước trước đâu: mỗi hình mới thêm một hàng đáy nhiều hơn hàng cũ 1 hộp em nhé!"
+        },
+        {
+          "code": "GROWTH_LINEAR_STEP5",
+          "mode_id": "TRI_GROWTH_STEP5",
+          "rule_js": "Number(student.map.fig_target) === params.prev_total + params.prev_step",
+          "feedback_vi": "Hàng đáy của mỗi hình mới luôn nhiều hơn hàng đáy của hình liền trước đúng 1 hộp, em cộng đúng số hộp của hàng đáy mới nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_17",
+      "name": "Vẽ đoạn thẳng có độ dài cho trước bằng thước cm và vẽ hình phẳng theo mẫu trên lưới ô vuông",
+      "level": "LV1",
+      "pedagogy_goal": "Thực hành đặt điểm đầu tại vạch 0, đánh dấu điểm cuối đúng số đo cm để vẽ đoạn thẳng hoặc hoàn thiện hình mẫu trên lưới ô vuông",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_CONSTRUCT_TRANSFORM"
+      },
+      "prompt_template": "Dùng thước chia xăng-ti-mét để vẽ đoạn thẳng AB có độ dài 9 cm:",
+      "example_mode_id": "DRAW_SEGMENT_CM_RULER",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_CONSTRUCT_TRANSFORM",
+        "variantId": "D08_17",
+        "prompt": "Điểm A đã đặt tại vạch 0. Em hãy chạm đúng vạch trên thước để đánh dấu điểm B sao cho AB dài 9 cm:",
+        "data": {
+          "mode": "DRAW_SEGMENT_RULER",
+          "maxCm": 15,
+          "startPoint": {
+            "id": "A",
+            "tickCm": 0
+          },
+          "endPointLabel": "B",
+          "targetLengthCm": 9,
+          "a4RubricHints": [
+            "Đặt vạch 0 trùng điểm A",
+            "Chấm điểm B tại vạch 9 cm và nối thẳng bằng thước"
+          ],
+          "blanks": [
+            {
+              "id": "tick_b",
+              "label": "vạch đặt điểm B (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "tick_b:9",
+        "solution_prompt_template": "Vì điểm A đặt tại vạch số 0 nên để đoạn thẳng AB dài 9 cm, điểm B đặt đúng tại vạch số 9 trên thước."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DRAW_SEGMENT_CM_RULER",
+            "params": {
+              "start_tick": [
+                0
+              ],
+              "target_len_cm": {
+                "min": 4,
+                "max": 12
+              },
+              "seg_label": [
+                "AB",
+                "CD",
+                "MN"
+              ]
+            },
+            "prompt_template": "Điểm đầu của đoạn thẳng {seg_label} đặt tại vạch {start_tick} trên thước cm. Hãy đánh dấu vạch đặt điểm cuối để đoạn thẳng dài {target_len_cm} cm:",
+            "answer_formula": "'tick_b:' + (params.start_tick + params.target_len_cm)"
+          },
+          {
+            "mode_id": "COPY_GRID_VERTEX_PATTERN",
+            "params": {
+              "width_cells": {
+                "min": 2,
+                "max": 5
+              },
+              "height_cells": {
+                "min": 2,
+                "max": 4
+              },
+              "missing_vertex_id": [
+                "P_TARGET"
+              ],
+              "shifted_vertex_id": [
+                "P_SHIFT_X",
+                "P_SHIFT_Y"
+              ]
+            },
+            "prompt_template": "Quan sát hình mẫu rộng {width_cells} ô vuông, cao {height_cells} ô vuông trên lưới rồi chọn điểm đỉnh còn thiếu để vẽ giống hệt mẫu:",
+            "answer_formula": "'vertex:' + params.missing_vertex_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DRAW_SEGMENT_CM_RULER' || (params.start_tick === 0 && params.target_len_cm >= 4 && params.target_len_cm <= 12)",
+          "mode !== 'COPY_GRID_VERTEX_PATTERN' || (params.width_cells >= 2 && params.height_cells >= 2)",
+          "mode !== 'COPY_GRID_VERTEX_PATTERN' || (params.missing_vertex_id !== params.shifted_vertex_id)"
+        ],
+        "distractor_rules": [],
+        "solver_spec": {
+          "type": "RULER_AND_GRID_CONSTRUCT_VALIDATOR",
+          "steps": [
+            "Ở chế độ DRAW_SEGMENT_CM_RULER, neo điểm đầu tại vạch 0 và xác định vạch đặt điểm cuối đúng bằng target_len_cm",
+            "Ở chế độ COPY_GRID_VERTEX_PATTERN, kiểm tra điểm đỉnh hoàn thiện khớp đúng kích thước ô vuông width_cells × height_cells so với mẫu",
+            "Đồng bộ blanks[] theo sub_mode: DRAW_SEGMENT_CM_RULER xuất [tick_b]; COPY_GRID_VERTEX_PATTERN xuất [vertex]"
+          ],
+          "invariant": "solution.target_construct_unique === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DRAW_SEGMENT_OFF_BY_1CM",
+          "mode_id": "DRAW_SEGMENT_CM_RULER",
+          "rule_js": "Number(student.map.tick_b) === params.target_len_cm - 1 || Number(student.map.tick_b) === params.target_len_cm + 1",
+          "feedback_vi": "Em kiểm tra lại vạch số trên thước: từ vạch 0 đếm đủ đúng số xăng-ti-mét đề bài yêu cầu nhé."
+        },
+        {
+          "code": "COPY_GRID_VERTEX_SHIFTED",
+          "mode_id": "COPY_GRID_VERTEX_PATTERN",
+          "rule_js": "student.map.vertex === params.shifted_vertex_id",
+          "feedback_vi": "Em đếm kỹ lại số cạnh ô vuông theo hàng ngang và cột dọc so với hình mẫu bên trái nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_18",
+      "name": "Thực hành gấp, cắt hình phẳng thành các hình cơ bản và cắt ghép thành hình vuông",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định đúng đường gấp/cắt chia tờ giấy hình vuông thành 4 hình tam giác bằng nhau hoặc cắt 1 nhát ghép thành hình vuông",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_CONSTRUCT_TRANSFORM"
+      },
+      "prompt_template": "Chọn cách gấp và cắt tờ giấy hình vuông để thu được 4 hình tam giác bằng nhau rồi ghép thành hình chữ nhật:",
+      "example_mode_id": "CUT_SQUARE_TO_4_TRIANGLES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_CONSTRUCT_TRANSFORM",
+        "variantId": "D08_18",
+        "prompt": "Chạm vào phương án có hai đường nét đứt cắt đúng hình vuông thành 4 tam giác bằng nhau:",
+        "data": {
+          "mode": "FOLD_CUT_ASSEMBLE",
+          "baseShape": "SQUARE",
+          "cutOptions": [
+            {
+              "id": "CUT_DIAG",
+              "label": "Gấp và cắt theo hai đường chéo",
+              "lines": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    100
+                  ]
+                ],
+                [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    0,
+                    100
+                  ]
+                ]
+              ]
+            },
+            {
+              "id": "CUT_CROSS",
+              "label": "Gấp và cắt theo hai đường ngang dọc chính giữa",
+              "lines": [
+                [
+                  [
+                    50,
+                    0
+                  ],
+                  [
+                    50,
+                    100
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              ]
+            },
+            {
+              "id": "CUT_STRIPS",
+              "label": "Cắt thành 3 dải dọc đều nhau",
+              "lines": [
+                [
+                  [
+                    33,
+                    0
+                  ],
+                  [
+                    33,
+                    100
+                  ]
+                ],
+                [
+                  [
+                    66,
+                    0
+                  ],
+                  [
+                    66,
+                    100
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "CUT_DIAG",
+        "solution_prompt_template": "Gấp và cắt hình vuông theo hai đường chéo sẽ tạo ra đúng 4 hình tam giác bằng nhau; cắt ngang dọc tạo 4 hình vuông nhỏ."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CUT_SQUARE_TO_4_TRIANGLES",
+            "params": {
+              "target_pieces": [
+                4
+              ],
+              "correct_cut_id": [
+                "CUT_DIAG"
+              ],
+              "cross_distractor_id": [
+                "CUT_CROSS"
+              ]
+            },
+            "prompt_template": "Chọn cách gấp và cắt tờ giấy hình vuông để thu được đúng {target_pieces} hình tam giác bằng nhau:",
+            "answer_formula": "params.correct_cut_id"
+          },
+          {
+            "mode_id": "CUT_RECT_MAKE_SQUARE",
+            "params": {
+              "cut_count": [
+                1
+              ],
+              "correct_cut_id": [
+                "CUT_ONE_SQUARE_END"
+              ],
+              "diag_distractor_id": [
+                "CUT_DIAG"
+              ]
+            },
+            "prompt_template": "Chỉ cắt đúng {cut_count} nhát thẳng trên tờ giấy hình chữ nhật để thu được 1 hình vuông và 1 hình chữ nhật nhỏ hơn:",
+            "answer_formula": "params.correct_cut_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CUT_SQUARE_TO_4_TRIANGLES' || (params.target_pieces === 4 && params.correct_cut_id !== params.cross_distractor_id)",
+          "mode !== 'CUT_RECT_MAKE_SQUARE' || (params.cut_count === 1 && params.correct_cut_id !== params.diag_distractor_id)"
+        ],
+        "distractor_rules": [
+          "orthogonal_cuts_make_squares_not_triangles",
+          "diagonal_cut_on_rect_makes_triangles_not_square"
+        ],
+        "solver_spec": {
+          "type": "FOLD_CUT_PARTITION_VERIFIER",
+          "steps": [
+            "Dựng hình gốc (hình vuông hoặc hình chữ nhật) và 3 phương án đường cắt nét đứt (solution.cut_options_count === 3)",
+            "Kiểm tra phương án đúng chia hình gốc thành đúng số lượng và dạng hình mục tiêu theo đề bài",
+            "Gài 2 phương án nhiễu trực quan (cắt ngang dọc thành hình vuông nhỏ thay vì tam giác, hoặc cắt chéo hình chữ nhật thành tam giác)"
+          ],
+          "invariant": "solution.cut_options_count === 3"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "CUT_PRODUCED_SQUARES_NOT_TRIANGLES",
+          "mode_id": "CUT_SQUARE_TO_4_TRIANGLES",
+          "rule_js": "student.value === params.cross_distractor_id",
+          "feedback_vi": "Cắt ngang dọc chính giữa sẽ tạo ra 4 hình vuông nhỏ; muốn được 4 hình tam giác phải cắt theo hai đường chéo nhé."
+        },
+        {
+          "code": "CUT_RECT_DIAGONAL_MAKES_TRIANGLES",
+          "mode_id": "CUT_RECT_MAKE_SQUARE",
+          "rule_js": "student.value === params.diag_distractor_id",
+          "feedback_vi": "Cắt theo đường chéo hình chữ nhật sẽ tạo ra 2 hình tam giác chứ không tạo được hình vuông em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_19",
+      "name": "Chọn 2 mảnh ghép tạo hình mục tiêu và đếm số hình mẫu A lát kín hình B",
+      "level": "LV2",
+      "pedagogy_goal": "Phân tích hình học không gian phẳng để chọn đúng cặp 2 mảnh ghép khít hình mục tiêu hoặc đếm số mảnh đơn vị lát kín hình lớn",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D5",
+        "question_type": "geometry",
+        "e04Approved": true
+      },
+      "prompt_template": "Quan sát hình lục giác B và mẫu tam giác nhỏ A: cần dùng bao nhiêu hình A để xếp kín hình B?",
+      "example_mode_id": "TILING_COUNT_UNIT_A",
+      "public_payload_example": {
+        "mode": "TILING_COUNT",
+        "unitPiece": {
+          "id": "A",
+          "kind": "equilateral_triangle"
+        },
+        "targetOutline": {
+          "id": "B",
+          "kind": "regular_hexagon",
+          "guideLines": true
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 hình A"
+          },
+          {
+            "id": "5",
+            "label": "5 hình A"
+          },
+          {
+            "id": "6",
+            "label": "6 hình A"
+          },
+          {
+            "id": "8",
+            "label": "8 hình A"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "6",
+        "solution_prompt_template": "Nối các đỉnh đối diện của hình lục giác B qua tâm ta chia được thành đúng 6 hình tam giác bằng hình A."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TILING_COUNT_UNIT_A",
+            "params": {
+              "tile_count": [
+                4,
+                6,
+                8
+              ],
+              "target_shape_name": [
+                "hình thang lớn",
+                "hình lục giác B",
+                "hình chữ nhật lớn"
+              ]
+            },
+            "prompt_template": "Quan sát mẫu hình nhỏ A và {target_shape_name}: cần dùng bao nhiêu hình A để xếp kín hình lớn đó?",
+            "answer_formula": "String(params.tile_count)"
+          },
+          {
+            "mode_id": "PICK_PAIR_FORM_TARGET",
+            "params": {
+              "pair_id": [
+                "P1_P3",
+                "P2_P4"
+              ],
+              "target_name": [
+                "hình vuông",
+                "hình chữ nhật",
+                "hình tam giác"
+              ],
+              "wrong_pair_id": [
+                "P1_P2",
+                "P2_P3"
+              ]
+            },
+            "prompt_template": "Chọn cặp 2 mảnh ghép lắp khít nhau để tạo thành một {target_name}:",
+            "answer_formula": "params.pair_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TILING_COUNT_UNIT_A' || (params.tile_count >= 4 && params.tile_count <= 8)",
+          "mode !== 'PICK_PAIR_FORM_TARGET' || (params.pair_id !== params.wrong_pair_id)"
+        ],
+        "solver_spec": {
+          "type": "TILING_PARTITION_VERIFIER",
+          "steps": [
+            "Xác định mẫu đơn vị A và khung mục tiêu B có đường lưới dẫn hướng đồng dạng",
+            "Phủ kín không chồng lấn khung B bằng bản sao xoay/tịnh tiến của mảnh A để chốt số mảnh tile_count",
+            "Sinh 3 phương án nhiễu lệch ±1 hoặc ±2 mảnh"
+          ],
+          "invariant": "solution.exact_tile_fit === true && solution.options_count === 4"
+        },
+        "distractor_rules": [
+          "off_by_1_or_2_tiles"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "TILING_COUNT_OFF_BY_ONE",
+          "mode_id": "TILING_COUNT_UNIT_A",
+          "rule_js": "Math.abs(Number(student.value) - params.tile_count) === 1",
+          "feedback_vi": "Em chia hình lớn B thành hai nửa đều nhau rồi đếm số hình A ở mỗi nửa và cộng lại cho chính xác nhé."
+        },
+        {
+          "code": "TILING_COUNT_OTHER_ERROR",
+          "mode_id": "TILING_COUNT_UNIT_A",
+          "rule_js": "Number(student.value) !== params.tile_count && Math.abs(Number(student.value) - params.tile_count) !== 1",
+          "feedback_vi": "Em hãy ướm từng mảnh mẫu A vào các phần chia sẵn trên hình B để đếm đủ số mảnh lát kín nhé."
+        },
+        {
+          "code": "PAIR_MISMATCH_TARGET_SHAPE",
+          "mode_id": "PICK_PAIR_FORM_TARGET",
+          "rule_js": "student.value === params.wrong_pair_id",
+          "feedback_vi": "Hai mảnh ghép phải có cạnh nối bằng nhau để ghép khít thành hình mục tiêu, em thử xoay nhẹ trong đầu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_20",
+      "name": "Thực hành lắp ghép, xếp mô hình hình khối 3D và kiểm đếm số khối sử dụng",
+      "level": "LV2",
+      "pedagogy_goal": "Lắp ráp mô hình tòa tháp 3D theo đúng yêu cầu ổn định vật lý (không đặt khối cầu làm chân đế) và kiểm đếm tổng số khối",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_CONSTRUCT_TRANSFORM"
+      },
+      "prompt_template": "Quan sát mô hình tòa tháp xếp từ bộ hình khối học tập rồi điền số lượng mỗi loại khối và tổng số khối:",
+      "example_mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_CONSTRUCT_TRANSFORM",
+        "variantId": "D08_20",
+        "prompt": "Đếm số khối trụ, khối hộp chữ nhật, khối cầu trong tòa tháp rồi điền vào các ô ?:",
+        "data": {
+          "mode": "ASSEMBLE_3D_BLUEPRINT",
+          "blueprintBlocks": [
+            {
+              "id": "b1",
+              "solid": "CUBOID",
+              "layer": 0
+            },
+            {
+              "id": "b2",
+              "solid": "CUBOID",
+              "layer": 0
+            },
+            {
+              "id": "b3",
+              "solid": "CUBOID",
+              "layer": 0
+            },
+            {
+              "id": "b4",
+              "solid": "CYLINDER",
+              "layer": 1
+            },
+            {
+              "id": "b5",
+              "solid": "CYLINDER",
+              "layer": 1
+            },
+            {
+              "id": "b6",
+              "solid": "CYLINDER",
+              "layer": 1
+            },
+            {
+              "id": "b7",
+              "solid": "CYLINDER",
+              "layer": 1
+            },
+            {
+              "id": "b8",
+              "solid": "CUBOID",
+              "layer": 2
+            },
+            {
+              "id": "b9",
+              "solid": "CUBOID",
+              "layer": 2
+            },
+            {
+              "id": "b10",
+              "solid": "CUBOID",
+              "layer": 2
+            },
+            {
+              "id": "b11",
+              "solid": "SPHERE",
+              "layer": 3
+            }
+          ],
+          "blanks": [
+            {
+              "id": "cau",
+              "label": "Khối cầu"
+            },
+            {
+              "id": "hop_cn",
+              "label": "Khối hộp chữ nhật"
+            },
+            {
+              "id": "tong",
+              "label": "Tổng số khối"
+            },
+            {
+              "id": "tru",
+              "label": "Khối trụ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cau:1,hop_cn:6,tong:11,tru:4",
+        "solution_prompt_template": "Mô hình dùng 4 khối trụ, 6 khối hộp chữ nhật và 1 khối cầu đặt trên đỉnh. Tổng cộng có 4 + 6 + 1 = 11 khối."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "n_tru": {
+                "min": 2,
+                "max": 5
+              },
+              "n_hop_cn": {
+                "min": 3,
+                "max": 7
+              },
+              "n_cau": {
+                "min": 1,
+                "max": 2
+              }
+            },
+            "prompt_template": "Quan sát mô hình tòa tháp 3D và điền số lượng khối trụ, khối hộp chữ nhật, khối cầu cùng tổng số khối đã dùng:",
+            "answer_formula": "'cau:' + params.n_cau + ',hop_cn:' + params.n_hop_cn + ',tong:' + (params.n_cau + params.n_hop_cn + params.n_tru) + ',tru:' + params.n_tru"
+          },
+          {
+            "mode_id": "CHECK_STABLE_BLUEPRINT_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "stable_model_id": [
+                "MODEL_A",
+                "MODEL_B"
+              ],
+              "unstable_sphere_base_id": [
+                "MODEL_C"
+              ]
+            },
+            "prompt_template": "Chọn bản thiết kế tòa tháp đứng vững chắc nhất (không bị lăn đổ) rồi nhập mã mô hình:",
+            "answer_formula": "'model:' + params.stable_model_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COUNT_TOWER_BLUEPRINT_HK2' || (params.n_tru + params.n_hop_cn + params.n_cau <= 15)",
+          "mode !== 'CHECK_STABLE_BLUEPRINT_HK2' || (params.stable_model_id !== params.unstable_sphere_base_id)"
+        ],
+        "solver_spec": {
+          "type": "TOWER_3D_STABILITY_AND_TALLY",
+          "steps": [
+            "Kiểm tra tầng đáy (layer 0) chỉ gồm khối có mặt phẳng tiếp xúc rộng (CUBOID, CUBE, upright CYLINDER); không có SPHERE ở layer 0",
+            "Kiểm đếm riêng từng nhóm solid (SPHERE, CUBOID, CYLINDER) trên bản thiết kế",
+            "Tính tổng số khối bằng tổng các nhóm thành phần và xác nhận tổng <= 15",
+            "Đồng bộ blanks[] theo sub_mode: COUNT_TOWER_BLUEPRINT_HK2 xuất [cau, hop_cn, tong, tru]; CHECK_STABLE_BLUEPRINT_HK2 xuất [model]"
+          ],
+          "invariant": "solution.sphere_never_at_layer_0 === true && solution.total_blocks <= 15"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "MODEL_3D_SUM_MISMATCH",
+          "mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+          "rule_js": "Number(student.map.tong) !== Number(student.map.cau) + Number(student.map.hop_cn) + Number(student.map.tru)",
+          "feedback_vi": "Tổng số khối phải bằng tổng của 3 nhóm khối cầu, khối hộp chữ nhật và khối trụ cộng lại nhé."
+        },
+        {
+          "code": "MODEL_3D_COUNT_GROUP_WRONG",
+          "mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+          "rule_js": "Number(student.map.tong) === Number(student.map.cau) + Number(student.map.hop_cn) + Number(student.map.tru) && (Number(student.map.tru) !== params.n_tru || Number(student.map.hop_cn) !== params.n_hop_cn || Number(student.map.cau) !== params.n_cau)",
+          "feedback_vi": "Em đếm lại từng tầng của mô hình từ dưới lên trên để không sót khối nào trong mỗi loại nhé."
+        },
+        {
+          "code": "MODEL_3D_PICKED_SPHERE_BASE",
+          "mode_id": "CHECK_STABLE_BLUEPRINT_HK2",
+          "rule_js": "student.map.model === params.unstable_sphere_base_id",
+          "feedback_vi": "Khối cầu lăn tròn nên không thể đặt làm chân đế ở tầng dưới cùng của tòa tháp em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_21",
+      "name": "Kẻ thêm 1 đoạn thẳng chia hình tạo số lượng tam giác và tứ giác theo yêu cầu",
+      "level": "LV3",
+      "pedagogy_goal": "Lựa chọn đúng cặp điểm neo để kẻ duy nhất 1 đoạn thẳng chia đa giác thành đúng số hình tam giác và hình tứ giác đề bài yêu cầu",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_CONSTRUCT_TRANSFORM"
+      },
+      "prompt_template": "Cho hình chữ nhật ABCD có điểm M nằm trên cạnh CD. Chỉ kẻ thêm ĐÚNG 1 đoạn thẳng để chia hình thành 1 hình tam giác và 1 hình tứ giác:",
+      "example_mode_id": "SPLIT_RECT_1TRI_1QUAD",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_CONSTRUCT_TRANSFORM",
+        "variantId": "D08_21",
+        "prompt": "Chọn đoạn thẳng nối 2 điểm để chia hình chữ nhật thành đúng 1 tam giác và 1 tứ giác:",
+        "data": {
+          "mode": "ADD_ONE_SEGMENT_SPLIT",
+          "polygon": [
+            {
+              "id": "A",
+              "x": 15,
+              "y": 20
+            },
+            {
+              "id": "B",
+              "x": 85,
+              "y": 20
+            },
+            {
+              "id": "C",
+              "x": 85,
+              "y": 80
+            },
+            {
+              "id": "D",
+              "x": 15,
+              "y": 80
+            }
+          ],
+          "extraAnchors": [
+            {
+              "id": "M",
+              "x": 48,
+              "y": 80,
+              "onEdge": "CD"
+            }
+          ],
+          "candidateSegments": [
+            {
+              "id": "AC",
+              "label": "Đoạn thẳng AC"
+            },
+            {
+              "id": "BD",
+              "label": "Đoạn thẳng BD"
+            },
+            {
+              "id": "AM",
+              "label": "Đoạn thẳng AM"
+            },
+            {
+              "id": "BM",
+              "label": "Đoạn thẳng BM"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "split_seg",
+              "label": "đoạn thẳng cần kẻ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "split_seg:AM|BM",
+        "solution_prompt_template": "Kẻ đoạn AM (hoặc BM) nối 1 đỉnh với điểm M nằm trên cạnh đối diện CD sẽ chia hình chữ nhật thành 1 tam giác và 1 tứ giác."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SPLIT_RECT_1TRI_1QUAD",
+            "params": {
+              "added_segments": [
+                1
+              ],
+              "diag1_id": [
+                "AC"
+              ],
+              "diag2_id": [
+                "BD"
+              ],
+              "valid_seg_expr": [
+                "AM|BM"
+              ]
+            },
+            "prompt_template": "Chỉ kẻ thêm {added_segments} đoạn thẳng nối hai điểm cho sẵn để chia hình chữ nhật thành 1 hình tam giác và 1 hình tứ giác:",
+            "answer_formula": "'split_seg:' + solution.accepted_seg"
+          },
+          {
+            "mode_id": "SPLIT_QUAD_2TRIANGLES",
+            "params": {
+              "added_segments": [
+                1
+              ],
+              "valid_diag_expr": [
+                "AC|BD"
+              ],
+              "edge_anchor_seg": [
+                "AM"
+              ]
+            },
+            "prompt_template": "Chỉ kẻ thêm {added_segments} đoạn thẳng nối hai điểm cho sẵn để chia hình tứ giác ABCD thành đúng 2 hình tam giác:",
+            "answer_formula": "'split_seg:' + solution.accepted_seg"
+          }
+        ],
+        "constraints": [
+          "params.added_segments === 1"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_CHORD_POLYGON_SPLITTER",
+          "steps": [
+            "Với mỗi đoạn thẳng ứng viên nối hai điểm trên biên đa giác lồi, chia đa giác thành hai miền con",
+            "Đếm số cạnh thẳng của từng miền con sau khi rút gọn các đỉnh thẳng hàng",
+            "Chấp nhận tất cả ứng viên sinh đúng cặp số hình tam giác và hình tứ giác theo yêu cầu đề bài",
+            "Xuất solution.accepted_seg là một đoạn thẳng hợp lệ thuộc danh sách nghiệm chấp nhận (AM|BM hoặc AC|BD) để đối chiếu với đáp án ROW_MAP nhiều nhánh '|'"
+          ],
+          "invariant": "solution.valid_chord_count >= 1"
+        },
+        "distractor_rules": [
+          "diagonal_creates_2_triangles_0_subquads"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "SPLIT_DIAGONAL_MAKES_TWO_TRIANGLES",
+          "mode_id": "SPLIT_RECT_1TRI_1QUAD",
+          "rule_js": "student.map.split_seg === params.diag1_id || student.map.split_seg === params.diag2_id",
+          "feedback_vi": "Kẻ đường chéo nối hai đỉnh đối diện sẽ chia hình chữ nhật thành 2 hình tam giác! Em hãy nối một đỉnh với điểm nằm trên cạnh đối diện nhé."
+        },
+        {
+          "code": "SPLIT_ANCHOR_MAKES_QUAD_NOT_2TRI",
+          "mode_id": "SPLIT_QUAD_2TRIANGLES",
+          "rule_js": "student.map.split_seg === params.edge_anchor_seg",
+          "feedback_vi": "Nối đỉnh với điểm nằm trên cạnh sẽ tạo ra 1 tam giác và 1 tứ giác; muốn có đúng 2 tam giác em phải nối hai đỉnh đối diện nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_22",
+      "name": "Vị trí không gian tương đối của khối 3D và hình phẳng 2D in từ mặt khối 3D",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định vị trí trái/phải/ở giữa giữa các khối 3D và liên kết đúng hình phẳng 2D tạo ra khi đặt mặt phẳng khối 3D tô viền",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi hình khối 3D ở cột trái với hình phẳng 2D thu được khi đặt mặt phẳng của khối đó lên giấy để tô viền:",
+      "example_mode_id": "FACE_3D_TO_2D",
+      "public_payload_example": {
+        "leftItems": [
+          {
+            "id": "L_tru",
+            "label": "Đáy khối trụ"
+          },
+          {
+            "id": "L_lap_phuong",
+            "label": "Mặt khối lập phương"
+          },
+          {
+            "id": "L_hop_cn",
+            "label": "Mặt bên khối hộp chữ nhật"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R_vuong",
+            "label": "Hình vuông"
+          },
+          {
+            "id": "R_tron",
+            "label": "Hình tròn"
+          },
+          {
+            "id": "R_chu_nhat",
+            "label": "Hình chữ nhật"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L_hop_cn:R_chu_nhat,L_lap_phuong:R_vuong,L_tru:R_tron",
+        "solution_prompt_template": "Đáy khối trụ in ra hình tròn; mặt khối lập phương in ra hình vuông; mặt khối hộp chữ nhật in ra hình chữ nhật (khối cầu không có mặt phẳng)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "FACE_3D_TO_2D",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": [
+                3
+              ],
+              "cyl_left_id": [
+                "L_tru"
+              ],
+              "circle_right_id": [
+                "R_tron"
+              ]
+            },
+            "prompt_template": "Nối {pair_count} mặt phẳng của các hình khối 3D ở cột trái với hình phẳng 2D in ra tương ứng ở cột phải:",
+            "answer_formula": "solution.face_pair_map"
+          },
+          {
+            "mode_id": "RELATIVE_POS_3D",
+            "semester_lock": "HK2",
+            "params": {
+              "solid_count": [
+                3
+              ],
+              "middle_left_id": [
+                "POS_GIUA"
+              ],
+              "middle_solid_right_id": [
+                "S_TRU",
+                "S_CAU"
+              ],
+              "side_solid_right_id": [
+                "S_HOP",
+                "S_LAP"
+              ]
+            },
+            "prompt_template": "Quan sát {solid_count} khối 3D xếp thành một hàng ngang rồi nối đúng vị trí (bên trái, ở giữa, bên phải) với từng khối:",
+            "answer_formula": "solution.pos_pair_map"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FACE_3D_TO_2D' || (params.circle_right_id === 'R_tron')",
+          "mode !== 'RELATIVE_POS_3D' || (params.middle_solid_right_id !== params.side_solid_right_id)"
+        ],
+        "distractor_rules": [
+          "shuffle_right_column_via_fisher_yates"
+        ],
+        "solver_spec": {
+          "type": "SOLID_FACE_AND_POSITION_MATCHER",
+          "steps": [
+            "Ở chế độ FACE_3D_TO_2D, chọn đúng 3 mặt phẳng của khối trụ, khối lập phương, khối hộp chữ nhật (tuyệt đối không đưa khối cầu vào danh sách có mặt phẳng)",
+            "Ở chế độ RELATIVE_POS_3D, sắp xếp 3 khối 3D phân biệt trên hàng ngang và ánh xạ vị trí bên trái, ở giữa, bên phải",
+            "Xáo trộn cột phải bằng Fisher-Yates và xuất bản đồ nối ROW_MAP sắp xếp theo khóa cột trái"
+          ],
+          "invariant": "solution.has_sphere_flat_face === false && solution.left_count === solution.right_count"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "FACE_3D_TO_2D_CYLINDER_MISMATCH",
+          "mode_id": "FACE_3D_TO_2D",
+          "rule_js": "student.map[params.cyl_left_id] === 'R_vuong' || student.map[params.cyl_left_id] === 'R_chu_nhat'",
+          "feedback_vi": "Hai mặt đáy của khối trụ có dạng hình tròn nên khi đặt đáy khối trụ lên giấy tô viền ta được hình tròn nhé."
+        },
+        {
+          "code": "RELATIVE_POS_3D_MIDDLE_WRONG",
+          "mode_id": "RELATIVE_POS_3D",
+          "rule_js": "student.map[params.middle_left_id] === params.side_solid_right_id",
+          "feedback_vi": "Em quan sát kỹ khối nằm ngay ở chính giữa hai khối còn lại trên hàng ngang nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_23",
+      "name": "Tích hợp nhận dạng hình phẳng/khối 3D với tính giá trị biểu thức, cân nặng và tìm cực trị",
+      "level": "LV2",
+      "pedagogy_goal": "Tính biểu thức (bảng nhân/chia 2, 5 hoặc cộng trừ PV 1 000 tối đa 1 lượt nhớ) hoặc so sánh cân nặng, tìm giá trị lớn nhất/bé nhất rồi gọi đúng tên hình tương ứng",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Tính phép tính ghi trên từng khoang rồi chọn dạng hình khối của khoang có kết quả lớn nhất:",
+      "example_mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+      "public_payload_example": {
+        "options": [
+          {
+            "id": "A",
+            "label": "Khối cầu",
+            "val": "SPHERE"
+          },
+          {
+            "id": "B",
+            "label": "Khối hộp chữ nhật",
+            "val": "CUBOID"
+          },
+          {
+            "id": "C",
+            "label": "Khối lập phương",
+            "val": "CUBE"
+          },
+          {
+            "id": "D",
+            "label": "Khối trụ",
+            "val": "CYLINDER"
+          }
+        ],
+        "prompt": "Quả bóng sẽ rơi vào khoang ghi phép tính có kết quả lớn nhất: Khoang A (khối cầu: 2 × 1), Khoang B (khối hộp chữ nhật: 5 : 5), Khoang C (khối lập phương: 5 × 1), Khoang D (khối trụ: 2 × 5). Khoang đó có dạng khối gì?"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "D",
+        "solution_prompt_template": "2 × 1 = 2; 5 : 5 = 1; 5 × 1 = 5; 2 × 5 = 10. Kết quả lớn nhất là 10 ở khoang D có dạng khối trụ."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+            "semester_lock": "HK2",
+            "params": {
+              "extremum_word": [
+                "lớn nhất",
+                "bé nhất"
+              ],
+              "target_solid_code": [
+                "CYLINDER",
+                "SPHERE",
+                "CUBOID",
+                "CUBE"
+              ],
+              "runner_up_solid_code": [
+                "CUBE",
+                "CUBOID",
+                "SPHERE",
+                "CYLINDER"
+              ],
+              "opposite_solid_code": [
+                "CUBOID",
+                "CUBE",
+                "SPHERE",
+                "CYLINDER"
+              ]
+            },
+            "prompt_template": "Tính giá trị 4 phép nhân, chia trong bảng 2 và bảng 5 gắn trên 4 khoang hình khối rồi chọn dạng khối của khoang có kết quả {extremum_word}:",
+            "answer_formula": "solution.correct_option_id"
+          },
+          {
+            "mode_id": "EXTREMUM_WEIGHT_SOLID",
+            "semester_lock": "HK2",
+            "params": {
+              "w_min": {
+                "min": 20,
+                "max": 48
+              },
+              "w_mid": {
+                "min": 50,
+                "max": 60
+              },
+              "w_max": {
+                "min": 64,
+                "max": 90
+              },
+              "target_solid_code": [
+                "CYLINDER",
+                "SPHERE",
+                "CUBOID",
+                "CUBE"
+              ],
+              "lightest_solid_code": [
+                "SPHERE",
+                "CUBOID",
+                "CUBE",
+                "CYLINDER"
+              ]
+            },
+            "prompt_template": "Quan sát cân nặng của các khối gỗ ({w_min} kg, {w_mid} kg, {w_max} kg) và chọn dạng hình khối của khối gỗ nặng nhất:",
+            "answer_formula": "solution.correct_option_id"
+          },
+          {
+            "mode_id": "EXTREMUM_PV1000_SHAPE",
+            "semester_lock": "HK2",
+            "params": {
+              "extremum_word": [
+                "lớn nhất",
+                "bé nhất"
+              ],
+              "target_shape_code": [
+                "QUADRILATERAL",
+                "TRIANGLE",
+                "CIRCLE",
+                "SQUARE"
+              ],
+              "runner_up_shape_code": [
+                "TRIANGLE",
+                "CIRCLE",
+                "SQUARE",
+                "QUADRILATERAL"
+              ]
+            },
+            "prompt_template": "Tính giá trị các phép cộng, trừ trong phạm vi 1 000 ghi trên mỗi miếng bìa rồi chọn dạng hình phẳng của miếng bìa có kết quả {extremum_word}:",
+            "answer_formula": "solution.correct_option_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'EXTREMUM_MULDIV_2_5_SOLID' || (params.target_solid_code !== params.runner_up_solid_code && params.target_solid_code !== params.opposite_solid_code && params.runner_up_solid_code !== params.opposite_solid_code)",
+          "mode !== 'EXTREMUM_WEIGHT_SOLID' || (params.w_min < params.w_mid && params.w_mid < params.w_max && params.target_solid_code !== params.lightest_solid_code)",
+          "mode !== 'EXTREMUM_PV1000_SHAPE' || (params.target_shape_code !== params.runner_up_shape_code)"
+        ],
+        "solver_spec": {
+          "type": "EXTREMUM_SHAPE_BINDER",
+          "steps": [
+            "Tính giá trị của 4 phép tính (chỉ dùng bảng nhân/chia 2, 5 hoặc cộng/trừ PV 1 000 tối đa 1 lượt nhớ) hoặc đọc cân nặng kg của từng hình",
+            "Xác minh 4 giá trị đôi một khác nhau để cực trị (lớn nhất hoặc bé nhất) là duy nhất",
+            "Ánh xạ khoang đạt cực trị sang đúng mã hình khối/hình phẳng tương ứng và xáo trộn phương án bằng Fisher-Yates"
+          ],
+          "invariant": "solution.unique_extremum === true && solution.options_count === 4"
+        },
+        "distractor_rules": [
+          "other_three_shapes_in_scene"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "EXTREMUM_PICKED_RUNNER_UP_SOLID",
+          "mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+          "rule_js": "student.selected_value === params.runner_up_solid_code",
+          "distractor_formula": "params.runner_up_solid_code",
+          "feedback_vi": "Em tính lại giá trị tất cả 4 phép tính rồi so sánh kỹ để tìm đúng khoang có kết quả đạt yêu cầu nhé."
+        },
+        {
+          "code": "EXTREMUM_PICKED_OPPOSITE_SOLID",
+          "mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+          "rule_js": "student.selected_value === params.opposite_solid_code",
+          "distractor_formula": "params.opposite_solid_code",
+          "feedback_vi": "Em đọc kỹ yêu cầu tìm kết quả lớn nhất hay bé nhất để không chọn ngược khoang nhé."
+        },
+        {
+          "code": "EXTREMUM_WEIGHT_PICKED_LIGHTEST",
+          "mode_id": "EXTREMUM_WEIGHT_SOLID",
+          "rule_js": "student.selected_value === params.lightest_solid_code",
+          "distractor_formula": "params.lightest_solid_code",
+          "feedback_vi": "Đề bài hỏi khối gỗ nặng nhất (số ki-lô-gam lớn nhất), em đang chọn khối nhẹ nhất rồi nhé."
+        },
+        {
+          "code": "EXTREMUM_PV1000_PICKED_RUNNER_UP",
+          "mode_id": "EXTREMUM_PV1000_SHAPE",
+          "rule_js": "student.selected_value === params.runner_up_shape_code",
+          "distractor_formula": "params.runner_up_shape_code",
+          "feedback_vi": "Em tính lại kết quả phép cộng, trừ trên các miếng bìa để chọn đúng miếng bìa đạt cực trị nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_24",
+      "name": "Đếm phân loại đồng thời hỗn hợp hình 2D/3D và nhân bản khối 3D (bảng 2, 5)",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm đồng thời các loại hình khối trong tranh tổng hợp, hoặc đếm khối trên 1 mô hình rồi nhân cho 2 hoặc 5 mô hình giống nhau",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "SHAPE_COUNTING_BOARD"
+      },
+      "prompt_template": "Mỗi chú hề đồ chơi dùng 2 khối cầu làm mũi và đỉnh mũ. Đếm số khối cầu trên 1 chú hề rồi tính tổng số khối cầu cần cho 5 chú hề giống hệt nhau:",
+      "example_mode_id": "MULTIPLY_MODEL_PARTS_2_5",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "SHAPE_COUNTING_BOARD",
+        "variantId": "D08_24",
+        "prompt": "Điền số khối cầu của 1 chú hề và tổng số khối cầu của 5 chú hề:",
+        "data": {
+          "mode": "COUNT_MIXED_2D_3D_AND_MULTIPLY",
+          "singleModelParts": [
+            {
+              "id": "p_ball_1",
+              "solid": "SPHERE",
+              "role": "mũi"
+            },
+            {
+              "id": "p_ball_2",
+              "solid": "SPHERE",
+              "role": "đỉnh mũ"
+            },
+            {
+              "id": "p_cyl_1",
+              "solid": "CYLINDER",
+              "role": "thân"
+            }
+          ],
+          "repeatModels": 5,
+          "blanks": [
+            {
+              "id": "mot_chu_he",
+              "label": "1 chú hề"
+            },
+            {
+              "id": "tong_khoi",
+              "label": "Tổng số khối cầu (5 chú hề)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "mot_chu_he:2,tong_khoi:10",
+        "solution_prompt_template": "Mỗi chú hề có 2 khối cầu. Vậy 5 chú hề giống nhau cần 2 × 5 = 10 khối cầu."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MULTIPLY_MODEL_PARTS_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "per_model_count": {
+                "min": 1,
+                "max": 5
+              },
+              "repeat_models": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Quan sát 1 mô hình đồ chơi rồi điền số khối cầu trên 1 mô hình và tổng số khối cầu cần cho {repeat_models} mô hình giống hệt nhau:",
+            "answer_formula": "'mot_chu_he:' + params.per_model_count + ',tong_khoi:' + (params.per_model_count * params.repeat_models)"
+          },
+          {
+            "mode_id": "COUNT_SCENE_SOLIDS",
+            "semester_lock": "HK2",
+            "params": {
+              "cyl_count": {
+                "min": 3,
+                "max": 10
+              },
+              "sphere_count": {
+                "min": 3,
+                "max": 12
+              }
+            },
+            "prompt_template": "Quan sát bức tranh tổng hợp và đếm xem có bao nhiêu vật dạng khối trụ và bao nhiêu vật dạng khối cầu:",
+            "answer_formula": "'cau:' + params.sphere_count + ',tru:' + params.cyl_count"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MULTIPLY_MODEL_PARTS_2_5' || ((params.repeat_models === 2 || params.repeat_models === 5) && params.per_model_count * params.repeat_models <= 50)",
+          "mode !== 'COUNT_SCENE_SOLIDS' || (params.cyl_count + params.sphere_count <= 22)"
+        ],
+        "distractor_rules": [],
+        "solver_spec": {
+          "type": "SCENE_TALLY_AND_MODEL_MULTIPLIER",
+          "steps": [
+            "Ở chế độ MULTIPLY_MODEL_PARTS_2_5, đếm số khối mục tiêu trên 1 mô hình rồi nhân với repeat_models thuộc {2, 5}",
+            "Ở chế độ COUNT_SCENE_SOLIDS, đếm độc lập hai nhóm khối trụ và khối cầu trong tranh tổng hợp",
+            "Đồng bộ blanks[] theo sub_mode: MULTIPLY_MODEL_PARTS_2_5 xuất [mot_chu_he, tong_khoi]; COUNT_SCENE_SOLIDS xuất [cau, tru]"
+          ],
+          "invariant": "solution.total_count <= 50"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MULTIPLY_MODELS_ADDED_INSTEAD",
+          "mode_id": "MULTIPLY_MODEL_PARTS_2_5",
+          "rule_js": "Number(student.map.tong_khoi) === params.per_model_count + params.repeat_models",
+          "feedback_vi": "Các mô hình đều giống hệt nhau nên để tìm tổng số khối, ta làm phép nhân số khối của 1 mô hình với số mô hình (không làm phép cộng nhé)."
+        },
+        {
+          "code": "SCENE_SOLIDS_SWAPPED_COUNTS",
+          "mode_id": "COUNT_SCENE_SOLIDS",
+          "rule_js": "Number(student.map.tru) === params.sphere_count && Number(student.map.cau) === params.cyl_count",
+          "feedback_vi": "Em bị đổi chỗ số lượng khối trụ và khối cầu rồi! Khối trụ có 2 đáy phẳng tròn, còn khối cầu tròn đều mọi phía nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_25",
+      "name": "Tính độ dài đường gấp khúc dài 5–6 đoạn, chuỗi lồng nhau chung đỉnh và cầu gỗ đếm khoảng cọc",
+      "level": "LV2",
+      "pedagogy_goal": "Cộng nối tiếp chính xác 5–6 đoạn thẳng trên đường gấp khúc hở, tính liên tiếp các nhánh lồng nhau (ABC, BCD, ABCD) hoặc đếm khoảng cọc cầu gỗ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "POLYLINE_LAB_CANVAS"
+      },
+      "prompt_template": "Quan sát đường gấp khúc hở ABCD (AB = 18 cm, BC = 9 cm, CD = 14 cm) và tính độ dài ba đường gấp khúc ABC, BCD, ABCD:",
+      "example_mode_id": "NESTED_SUBPATHS_CM",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "POLYLINE_LAB_CANVAS",
+        "variantId": "D08_25",
+        "prompt": "Điền độ dài lần lượt của các đường gấp khúc ABC, BCD và ABCD (cm):",
+        "data": {
+          "mode": "LONG_OR_NESTED_POLYLINE",
+          "unit": "cm",
+          "polylines": [
+            {
+              "id": "ABCD",
+              "isOpen": true,
+              "segments": [
+                {
+                  "id": "AB",
+                  "len": 18,
+                  "unit": "cm"
+                },
+                {
+                  "id": "BC",
+                  "len": 9,
+                  "unit": "cm"
+                },
+                {
+                  "id": "CD",
+                  "len": 14,
+                  "unit": "cm"
+                }
+              ]
+            }
+          ],
+          "blanks": [
+            {
+              "id": "len_abc",
+              "label": "ABC (cm)"
+            },
+            {
+              "id": "len_abcd",
+              "label": "ABCD (cm)"
+            },
+            {
+              "id": "len_bcd",
+              "label": "BCD (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "len_abc:27,len_abcd:41,len_bcd:23",
+        "solution_prompt_template": "ABC = 18 + 9 = 27 cm; BCD = 9 + 14 = 23 cm; ABCD = 18 + 9 + 14 = 41 cm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "NESTED_SUBPATHS_CM",
+            "params": {
+              "ab": {
+                "min": 6,
+                "max": 30
+              },
+              "bc": {
+                "min": 5,
+                "max": 25
+              },
+              "cd": {
+                "min": 6,
+                "max": 30
+              }
+            },
+            "prompt_template": "Cho đường gấp khúc hở ABCD có AB = {ab} cm, BC = {bc} cm, CD = {cd} cm. Tính độ dài các đường gấp khúc ABC, BCD và ABCD (cm):",
+            "answer_formula": "'len_abc:' + (params.ab + params.bc) + ',len_abcd:' + (params.ab + params.bc + params.cd) + ',len_bcd:' + (params.bc + params.cd)"
+          },
+          {
+            "mode_id": "BRIDGE_POST_INTERVALS_M",
+            "semester_lock": "HK2",
+            "params": {
+              "span_ab": {
+                "min": 4,
+                "max": 12
+              },
+              "span_bc": {
+                "min": 3,
+                "max": 10
+              },
+              "span_cd": {
+                "min": 4,
+                "max": 12
+              }
+            },
+            "prompt_template": "Quan sát cây cầu gỗ dạng đường gấp khúc hở trên hình vẽ, biết hai cọc liền kề cách nhau 1 m. Đếm số khoảng giữa các cọc để tính độ dài cây cầu (m):",
+            "answer_formula": "'len_bridge:' + (params.span_ab + params.span_bc + params.span_cd)"
+          },
+          {
+            "mode_id": "LONG_5_6_SEGMENTS",
+            "params": {
+              "seg_count": [
+                5,
+                6
+              ],
+              "seg_sum": {
+                "min": 20,
+                "max": 85
+              },
+              "last_seg": {
+                "min": 3,
+                "max": 15
+              }
+            },
+            "prompt_template": "Quan sát đường gấp khúc hở dài gồm {seg_count} đoạn thẳng trên hình và tính tổng độ dài của nó (cm):",
+            "answer_formula": "'len_long:' + params.seg_sum"
+          }
+        ],
+        "constraints": [
+          "mode !== 'NESTED_SUBPATHS_CM' || (params.ab + params.bc + params.cd <= 95)",
+          "mode !== 'BRIDGE_POST_INTERVALS_M' || (params.span_ab + params.span_bc + params.span_cd <= 40)",
+          "mode !== 'LONG_5_6_SEGMENTS' || (params.seg_sum > params.last_seg && params.seg_sum <= 100)"
+        ],
+        "solver_spec": {
+          "type": "NESTED_AND_INTERVAL_POLYLINE_SUM",
+          "steps": [
+            "Kiểm tra đường gấp khúc hở (đỉnh đầu khác đỉnh cuối)",
+            "Với nhánh lồng nhau, tính độc lập từng nhánh con ABC = AB + BC, BCD = BC + CD và đường tổng ABCD = AB + BC + CD (chỉ tính BC một lần)",
+            "Với cầu gỗ có cọc cách nhau 1 m, tính mỗi nhịp bằng số khoảng trống (số cọc trừ 1) rồi cộng tổng 3 nhịp",
+            "Đồng bộ blanks[] theo sub_mode: NESTED_SUBPATHS_CM xuất [len_abc, len_abcd, len_bcd]; BRIDGE_POST_INTERVALS_M xuất [len_bridge]; LONG_5_6_SEGMENTS xuất [len_long]"
+          ],
+          "invariant": "solution.is_open === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "NESTED_POLYLINE_DOUBLE_COUNTED_BC",
+          "mode_id": "NESTED_SUBPATHS_CM",
+          "rule_js": "Number(student.map.len_abcd) === Number(student.map.len_abc) + Number(student.map.len_bcd)",
+          "feedback_vi": "Đường gấp khúc tổng chỉ tính đoạn chung ở giữa đúng một lần; nếu cộng thẳng hai nhánh con lại thì đoạn ở giữa bị tính lặp hai lần đấy!"
+        },
+        {
+          "code": "BRIDGE_COUNTED_POSTS_NOT_INTERVALS",
+          "mode_id": "BRIDGE_POST_INTERVALS_M",
+          "rule_js": "Number(student.map.len_bridge) === params.span_ab + params.span_bc + params.span_cd + 1",
+          "feedback_vi": "Mỗi khoảng giữa hai cọc liền kề dài 1 m, em nhớ đếm số khoảng trống giữa các cọc chứ không đếm số cây cọc nhé."
+        },
+        {
+          "code": "LONG_POLYLINE_DROPPED_LAST_SEGMENT",
+          "mode_id": "LONG_5_6_SEGMENTS",
+          "rule_js": "Number(student.map.len_long) === params.seg_sum - params.last_seg",
+          "feedback_vi": "Đường gấp khúc dài có nhiều đoạn liên tiếp, em nhớ kiểm tra lại để cộng đủ cả đoạn cuối cùng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_26",
+      "name": "Phát hiện hình sai quy luật trong dãy và điền ô khuyết lưới quy luật 3×3",
+      "level": "LV3",
+      "pedagogy_goal": "Phát hiện đúng 1 vị trí sai quy luật trong dãy lặp hoặc suy luận loại trừ điền ô khuyết trên lưới 3×3 (mỗi hàng và mỗi cột đủ 3 hình)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_PATTERN_SEQUENCE"
+      },
+      "prompt_template": "Điền hình còn thiếu vào hai ô ? trên lưới 3×3 sao cho mỗi hàng ngang và mỗi cột dọc đều có đủ 3 hình (tròn, vuông, tam giác):",
+      "example_mode_id": "LATIN_GRID_3X3_SHAPES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_PATTERN_SEQUENCE",
+        "variantId": "D08_26",
+        "prompt": "Chọn hình (TRON, VUONG hoặc TAM_GIAC) đặt vào ô r1_c2 và r2_c1:",
+        "data": {
+          "mode": "FIND_ERROR_OR_GRID_3X3",
+          "gridSize": 3,
+          "cells": [
+            [
+              "TRON",
+              "VUONG",
+              "TAM_GIAC"
+            ],
+            [
+              "VUONG",
+              "TAM_GIAC",
+              null
+            ],
+            [
+              "TAM_GIAC",
+              null,
+              "VUONG"
+            ]
+          ],
+          "options": [
+            {
+              "id": "TRON",
+              "label": "Hình tròn"
+            },
+            {
+              "id": "VUONG",
+              "label": "Hình vuông"
+            },
+            {
+              "id": "TAM_GIAC",
+              "label": "Hình tam giác"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "r1_c2",
+              "label": "Hàng 2 cột 3"
+            },
+            {
+              "id": "r2_c1",
+              "label": "Hàng 3 cột 2"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "r1_c2:TRON,r2_c1:TRON",
+        "solution_prompt_template": "Hàng 2 đã có Vuông và Tam giác nên ô r1_c2 là Hình tròn; Hàng 3 đã có Tam giác và Vuông nên ô r2_c1 cũng là Hình tròn."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "LATIN_GRID_3X3_SHAPES",
+            "params": {
+              "missing_cells": [
+                2
+              ],
+              "ans_r1_c2": [
+                "TRON",
+                "VUONG",
+                "TAM_GIAC"
+              ],
+              "ans_r2_c1": [
+                "TRON",
+                "VUONG",
+                "TAM_GIAC"
+              ]
+            },
+            "prompt_template": "Điền {missing_cells} hình còn thiếu trên lưới 3×3 sao cho mỗi hàng ngang và mỗi cột dọc đều có đủ 3 hình khác nhau:",
+            "answer_formula": "'r1_c2:' + params.ans_r1_c2 + ',r2_c1:' + params.ans_r2_c1"
+          },
+          {
+            "mode_id": "SPOT_ONE_PATTERN_ERROR",
+            "semester_lock": "HK2",
+            "params": {
+              "seq_len": [
+                6,
+                8
+              ],
+              "wrong_pos": {
+                "min": 4,
+                "max": 7
+              }
+            },
+            "prompt_template": "Trong dãy {seq_len} hình khối xếp theo quy luật lặp, có duy nhất 1 vị trí bị xếp sai. Hãy chọn số thứ tự của vị trí sai đó:",
+            "answer_formula": "'err_pos:' + params.wrong_pos"
+          }
+        ],
+        "constraints": [
+          "mode !== 'LATIN_GRID_3X3_SHAPES' || (params.missing_cells === 2)",
+          "mode !== 'SPOT_ONE_PATTERN_ERROR' || (params.wrong_pos >= 4 && params.wrong_pos <= params.seq_len)"
+        ],
+        "solver_spec": {
+          "type": "LATIN_SQUARE_3X3_UNIQUE_SOLVER",
+          "steps": [
+            "Khởi tạo bảng Latin 3×3 hợp lệ gồm 3 hình (TRON, VUONG, TAM_GIAC) sao cho mỗi hàng và mỗi cột xuất hiện đủ 3 hình đúng 1 lần",
+            "Ẩn 1–2 ô sao cho mỗi ô ẩn nằm trên hàng hoặc cột chỉ còn khuyết đúng 1 hình để suy luận loại trừ trực tiếp",
+            "Với bài tìm lỗi sai quy luật, thay đúng 1 vị trí ở chu kỳ thứ 2 trở đi và xác nhận nghiệm vị trí sai là duy nhất",
+            "Đồng bộ blanks[] theo sub_mode: LATIN_GRID_3X3_SHAPES xuất [r1_c2, r2_c1]; SPOT_ONE_PATTERN_ERROR xuất [err_pos]"
+          ],
+          "invariant": "solution.unique_latin_fill === true"
+        },
+        "distractor_rules": [
+          "other_two_shapes_already_in_row"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "GRID_3X3_DUPLICATE_IN_ROW",
+          "mode_id": "LATIN_GRID_3X3_SHAPES",
+          "rule_js": "student.map.r1_c2 !== params.ans_r1_c2 || student.map.r2_c1 !== params.ans_r2_c1",
+          "feedback_vi": "Mỗi hàng ngang và mỗi cột dọc trên lưới 3×3 chỉ có đúng 1 hình tròn, 1 hình vuông và 1 hình tam giác. Em xem hàng đó đang thiếu hình nào nhé."
+        },
+        {
+          "code": "SPOT_ERROR_WRONG_INDEX",
+          "mode_id": "SPOT_ONE_PATTERN_ERROR",
+          "rule_js": "Math.abs(Number(student.map.err_pos) - params.wrong_pos) === 1",
+          "feedback_vi": "Em chia dãy thành từng nhóm chu kỳ giống nhau từ trái sang phải rồi đối chiếu từng vị trí để tìm hình bị lệch nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_27",
+      "name": "Nối các điểm rời cho trước tạo đường gấp khúc k đoạn thẳng hoặc tam giác/tứ giác",
+      "level": "LV2",
+      "pedagogy_goal": "Tự nối tuần tự các điểm rời theo yêu cầu tạo thành 1 đường gấp khúc hở gồm k đoạn thẳng liên tiếp hoặc 1 đa giác khép kín",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "GEOM_LINE_POINT_CANVAS"
+      },
+      "prompt_template": "Chạm nối lần lượt 4 điểm A, B, C, D theo thứ tự để tạo thành một đường gấp khúc hở gồm 3 đoạn thẳng:",
+      "example_mode_id": "CONNECT_OPEN_POLYLINE_3",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "GEOM_LINE_POINT_CANVAS",
+        "variantId": "D08_27",
+        "prompt": "Chạm lần lượt các điểm từ A đến D để nối thành đường gấp khúc hở ABCD gồm 3 đoạn thẳng:",
+        "data": {
+          "mode": "CONNECT_DOTS_BUILD_SHAPE",
+          "targetKind": "OPEN_POLYLINE_3_SEGMENTS",
+          "points": [
+            {
+              "id": "A",
+              "x": 15,
+              "y": 75
+            },
+            {
+              "id": "B",
+              "x": 38,
+              "y": 25
+            },
+            {
+              "id": "C",
+              "x": 65,
+              "y": 70
+            },
+            {
+              "id": "D",
+              "x": 88,
+              "y": 30
+            }
+          ],
+          "maxSegments": 3
+        }
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "A,B,C,D",
+        "solution_prompt_template": "Nối tuần tự A -> B -> C -> D ta được đường gấp khúc hở ABCD gồm 3 đoạn thẳng AB, BC và CD."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CONNECT_OPEN_POLYLINE_3",
+            "params": {
+              "dot_count": [
+                4
+              ],
+              "seg_count": [
+                3
+              ],
+              "start_pt": [
+                "A",
+                "M"
+              ],
+              "end_pt": [
+                "D",
+                "Q"
+              ]
+            },
+            "prompt_template": "Chạm nối lần lượt {dot_count} điểm từ {start_pt} đến {end_pt} để tạo đường gấp khúc hở gồm {seg_count} đoạn thẳng:",
+            "answer_formula": "solution.ordered_vertex_seq"
+          },
+          {
+            "mode_id": "CONNECT_CLOSED_TRI_QUAD",
+            "params": {
+              "side_count": [
+                3,
+                4
+              ],
+              "shape_name": [
+                "hình tam giác",
+                "hình tứ giác"
+              ],
+              "start_pt": [
+                "A",
+                "M"
+              ]
+            },
+            "prompt_template": "Chạm nối tuần tự các điểm bắt đầu từ {start_pt} và quay về {start_pt} để tạo thành một {shape_name} gồm {side_count} cạnh:",
+            "answer_formula": "solution.closed_polygon_seq"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CONNECT_OPEN_POLYLINE_3' || (params.seg_count === params.dot_count - 1 && ((params.start_pt === 'A' && params.end_pt === 'D') || (params.start_pt === 'M' && params.end_pt === 'Q')))",
+          "mode !== 'CONNECT_CLOSED_TRI_QUAD' || ((params.side_count === 3 && params.shape_name === 'hình tam giác') || (params.side_count === 4 && params.shape_name === 'hình tứ giác'))"
+        ],
+        "solver_spec": {
+          "type": "DOT_SEQUENCE_PATH_VALIDATOR",
+          "steps": [
+            "Kiểm tra danh sách điểm trên mặt phẳng không có 3 điểm liên tiếp thẳng hàng",
+            "Với đường gấp khúc hở gồm k đoạn thẳng, yêu cầu dãy nối dài đúng k + 1 điểm phân biệt và điểm cuối khác điểm đầu",
+            "Với tam giác/tứ giác, yêu cầu dãy nối dài side_count + 1 điểm và khép kín đúng về điểm xuất phát"
+          ],
+          "invariant": "solution.valid_non_self_intersecting === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "CONNECT_DOTS_CLOSED_LOOP_ERROR",
+          "mode_id": "CONNECT_OPEN_POLYLINE_3",
+          "rule_js": "student.seq.length > 1 && student.seq[0] === student.seq[student.seq.length - 1]",
+          "feedback_vi": "Đường gấp khúc hở dừng lại ở điểm cuối cùng, em không nối vòng quay lại điểm xuất phát nhé."
+        },
+        {
+          "code": "CONNECT_DOTS_MISSING_SEGMENT",
+          "mode_id": "CONNECT_OPEN_POLYLINE_3",
+          "rule_js": "student.seq.length < params.dot_count",
+          "feedback_vi": "Em nối thiếu điểm rồi, hãy nối đủ qua tất cả các điểm theo đúng thứ tự nhé."
+        },
+        {
+          "code": "CONNECT_POLYGON_LEFT_OPEN",
+          "mode_id": "CONNECT_CLOSED_TRI_QUAD",
+          "rule_js": "student.seq.length > 1 && student.seq[0] !== student.seq[student.seq.length - 1]",
+          "feedback_vi": "Để tạo thành hình tam giác hoặc hình tứ giác khép kín, em nhớ nối đoạn cuối quay về đúng điểm đầu tiên nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_28",
+      "name": "Thực hành phân loại độ vững chắc hình khối 3D (chân đế vs dễ lăn) và liên hệ vật thể thực tế",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt khối đứng vững làm chân đế (hộp chữ nhật, lập phương, trụ đứng) với khối dễ lăn (khối cầu, trụ nằm) và liên hệ vật thể 3D xung quanh",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Để xếp tháp 3D cao và vững chắc nhất, hãy phân loại các hình khối vào 2 nhóm: Làm chân đế vững chắc hoặc Không làm chân đế (dễ lăn):",
+      "example_mode_id": "STABLE_BASE_VS_ROLLING",
+      "public_payload_example": {
+        "mode": "CATEGORY_BUCKETS",
+        "buckets": [
+          {
+            "id": "chan_de",
+            "label": "Đặt làm chân đế vững chắc"
+          },
+          {
+            "id": "trang_tri",
+            "label": "Không làm chân đế (dễ lăn)"
+          }
+        ],
+        "items": [
+          {
+            "id": "hop_cn",
+            "label": "Khối hộp chữ nhật"
+          },
+          {
+            "id": "lap_phuong",
+            "label": "Khối lập phương"
+          },
+          {
+            "id": "tru_dung",
+            "label": "Khối trụ đặt đứng"
+          },
+          {
+            "id": "khoi_cau",
+            "label": "Khối cầu"
+          },
+          {
+            "id": "tru_nam",
+            "label": "Khối trụ đặt nằm ngang"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "hop_cn:chan_de,khoi_cau:trang_tri,lap_phuong:chan_de,tru_dung:chan_de,tru_nam:trang_tri",
+        "solution_prompt_template": "Khối hộp chữ nhật, khối lập phương và khối trụ đặt đứng có mặt phẳng rộng nên làm chân đế vững; khối cầu và khối trụ đặt nằm ngang dễ lăn."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "STABLE_BASE_VS_ROLLING",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": [
+                5
+              ],
+              "sphere_id": [
+                "khoi_cau"
+              ],
+              "lying_cyl_id": [
+                "tru_nam"
+              ]
+            },
+            "prompt_template": "Phân loại {item_count} hình khối theo cách đặt vào 2 nhóm: Làm chân đế vững chắc hoặc Không làm chân đế (dễ lăn):",
+            "answer_formula": "solution.stability_bucket_map"
+          },
+          {
+            "mode_id": "CAN_ROLL_CLASSIFY",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": [
+                4
+              ],
+              "cube_id": [
+                "lap_phuong"
+              ],
+              "cuboid_id": [
+                "hop_cn"
+              ]
+            },
+            "prompt_template": "Phân loại {item_count} hình khối sau vào 2 nhóm: Khối lăn được và Khối không lăn được:",
+            "answer_formula": "solution.roll_bucket_map"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 4 && params.item_count <= 6"
+        ],
+        "distractor_rules": [
+          "contrast_upright_cylinder_vs_lying_cylinder"
+        ],
+        "solver_spec": {
+          "type": "PHYSICAL_STABILITY_3D_CLASSIFIER",
+          "steps": [
+            "Chọn 4–6 khối 3D kèm tư thế đặt cụ thể (đối chiếu khối trụ đặt đứng vững vs khối trụ đặt nằm ngang dễ lăn)",
+            "Phân loại từng khối theo đặc tính vật lý (có mặt phẳng tiếp xúc làm chân đế hoặc có mặt cong lăn được)",
+            "Sắp xếp khóa theo bảng chữ cái tạo chuỗi ROW_MAP solution.stability_bucket_map hoặc solution.roll_bucket_map"
+          ],
+          "invariant": "solution.classified_count >= 4 && solution.classified_count <= 6"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "SPHERE_OR_LYING_CYL_AS_BASE",
+          "mode_id": "STABLE_BASE_VS_ROLLING",
+          "rule_js": "student.map[params.sphere_id] === 'chan_de' || student.map[params.lying_cyl_id] === 'chan_de'",
+          "feedback_vi": "Khối cầu và khối trụ đặt nằm ngang sẽ lăn tròn nên không thể làm chân đế giữ tháp đứng vững em nhé."
+        },
+        {
+          "code": "FLAT_BOX_MARKED_AS_ROLLING",
+          "mode_id": "CAN_ROLL_CLASSIFY",
+          "rule_js": "student.map[params.cube_id] === 'lan_duoc' || student.map[params.cuboid_id] === 'lan_duoc'",
+          "feedback_vi": "Khối lập phương và khối hộp chữ nhật chỉ có các mặt phẳng và cạnh thẳng nên không lăn được em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D08_29",
+      "name": "Mê cung nhận dạng hình khối 3D (tìm lối đi qua khối trụ và khối cầu)",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận diện liên tiếp các vật thể có dạng khối trụ hoặc khối cầu qua từng ngã rẽ mê cung để dẫn nhân vật tới đúng lối ra mục tiêu",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLUE_MAZE_STEPPER"
+      },
+      "prompt_template": "Giúp bạn cá ngựa tìm lối ra bằng cách chỉ đi qua các vật có dạng khối trụ hoặc khối cầu:",
+      "example_mode_id": "MAZE_CYLINDER_OR_SPHERE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLUE_MAZE_STEPPER",
+        "variantId": "D08_29",
+        "prompt": "Chạm chọn lần lượt từng chặng đi qua vật dạng khối trụ hoặc khối cầu để đưa cá ngựa ra đúng cửa:",
+        "data": {
+          "mode": "STAGE_LIST",
+          "ruleLabel": "Chỉ đi qua khối trụ hoặc khối cầu",
+          "stages": [
+            {
+              "stageId": "S1",
+              "choices": [
+                {
+                  "id": "N1_TRU",
+                  "label": "Lon sữa (khối trụ)",
+                  "solid": "CYLINDER"
+                },
+                {
+                  "id": "N1_HOP",
+                  "label": "Hộp bánh (khối hộp chữ nhật)",
+                  "solid": "CUBOID"
+                }
+              ]
+            },
+            {
+              "stageId": "S2",
+              "choices": [
+                {
+                  "id": "N2_LAP",
+                  "label": "Khối ru-bích (khối lập phương)",
+                  "solid": "CUBE"
+                },
+                {
+                  "id": "N2_CAU",
+                  "label": "Quả bóng đá (khối cầu)",
+                  "solid": "SPHERE"
+                }
+              ]
+            },
+            {
+              "stageId": "S3",
+              "choices": [
+                {
+                  "id": "N3_TRU",
+                  "label": "Cuộn giấy (khối trụ)",
+                  "solid": "CYLINDER"
+                },
+                {
+                  "id": "N3_HOP",
+                  "label": "Viên gạch (khối hộp chữ nhật)",
+                  "solid": "CUBOID"
+                }
+              ]
+            },
+            {
+              "stageId": "EXIT",
+              "choices": [
+                {
+                  "id": "EXIT_A",
+                  "label": "Lối ra A"
+                },
+                {
+                  "id": "EXIT_B",
+                  "label": "Lối ra B"
+                },
+                {
+                  "id": "EXIT_C",
+                  "label": "Lối ra C"
+                }
+              ]
+            }
+          ],
+          "startLabel": "Cá ngựa",
+          "goalLabel": "Lối ra đúng"
+        }
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "N1_TRU,N2_CAU,N3_TRU,EXIT_C",
+        "solution_prompt_template": "Cá ngựa đi qua lon sữa (khối trụ), quả bóng đá (khối cầu) rồi cuộn giấy (khối trụ) để tới đúng Lối ra C."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MAZE_CYLINDER_OR_SPHERE",
+            "semester_lock": "HK2",
+            "params": {
+              "stage_count": [
+                3,
+                4
+              ],
+              "trap_box_node_id": [
+                "N1_HOP",
+                "N2_LAP",
+                "N3_HOP"
+              ],
+              "target_exit_id": [
+                "EXIT_C",
+                "EXIT_A",
+                "EXIT_B"
+              ]
+            },
+            "prompt_template": "Giúp cá ngựa đi qua {stage_count} chặng chỉ gồm các đồ vật dạng khối trụ hoặc khối cầu để đến đúng lối ra:",
+            "answer_formula": "solution.valid_maze_seq"
+          },
+          {
+            "mode_id": "MAZE_SINGLE_SOLID_TARGET",
+            "semester_lock": "HK2",
+            "params": {
+              "stage_count": [
+                3
+              ],
+              "target_solid_name": [
+                "khối trụ",
+                "khối cầu"
+              ],
+              "wrong_solid_node_id": [
+                "N1_WRONG",
+                "N2_WRONG"
+              ]
+            },
+            "prompt_template": "Chỉ đi qua các vật có dạng {target_solid_name} qua {stage_count} chặng để giúp bạn nhỏ tìm đúng lối ra:",
+            "answer_formula": "solution.valid_maze_seq"
+          }
+        ],
+        "constraints": [
+          "params.stage_count >= 3 && params.stage_count <= 4"
+        ],
+        "solver_spec": {
+          "type": "DAG_MAZE_UNIQUE_SOLID_PATH",
+          "steps": [
+            "Tạo đồ thị mê cung gồm stage_count chặng nối tiếp nhau dẫn tới 3 lối ra A, B, C",
+            "Tại mỗi chặng đặt đúng 1 nút thuộc nhóm hình khối mục tiêu và 1 nút nhiễu thuộc nhóm khối hộp/lập phương (hoặc khối khác)",
+            "Chạy duyệt BFS từ điểm xuất phát theo luật lọc hình khối để xác minh có duy nhất 1 đường đi thông suốt tới lối ra đích"
+          ],
+          "invariant": "solution.unique_valid_path === true"
+        },
+        "distractor_rules": [
+          "place_cuboid_or_cube_at_each_fork"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MAZE_ENTERED_BOX_TRAP",
+          "mode_id": "MAZE_CYLINDER_OR_SPHERE",
+          "rule_js": "student.seq.includes(params.trap_box_node_id)",
+          "feedback_vi": "Đồ vật ở ngã rẽ đó có dạng khối hộp chữ nhật hoặc khối lập phương, không phải khối trụ hay khối cầu đâu nhé."
+        },
+        {
+          "code": "MAZE_WRONG_EXIT_DOOR",
+          "mode_id": "MAZE_CYLINDER_OR_SPHERE",
+          "rule_js": "student.seq.length > 0 && !student.seq.includes(params.trap_box_node_id) && student.seq[student.seq.length - 1] !== params.target_exit_id",
+          "feedback_vi": "Em đã chọn đúng các khối trụ và khối cầu, hãy lần theo đúng nhánh cuối để ra đúng cửa đích nhé."
+        },
+        {
+          "code": "MAZE_SINGLE_TARGET_WRONG_SOLID",
+          "mode_id": "MAZE_SINGLE_SOLID_TARGET",
+          "rule_js": "student.seq.includes(params.wrong_solid_node_id)",
+          "feedback_vi": "Em đọc kỹ yêu cầu ở đề bài để chỉ chọn đúng một loại hình khối mục tiêu trên toàn bộ đường đi nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "ABCD",
+      "read_as": "A Bê Xê Dê"
+    },
+    {
+      "symbol": "MNPQ",
+      "read_as": "Mờ Nờ Pê Quy"
+    },
+    {
+      "symbol": "3×3",
+      "read_as": "ba nhân ba"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D08_01_PASS",
+      "variant_id": "D08_01",
+      "mode_id": "LINE_VS_CURVE",
+      "example_params": {
+        "line_count": 2,
+        "curve_count": 2,
+        "first_line_id": "BC",
+        "first_curve_id": "x"
+      },
+      "student_input": "BC:duong_thang,DE:duong_thang,x:duong_cong,y:duong_cong",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_01_FAIL_CURVE_AS_LINE",
+      "variant_id": "D08_01",
+      "mode_id": "LINE_VS_CURVE",
+      "example_params": {
+        "line_count": 2,
+        "curve_count": 2,
+        "first_line_id": "BC",
+        "first_curve_id": "x"
+      },
+      "student_input": "BC:duong_thang,DE:duong_thang,x:duong_thang,y:duong_cong",
+      "expected_grade": false,
+      "expected_hook": "GEOM_CURVE_MARKED_AS_LINE"
+    },
+    {
+      "id": "TV_D08_02_PASS",
+      "variant_id": "D08_02",
+      "mode_id": "FIND_COLLINEAR_TRIPLES",
+      "example_params": {
+        "collinear_count": 4,
+        "distractor_count": 2,
+        "diagonal_triple_id": "M_O_P",
+        "bent_triple_id": "M_O_S"
+      },
+      "student_input": "M_O_P,M_R_N,N_S_P,Q_O_N",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_02_FAIL_MISSED_DIAG",
+      "variant_id": "D08_02",
+      "mode_id": "FIND_COLLINEAR_TRIPLES",
+      "example_params": {
+        "collinear_count": 4,
+        "distractor_count": 2,
+        "diagonal_triple_id": "M_O_P",
+        "bent_triple_id": "M_O_S"
+      },
+      "student_input": "M_R_N,N_S_P,Q_O_N",
+      "expected_grade": false,
+      "expected_hook": "COLLINEAR_MISSED_DIAGONAL"
+    },
+    {
+      "id": "TV_D08_03_PASS",
+      "variant_id": "D08_03",
+      "mode_id": "ROTATED_QUAD_FILTER",
+      "example_params": {
+        "shape_count": 5,
+        "quad_count": 2,
+        "tilted_quad_id": "H_D",
+        "curved_or_pentagon_id": "H_C"
+      },
+      "student_input": "H_A,H_D",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_03_FAIL_ROTATED_MISS",
+      "variant_id": "D08_03",
+      "mode_id": "ROTATED_QUAD_FILTER",
+      "example_params": {
+        "shape_count": 5,
+        "quad_count": 2,
+        "tilted_quad_id": "H_D",
+        "curved_or_pentagon_id": "H_C"
+      },
+      "student_input": "H_A",
+      "expected_grade": false,
+      "expected_hook": "QUAD_ROTATED_MISSED"
+    },
+    {
+      "id": "TV_D08_04_PASS",
+      "variant_id": "D08_04",
+      "mode_id": "SORT_4_SOLIDS_OBJECTS",
+      "example_params": {
+        "item_count": 4,
+        "cube_item_id": "rubik",
+        "cuboid_item_id": "hop_sua"
+      },
+      "student_input": "hop_sua:khoi_hop,lon_nuoc:khoi_tru,qua_dia_cau:khoi_cau,rubik:khoi_lap_phuong",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_04_FAIL_CUBE_CUBOID_SWAP",
+      "variant_id": "D08_04",
+      "mode_id": "SORT_4_SOLIDS_OBJECTS",
+      "example_params": {
+        "item_count": 4,
+        "cube_item_id": "rubik",
+        "cuboid_item_id": "hop_sua"
+      },
+      "student_input": "hop_sua:khoi_lap_phuong,lon_nuoc:khoi_tru,qua_dia_cau:khoi_cau,rubik:khoi_hop",
+      "expected_grade": false,
+      "expected_hook": "SOLID_CUBE_CUBOID_SWAP"
+    },
+    {
+      "id": "TV_D08_05_PASS",
+      "variant_id": "D08_05",
+      "mode_id": "COUNT_SEGMENTS_COLLINEAR",
+      "example_params": {
+        "base_points": 3,
+        "side_rays": 3,
+        "atomic_segments": 5
+      },
+      "student_input": "seg_total:6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_05_FAIL_ATOMIC_ONLY",
+      "variant_id": "D08_05",
+      "mode_id": "COUNT_SEGMENTS_COLLINEAR",
+      "example_params": {
+        "base_points": 3,
+        "side_rays": 3,
+        "atomic_segments": 5
+      },
+      "student_input": "seg_total:5",
+      "expected_grade": false,
+      "expected_hook": "COUNT_SEGMENTS_MISSED_COMPOSITE"
+    },
+    {
+      "id": "TV_D08_06_PASS",
+      "variant_id": "D08_06",
+      "mode_id": "FAN_TRIANGLES_2_TO_4",
+      "example_params": {
+        "fan_pieces": 3
+      },
+      "student_input": "tri_total:6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_06_FAIL_ONLY_ATOMIC",
+      "variant_id": "D08_06",
+      "mode_id": "FAN_TRIANGLES_2_TO_4",
+      "example_params": {
+        "fan_pieces": 3
+      },
+      "student_input": "tri_total:3",
+      "expected_grade": false,
+      "expected_hook": "COUNT_TRIANGLES_ONLY_ATOMIC"
+    },
+    {
+      "id": "TV_D08_07_PASS",
+      "variant_id": "D08_07",
+      "mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+      "example_params": {
+        "tri_pieces": 3,
+        "composite_quads": 3
+      },
+      "student_input": "quad_total:3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_07_FAIL_ZERO_TRAP",
+      "variant_id": "D08_07",
+      "mode_id": "ZERO_ATOMIC_TRAP_QUADS",
+      "example_params": {
+        "tri_pieces": 3,
+        "composite_quads": 3
+      },
+      "student_input": "quad_total:0",
+      "expected_grade": false,
+      "expected_hook": "COUNT_QUADS_ZERO_ATOMIC_TRAP"
+    },
+    {
+      "id": "TV_D08_08_PASS",
+      "variant_id": "D08_08",
+      "mode_id": "STACKED_3_FIGURES_TOTAL",
+      "example_params": {
+        "fig_a_total": 8,
+        "fig_a_hidden": 1,
+        "fig_b_total": 6,
+        "fig_c_total": 4
+      },
+      "student_input": "fig_a:8,fig_b:6,fig_c:4,tong:18",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_08_FAIL_HIDDEN_MISS",
+      "variant_id": "D08_08",
+      "mode_id": "STACKED_3_FIGURES_TOTAL",
+      "example_params": {
+        "fig_a_total": 8,
+        "fig_a_hidden": 1,
+        "fig_b_total": 6,
+        "fig_c_total": 4
+      },
+      "student_input": "fig_a:7,fig_b:6,fig_c:4,tong:17",
+      "expected_grade": false,
+      "expected_hook": "STACKED_CUBES_MISSED_HIDDEN"
+    },
+    {
+      "id": "TV_D08_09_PASS",
+      "variant_id": "D08_09",
+      "mode_id": "READ_RULER_CM",
+      "example_params": {
+        "start_tick": 0,
+        "end_tick": 7,
+        "seg_name": "MN"
+      },
+      "student_input": "7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_09_FAIL_OFF_BY_1",
+      "variant_id": "D08_09",
+      "mode_id": "READ_RULER_CM",
+      "example_params": {
+        "start_tick": 0,
+        "end_tick": 7,
+        "seg_name": "MN"
+      },
+      "student_input": "8",
+      "expected_grade": false,
+      "expected_hook": "RULER_OFF_BY_ONE_CM"
+    },
+    {
+      "id": "TV_D08_10_PASS",
+      "variant_id": "D08_10",
+      "mode_id": "OPEN_POLY_CM_HK1",
+      "example_params": {
+        "seg1": 5,
+        "seg2": 4,
+        "seg3": 4
+      },
+      "student_input": "len_abcd:13",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_10_FAIL_MISSED_LAST",
+      "variant_id": "D08_10",
+      "mode_id": "OPEN_POLY_CM_HK1",
+      "example_params": {
+        "seg1": 5,
+        "seg2": 4,
+        "seg3": 4
+      },
+      "student_input": "len_abcd:9",
+      "expected_grade": false,
+      "expected_hook": "POLYLINE_MISSED_LAST_SEGMENT"
+    },
+    {
+      "id": "TV_D08_11_PASS",
+      "variant_id": "D08_11",
+      "mode_id": "COMPARE_GRID_EDGES",
+      "example_params": {
+        "len_vang": 16,
+        "len_do": 15
+      },
+      "student_input": "len_do:15,len_vang:16,ngan_hon:kien_do",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_11_FAIL_COUNTED_DOTS",
+      "variant_id": "D08_11",
+      "mode_id": "COMPARE_GRID_EDGES",
+      "example_params": {
+        "len_vang": 16,
+        "len_do": 15
+      },
+      "student_input": "len_do:16,len_vang:17,ngan_hon:kien_do",
+      "expected_grade": false,
+      "expected_hook": "GRID_COUNTED_DOTS_NOT_EDGES"
+    },
+    {
+      "id": "TV_D08_12_PASS",
+      "variant_id": "D08_12",
+      "mode_id": "REVERSE_SEG_M_HK2",
+      "example_params": {
+        "total_len": 160,
+        "known_branch": 110
+      },
+      "student_input": "seg_ab:50",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_12_FAIL_ADDED",
+      "variant_id": "D08_12",
+      "mode_id": "REVERSE_SEG_M_HK2",
+      "example_params": {
+        "total_len": 160,
+        "known_branch": 110
+      },
+      "student_input": "seg_ab:270",
+      "expected_grade": false,
+      "expected_hook": "POLYLINE_REVERSE_ADDED"
+    },
+    {
+      "id": "TV_D08_13_PASS",
+      "variant_id": "D08_13",
+      "mode_id": "CONVERT_DM_TO_CM_HK2",
+      "example_params": {
+        "seg1_dm": 1,
+        "seg2_cm": 15,
+        "seg3_cm": 8
+      },
+      "student_input": "conv_mn:10,len_mnpq:33",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_13_FAIL_RAW_ADD",
+      "variant_id": "D08_13",
+      "mode_id": "CONVERT_DM_TO_CM_HK2",
+      "example_params": {
+        "seg1_dm": 1,
+        "seg2_cm": 15,
+        "seg3_cm": 8
+      },
+      "student_input": "conv_mn:1,len_mnpq:24",
+      "expected_grade": false,
+      "expected_hook": "POLYLINE_ADDED_WITHOUT_CONVERT"
+    },
+    {
+      "id": "TV_D08_14_PASS",
+      "variant_id": "D08_14",
+      "mode_id": "PERIODIC_3D_CYCLE_3_4",
+      "example_params": {
+        "cycle_len": 3,
+        "blank_pos": 8,
+        "prev_solid": "SPHERE"
+      },
+      "example_solution": {
+        "expected_item_id": "CYLINDER"
+      },
+      "student_input": "CYLINDER",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_14_FAIL_REPEAT_PREV",
+      "variant_id": "D08_14",
+      "mode_id": "PERIODIC_3D_CYCLE_3_4",
+      "example_params": {
+        "cycle_len": 3,
+        "blank_pos": 8,
+        "prev_solid": "SPHERE"
+      },
+      "example_solution": {
+        "expected_item_id": "CYLINDER"
+      },
+      "student_input": "SPHERE",
+      "expected_grade": false,
+      "expected_hook": "PATTERN_REPEATED_PREVIOUS_SOLID"
+    },
+    {
+      "id": "TV_D08_15_PASS",
+      "variant_id": "D08_15",
+      "mode_id": "TOWER_COLOR_SIZE_SHRINK",
+      "example_params": {
+        "tower_height": 5,
+        "wrong_color_opt_id": "OPT_B",
+        "wrong_size_opt_id": "OPT_C"
+      },
+      "student_input": "OPT_A",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_15_FAIL_WRONG_COLOR",
+      "variant_id": "D08_15",
+      "mode_id": "TOWER_COLOR_SIZE_SHRINK",
+      "example_params": {
+        "tower_height": 5,
+        "wrong_color_opt_id": "OPT_B",
+        "wrong_size_opt_id": "OPT_C"
+      },
+      "student_input": "OPT_B",
+      "expected_grade": false,
+      "expected_hook": "PATTERN_DUAL_WRONG_COLOR"
+    },
+    {
+      "id": "TV_D08_16_PASS",
+      "variant_id": "D08_16",
+      "mode_id": "TRI_GROWTH_STEP4",
+      "example_params": {
+        "target_n": 4,
+        "prev_total": 6,
+        "prev_step": 3
+      },
+      "student_input": "fig_target:10",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_16_FAIL_LINEAR",
+      "variant_id": "D08_16",
+      "mode_id": "TRI_GROWTH_STEP4",
+      "example_params": {
+        "target_n": 4,
+        "prev_total": 6,
+        "prev_step": 3
+      },
+      "student_input": "fig_target:9",
+      "expected_grade": false,
+      "expected_hook": "GROWTH_LINEAR_INSTEAD_TRIANGULAR"
+    },
+    {
+      "id": "TV_D08_17_PASS",
+      "variant_id": "D08_17",
+      "mode_id": "DRAW_SEGMENT_CM_RULER",
+      "example_params": {
+        "start_tick": 0,
+        "target_len_cm": 9,
+        "seg_label": "AB"
+      },
+      "student_input": "tick_b:9",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_17_FAIL_OFF_1CM",
+      "variant_id": "D08_17",
+      "mode_id": "DRAW_SEGMENT_CM_RULER",
+      "example_params": {
+        "start_tick": 0,
+        "target_len_cm": 9,
+        "seg_label": "AB"
+      },
+      "student_input": "tick_b:8",
+      "expected_grade": false,
+      "expected_hook": "DRAW_SEGMENT_OFF_BY_1CM"
+    },
+    {
+      "id": "TV_D08_18_PASS",
+      "variant_id": "D08_18",
+      "mode_id": "CUT_SQUARE_TO_4_TRIANGLES",
+      "example_params": {
+        "target_pieces": 4,
+        "correct_cut_id": "CUT_DIAG",
+        "cross_distractor_id": "CUT_CROSS"
+      },
+      "student_input": "CUT_DIAG",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_18_FAIL_CROSS_CUT",
+      "variant_id": "D08_18",
+      "mode_id": "CUT_SQUARE_TO_4_TRIANGLES",
+      "example_params": {
+        "target_pieces": 4,
+        "correct_cut_id": "CUT_DIAG",
+        "cross_distractor_id": "CUT_CROSS"
+      },
+      "student_input": "CUT_CROSS",
+      "expected_grade": false,
+      "expected_hook": "CUT_PRODUCED_SQUARES_NOT_TRIANGLES"
+    },
+    {
+      "id": "TV_D08_19_PASS",
+      "variant_id": "D08_19",
+      "mode_id": "TILING_COUNT_UNIT_A",
+      "example_params": {
+        "tile_count": 6,
+        "target_shape_name": "hình lục giác B"
+      },
+      "student_input": "6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_19_FAIL_OFF_BY_1",
+      "variant_id": "D08_19",
+      "mode_id": "TILING_COUNT_UNIT_A",
+      "example_params": {
+        "tile_count": 6,
+        "target_shape_name": "hình lục giác B"
+      },
+      "student_input": "5",
+      "expected_grade": false,
+      "expected_hook": "TILING_COUNT_OFF_BY_ONE"
+    },
+    {
+      "id": "TV_D08_20_PASS",
+      "variant_id": "D08_20",
+      "mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+      "example_params": {
+        "n_tru": 4,
+        "n_hop_cn": 6,
+        "n_cau": 1
+      },
+      "student_input": "cau:1,hop_cn:6,tong:11,tru:4",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_20_FAIL_SUM_MISMATCH",
+      "variant_id": "D08_20",
+      "mode_id": "COUNT_TOWER_BLUEPRINT_HK2",
+      "example_params": {
+        "n_tru": 4,
+        "n_hop_cn": 6,
+        "n_cau": 1
+      },
+      "student_input": "cau:1,hop_cn:6,tong:10,tru:4",
+      "expected_grade": false,
+      "expected_hook": "MODEL_3D_SUM_MISMATCH"
+    },
+    {
+      "id": "TV_D08_21_PASS_AM",
+      "variant_id": "D08_21",
+      "mode_id": "SPLIT_RECT_1TRI_1QUAD",
+      "example_params": {
+        "added_segments": 1,
+        "diag1_id": "AC",
+        "diag2_id": "BD",
+        "valid_seg_expr": "AM|BM"
+      },
+      "student_input": "split_seg:AM",
+      "expected_grade": true,
+      "example_solution": {
+        "accepted_seg": "AM"
+      }
+    },
+    {
+      "id": "TV_D08_21_PASS_BM",
+      "variant_id": "D08_21",
+      "mode_id": "SPLIT_RECT_1TRI_1QUAD",
+      "example_params": {
+        "added_segments": 1,
+        "diag1_id": "AC",
+        "diag2_id": "BD",
+        "valid_seg_expr": "AM|BM"
+      },
+      "student_input": "split_seg:BM",
+      "expected_grade": true,
+      "example_solution": {
+        "accepted_seg": "BM"
+      }
+    },
+    {
+      "id": "TV_D08_21_FAIL_DIAG",
+      "variant_id": "D08_21",
+      "mode_id": "SPLIT_RECT_1TRI_1QUAD",
+      "example_params": {
+        "added_segments": 1,
+        "diag1_id": "AC",
+        "diag2_id": "BD",
+        "valid_seg_expr": "AM|BM"
+      },
+      "student_input": "split_seg:AC",
+      "expected_grade": false,
+      "expected_hook": "SPLIT_DIAGONAL_MAKES_TWO_TRIANGLES",
+      "example_solution": {
+        "accepted_seg": "AM"
+      }
+    },
+    {
+      "id": "TV_D08_22_PASS",
+      "variant_id": "D08_22",
+      "mode_id": "FACE_3D_TO_2D",
+      "example_params": {
+        "pair_count": 3,
+        "cyl_left_id": "L_tru",
+        "circle_right_id": "R_tron"
+      },
+      "student_input": "L_hop_cn:R_chu_nhat,L_lap_phuong:R_vuong,L_tru:R_tron",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_22_FAIL_CYL_FACE",
+      "variant_id": "D08_22",
+      "mode_id": "FACE_3D_TO_2D",
+      "example_params": {
+        "pair_count": 3,
+        "cyl_left_id": "L_tru",
+        "circle_right_id": "R_tron"
+      },
+      "student_input": "L_hop_cn:R_tron,L_lap_phuong:R_vuong,L_tru:R_chu_nhat",
+      "expected_grade": false,
+      "expected_hook": "FACE_3D_TO_2D_CYLINDER_MISMATCH"
+    },
+    {
+      "id": "TV_D08_23_PASS",
+      "variant_id": "D08_23",
+      "mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+      "example_params": {
+        "extremum_word": "lớn nhất",
+        "target_solid_code": "CYLINDER",
+        "runner_up_solid_code": "CUBE",
+        "opposite_solid_code": "CUBOID"
+      },
+      "student_input": "D",
+      "selected_value": "CYLINDER",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_23_FAIL_RUNNER_UP",
+      "variant_id": "D08_23",
+      "mode_id": "EXTREMUM_MULDIV_2_5_SOLID",
+      "example_params": {
+        "extremum_word": "lớn nhất",
+        "target_solid_code": "CYLINDER",
+        "runner_up_solid_code": "CUBE",
+        "opposite_solid_code": "CUBOID"
+      },
+      "student_input": "C",
+      "selected_value": "CUBE",
+      "expected_grade": false,
+      "expected_hook": "EXTREMUM_PICKED_RUNNER_UP_SOLID"
+    },
+    {
+      "id": "TV_D08_24_PASS",
+      "variant_id": "D08_24",
+      "mode_id": "MULTIPLY_MODEL_PARTS_2_5",
+      "example_params": {
+        "per_model_count": 2,
+        "repeat_models": 5
+      },
+      "student_input": "mot_chu_he:2,tong_khoi:10",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_24_FAIL_ADDED",
+      "variant_id": "D08_24",
+      "mode_id": "MULTIPLY_MODEL_PARTS_2_5",
+      "example_params": {
+        "per_model_count": 2,
+        "repeat_models": 5
+      },
+      "student_input": "mot_chu_he:2,tong_khoi:7",
+      "expected_grade": false,
+      "expected_hook": "MULTIPLY_MODELS_ADDED_INSTEAD"
+    },
+    {
+      "id": "TV_D08_25_PASS",
+      "variant_id": "D08_25",
+      "mode_id": "NESTED_SUBPATHS_CM",
+      "example_params": {
+        "ab": 18,
+        "bc": 9,
+        "cd": 14
+      },
+      "student_input": "len_abc:27,len_abcd:41,len_bcd:23",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_25_FAIL_DOUBLE_BC",
+      "variant_id": "D08_25",
+      "mode_id": "NESTED_SUBPATHS_CM",
+      "example_params": {
+        "ab": 18,
+        "bc": 9,
+        "cd": 14
+      },
+      "student_input": "len_abc:27,len_abcd:50,len_bcd:23",
+      "expected_grade": false,
+      "expected_hook": "NESTED_POLYLINE_DOUBLE_COUNTED_BC"
+    },
+    {
+      "id": "TV_D08_26_PASS",
+      "variant_id": "D08_26",
+      "mode_id": "LATIN_GRID_3X3_SHAPES",
+      "example_params": {
+        "missing_cells": 2,
+        "ans_r1_c2": "TRON",
+        "ans_r2_c1": "TRON"
+      },
+      "student_input": "r1_c2:TRON,r2_c1:TRON",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_26_FAIL_DUP_ROW",
+      "variant_id": "D08_26",
+      "mode_id": "LATIN_GRID_3X3_SHAPES",
+      "example_params": {
+        "missing_cells": 2,
+        "ans_r1_c2": "TRON",
+        "ans_r2_c1": "TRON"
+      },
+      "student_input": "r1_c2:VUONG,r2_c1:TRON",
+      "expected_grade": false,
+      "expected_hook": "GRID_3X3_DUPLICATE_IN_ROW"
+    },
+    {
+      "id": "TV_D08_27_PASS",
+      "variant_id": "D08_27",
+      "mode_id": "CONNECT_OPEN_POLYLINE_3",
+      "example_params": {
+        "dot_count": 4,
+        "seg_count": 3,
+        "start_pt": "A",
+        "end_pt": "D"
+      },
+      "student_input": "A,B,C,D",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_27_FAIL_CLOSED_LOOP",
+      "variant_id": "D08_27",
+      "mode_id": "CONNECT_OPEN_POLYLINE_3",
+      "example_params": {
+        "dot_count": 4,
+        "seg_count": 3,
+        "start_pt": "A",
+        "end_pt": "D"
+      },
+      "student_input": "A,B,C,D,A",
+      "expected_grade": false,
+      "expected_hook": "CONNECT_DOTS_CLOSED_LOOP_ERROR"
+    },
+    {
+      "id": "TV_D08_28_PASS",
+      "variant_id": "D08_28",
+      "mode_id": "STABLE_BASE_VS_ROLLING",
+      "example_params": {
+        "item_count": 5,
+        "sphere_id": "khoi_cau",
+        "lying_cyl_id": "tru_nam"
+      },
+      "student_input": "hop_cn:chan_de,khoi_cau:trang_tri,lap_phuong:chan_de,tru_dung:chan_de,tru_nam:trang_tri",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_28_FAIL_SPHERE_BASE",
+      "variant_id": "D08_28",
+      "mode_id": "STABLE_BASE_VS_ROLLING",
+      "example_params": {
+        "item_count": 5,
+        "sphere_id": "khoi_cau",
+        "lying_cyl_id": "tru_nam"
+      },
+      "student_input": "hop_cn:chan_de,khoi_cau:chan_de,lap_phuong:chan_de,tru_dung:chan_de,tru_nam:trang_tri",
+      "expected_grade": false,
+      "expected_hook": "SPHERE_OR_LYING_CYL_AS_BASE"
+    },
+    {
+      "id": "TV_D08_29_PASS",
+      "variant_id": "D08_29",
+      "mode_id": "MAZE_CYLINDER_OR_SPHERE",
+      "example_params": {
+        "stage_count": 3,
+        "trap_box_node_id": "N1_HOP",
+        "target_exit_id": "EXIT_C"
+      },
+      "student_input": "N1_TRU,N2_CAU,N3_TRU,EXIT_C",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D08_29_FAIL_BOX_TRAP",
+      "variant_id": "D08_29",
+      "mode_id": "MAZE_CYLINDER_OR_SPHERE",
+      "example_params": {
+        "stage_count": 3,
+        "trap_box_node_id": "N1_HOP",
+        "target_exit_id": "EXIT_C"
+      },
+      "student_input": "N1_HOP,N2_CAU,N3_TRU,EXIT_A",
+      "expected_grade": false,
+      "expected_hook": "MAZE_ENTERED_BOX_TRAP"
+    }
+  ]
+}

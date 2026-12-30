@@ -1,0 +1,3879 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D10",
+    "name": "Thu thập, Kiểm đếm, Biểu đồ tranh & Xác suất",
+    "semesters": [
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b64",
+      "toan_b65",
+      "toan_b66",
+      "toan_b67",
+      "toan_b74",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cái",
+        "con",
+        "quả",
+        "bông",
+        "bạn",
+        "ngày",
+        "trang",
+        "cốc",
+        "l"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng câu trắc nghiệm đơn ma trận đề Phần I và bảng Đúng/Sai (Đ, S) đa mạch của D06",
+        "Không trùng bài nối cặp 1-1 và tô màu phân loại của D07",
+        "Không trùng bài đếm hình phẳng hoặc khối 3D chồng lấp/tổ hợp thuần túy của D08",
+        "Không trùng bài đo lường, đọc đồng hồ, lịch và kiểm đếm mệnh giá tiền Việt Nam thuần túy của D09",
+        "Không trùng bài toán có lời văn 1 bước độc lập của D11",
+        "Không trùng bài toán đếm số tổ hợp/cách chọn, xếp hàng, mê cung và đố vui của D12"
+      ],
+      "extra_forbidden_regex": [
+        "trục\\s+(?:tung|hoành|ngang|đứng)",
+        "(?:nhiều|ít)\\s+khả\\s+năng(?:\\s+xảy\\s+ra)?\\s+hơn|khả\\s+năng(?:\\s+xảy\\s+ra)?\\s+(?:cao|thấp)\\s+hơn",
+        "\\b\\d+[.,]5\\s*(?:hình|biểu\\s+tượng|quả|bông|con|cốc|ngày)",
+        "nhiều\\s+lần\\s+thí\\s+nghiệm|thí\\s+nghiệm\\s+nhiều\\s+lần|(?:gieo|tung|rút)\\s+.{0,25}\\b(?:[2-9]|\\d{2,})\\s*lần",
+        "tỉ\\s+lệ\\s+1\\s*:\\s*[346789]\\b|mỗi\\s+(?:hình(?:\\s+vẽ)?|biểu\\s+tượng|chấm(?:\\s+tròn)?)\\s+(?:ứng\\s+với|biểu\\s+thị|là)\\s+[346789]\\s*(?:quả|con|cái|bông|bạn|ngày|đơn\\s+vị)"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "TALLY_COUNT_BOARD",
+      "covers_variants": [
+        "D10_02",
+        "D10_03",
+        "D10_04",
+        "D10_05"
+      ],
+      "interaction_type": "hybrid_slot_and_choice",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "PICTOGRAPH_STUDIO_BOARD",
+      "covers_variants": [
+        "D10_07",
+        "D10_10",
+        "D10_11",
+        "D10_12",
+        "D10_19"
+      ],
+      "interaction_type": "hybrid_slot_and_choice",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "PROBABILITY_EXPERIMENT_LAB",
+      "covers_variants": [
+        "D10_14",
+        "D10_16",
+        "D10_17",
+        "D10_18",
+        "D10_20"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D10_01",
+      "name": "Phân loại đối tượng theo 1 tiêu chí & Kể tên các nhóm",
+      "level": "LV1",
+      "pedagogy_goal": "Quan sát tập đối tượng hỗn hợp và phân tách rạch ròi vào từng nhóm theo đúng một tiêu chí tường minh (chủng loại, màu sắc hoặc hình dạng)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Quan sát các đồ vật sau và kéo thả từng món vào đúng nhóm theo tiêu chí đã cho:",
+      "example_mode_id": "CLASSIFY_BY_TYPE",
+      "public_payload_example": {
+        "mode": "CATEGORY_BUCKETS",
+        "criterion": "Loại dụng cụ thể thao",
+        "buckets": [
+          {
+            "id": "qua_bong",
+            "label": "Quả bóng"
+          },
+          {
+            "id": "soi_day",
+            "label": "Sợi dây"
+          },
+          {
+            "id": "qua_cau",
+            "label": "Quả cầu"
+          }
+        ],
+        "items": [
+          {
+            "id": "item_1",
+            "label": "Bóng đá tròn"
+          },
+          {
+            "id": "item_2",
+            "label": "Dây nhảy xanh"
+          },
+          {
+            "id": "item_3",
+            "label": "Quả cầu đá đỏ"
+          },
+          {
+            "id": "item_4",
+            "label": "Bóng rổ cam"
+          },
+          {
+            "id": "item_5",
+            "label": "Quả cầu đá vàng"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "item_1:qua_bong,item_2:soi_day,item_3:qua_cau,item_4:qua_bong,item_5:qua_cau",
+        "solution_prompt_template": "Phân loại theo loại dụng cụ được 3 nhóm: Quả bóng (bóng đá, bóng rổ), Sợi dây (dây nhảy) và Quả cầu (hai quả cầu đá)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CLASSIFY_BY_TYPE",
+            "params": {
+              "group_count": [
+                3,
+                4
+              ],
+              "item_count": {
+                "min": 4,
+                "max": 8
+              },
+              "criterion_vi": [
+                "loại dụng cụ thể thao",
+                "loại đồ dùng học tập",
+                "loại trái cây"
+              ],
+              "sample_item_id": [
+                "item_1",
+                "item_4"
+              ],
+              "wrong_bucket_id": [
+                "soi_day",
+                "qua_cau"
+              ]
+            },
+            "prompt_template": "Phân loại {item_count} đồ vật sau vào {group_count} nhóm theo tiêu chí {criterion_vi}:",
+            "answer_formula": "solution.item_bucket_map"
+          },
+          {
+            "mode_id": "CLASSIFY_BY_COLOR_SHAPE",
+            "params": {
+              "group_count": [
+                3,
+                4
+              ],
+              "item_count": {
+                "min": 5,
+                "max": 8
+              },
+              "criterion_vi": [
+                "màu sắc",
+                "hình dạng"
+              ],
+              "sample_item_id": [
+                "item_2",
+                "item_3"
+              ],
+              "wrong_bucket_id": [
+                "nhom_khac_1",
+                "nhom_khac_2"
+              ]
+            },
+            "prompt_template": "Phân loại {item_count} thẻ hình sau vào {group_count} nhóm theo đúng tiêu chí {criterion_vi}:",
+            "answer_formula": "solution.item_bucket_map"
+          }
+        ],
+        "constraints": [
+          "params.group_count >= 3 && params.group_count <= 4",
+          "params.item_count >= 4 && params.item_count <= 8"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_CRITERION_BUCKET_CLASSIFIER",
+          "steps": [
+            "Chọn đúng 1 tiêu chí phân loại tường minh và sinh group_count nhóm đôi một rời nhau",
+            "Sinh item_count đối tượng có đặc trưng nhiễu ở thuộc tính phụ nhưng thuộc duy nhất 1 nhóm theo tiêu chí chính",
+            "Sắp xếp các cặp itemId:bucketId theo thứ tự bảng chữ cái tạo chuỗi ROW_MAP solution.item_bucket_map"
+          ],
+          "invariant": "solution.disjoint_buckets === true && solution.every_bucket_nonempty === true"
+        },
+        "distractor_rules": [
+          "Đa dạng màu sắc hoặc kích cỡ trong cùng một nhóm chủng loại để kiểm tra khả năng bám đúng tiêu chí phân loại"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CLASSIFY_MERGED_WRONG_TYPE",
+          "mode_id": "CLASSIFY_BY_TYPE",
+          "rule_js": "student.map[params.sample_item_id] === params.wrong_bucket_id",
+          "feedback_vi": "Em chú ý phân loại theo đúng chủng loại đồ vật đề bài yêu cầu, đừng để màu sắc làm nhầm nhóm nhé."
+        },
+        {
+          "code": "CLASSIFY_CONFUSED_COLOR_VS_SHAPE",
+          "mode_id": "CLASSIFY_BY_COLOR_SHAPE",
+          "rule_js": "student.map[params.sample_item_id] === params.wrong_bucket_id",
+          "feedback_vi": "Em đọc kỹ tiêu chí phân loại ở đầu bài là theo màu sắc hay theo hình dạng rồi xếp lại cho đúng nhóm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_02",
+      "name": "Kiểm đếm trực tiếp từ tranh hỗn hợp & Lập bảng số liệu",
+      "level": "LV1",
+      "pedagogy_goal": "Đếm chính xác số lượng từng nhóm đối tượng rời rạc trong tranh hỗn hợp, điền bảng kiểm đếm và kiểm chứng tổng toàn vẹn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TALLY_COUNT_BOARD"
+      },
+      "prompt_template": "Quan sát tranh minh họa, kiểm đếm số lượng từng nhóm đối tượng rồi tính tổng tất cả:",
+      "example_mode_id": "COUNT_3GROUPS_TOTAL",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TALLY_COUNT_BOARD",
+        "variantId": "D10_02",
+        "prompt": "Chạm vào từng ô ? rồi nhập số viên sỏi mỗi dạng hình khối và tổng số viên sỏi:",
+        "data": {
+          "mode": "SCENE_MIXED_COUNT_TABLE",
+          "sceneTitle": "Các viên sỏi xung quanh chú quạ đen",
+          "sceneObjects": [
+            {
+              "groupId": "lap_phuong",
+              "countShown": 6,
+              "icon": "CUBE"
+            },
+            {
+              "groupId": "tru",
+              "countShown": 5,
+              "icon": "CYLINDER"
+            },
+            {
+              "groupId": "cau",
+              "countShown": 8,
+              "icon": "SPHERE"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "cau",
+              "label": "Khối cầu"
+            },
+            {
+              "id": "lap_phuong",
+              "label": "Khối lập phương"
+            },
+            {
+              "id": "tong",
+              "label": "Tổng số viên sỏi"
+            },
+            {
+              "id": "tru",
+              "label": "Khối trụ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cau:8,lap_phuong:6,tong:19,tru:5",
+        "solution_prompt_template": "Đếm lần lượt từng nhóm được 6 viên khối lập phương, 5 viên khối trụ, 8 viên khối cầu. Tổng cộng có 6 + 5 + 8 = 19 viên sỏi."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COUNT_3GROUPS_TOTAL",
+            "params": {
+              "g1_count": {
+                "min": 2,
+                "max": 12
+              },
+              "g2_count": {
+                "min": 2,
+                "max": 12
+              },
+              "g3_count": {
+                "min": 2,
+                "max": 12
+              },
+              "scene_topic_vi": [
+                "các viên sỏi hình khối",
+                "các khối gỗ trên bàn học",
+                "các đồ chơi dạng hình khối trong hộp"
+              ]
+            },
+            "prompt_template": "Quan sát tranh về {scene_topic_vi}, đếm số lượng từng nhóm và tính tổng số đối tượng:",
+            "answer_formula": "'cau:' + params.g3_count + ',lap_phuong:' + params.g1_count + ',tong:' + (params.g1_count + params.g2_count + params.g3_count) + ',tru:' + params.g2_count"
+          },
+          {
+            "mode_id": "COUNT_4GROUPS_TOTAL",
+            "params": {
+              "g1_count": {
+                "min": 2,
+                "max": 10
+              },
+              "g2_count": {
+                "min": 2,
+                "max": 10
+              },
+              "g3_count": {
+                "min": 2,
+                "max": 10
+              },
+              "g4_count": {
+                "min": 2,
+                "max": 10
+              },
+              "scene_topic_vi": [
+                "đồ chơi trong phòng",
+                "các loại hoa trong vườn"
+              ]
+            },
+            "prompt_template": "Quan sát tranh về {scene_topic_vi}, kiểm đếm 4 nhóm đối tượng và điền tổng tất cả:",
+            "answer_formula": "'n1:' + params.g1_count + ',n2:' + params.g2_count + ',n3:' + params.g3_count + ',n4:' + params.g4_count + ',tong:' + (params.g1_count + params.g2_count + params.g3_count + params.g4_count)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COUNT_3GROUPS_TOTAL' || (params.g1_count + params.g2_count + params.g3_count <= 35)",
+          "mode !== 'COUNT_4GROUPS_TOTAL' || (params.g1_count + params.g2_count + params.g3_count + params.g4_count <= 40)"
+        ],
+        "solver_spec": {
+          "type": "TALLY_TABLE_INTEGRITY_VERIFIER",
+          "steps": [
+            "Sinh số lượng rời rạc từng nhóm đối tượng trên tranh sao cho tổng tất cả không vượt quá 40",
+            "Rải vị trí các biểu tượng không chồng lấp nhau trên canvas và tính tổng kiểm chứng expected_total",
+            "Đồng bộ blanks[] theo sub_mode: COUNT_3GROUPS_TOTAL xuất [cau, lap_phuong, tong, tru]; COUNT_4GROUPS_TOTAL xuất [n1, n2, n3, n4, tong]"
+          ],
+          "invariant": "solution.total_equals_sum_of_groups === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "COUNT_3G_TOTAL_MISMATCH",
+          "mode_id": "COUNT_3GROUPS_TOTAL",
+          "rule_js": "Number(student.map.tong) !== Number(student.map.cau) + Number(student.map.lap_phuong) + Number(student.map.tru) || Number(student.map.tong) === params.g1_count + params.g2_count + params.g3_count - 1 || Number(student.map.tong) === params.g1_count + params.g2_count + params.g3_count + 1",
+          "feedback_vi": "Tổng số đối tượng phải bằng tổng số lượng của cả ba nhóm cộng lại. Em hãy đánh dấu nhẹ từng vật khi đếm để không bỏ sót hay đếm trùng nhé."
+        },
+        {
+          "code": "COUNT_4G_TOTAL_MISMATCH",
+          "mode_id": "COUNT_4GROUPS_TOTAL",
+          "rule_js": "Number(student.map.tong) !== Number(student.map.n1) + Number(student.map.n2) + Number(student.map.n3) + Number(student.map.n4)",
+          "feedback_vi": "Tổng ở ô cuối phải bằng tổng của cả bốn nhóm cộng lại, em kiểm tra lại phép cộng và đếm lại từng nhóm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_03",
+      "name": "Kiểm đếm bằng vạch kiểm theo bó 5 (gạch chéo = 5) & Chuyển đổi vạch kiểm ↔ số",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc đúng vạch kiểm theo bó 5 (4 vạch đứng và 1 vạch gạch chéo là 5) cộng vạch lẻ (0 đến 4) sang số và quy đổi ngược từ số sang bó 5 và vạch lẻ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TALLY_COUNT_BOARD"
+      },
+      "prompt_template": "Quan sát bảng vạch kiểm theo bó 5 và điền số thích hợp vào các ô trống:",
+      "example_mode_id": "TALLY5_TO_NUMBER",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TALLY_COUNT_BOARD",
+        "variantId": "D10_03",
+        "prompt": "Đếm mỗi bó vạch gạch chéo là 5 ngày cộng thêm các vạch lẻ rồi nhập số ngày vào từng ô ?:",
+        "data": {
+          "mode": "TALLY_BUNDLES_5_TO_NUMBER",
+          "tableTitle": "Thời tiết trong tháng 6 (30 ngày)",
+          "rows": [
+            {
+              "id": "nang",
+              "label": "Ngày nắng",
+              "bundles5": 2,
+              "singles": 2
+            },
+            {
+              "id": "may",
+              "label": "Ngày nhiều mây",
+              "bundles5": 2,
+              "singles": 0
+            },
+            {
+              "id": "mua",
+              "label": "Ngày mưa",
+              "bundles5": 1,
+              "singles": 3
+            }
+          ],
+          "blanks": [
+            {
+              "id": "may",
+              "label": "Số ngày nhiều mây"
+            },
+            {
+              "id": "mua",
+              "label": "Số ngày mưa"
+            },
+            {
+              "id": "nang",
+              "label": "Số ngày nắng"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "may:10,mua:8,nang:12",
+        "solution_prompt_template": "Mỗi bó vạch gạch chéo ứng với 5 ngày: nắng 5 × 2 + 2 = 12 ngày, nhiều mây 5 × 2 = 10 ngày, mưa 5 × 1 + 3 = 8 ngày (tổng 30 ngày)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TALLY5_TO_NUMBER",
+            "params": {
+              "b_nang": {
+                "min": 1,
+                "max": 3
+              },
+              "s_nang": {
+                "min": 0,
+                "max": 4
+              },
+              "b_may": {
+                "min": 1,
+                "max": 3
+              },
+              "s_may": {
+                "min": 0,
+                "max": 4
+              },
+              "total_days": [
+                30,
+                31
+              ],
+              "b_mua": {
+                "min": 1,
+                "max": 4,
+                "derived": "Math.floor((total_days - (b_nang * 5 + s_nang) - (b_may * 5 + s_may)) / 5)"
+              },
+              "s_mua": {
+                "min": 0,
+                "max": 4,
+                "derived": "(total_days - (b_nang * 5 + s_nang) - (b_may * 5 + s_may)) % 5"
+              }
+            },
+            "prompt_template": "Đọc bảng vạch kiểm bó 5 ghi lại thời tiết trong {total_days} ngày rồi viết số ngày của mỗi loại:",
+            "answer_formula": "'may:' + (params.b_may * 5 + params.s_may) + ',mua:' + (params.b_mua * 5 + params.s_mua) + ',nang:' + (params.b_nang * 5 + params.s_nang)"
+          },
+          {
+            "mode_id": "NUMBER_TO_TALLY5_PARTS",
+            "params": {
+              "target_count": {
+                "min": 6,
+                "max": 24
+              },
+              "item_label_vi": [
+                "ngày nắng",
+                "bạn thích bơi",
+                "quả bóng"
+              ]
+            },
+            "prompt_template": "Để ghi lại {target_count} {item_label_vi} bằng vạch kiểm theo bó 5, em cần vẽ mấy bó 5 và mấy vạch lẻ?",
+            "answer_formula": "'bo_5:' + Math.floor(params.target_count / 5) + ',vach_le:' + (params.target_count % 5)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TALLY5_TO_NUMBER' || (params.b_mua >= 1 && params.b_mua <= 4 && params.s_nang >= 0 && params.s_nang <= 4 && params.s_may >= 0 && params.s_may <= 4 && params.s_mua >= 0 && params.s_mua <= 4)",
+          "mode !== 'TALLY5_TO_NUMBER' || ((params.b_nang + params.b_may + params.b_mua) * 5 + params.s_nang + params.s_may + params.s_mua === params.total_days)",
+          "mode !== 'NUMBER_TO_TALLY5_PARTS' || (params.target_count >= 6 && params.target_count <= 24)"
+        ],
+        "solver_spec": {
+          "type": "TALLY_BUNDLE_5_CONVERTER",
+          "steps": [
+            "Kiểm tra mọi nhóm có số vạch lẻ trong khoảng 0 đến 4 và thỏa mãn 5 * bundles5 + singles === count",
+            "Ở chế độ TALLY5_TO_NUMBER bảo đảm tổng số ngày các nhóm khớp chính xác với total_days (30 hoặc 31 ngày của một tháng)",
+            "Đồng bộ blanks[] theo sub_mode: TALLY5_TO_NUMBER xuất [may, mua, nang]; NUMBER_TO_TALLY5_PARTS xuất [bo_5, vach_le]"
+          ],
+          "invariant": "solution.tally5_integrity_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "TALLY_BUNDLE_COUNTED_AS_4",
+          "mode_id": "TALLY5_TO_NUMBER",
+          "rule_js": "Number(student.map.nang) === params.b_nang * 4 + params.s_nang || Number(student.map.may) === params.b_may * 4 + params.s_may || Number(student.map.mua) === params.b_mua * 4 + params.s_mua",
+          "feedback_vi": "Mỗi bó gồm 4 vạch đứng và 1 vạch gạch chéo tính là 5 đơn vị chứ không phải 4 nhé! Em hãy đếm cách 5 rồi cộng thêm các vạch lẻ."
+        },
+        {
+          "code": "TALLY_IGNORED_SINGLES",
+          "mode_id": "TALLY5_TO_NUMBER",
+          "rule_js": "(params.s_nang > 0 && Number(student.map.nang) === params.b_nang * 5) || (params.s_mua > 0 && Number(student.map.mua) === params.b_mua * 5)",
+          "feedback_vi": "Sau khi đếm các bó 5, em nhớ cộng thêm các vạch lẻ đứng riêng bên cạnh nữa nhé."
+        },
+        {
+          "code": "TALLY_REVERSE_OVER_4_SINGLES",
+          "mode_id": "NUMBER_TO_TALLY5_PARTS",
+          "rule_js": "Number(student.map.vach_le) >= 5",
+          "feedback_vi": "Cứ đủ 5 vạch là gom thành 1 bó 5 gạch chéo nên số vạch lẻ chỉ có thể từ 0 đến 4 thôi nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_04",
+      "name": "Khai thác số liệu từ tài liệu & Bảng thống kê cố định (số trang sách, thời khóa biểu, bảng PV 1 000)",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc chính xác bảng thống kê cố định để tìm nhóm lớn nhất, ít nhất hoặc tính tổng, hiệu số liệu phạm vi 1 000 (tối đa 1 lượt nhớ)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TALLY_COUNT_BOARD"
+      },
+      "prompt_template": "Quan sát bảng số liệu cố định bên dưới và trả lời các câu hỏi:",
+      "example_mode_id": "LOOKUP_EXTREMES_PV100",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TALLY_COUNT_BOARD",
+        "variantId": "D10_04",
+        "prompt": "So sánh số trang ở từng cột rồi chọn chủ đề nhiều trang nhất và ít trang nhất:",
+        "data": {
+          "mode": "FIXED_DOCUMENT_TABLE_LOOKUP",
+          "tableTitle": "Số trang mỗi chủ đề trong sách Toán 2 Tập 2",
+          "columns": [
+            {
+              "id": "CD10",
+              "label": "Chủ đề 10",
+              "pages": 25
+            },
+            {
+              "id": "CD11",
+              "label": "Chủ đề 11",
+              "pages": 14
+            },
+            {
+              "id": "CD12",
+              "label": "Chủ đề 12",
+              "pages": 21
+            },
+            {
+              "id": "CD13",
+              "label": "Chủ đề 13",
+              "pages": 10
+            }
+          ],
+          "choiceOptions": [
+            {
+              "id": "CD10",
+              "label": "Chủ đề 10"
+            },
+            {
+              "id": "CD11",
+              "label": "Chủ đề 11"
+            },
+            {
+              "id": "CD12",
+              "label": "Chủ đề 12"
+            },
+            {
+              "id": "CD13",
+              "label": "Chủ đề 13"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "it_nhat",
+              "label": "Chủ đề ít trang nhất"
+            },
+            {
+              "id": "nhieu_nhat",
+              "label": "Chủ đề nhiều trang nhất"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "it_nhat:CD13,nhieu_nhat:CD10",
+        "solution_prompt_template": "So sánh bốn số trong bảng: 10 < 14 < 21 < 25 nên Chủ đề 10 nhiều trang nhất (25 trang) và Chủ đề 13 ít trang nhất (10 trang)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "LOOKUP_EXTREMES_PV100",
+            "params": {
+              "v0": {
+                "min": 10,
+                "max": 60
+              },
+              "v1": {
+                "min": 10,
+                "max": 60
+              },
+              "v2": {
+                "min": 10,
+                "max": 60
+              },
+              "v3": {
+                "min": 10,
+                "max": 60
+              },
+              "max_id": {
+                "derived": "v0 === Math.max(v0, v1, v2, v3) ? 'CD10' : (v1 === Math.max(v0, v1, v2, v3) ? 'CD11' : (v2 === Math.max(v0, v1, v2, v3) ? 'CD12' : 'CD13'))"
+              },
+              "min_id": {
+                "derived": "v0 === Math.min(v0, v1, v2, v3) ? 'CD10' : (v1 === Math.min(v0, v1, v2, v3) ? 'CD11' : (v2 === Math.min(v0, v1, v2, v3) ? 'CD12' : 'CD13'))"
+              }
+            },
+            "prompt_template": "Xem bảng thống kê số trang của 4 chủ đề rồi chọn chủ đề nhiều trang nhất và ít trang nhất:",
+            "answer_formula": "'it_nhat:' + params.min_id + ',nhieu_nhat:' + params.max_id"
+          },
+          {
+            "mode_id": "LOOKUP_CALC_TABLE_PV1000",
+            "params": {
+              "val_a": {
+                "min": 120,
+                "max": 480
+              },
+              "val_b": {
+                "min": 110,
+                "max": 450
+              },
+              "table_topic_vi": [
+                "số học sinh hai khối lớp",
+                "số quyển sách ở hai ngăn thư viện"
+              ]
+            },
+            "prompt_template": "Xem bảng thống kê {table_topic_vi} rồi tính số lượng cả hai nhóm gộp lại và phần hơn kém giữa hai nhóm:",
+            "answer_formula": "'hieu:' + (params.val_a - params.val_b) + ',tong:' + (params.val_a + params.val_b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'LOOKUP_EXTREMES_PV100' || (params.v0 !== params.v1 && params.v0 !== params.v2 && params.v0 !== params.v3 && params.v1 !== params.v2 && params.v1 !== params.v3 && params.v2 !== params.v3 && params.max_id !== params.min_id)",
+          "mode !== 'LOOKUP_EXTREMES_PV100' || (params.max_id === (params.v0 === Math.max(params.v0, params.v1, params.v2, params.v3) ? 'CD10' : (params.v1 === Math.max(params.v0, params.v1, params.v2, params.v3) ? 'CD11' : (params.v2 === Math.max(params.v0, params.v1, params.v2, params.v3) ? 'CD12' : 'CD13'))))",
+          "mode !== 'LOOKUP_EXTREMES_PV100' || (params.min_id === (params.v0 === Math.min(params.v0, params.v1, params.v2, params.v3) ? 'CD10' : (params.v1 === Math.min(params.v0, params.v1, params.v2, params.v3) ? 'CD11' : (params.v2 === Math.min(params.v0, params.v1, params.v2, params.v3) ? 'CD12' : 'CD13'))))",
+          "mode !== 'LOOKUP_CALC_TABLE_PV1000' || (params.val_a > params.val_b && params.val_a + params.val_b <= 1000)",
+          "mode !== 'LOOKUP_CALC_TABLE_PV1000' || (((params.val_a % 10 + params.val_b % 10 >= 10 ? 1 : 0) + (Math.floor(params.val_a / 10) % 10 + Math.floor(params.val_b / 10) % 10 + (params.val_a % 10 + params.val_b % 10 >= 10 ? 1 : 0) >= 10 ? 1 : 0)) <= 1)",
+          "mode !== 'LOOKUP_CALC_TABLE_PV1000' || (((params.val_a % 10 < params.val_b % 10 ? 1 : 0) + (Math.floor(params.val_a / 10) % 10 - (params.val_a % 10 < params.val_b % 10 ? 1 : 0) < Math.floor(params.val_b / 10) % 10 ? 1 : 0)) <= 1)"
+        ],
+        "solver_spec": {
+          "type": "FIXED_TABLE_LOOKUP_AND_PV1000_SOLVER",
+          "steps": [
+            "Ở chế độ LOOKUP_EXTREMES_PV100 sinh 4 giá trị đôi một khác nhau để khóa argmax và argmin duy nhất",
+            "Ở chế độ LOOKUP_CALC_TABLE_PV1000 sinh cặp số 3 chữ số sao cho tổng không vượt quá 1 000 và cả phép cộng lẫn phép trừ đều có tối đa 1 lượt nhớ hoặc mượn",
+            "Đồng bộ blanks[] theo sub_mode: LOOKUP_EXTREMES_PV100 xuất [it_nhat, nhieu_nhat]; LOOKUP_CALC_TABLE_PV1000 xuất [hieu, tong]"
+          ],
+          "invariant": "solution.unique_max === true && solution.unique_min === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "DOCUMENT_TABLE_SWAPPED_MAX_MIN",
+          "mode_id": "LOOKUP_EXTREMES_PV100",
+          "rule_js": "student.map.nhieu_nhat === params.min_id && student.map.it_nhat === params.max_id",
+          "feedback_vi": "Em bị chọn ngược giữa cột nhiều nhất và cột ít nhất rồi! Hãy dóng thẳng tên từng nhóm trong bảng với số ở hàng dưới rồi so sánh lại nhé."
+        },
+        {
+          "code": "DOCUMENT_TABLE_PV1000_OP_SWAPPED",
+          "mode_id": "LOOKUP_CALC_TABLE_PV1000",
+          "rule_js": "Number(student.map.tong) === params.val_a - params.val_b || Number(student.map.hieu) === params.val_a + params.val_b",
+          "feedback_vi": "Tổng là phép cộng còn hiệu là phép trừ hai số liệu trong bảng, em kiểm tra lại từng ô nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_05",
+      "name": "Thực hành khảo sát & Thu thập số liệu tổ/lớp (tự động Web + rubric A4)",
+      "level": "LV2",
+      "pedagogy_goal": "Kiểm đếm kết quả phiếu khảo sát của một tổ, đối chiếu tổng số phiếu với sĩ số tổ và tìm nhóm được chọn nhiều nhất (kèm rubric thực hành A4)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "TALLY_COUNT_BOARD"
+      },
+      "prompt_template": "Đọc các phiếu khảo sát của các bạn trong tổ rồi điền bảng kiểm đếm và chọn nhóm nhiều bạn thích nhất:",
+      "example_mode_id": "SURVEY_3OPT_COLOR_SPORT",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "TALLY_COUNT_BOARD",
+        "variantId": "D10_05",
+        "prompt": "Đếm phiếu chọn màu yêu thích của 7 bạn trong tổ 1 rồi điền vào ô ? và chọn màu nhiều nhất:",
+        "data": {
+          "mode": "SURVEY_CARDS_TALLY",
+          "surveyCards": [
+            {
+              "student": "An",
+              "choice": "do"
+            },
+            {
+              "student": "Bình",
+              "choice": "xanh"
+            },
+            {
+              "student": "Chi",
+              "choice": "vang"
+            },
+            {
+              "student": "Dũng",
+              "choice": "xanh"
+            },
+            {
+              "student": "Hà",
+              "choice": "do"
+            },
+            {
+              "student": "Minh",
+              "choice": "xanh"
+            },
+            {
+              "student": "Lan",
+              "choice": "vang"
+            }
+          ],
+          "choiceOptions": [
+            {
+              "id": "do",
+              "label": "Màu đỏ"
+            },
+            {
+              "id": "vang",
+              "label": "Màu vàng"
+            },
+            {
+              "id": "xanh",
+              "label": "Màu xanh"
+            }
+          ],
+          "a4RubricHints": [
+            "Hỏi đủ từng bạn trong tổ (không bỏ sót, không hỏi trùng)",
+            "Tổng số bạn các nhóm khớp đúng sĩ số tổ",
+            "Kết luận nhóm nhiều nhất khớp với số lớn nhất trong bảng"
+          ],
+          "blanks": [
+            {
+              "id": "do",
+              "label": "Số bạn thích đỏ"
+            },
+            {
+              "id": "nhieu_nhat",
+              "label": "Màu nhiều nhất"
+            },
+            {
+              "id": "vang",
+              "label": "Số bạn thích vàng"
+            },
+            {
+              "id": "xanh",
+              "label": "Số bạn thích xanh"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "do:2,nhieu_nhat:xanh,vang:2,xanh:3",
+        "solution_prompt_template": "Kiểm đếm đủ 7 phiếu: Đỏ 2 bạn, Vàng 2 bạn, Xanh 3 bạn (2 + 2 + 3 = 7). Màu xanh có nhiều bạn thích nhất."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SURVEY_3OPT_COLOR_SPORT",
+            "params": {
+              "c_do": {
+                "min": 1,
+                "max": 4
+              },
+              "c_vang": {
+                "min": 1,
+                "max": 4
+              },
+              "c_xanh": {
+                "min": 1,
+                "max": 5
+              },
+              "group_size": {
+                "min": 6,
+                "max": 10,
+                "derived": "c_do + c_vang + c_xanh"
+              },
+              "max_color_id": {
+                "derived": "(c_do > c_vang && c_do > c_xanh) ? 'do' : ((c_vang > c_do && c_vang > c_xanh) ? 'vang' : 'xanh')"
+              }
+            },
+            "prompt_template": "Đếm phiếu khảo sát màu sắc yêu thích của {group_size} bạn trong tổ, điền số lượng mỗi màu và chọn màu nhiều nhất:",
+            "answer_formula": "'do:' + params.c_do + ',nhieu_nhat:' + params.max_color_id + ',vang:' + params.c_vang + ',xanh:' + params.c_xanh"
+          },
+          {
+            "mode_id": "SURVEY_4OPT_TRANSPORT",
+            "params": {
+              "c_bo": {
+                "min": 1,
+                "max": 4
+              },
+              "c_dap": {
+                "min": 1,
+                "max": 4
+              },
+              "c_may": {
+                "min": 1,
+                "max": 4
+              },
+              "c_khac": {
+                "min": 0,
+                "max": 2
+              },
+              "group_size": {
+                "min": 7,
+                "max": 12,
+                "derived": "c_bo + c_dap + c_may + c_khac"
+              },
+              "max_trans_id": {
+                "derived": "(c_bo > c_dap && c_bo > c_may && c_bo > c_khac) ? 'di_bo' : ((c_dap > c_bo && c_dap > c_may && c_dap > c_khac) ? 'xe_dap' : 'xe_may')"
+              }
+            },
+            "prompt_template": "Đếm phiếu khảo sát phương tiện đi học của {group_size} bạn trong tổ, điền bảng và chọn phương tiện nhiều bạn dùng nhất:",
+            "answer_formula": "'di_bo:' + params.c_bo + ',khac:' + params.c_khac + ',nhieu_nhat:' + params.max_trans_id + ',xe_dap:' + params.c_dap + ',xe_may:' + params.c_may"
+          }
+        ],
+        "constraints": [
+          "mode !== 'SURVEY_3OPT_COLOR_SPORT' || (params.group_size >= 6 && params.group_size <= 10 && params.c_do + params.c_vang + params.c_xanh === params.group_size)",
+          "mode !== 'SURVEY_3OPT_COLOR_SPORT' || ((params.max_color_id === 'do' && params.c_do > params.c_vang && params.c_do > params.c_xanh) || (params.max_color_id === 'vang' && params.c_vang > params.c_do && params.c_vang > params.c_xanh) || (params.max_color_id === 'xanh' && params.c_xanh > params.c_do && params.c_xanh > params.c_vang))",
+          "mode !== 'SURVEY_4OPT_TRANSPORT' || (params.group_size >= 7 && params.group_size <= 12 && params.c_bo + params.c_dap + params.c_may + params.c_khac === params.group_size)",
+          "mode !== 'SURVEY_4OPT_TRANSPORT' || ((params.max_trans_id === 'di_bo' && params.c_bo > params.c_dap && params.c_bo > params.c_may && params.c_bo > params.c_khac) || (params.max_trans_id === 'xe_dap' && params.c_dap > params.c_bo && params.c_dap > params.c_may && params.c_dap > params.c_khac) || (params.max_trans_id === 'xe_may' && params.c_may > params.c_bo && params.c_may > params.c_dap && params.c_may > params.c_khac))"
+        ],
+        "solver_spec": {
+          "type": "SURVEY_TALLY_INTEGRITY_SOLVER",
+          "steps": [
+            "Sinh danh sách phiếu khảo sát của từng bạn trong tổ sao cho tổng số phiếu bằng đúng group_size",
+            "Khóa duy nhất một nhóm có số lượng lớn nhất (solution.unique_max === true) và kèm 3 gợi ý rubric cho hoạt động A4",
+            "Đồng bộ blanks[] theo sub_mode: SURVEY_3OPT_COLOR_SPORT xuất [do, nhieu_nhat, vang, xanh]; SURVEY_4OPT_TRANSPORT xuất [di_bo, khac, nhieu_nhat, xe_dap, xe_may]"
+          ],
+          "invariant": "solution.unique_max === true && solution.sum_equals_group_size === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "SURVEY_3OPT_SUM_MISMATCH",
+          "mode_id": "SURVEY_3OPT_COLOR_SPORT",
+          "rule_js": "Number(student.map.do) + Number(student.map.vang) + Number(student.map.xanh) !== params.group_size",
+          "feedback_vi": "Tổng số bạn ở cả ba màu phải bằng đúng sĩ số các bạn trong tổ đã khảo sát. Em kiểm tra xem có bỏ sót hoặc đếm trùng phiếu nào không nhé."
+        },
+        {
+          "code": "SURVEY_4OPT_SUM_MISMATCH",
+          "mode_id": "SURVEY_4OPT_TRANSPORT",
+          "rule_js": "Number(student.map.di_bo) + Number(student.map.xe_dap) + Number(student.map.xe_may) + Number(student.map.khac) !== params.group_size",
+          "feedback_vi": "Tổng số bạn ở bốn nhóm phương tiện phải bằng đúng tổng số phiếu khảo sát của tổ, em đếm lại từng phiếu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_06",
+      "name": "Đọc thông tin tổng quan & Đếm trực tiếp số liệu trên Biểu đồ tranh tỉ lệ 1 : 1",
+      "level": "LV1",
+      "pedagogy_goal": "Đọc tiêu đề biểu đồ tranh và đếm chính xác từng cột/hàng biểu tượng theo quy ước tỉ lệ 1 : 1 (một hình ứng với một đơn vị)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D9",
+        "question_type": "pictograph",
+        "e04Approved": true
+      },
+      "prompt_template": "Quan sát biểu đồ tranh tỉ lệ 1 : 1 bên dưới và điền số lượng của mỗi loại:",
+      "example_mode_id": "PICTO_1TO1_4ROWS",
+      "public_payload_example": {
+        "title": "Số hình bạn Việt cắt được (1 hình ứng với 1 hình cắt)",
+        "iconValue": 1,
+        "usesHalfIcon": false,
+        "rows": [
+          {
+            "id": "vuong",
+            "label": "Hình vuông",
+            "icon": "SQUARE",
+            "iconCount": 6
+          },
+          {
+            "id": "tron",
+            "label": "Hình tròn",
+            "icon": "CIRCLE",
+            "iconCount": 8
+          },
+          {
+            "id": "tam_giac",
+            "label": "Hình tam giác",
+            "icon": "TRIANGLE",
+            "iconCount": 4
+          },
+          {
+            "id": "chu_nhat",
+            "label": "Hình chữ nhật",
+            "icon": "RECTANGLE",
+            "iconCount": 5
+          }
+        ],
+        "blanks": [
+          {
+            "id": "chu_nhat",
+            "label": "Hình chữ nhật"
+          },
+          {
+            "id": "tam_giac",
+            "label": "Hình tam giác"
+          },
+          {
+            "id": "tron",
+            "label": "Hình tròn"
+          },
+          {
+            "id": "vuong",
+            "label": "Hình vuông"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "chu_nhat:5,tam_giac:4,tron:8,vuong:6",
+        "solution_prompt_template": "Đếm trực tiếp từng hình theo tỉ lệ 1 : 1 trên biểu đồ tranh: 6 hình vuông, 8 hình tròn, 4 hình tam giác và 5 hình chữ nhật."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PICTO_1TO1_3ROWS",
+            "params": {
+              "c1": {
+                "min": 3,
+                "max": 12
+              },
+              "c2": {
+                "min": 3,
+                "max": 12
+              },
+              "c3": {
+                "min": 3,
+                "max": 12
+              },
+              "chart_topic_vi": [
+                "số quả trong rổ",
+                "số con vật nuôi",
+                "số bông hoa trồng được"
+              ]
+            },
+            "prompt_template": "Quan sát biểu đồ tranh về {chart_topic_vi} (tỉ lệ 1 : 1) rồi đếm số lượng từng loại:",
+            "answer_formula": "'r1:' + params.c1 + ',r2:' + params.c2 + ',r3:' + params.c3"
+          },
+          {
+            "mode_id": "PICTO_1TO1_4ROWS",
+            "params": {
+              "c_vuong": {
+                "min": 3,
+                "max": 10
+              },
+              "c_tron": {
+                "min": 3,
+                "max": 12
+              },
+              "c_tam_giac": {
+                "min": 3,
+                "max": 10
+              },
+              "c_chu_nhat": {
+                "min": 3,
+                "max": 10
+              }
+            },
+            "prompt_template": "Quan sát biểu đồ tranh số hình cắt được (mỗi hình vẽ ứng với 1 hình cắt) rồi điền số lượng mỗi loại:",
+            "answer_formula": "'chu_nhat:' + params.c_chu_nhat + ',tam_giac:' + params.c_tam_giac + ',tron:' + params.c_tron + ',vuong:' + params.c_vuong"
+          }
+        ],
+        "constraints": [],
+        "solver_spec": {
+          "type": "PICTOGRAPH_1TO1_READER",
+          "steps": [
+            "Khóa quy ước iconValue === 1 và usesHalfIcon === false cho toàn bộ hàng biểu đồ tranh",
+            "Sinh số lượng biểu tượng từ 3 đến 12 trên mỗi hàng sao cho dễ đếm trực quan trên màn hình và bản in A4",
+            "Đồng bộ blanks[] theo sub_mode: PICTO_1TO1_3ROWS xuất [r1, r2, r3]; PICTO_1TO1_4ROWS xuất [chu_nhat, tam_giac, tron, vuong]"
+          ],
+          "invariant": "solution.icon_value === 1 && solution.uses_half_icon === false"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_1TO1_4R_OFF_BY_ONE",
+          "mode_id": "PICTO_1TO1_4ROWS",
+          "rule_js": "Math.abs(Number(student.map.tron) - params.c_tron) === 1 || Math.abs(Number(student.map.vuong) - params.c_vuong) === 1",
+          "feedback_vi": "Em bị đếm lệch mất 1 hình ở một hàng rồi! Hãy chỉ tay đếm lần lượt từng hình theo tỉ lệ 1 : 1 nhé."
+        },
+        {
+          "code": "PICTO_1TO1_3R_OFF_BY_ONE",
+          "mode_id": "PICTO_1TO1_3ROWS",
+          "rule_js": "Math.abs(Number(student.map.r1) - params.c1) === 1 || Math.abs(Number(student.map.r2) - params.c2) === 1 || Math.abs(Number(student.map.r3) - params.c3) === 1",
+          "feedback_vi": "Có một hàng bị đếm thừa hoặc thiếu 1 hình. Em hãy chỉ tay đếm chậm lại từng biểu tượng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_07",
+      "name": "Đọc Biểu đồ tranh quy ước theo nhóm (túi 10 + quả lẻ; tỉ lệ 1 : 10, 1 : 2, 1 : 5)",
+      "level": "LV3",
+      "pedagogy_goal": "Tính chính xác số liệu trên biểu đồ tranh hỗn hợp túi chục cộng quả lẻ (0..9) hoặc tỉ lệ nhóm đều thuộc {2, 5, 10}, tuyệt đối không dùng nửa hình",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PICTOGRAPH_STUDIO_BOARD"
+      },
+      "prompt_template": "Quan sát biểu đồ tranh quy ước theo nhóm bên dưới rồi điền số lượng chính xác của mỗi loại:",
+      "example_mode_id": "MIXED_TEN_BAGS_AND_SINGLES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PICTOGRAPH_STUDIO_BOARD",
+        "variantId": "D10_07",
+        "prompt": "Đếm số túi (mỗi túi 10 quả) cộng thêm số quả lẻ bên ngoài rồi nhập vào từng ô ?:",
+        "data": {
+          "mode": "GROUPED_SCALE_READ",
+          "title": "Số quả cam, táo, xoài ở cửa hàng",
+          "bagValue": 10,
+          "usesHalfIcon": false,
+          "rows": [
+            {
+              "id": "cam",
+              "label": "Cam",
+              "tenBags": 3,
+              "singles": 6
+            },
+            {
+              "id": "tao",
+              "label": "Táo",
+              "tenBags": 5,
+              "singles": 0
+            },
+            {
+              "id": "xoai",
+              "label": "Xoài",
+              "tenBags": 4,
+              "singles": 2
+            }
+          ],
+          "blanks": [
+            {
+              "id": "cam",
+              "label": "Số quả cam"
+            },
+            {
+              "id": "tao",
+              "label": "Số quả táo"
+            },
+            {
+              "id": "xoai",
+              "label": "Số quả xoài"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cam:36,tao:50,xoai:42",
+        "solution_prompt_template": "Mỗi túi có 10 quả: Cam có 3 chục và 6 quả lẻ là 36 quả; Táo có 5 chục là 50 quả; Xoài có 4 chục và 2 quả lẻ là 42 quả."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MIXED_TEN_BAGS_AND_SINGLES",
+            "params": {
+              "cam_bags": {
+                "min": 1,
+                "max": 8
+              },
+              "cam_singles": {
+                "min": 1,
+                "max": 9
+              },
+              "tao_bags": {
+                "min": 2,
+                "max": 9
+              },
+              "tao_singles": {
+                "min": 0,
+                "max": 9
+              },
+              "xoai_bags": {
+                "min": 1,
+                "max": 8
+              },
+              "xoai_singles": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Biết mỗi túi đựng 10 quả, đếm số túi và số quả lẻ trên biểu đồ để tìm số quả cam, táo và xoài:",
+            "answer_formula": "'cam:' + (params.cam_bags * 10 + params.cam_singles) + ',tao:' + (params.tao_bags * 10 + params.tao_singles) + ',xoai:' + (params.xoai_bags * 10 + params.xoai_singles)"
+          },
+          {
+            "mode_id": "UNIFORM_SCALE_2_OR_5",
+            "params": {
+              "scale": [
+                2,
+                5
+              ],
+              "i1": {
+                "min": 2,
+                "max": 8
+              },
+              "i2": {
+                "min": 2,
+                "max": 8
+              },
+              "i3": {
+                "min": 2,
+                "max": 8
+              }
+            },
+            "prompt_template": "Quan sát biểu đồ tranh tỉ lệ 1 : {scale} (mỗi hình vẽ ứng với {scale} đơn vị) rồi tính số lượng mỗi loại:",
+            "answer_formula": "'r1:' + (params.i1 * params.scale) + ',r2:' + (params.i2 * params.scale) + ',r3:' + (params.i3 * params.scale)"
+          },
+          {
+            "mode_id": "UNIFORM_SCALE_10",
+            "params": {
+              "scale": [
+                10
+              ],
+              "i1": {
+                "min": 2,
+                "max": 9
+              },
+              "i2": {
+                "min": 2,
+                "max": 9
+              },
+              "i3": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Quan sát biểu đồ tranh tỉ lệ 1 : {scale} (mỗi bó ứng với {scale} quyển vở) rồi điền số quyển vở của mỗi tổ:",
+            "answer_formula": "'r1:' + (params.i1 * params.scale) + ',r2:' + (params.i2 * params.scale) + ',r3:' + (params.i3 * params.scale)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MIXED_TEN_BAGS_AND_SINGLES' || (params.cam_singles >= 0 && params.cam_singles <= 9 && params.tao_singles >= 0 && params.tao_singles <= 9 && params.xoai_singles >= 0 && params.xoai_singles <= 9)",
+          "mode !== 'UNIFORM_SCALE_2_OR_5' || (params.scale === 2 || params.scale === 5)",
+          "mode !== 'UNIFORM_SCALE_10' || (params.scale === 10)"
+        ],
+        "solver_spec": {
+          "type": "GROUPED_PICTOGRAPH_SCALE_SOLVER",
+          "steps": [
+            "Khóa chặt tỉ lệ đều thuộc tập {2, 5, 10} hoặc chế độ hỗn hợp tenBags * 10 + singles (0 <= singles <= 9), cấm hoàn toàn nửa biểu tượng",
+            "Tính giá trị chính xác từng hàng và bảo đảm kết quả không vượt quá 100",
+            "Đồng bộ blanks[] theo sub_mode: MIXED_TEN_BAGS_AND_SINGLES xuất [cam, tao, xoai]; UNIFORM_SCALE_2_OR_5 và UNIFORM_SCALE_10 xuất [r1, r2, r3]"
+          ],
+          "invariant": "solution.uses_half_icon === false && solution.valid_grade2_scale === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_MIXED_TENS_AND_SINGLES_ADDED_RAW",
+          "mode_id": "MIXED_TEN_BAGS_AND_SINGLES",
+          "rule_js": "Number(student.map.cam) === params.cam_bags + params.cam_singles || Number(student.map.xoai) === params.xoai_bags + params.xoai_singles",
+          "feedback_vi": "Mỗi túi đựng 10 quả (1 chục) chứ không phải 1 quả! Em nhớ đổi số túi ra chục rồi mới cộng thêm số quả lẻ bên ngoài nhé."
+        },
+        {
+          "code": "PICTO_COUNTED_1TO1_IGNORING_SCALE_2_5",
+          "mode_id": "UNIFORM_SCALE_2_OR_5",
+          "rule_js": "Number(student.map.r1) === params.i1 || Number(student.map.r2) === params.i2 || Number(student.map.r3) === params.i3",
+          "feedback_vi": "Em đừng đếm 1 hình là 1 đơn vị nhé! Hãy xem quy ước tỉ lệ của biểu đồ rồi nhân số hình với giá trị của mỗi hình."
+        },
+        {
+          "code": "PICTO_COUNTED_1TO1_IGNORING_SCALE_10",
+          "mode_id": "UNIFORM_SCALE_10",
+          "rule_js": "Number(student.map.r1) === params.i1 || Number(student.map.r2) === params.i2 || Number(student.map.r3) === params.i3",
+          "feedback_vi": "Mỗi bó trên biểu đồ ứng với 10 quyển vở (1 chục), không phải 1 quyển nhé! Em hãy đếm cách 10 cho từng hàng."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_08",
+      "name": "So sánh trên Biểu đồ tranh: Nhiều nhất, Ít nhất, Bằng nhau (đồng hạng) & Sắp xếp",
+      "level": "LV1",
+      "pedagogy_goal": "So sánh trực quan số lượng trên biểu đồ tranh để xác định loại nhiều nhất, ít nhất, cặp bằng nhau duy nhất hoặc sắp xếp thứ tự",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D9",
+        "question_type": "pictograph",
+        "e04Approved": true
+      },
+      "prompt_template": "Quan sát biểu đồ tranh bên dưới rồi so sánh số lượng giữa các nhóm:",
+      "example_mode_id": "COMPARE_EXTREMES_WITH_TIE",
+      "public_payload_example": {
+        "title": "Số khối lập phương theo màu sắc (tỉ lệ 1 : 1)",
+        "iconValue": 1,
+        "usesHalfIcon": false,
+        "rows": [
+          {
+            "id": "xanh",
+            "label": "Màu xanh",
+            "icon": "CUBE_BLUE",
+            "iconCount": 6
+          },
+          {
+            "id": "do",
+            "label": "Màu đỏ",
+            "icon": "CUBE_RED",
+            "iconCount": 4
+          },
+          {
+            "id": "vang",
+            "label": "Màu vàng",
+            "icon": "CUBE_YELLOW",
+            "iconCount": 4
+          },
+          {
+            "id": "tim",
+            "label": "Màu tím",
+            "icon": "CUBE_PURPLE",
+            "iconCount": 2
+          }
+        ],
+        "choiceOptions": [
+          {
+            "id": "xanh",
+            "label": "Màu xanh"
+          },
+          {
+            "id": "do",
+            "label": "Màu đỏ"
+          },
+          {
+            "id": "vang",
+            "label": "Màu vàng"
+          },
+          {
+            "id": "tim",
+            "label": "Màu tím"
+          },
+          {
+            "id": "do_vang",
+            "label": "Đỏ và Vàng"
+          },
+          {
+            "id": "xanh_tim",
+            "label": "Xanh và Tím"
+          }
+        ],
+        "blanks": [
+          {
+            "id": "bang_nhau",
+            "label": "Hai màu bằng nhau"
+          },
+          {
+            "id": "it_nhat",
+            "label": "Màu ít nhất"
+          },
+          {
+            "id": "nhieu_nhat",
+            "label": "Màu nhiều nhất"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "bang_nhau:do_vang,it_nhat:tim,nhieu_nhat:xanh",
+        "solution_prompt_template": "So sánh số khối: 6 > 4 = 4 > 2 nên màu xanh nhiều nhất (6 khối), màu tím ít nhất (2 khối), màu đỏ và màu vàng bằng nhau (cùng 4 khối)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_EXTREMES_WITH_TIE",
+            "params": {
+              "max_val": {
+                "min": 6,
+                "max": 10
+              },
+              "tie_val": {
+                "min": 3,
+                "max": 5
+              },
+              "min_val": {
+                "min": 1,
+                "max": 2
+              },
+              "max_id": [
+                "xanh",
+                "do",
+                "vang",
+                "tim"
+              ],
+              "min_id": [
+                "xanh",
+                "do",
+                "vang",
+                "tim"
+              ],
+              "tie_pair_id": [
+                "xanh_do",
+                "xanh_vang",
+                "xanh_tim",
+                "do_vang",
+                "do_tim",
+                "vang_tim"
+              ],
+              "wrong_pair_id": [
+                "xanh_do",
+                "xanh_vang",
+                "xanh_tim",
+                "do_vang",
+                "do_tim",
+                "vang_tim"
+              ]
+            },
+            "prompt_template": "Quan sát biểu đồ tranh 4 màu sắc, tìm màu nhiều nhất, màu ít nhất và hai màu có số lượng bằng nhau:",
+            "answer_formula": "'bang_nhau:' + params.tie_pair_id + ',it_nhat:' + params.min_id + ',nhieu_nhat:' + params.max_id"
+          },
+          {
+            "mode_id": "COMPARE_AND_RANK_ORDER",
+            "params": {
+              "v1": {
+                "min": 7,
+                "max": 12
+              },
+              "v2": {
+                "min": 4,
+                "max": 6
+              },
+              "v3": {
+                "min": 1,
+                "max": 3
+              },
+              "rank1_id": [
+                "a",
+                "b",
+                "c"
+              ],
+              "rank2_id": [
+                "a",
+                "b",
+                "c"
+              ],
+              "rank3_id": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "prompt_template": "Quan sát biểu đồ tranh 3 nhóm rồi xếp tên các nhóm theo thứ tự từ nhiều nhất đến ít nhất:",
+            "answer_formula": "'thu_1:' + params.rank1_id + ',thu_2:' + params.rank2_id + ',thu_3:' + params.rank3_id"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COMPARE_EXTREMES_WITH_TIE' || (params.max_val > params.tie_val && params.tie_val > params.min_val && params.max_id !== params.min_id && params.tie_pair_id !== params.wrong_pair_id && params.tie_pair_id.indexOf(params.max_id) === -1 && params.tie_pair_id.indexOf(params.min_id) === -1)",
+          "mode !== 'COMPARE_AND_RANK_ORDER' || (params.v1 > params.v2 && params.v2 > params.v3 && params.rank1_id !== params.rank2_id && params.rank2_id !== params.rank3_id && params.rank1_id !== params.rank3_id)"
+        ],
+        "solver_spec": {
+          "type": "PICTOGRAPH_EXTREMUM_AND_TIE_SOLVER",
+          "steps": [
+            "Ở chế độ COMPARE_EXTREMES_WITH_TIE sinh đúng 1 cực đại duy nhất, 1 cực tiểu duy nhất và đúng 1 cặp hai nhóm bằng nhau",
+            "Ở chế độ COMPARE_AND_RANK_ORDER sinh 3 giá trị đôi một phân biệt để thứ tự xếp hạng từ nhiều đến ít là duy nhất",
+            "Đồng bộ blanks[] theo sub_mode: COMPARE_EXTREMES_WITH_TIE xuất [bang_nhau, it_nhat, nhieu_nhat]; COMPARE_AND_RANK_ORDER xuất [thu_1, thu_2, thu_3]"
+          ],
+          "invariant": "solution.unique_extremes_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_MISSED_TIE_PAIR",
+          "mode_id": "COMPARE_EXTREMES_WITH_TIE",
+          "rule_js": "student.map.bang_nhau === params.wrong_pair_id",
+          "feedback_vi": "Em quan sát kỹ hai cột có số lượng hình cao ngang bằng nhau trên biểu đồ để chọn đúng cặp bằng nhau nhé."
+        },
+        {
+          "code": "PICTO_SWAPPED_MAX_MIN",
+          "mode_id": "COMPARE_EXTREMES_WITH_TIE",
+          "rule_js": "student.map.nhieu_nhat === params.min_id && student.map.it_nhat === params.max_id",
+          "feedback_vi": "Em bị đổi ngược giữa nhóm nhiều nhất và nhóm ít nhất rồi! Hãy so sánh lại số lượng biểu tượng ở hai hàng đó nhé."
+        },
+        {
+          "code": "PICTO_RANKED_REVERSED_ORDER",
+          "mode_id": "COMPARE_AND_RANK_ORDER",
+          "rule_js": "student.map.thu_1 === params.rank3_id && student.map.thu_3 === params.rank1_id",
+          "feedback_vi": "Đề bài yêu cầu xếp từ nhiều nhất đến ít nhất, em đang xếp ngược chiều từ ít nhất đến nhiều nhất rồi nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_09",
+      "name": "Tính toán trên Biểu đồ tranh: Tổng, Hơn/Kém & Tìm cặp có tổng cho trước",
+      "level": "LV2",
+      "pedagogy_goal": "Cộng tổng số liệu các nhóm, tính hiệu nhiều hơn/ít hơn và giải bài toán ngược tìm cặp duy nhất có tổng bằng số đích trên biểu đồ tranh",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D9",
+        "question_type": "pictograph",
+        "e04Approved": true
+      },
+      "prompt_template": "Quan sát biểu đồ tranh bên dưới rồi tính tổng, tính phần hơn kém và tìm cặp có tổng theo yêu cầu:",
+      "example_mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+      "public_payload_example": {
+        "title": "Số bông hoa trong vườn (tỉ lệ 1 : 1)",
+        "iconValue": 1,
+        "usesHalfIcon": false,
+        "rows": [
+          {
+            "id": "hong",
+            "label": "Hoa hồng",
+            "icon": "ROSE",
+            "iconCount": 6
+          },
+          {
+            "id": "cuc",
+            "label": "Hoa cúc",
+            "icon": "DAISY",
+            "iconCount": 4
+          },
+          {
+            "id": "huong_duong",
+            "label": "Hoa hướng dương",
+            "icon": "SUNFLOWER",
+            "iconCount": 10
+          }
+        ],
+        "pairOptions": [
+          {
+            "id": "hong_cuc",
+            "label": "Hoa hồng và Hoa cúc"
+          },
+          {
+            "id": "cuc_hd",
+            "label": "Hoa cúc và Hoa hướng dương"
+          },
+          {
+            "id": "hong_hd",
+            "label": "Hoa hồng và Hoa hướng dương"
+          }
+        ],
+        "blanks": [
+          {
+            "id": "cap_tong",
+            "label": "Hai loại có tổng 16 bông"
+          },
+          {
+            "id": "hon_kem",
+            "label": "Hoa hồng hơn hoa cúc"
+          },
+          {
+            "id": "tong_tat_ca",
+            "label": "Tổng số bông hoa"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cap_tong:hong_hd,hon_kem:2,tong_tat_ca:20",
+        "solution_prompt_template": "Tổng số hoa là 6 + 4 + 10 = 20 bông; hoa hồng nhiều hơn hoa cúc 6 - 4 = 2 bông; hai loại có tổng 16 bông là hoa hồng và hoa hướng dương (6 + 10 = 16)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+            "params": {
+              "v_hong": {
+                "min": 5,
+                "max": 10
+              },
+              "v_cuc": {
+                "min": 2,
+                "max": 8
+              },
+              "v_hd": {
+                "min": 7,
+                "max": 12
+              },
+              "target_sum": {
+                "min": 12,
+                "max": 22,
+                "derived": "target_pair_id === 'hong_hd' ? (v_hong + v_hd) : (target_pair_id === 'cuc_hd' ? (v_cuc + v_hd) : (v_hong + v_cuc))"
+              },
+              "target_pair_id": [
+                "hong_hd",
+                "cuc_hd",
+                "hong_cuc"
+              ],
+              "wrong_pair_id": [
+                "cuc_hd",
+                "hong_cuc",
+                "hong_hd"
+              ]
+            },
+            "prompt_template": "Tính tổng tất cả số hoa, tính số hoa hồng nhiều hơn hoa cúc và chọn hai loại hoa có tổng bằng {target_sum} bông:",
+            "answer_formula": "'cap_tong:' + params.target_pair_id + ',hon_kem:' + (params.v_hong - params.v_cuc) + ',tong_tat_ca:' + (params.v_hong + params.v_cuc + params.v_hd)"
+          },
+          {
+            "mode_id": "CALC_SUM_DIFF_SCALED_10",
+            "params": {
+              "b1": {
+                "min": 3,
+                "max": 6
+              },
+              "b2": {
+                "min": 1,
+                "max": 4
+              },
+              "b3": {
+                "min": 2,
+                "max": 5
+              }
+            },
+            "prompt_template": "Biết mỗi hình ứng với 10 đơn vị, hãy tính tổng cả ba nhóm và hiệu giữa nhóm thứ nhất với nhóm thứ hai:",
+            "answer_formula": "'hon_kem:' + ((params.b1 - params.b2) * 10) + ',tong_tat_ca:' + ((params.b1 + params.b2 + params.b3) * 10)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CALC_SUM_DIFF_TARGET_PAIR_1TO1' || (params.v_hong > params.v_cuc && params.v_hong !== params.v_hd && params.v_cuc !== params.v_hd && params.target_pair_id !== params.wrong_pair_id)",
+          "mode !== 'CALC_SUM_DIFF_TARGET_PAIR_1TO1' || (params.target_sum === (params.target_pair_id === 'hong_hd' ? params.v_hong + params.v_hd : (params.target_pair_id === 'cuc_hd' ? params.v_cuc + params.v_hd : params.v_hong + params.v_cuc)))",
+          "mode !== 'CALC_SUM_DIFF_SCALED_10' || (params.b1 > params.b2 && (params.b1 + params.b2 + params.b3) * 10 <= 150)"
+        ],
+        "solver_spec": {
+          "type": "PICTOGRAPH_ARITHMETIC_AND_PAIR_SOLVER",
+          "steps": [
+            "Ở chế độ CALC_SUM_DIFF_TARGET_PAIR_1TO1 sinh 3 giá trị đôi một khác nhau để mọi tổng cặp đều phân biệt, bảo đảm tồn tại duy nhất 1 cặp có tổng bằng target_sum",
+            "Ở chế độ CALC_SUM_DIFF_SCALED_10 nhân số hình mỗi nhóm với 10 rồi tính tổng và hiệu tròn chục",
+            "Đồng bộ blanks[] theo sub_mode: CALC_SUM_DIFF_TARGET_PAIR_1TO1 xuất [cap_tong, hon_kem, tong_tat_ca]; CALC_SUM_DIFF_SCALED_10 xuất [hon_kem, tong_tat_ca]"
+          ],
+          "invariant": "solution.unique_target_sum_pair === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_TARGET_PAIR_SUM_MISMATCH",
+          "mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+          "rule_js": "student.map.cap_tong === params.wrong_pair_id",
+          "feedback_vi": "Em hãy thử cộng số lượng của từng cặp hai loại hoa để tìm đúng cặp có tổng khớp yêu cầu đề bài nhé."
+        },
+        {
+          "code": "PICTO_DIFF_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+          "rule_js": "Number(student.map.hon_kem) === params.v_hong + params.v_cuc",
+          "feedback_vi": "Muốn biết loại này nhiều hơn loại kia bao nhiêu, em làm phép trừ chứ không phải phép cộng nhé."
+        },
+        {
+          "code": "PICTO_SCALED10_FORGOT_MULT_10",
+          "mode_id": "CALC_SUM_DIFF_SCALED_10",
+          "rule_js": "Number(student.map.tong_tat_ca) === params.b1 + params.b2 + params.b3 || Number(student.map.hon_kem) === params.b1 - params.b2",
+          "feedback_vi": "Mỗi biểu tượng ứng với 10 đơn vị, em nhớ đổi ra số tròn chục rồi mới cộng tổng và tính hiệu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_10",
+      "name": "Biểu đồ tranh tích hợp ngưỡng định mức thực tế & Phân loại theo chuẩn",
+      "level": "LV3",
+      "pedagogy_goal": "Quy đổi ngưỡng định mức thực tế (như 1 l rót được 4 cốc nên 2 l là 8 cốc) rồi phân loại số liệu biểu đồ tranh theo ba mức Chưa đủ, Đủ, Nhiều hơn",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PICTOGRAPH_STUDIO_BOARD"
+      },
+      "prompt_template": "Quan sát biểu đồ tranh và quy tắc định mức bên dưới, phân loại mức đạt được của mỗi bạn:",
+      "example_mode_id": "WATER_QUOTA_2L_8CUPS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PICTOGRAPH_STUDIO_BOARD",
+        "variantId": "D10_10",
+        "prompt": "Quy đổi 2 l nước ra số cốc rồi chọn mức uống nước (Chưa đủ, Đủ, Nhiều hơn 2 l) cho Linh, Nam và Mai:",
+        "data": {
+          "mode": "QUOTA_THRESHOLD_CLASSIFY",
+          "title": "Số cốc nước mỗi bạn uống trong 1 ngày",
+          "quotaRuleText": "1 l rót được 4 cốc đầy; định mức mỗi ngày là 2 l",
+          "rows": [
+            {
+              "id": "Linh",
+              "label": "Linh",
+              "iconCount": 6
+            },
+            {
+              "id": "Nam",
+              "label": "Nam",
+              "iconCount": 8
+            },
+            {
+              "id": "Mai",
+              "label": "Mai",
+              "iconCount": 10
+            }
+          ],
+          "statusOptions": [
+            {
+              "id": "chua_du",
+              "label": "Chưa đủ 2 l"
+            },
+            {
+              "id": "du",
+              "label": "Đủ 2 l"
+            },
+            {
+              "id": "nhieu_hon",
+              "label": "Nhiều hơn 2 l"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "Linh",
+              "label": "Bạn Linh"
+            },
+            {
+              "id": "Mai",
+              "label": "Bạn Mai"
+            },
+            {
+              "id": "Nam",
+              "label": "Bạn Nam"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "Linh:chua_du,Mai:nhieu_hon,Nam:du",
+        "solution_prompt_template": "Vì 1 l rót được 4 cốc nên 2 l rót được 4 + 4 = 8 cốc. So với mốc 8 cốc: Linh (6 cốc) chưa đủ, Nam (8 cốc) vừa đủ, Mai (10 cốc) nhiều hơn 2 l."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "WATER_QUOTA_2L_8CUPS",
+            "params": {
+              "cups_per_liter": [
+                4,
+                5
+              ],
+              "target_liters": [
+                2
+              ],
+              "linh_cups": {
+                "min": 5,
+                "max": 9
+              },
+              "nam_cups": {
+                "min": 8,
+                "max": 10
+              },
+              "mai_cups": {
+                "min": 9,
+                "max": 13
+              }
+            },
+            "prompt_template": "Biết 1 l nước rót được {cups_per_liter} cốc đầy. Quan sát biểu đồ số cốc nước mỗi bạn uống rồi phân loại so với mức {target_liters} l:",
+            "answer_formula": "'Linh:' + (params.linh_cups < params.cups_per_liter * params.target_liters ? 'chua_du' : (params.linh_cups === params.cups_per_liter * params.target_liters ? 'du' : 'nhieu_hon')) + ',Mai:' + (params.mai_cups < params.cups_per_liter * params.target_liters ? 'chua_du' : (params.mai_cups === params.cups_per_liter * params.target_liters ? 'du' : 'nhieu_hon')) + ',Nam:' + (params.nam_cups < params.cups_per_liter * params.target_liters ? 'chua_du' : (params.nam_cups === params.cups_per_liter * params.target_liters ? 'du' : 'nhieu_hon'))"
+          },
+          {
+            "mode_id": "DAILY_TARGET_THRESHOLD",
+            "params": {
+              "target_quota": {
+                "min": 6,
+                "max": 10
+              },
+              "b1_val": {
+                "min": 3,
+                "max": 8
+              },
+              "b2_val": {
+                "min": 6,
+                "max": 10
+              },
+              "b3_val": {
+                "min": 8,
+                "max": 14
+              },
+              "task_vi": [
+                "số bông hoa điểm tốt",
+                "số trang sách đọc trong ngày"
+              ]
+            },
+            "prompt_template": "Biết mục tiêu đặt ra là {target_quota} ({task_vi}). Phân loại từng bạn trên biểu đồ theo ba mức Chưa đủ, Đủ hoặc Nhiều hơn mục tiêu:",
+            "answer_formula": "'b1:' + (params.b1_val < params.target_quota ? 'chua_du' : (params.b1_val === params.target_quota ? 'du' : 'nhieu_hon')) + ',b2:' + (params.b2_val < params.target_quota ? 'chua_du' : (params.b2_val === params.target_quota ? 'du' : 'nhieu_hon')) + ',b3:' + (params.b3_val < params.target_quota ? 'chua_du' : (params.b3_val === params.target_quota ? 'du' : 'nhieu_hon'))"
+          }
+        ],
+        "constraints": [
+          "mode !== 'WATER_QUOTA_2L_8CUPS' || (params.linh_cups > params.cups_per_liter && params.linh_cups < params.cups_per_liter * params.target_liters && params.nam_cups === params.cups_per_liter * params.target_liters && params.mai_cups > params.cups_per_liter * params.target_liters)",
+          "mode !== 'DAILY_TARGET_THRESHOLD' || (params.b1_val < params.target_quota && params.b2_val === params.target_quota && params.b3_val > params.target_quota)"
+        ],
+        "solver_spec": {
+          "type": "QUOTA_THRESHOLD_CLASSIFIER",
+          "steps": [
+            "Tính ngưỡng chuẩn bằng phép nhân trong bảng 2 hoặc lấy trực tiếp target_quota",
+            "Bảo đảm dữ liệu ba bạn phủ đủ ba trường hợp: một bạn nhỏ hơn ngưỡng (nhưng lớn hơn ngưỡng 1 l để gài bẫy), một bạn bằng đúng ngưỡng và một bạn lớn hơn ngưỡng",
+            "Đồng bộ blanks[] theo sub_mode: WATER_QUOTA_2L_8CUPS xuất [Linh, Mai, Nam]; DAILY_TARGET_THRESHOLD xuất [b1, b2, b3]"
+          ],
+          "invariant": "solution.covers_all_three_quota_levels === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_QUOTA_USED_1L_INSTEAD_OF_2L",
+          "mode_id": "WATER_QUOTA_2L_8CUPS",
+          "rule_js": "params.linh_cups > params.cups_per_liter && params.linh_cups < params.cups_per_liter * params.target_liters && student.map.Linh === 'nhieu_hon'",
+          "feedback_vi": "Đề bài so sánh với mốc 2 l chứ không phải 1 l! Em hãy nhân đôi số cốc của 1 l để tìm đúng mốc chuẩn trước khi phân loại nhé."
+        },
+        {
+          "code": "PICTO_QUOTA_CONFUSED_EQUAL_WITH_MORE",
+          "mode_id": "DAILY_TARGET_THRESHOLD",
+          "rule_js": "student.map.b2 === 'nhieu_hon' || student.map.b2 === 'chua_du'",
+          "feedback_vi": "Khi số lượng đạt đúng bằng con số mục tiêu đề bài cho thì phải xếp vào mức Đủ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_11",
+      "name": "Vẽ thêm / Điền bổ sung biểu tượng còn thiếu vào Biểu đồ tranh",
+      "level": "LV2",
+      "pedagogy_goal": "So sánh số lượng mục tiêu với số biểu tượng đã vẽ sẵn để điền đúng phần còn thiếu (không âm), hoặc quy đổi số lượng sang số hình ở tỉ lệ 1 : 2 và 1 : 5",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PICTOGRAPH_STUDIO_BOARD"
+      },
+      "prompt_template": "Quan sát bảng số liệu và biểu đồ tranh còn thiếu bên dưới, điền số biểu tượng cần bổ sung vào mỗi cột:",
+      "example_mode_id": "ADD_MISSING_DOTS_1TO1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PICTOGRAPH_STUDIO_BOARD",
+        "variantId": "D10_11",
+        "prompt": "Nhập số chấm tròn CẦN VẼ THÊM vào mỗi cột Thỏ, Rùa, Sóc để đủ số lượng thú bông đã cho:",
+        "data": {
+          "mode": "COMPLETE_MISSING_ICONS",
+          "title": "Hoàn thiện biểu đồ tranh thú bông (1 chấm = 1 con)",
+          "rows": [
+            {
+              "id": "tho",
+              "label": "Thỏ (mục tiêu 8)",
+              "target": 8,
+              "alreadyDrawn": 6
+            },
+            {
+              "id": "rua",
+              "label": "Rùa (mục tiêu 5)",
+              "target": 5,
+              "alreadyDrawn": 5
+            },
+            {
+              "id": "soc",
+              "label": "Sóc (mục tiêu 6)",
+              "target": 6,
+              "alreadyDrawn": 5
+            }
+          ],
+          "blanks": [
+            {
+              "id": "rua",
+              "label": "Cột Rùa vẽ thêm"
+            },
+            {
+              "id": "soc",
+              "label": "Cột Sóc vẽ thêm"
+            },
+            {
+              "id": "tho",
+              "label": "Cột Thỏ vẽ thêm"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "rua:0,soc:1,tho:2",
+        "solution_prompt_template": "Lấy số mục tiêu trừ số chấm đã vẽ sẵn: Thỏ vẽ thêm 8 - 6 = 2 chấm, Rùa đã đủ nên vẽ thêm 5 - 5 = 0 chấm, Sóc vẽ thêm 6 - 5 = 1 chấm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ADD_MISSING_DOTS_1TO1",
+            "params": {
+              "t_tho": {
+                "min": 6,
+                "max": 12
+              },
+              "d_tho": {
+                "min": 3,
+                "max": 10
+              },
+              "t_rua": {
+                "min": 4,
+                "max": 10
+              },
+              "d_rua": {
+                "min": 4,
+                "max": 10
+              },
+              "t_soc": {
+                "min": 5,
+                "max": 11
+              },
+              "d_soc": {
+                "min": 3,
+                "max": 10
+              }
+            },
+            "prompt_template": "Biết mục tiêu là Thỏ ({t_tho}), Rùa ({t_rua}), Sóc ({t_soc}). Xem số chấm đã vẽ sẵn và điền số chấm cần vẽ thêm cho mỗi cột:",
+            "answer_formula": "'rua:' + (params.t_rua - params.d_rua) + ',soc:' + (params.t_soc - params.d_soc) + ',tho:' + (params.t_tho - params.d_tho)"
+          },
+          {
+            "mode_id": "CONVERT_COUNT_TO_SCALED_ICONS",
+            "params": {
+              "scale": [
+                2,
+                5
+              ],
+              "q1": {
+                "min": 2,
+                "max": 6
+              },
+              "q2": {
+                "min": 2,
+                "max": 6
+              },
+              "q3": {
+                "min": 2,
+                "max": 6
+              }
+            },
+            "prompt_template": "Biết mỗi biểu tượng ứng với {scale} đơn vị, hãy điền tổng số biểu tượng cần vẽ cho mỗi cột của biểu đồ tranh:",
+            "answer_formula": "'c1:' + params.q1 + ',c2:' + params.q2 + ',c3:' + params.q3"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ADD_MISSING_DOTS_1TO1' || (params.d_tho >= 1 && params.d_tho < params.t_tho && params.d_rua <= params.t_rua && params.d_soc >= 1 && params.d_soc < params.t_soc)",
+          "mode !== 'CONVERT_COUNT_TO_SCALED_ICONS' || (params.scale === 2 || params.scale === 5)"
+        ],
+        "solver_spec": {
+          "type": "MISSING_ICON_COMPLETION_SOLVER",
+          "steps": [
+            "Ở chế độ ADD_MISSING_DOTS_1TO1 bảo đảm alreadyDrawn <= target trên mọi cột để số chấm vẽ thêm luôn >= 0",
+            "Ở chế độ CONVERT_COUNT_TO_SCALED_ICONS sinh số liệu gốc là bội chính xác của scale thuộc {2, 5} để phép chia hết không sinh nửa hình",
+            "Đồng bộ blanks[] theo sub_mode: ADD_MISSING_DOTS_1TO1 xuất [rua, soc, tho]; CONVERT_COUNT_TO_SCALED_ICONS xuất [c1, c2, c3]"
+          ],
+          "invariant": "solution.non_negative_additions === true && solution.uses_half_icon === false"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PICTO_DREW_TOTAL_INSTEAD_OF_MISSING_DIFF",
+          "mode_id": "ADD_MISSING_DOTS_1TO1",
+          "rule_js": "Number(student.map.tho) === params.t_tho || Number(student.map.soc) === params.t_soc",
+          "feedback_vi": "Cột đó đã có sẵn một số chấm tròn rồi! Em chỉ cần lấy số mục tiêu trừ đi số chấm đã vẽ để biết phần còn thiếu cần vẽ thêm nhé."
+        },
+        {
+          "code": "PICTO_SCALED_DREW_RAW_NOT_QUOTIENT",
+          "mode_id": "CONVERT_COUNT_TO_SCALED_ICONS",
+          "rule_js": "Number(student.map.c1) === params.q1 * params.scale || Number(student.map.c2) === params.q2 * params.scale",
+          "feedback_vi": "Mỗi biểu tượng biểu thị nhiều đơn vị theo tỉ lệ đã cho, em lấy số lượng chia cho giá trị một biểu tượng để ra số hình cần vẽ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_12",
+      "name": "Chuyển hóa trọn quy trình 4 bước: Dữ liệu thô → Phân loại → Kiểm đếm → Lập Biểu đồ tranh",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành trọn chuỗi thu thập, phân loại, kiểm đếm từ bảng dữ liệu thô để lập biểu đồ tranh 1 : 1, kiểm tra tổng và tìm nhóm nhiều nhất",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PICTOGRAPH_STUDIO_BOARD"
+      },
+      "prompt_template": "Quan sát bảng ghi chép thô dưới đây, kiểm đếm từng loại để hoàn thiện biểu đồ tranh rồi trả lời câu hỏi:",
+      "example_mode_id": "WEATHER_2WEEKS_14DAYS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PICTOGRAPH_STUDIO_BOARD",
+        "variantId": "D10_12",
+        "prompt": "Đếm từng loại thời tiết trong bảng 2 tuần rồi điền số ngày, tổng số ngày và chọn loại nhiều nhất:",
+        "data": {
+          "mode": "RAW_DATA_TO_PICTOGRAPH_4STEP",
+          "title": "Thời tiết hằng ngày trong hai tuần",
+          "rawWeather14Days": [
+            "nang",
+            "nang",
+            "mua",
+            "may",
+            "gio",
+            "nang",
+            "mua",
+            "may",
+            "nang",
+            "mua",
+            "gio",
+            "may",
+            "nang",
+            "mua"
+          ],
+          "weatherOptions": [
+            {
+              "id": "nang",
+              "label": "Ngày nắng"
+            },
+            {
+              "id": "gio",
+              "label": "Ngày nhiều gió"
+            },
+            {
+              "id": "may",
+              "label": "Ngày nhiều mây"
+            },
+            {
+              "id": "mua",
+              "label": "Ngày mưa"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "gio",
+              "label": "Số ngày nhiều gió"
+            },
+            {
+              "id": "may",
+              "label": "Số ngày nhiều mây"
+            },
+            {
+              "id": "mua",
+              "label": "Số ngày mưa"
+            },
+            {
+              "id": "nang",
+              "label": "Số ngày nắng"
+            },
+            {
+              "id": "nhieu_nhat",
+              "label": "Loại nhiều ngày nhất"
+            },
+            {
+              "id": "tong_ngay",
+              "label": "Hai tuần có số ngày"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "gio:2,may:3,mua:4,nang:5,nhieu_nhat:nang,tong_ngay:14",
+        "solution_prompt_template": "Kiểm đếm đủ 14 ngày của 2 tuần: 5 ngày nắng, 2 ngày nhiều gió, 3 ngày nhiều mây, 4 ngày mưa (5 + 2 + 3 + 4 = 14). Ngày nắng nhiều nhất."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "WEATHER_2WEEKS_14DAYS",
+            "params": {
+              "c_nang": {
+                "min": 2,
+                "max": 7
+              },
+              "c_gio": {
+                "min": 1,
+                "max": 4
+              },
+              "c_may": {
+                "min": 1,
+                "max": 4
+              },
+              "days_total": [
+                14
+              ],
+              "c_mua": {
+                "min": 1,
+                "max": 6,
+                "derived": "days_total - c_nang - c_gio - c_may"
+              },
+              "max_weather_id": {
+                "derived": "(c_nang > c_gio && c_nang > c_may && c_nang > c_mua) ? 'nang' : ((c_gio > c_nang && c_gio > c_may && c_gio > c_mua) ? 'gio' : ((c_may > c_nang && c_may > c_gio && c_may > c_mua) ? 'may' : 'mua'))"
+              }
+            },
+            "prompt_template": "Quan sát bảng thời tiết trong 2 tuần ({days_total} ngày), đếm số ngày mỗi loại, xác nhận tổng số ngày và chọn loại nhiều nhất:",
+            "answer_formula": "'gio:' + params.c_gio + ',may:' + params.c_may + ',mua:' + params.c_mua + ',nang:' + params.c_nang + ',nhieu_nhat:' + params.max_weather_id + ',tong_ngay:' + params.days_total"
+          },
+          {
+            "mode_id": "CLASS_ITEMS_RAW_LIST",
+            "params": {
+              "c_a": {
+                "min": 2,
+                "max": 6
+              },
+              "c_b": {
+                "min": 2,
+                "max": 6
+              },
+              "c_c": {
+                "min": 2,
+                "max": 6
+              },
+              "total_items": {
+                "min": 8,
+                "max": 16,
+                "derived": "c_a + c_b + c_c"
+              },
+              "max_item_id": {
+                "derived": "(c_a > c_b && c_a > c_c) ? 'a' : ((c_b > c_a && c_b > c_c) ? 'b' : 'c')"
+              }
+            },
+            "prompt_template": "Từ danh sách {total_items} món đồ thu thập được, kiểm đếm từng nhóm để lập biểu đồ tranh và chọn nhóm nhiều nhất:",
+            "answer_formula": "'a:' + params.c_a + ',b:' + params.c_b + ',c:' + params.c_c + ',nhieu_nhat:' + params.max_item_id + ',tong:' + params.total_items"
+          }
+        ],
+        "constraints": [
+          "mode !== 'WEATHER_2WEEKS_14DAYS' || (params.c_mua >= 1 && params.c_mua <= 6 && params.c_nang + params.c_gio + params.c_may + params.c_mua === params.days_total)",
+          "mode !== 'WEATHER_2WEEKS_14DAYS' || ((params.max_weather_id === 'nang' && params.c_nang > params.c_gio && params.c_nang > params.c_may && params.c_nang > params.c_mua) || (params.max_weather_id === 'gio' && params.c_gio > params.c_nang && params.c_gio > params.c_may && params.c_gio > params.c_mua) || (params.max_weather_id === 'may' && params.c_may > params.c_nang && params.c_may > params.c_gio && params.c_may > params.c_mua) || (params.max_weather_id === 'mua' && params.c_mua > params.c_nang && params.c_mua > params.c_gio && params.c_mua > params.c_may))",
+          "mode !== 'CLASS_ITEMS_RAW_LIST' || (params.total_items >= 8 && params.total_items <= 16 && params.c_a + params.c_b + params.c_c === params.total_items)",
+          "mode !== 'CLASS_ITEMS_RAW_LIST' || ((params.max_item_id === 'a' && params.c_a > params.c_b && params.c_a > params.c_c) || (params.max_item_id === 'b' && params.c_b > params.c_a && params.c_b > params.c_c) || (params.max_item_id === 'c' && params.c_c > params.c_a && params.c_c > params.c_b))"
+        ],
+        "solver_spec": {
+          "type": "FOUR_STEP_PIPELINE_VERIFIER",
+          "steps": [
+            "Sinh mảng dữ liệu thô đúng số phần tử tổng (14 ngày cho 2 tuần hoặc total_items cho danh sách lớp) rồi xáo trộn ngẫu nhiên",
+            "Kiểm chứng tổng các nhóm khớp chính xác độ dài mảng nguồn và khóa argmax duy nhất",
+            "Đồng bộ blanks[] theo sub_mode: WEATHER_2WEEKS_14DAYS xuất [gio, may, mua, nang, nhieu_nhat, tong_ngay]; CLASS_ITEMS_RAW_LIST xuất [a, b, c, nhieu_nhat, tong]"
+          ],
+          "invariant": "solution.unique_max === true && solution.raw_sum_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PIPELINE_WEATHER_TOTAL_NOT_14",
+          "mode_id": "WEATHER_2WEEKS_14DAYS",
+          "rule_js": "Number(student.map.tong_ngay) !== params.days_total || Number(student.map.gio) + Number(student.map.may) + Number(student.map.mua) + Number(student.map.nang) !== params.days_total",
+          "feedback_vi": "Một tuần có 7 ngày nên hai tuần có 7 + 7 = 14 ngày. Tổng số ngày của bốn loại thời tiết phải bằng đúng 14 nhé."
+        },
+        {
+          "code": "PIPELINE_CLASS_LIST_SUM_MISMATCH",
+          "mode_id": "CLASS_ITEMS_RAW_LIST",
+          "rule_js": "Number(student.map.tong) !== params.total_items || Number(student.map.a) + Number(student.map.b) + Number(student.map.c) !== params.total_items",
+          "feedback_vi": "Tổng số lượng ba nhóm trên biểu đồ phải khớp đúng với tổng số món đồ trong danh sách thô, em đếm lại từng món nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_13",
+      "name": "Đánh giá khả năng 3 mức từ tình huống trực quan & quy luật đời sống",
+      "level": "LV1",
+      "pedagogy_goal": "Dùng chính xác ba mức Chắc chắn, Có thể, Không thể để mô tả khả năng xảy ra của tình huống trực quan và quy luật tự nhiên rõ ràng",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ tình huống trực quan dưới đây rồi chọn từ thích hợp điền vào chỗ chấm:",
+      "example_mode_id": "VISUAL_SPORT_SCENE",
+      "public_payload_example": {
+        "prompt": "Nam sút quả bóng bay về phía góc khung thành, thủ môn Rô-bốt cũng đổ người đúng hướng đó và tay gần chạm bóng. Bóng ... vào khung thành.",
+        "options": [
+          {
+            "id": "A",
+            "label": "Chắc chắn",
+            "val": "CHAC_CHAN"
+          },
+          {
+            "id": "B",
+            "label": "Có thể",
+            "val": "CO_THE"
+          },
+          {
+            "id": "C",
+            "label": "Không thể",
+            "val": "KHONG_THE"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Thủ môn đổ người đúng hướng và sắp chạm bóng nên bóng vừa có thể lọt lưới vừa có thể bị cản phá, vậy ta chọn 'Có thể'."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "VISUAL_SPORT_SCENE",
+            "params": {
+              "case_id": [
+                "GOAL_KEEPER_SAME_SIDE",
+                "BALL_WIDE_OUTSIDE",
+                "BALL_NEAR_LINE_WRONG_SIDE"
+              ],
+              "scene_desc_vi": {
+                "derived": "case_id === 'GOAL_KEEPER_SAME_SIDE' ? 'Quả bóng đang bay vào góc khung thành và thủ môn cũng đổ người về hướng đó' : (case_id === 'BALL_WIDE_OUTSIDE' ? 'Quả bóng đã bay lệch hẳn ra ngoài khung thành sát đường biên ngang' : 'Quả bóng bay sát vạch vôi trong khung thành còn thủ môn đổ người ngược hướng')"
+              }
+            },
+            "prompt_template": "Quan sát tình huống sút bóng: {scene_desc_vi}. Khả năng quả bóng vào khung thành là:",
+            "answer_formula": "params.case_id === 'BALL_NEAR_LINE_WRONG_SIDE' ? 'CHAC_CHAN' : (params.case_id === 'BALL_WIDE_OUTSIDE' ? 'KHONG_THE' : 'CO_THE')"
+          },
+          {
+            "mode_id": "REAL_LIFE_NATURAL_RULE",
+            "params": {
+              "case_id": [
+                "TUESDAY_AFTER_MONDAY",
+                "TOMORROW_SUNNY",
+                "FEB_HAS_32_DAYS"
+              ],
+              "event_desc_vi": {
+                "derived": "case_id === 'TUESDAY_AFTER_MONDAY' ? 'Thứ Ba luôn đến ngay sau ngày thứ Hai' : (case_id === 'TOMORROW_SUNNY' ? 'Ngày mai trời có nắng' : 'Tháng 2 có 32 ngày')"
+              }
+            },
+            "prompt_template": "Đánh giá khả năng xảy ra của sự việc sau: '{event_desc_vi}'.",
+            "answer_formula": "params.case_id === 'TUESDAY_AFTER_MONDAY' ? 'CHAC_CHAN' : (params.case_id === 'FEB_HAS_32_DAYS' ? 'KHONG_THE' : 'CO_THE')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'VISUAL_SPORT_SCENE' || ((params.case_id === 'GOAL_KEEPER_SAME_SIDE' && params.scene_desc_vi === 'Quả bóng đang bay vào góc khung thành và thủ môn cũng đổ người về hướng đó') || (params.case_id === 'BALL_WIDE_OUTSIDE' && params.scene_desc_vi === 'Quả bóng đã bay lệch hẳn ra ngoài khung thành sát đường biên ngang') || (params.case_id === 'BALL_NEAR_LINE_WRONG_SIDE' && params.scene_desc_vi === 'Quả bóng bay sát vạch vôi trong khung thành còn thủ môn đổ người ngược hướng'))",
+          "mode !== 'REAL_LIFE_NATURAL_RULE' || ((params.case_id === 'TUESDAY_AFTER_MONDAY' && params.event_desc_vi === 'Thứ Ba luôn đến ngay sau ngày thứ Hai') || (params.case_id === 'TOMORROW_SUNNY' && params.event_desc_vi === 'Ngày mai trời có nắng') || (params.case_id === 'FEB_HAS_32_DAYS' && params.event_desc_vi === 'Tháng 2 có 32 ngày'))"
+        ],
+        "solver_spec": {
+          "type": "VISUAL_AND_RULE_3TIER_MAPPER",
+          "steps": [
+            "Chọn một tình huống trực quan hoặc quy luật tự nhiên rõ ràng từ kho ngữ liệu đã kiểm duyệt không mơ hồ chủ quan",
+            "Ánh xạ chính xác nhãn đáp án thuộc tập 3 mức {CHAC_CHAN, CO_THE, KHONG_THE}",
+            "Gắn đủ 3 phương án Chắc chắn, Có thể, Không thể với trường val ngữ nghĩa tương ứng"
+          ],
+          "invariant": "solution.options_count === 3 && solution.no_subjective_ambiguity === true"
+        },
+        "distractor_rules": [
+          "Luôn hiển thị đủ 3 mức xác suất sơ cấp của Toán 2: Chắc chắn, Có thể, Không thể"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_VISUAL_CONFUSED_TIER",
+          "mode_id": "VISUAL_SPORT_SCENE",
+          "rule_js": "student.selected_value === (params.case_id === 'GOAL_KEEPER_SAME_SIDE' ? 'CHAC_CHAN' : 'CO_THE')",
+          "distractor_formula": "params.case_id === 'GOAL_KEEPER_SAME_SIDE' ? 'CHAC_CHAN' : 'CO_THE'",
+          "feedback_vi": "Em quan sát kỹ vị trí quả bóng và hướng đổ người của thủ môn: khi kết quả chưa ngã ngũ thì chọn 'Có thể', chỉ khi hoàn toàn xảy ra hoặc hoàn toàn không xảy ra mới chọn hai mức còn lại nhé."
+        },
+        {
+          "code": "PROB_NATURAL_RULE_CONFUSED",
+          "mode_id": "REAL_LIFE_NATURAL_RULE",
+          "rule_js": "student.selected_value === (params.case_id === 'TOMORROW_SUNNY' ? 'CHAC_CHAN' : 'CO_THE')",
+          "distractor_formula": "params.case_id === 'TOMORROW_SUNNY' ? 'CHAC_CHAN' : 'CO_THE'",
+          "feedback_vi": "Em kiểm tra lại quy luật tự nhiên và lịch: điều luôn đúng là 'Chắc chắn', điều không bao giờ xảy ra là 'Không thể', còn thời tiết chưa biết trước là 'Có thể' nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_14",
+      "name": "Phép thử rút ngẫu nhiên 1 vật từ 1 hoặc nhiều hộp song song (đồng nhất vs hỗn hợp)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt hộp đồng nhất (chỉ gồm 1 loại tạo mức Chắc chắn hoặc Không thể) với hộp hỗn hợp từ 2 loại trở lên (tạo mức Có thể) khi rút 1 vật",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PROBABILITY_EXPERIMENT_LAB"
+      },
+      "prompt_template": "Quan sát đồ vật trong từng hộp, không nhìn vào hộp và lấy ra 1 vật. Chọn khả năng xảy ra thích hợp:",
+      "example_mode_id": "PARALLEL_3BOXES_ALL_TIERS",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PROBABILITY_EXPERIMENT_LAB",
+        "variantId": "D10_14",
+        "prompt": "Xem số bút trong hộp của Mai, Việt, Nam rồi chọn Chắc chắn, Có thể hoặc Không thể cho khả năng lấy được bút chì:",
+        "data": {
+          "mode": "SINGLE_DRAW_PARALLEL_BOXES",
+          "targetItem": "bút chì",
+          "boxes": [
+            {
+              "id": "Mai",
+              "label": "Hộp của Mai",
+              "items": [
+                {
+                  "kind": "bút chì",
+                  "count": 2
+                },
+                {
+                  "kind": "bút mực",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "id": "Viet",
+              "label": "Hộp của Việt",
+              "items": [
+                {
+                  "kind": "bút chì",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "id": "Nam",
+              "label": "Hộp của Nam",
+              "items": [
+                {
+                  "kind": "bút mực",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "tierOptions": [
+            {
+              "id": "chac_chan",
+              "label": "Chắc chắn"
+            },
+            {
+              "id": "co_the",
+              "label": "Có thể"
+            },
+            {
+              "id": "khong_the",
+              "label": "Không thể"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "Mai",
+              "label": "Mai lấy được bút chì"
+            },
+            {
+              "id": "Nam",
+              "label": "Nam lấy được bút chì"
+            },
+            {
+              "id": "Viet",
+              "label": "Việt lấy được bút chì"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "Mai:co_the,Nam:khong_the,Viet:chac_chan",
+        "solution_prompt_template": "Hộp Mai có cả bút chì và bút mực nên Có thể; hộp Việt chỉ toàn bút chì nên Chắc chắn; hộp Nam không có bút chì nào nên Không thể."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PARALLEL_3BOXES_ALL_TIERS",
+            "params": {
+              "mai_tier": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "nam_tier": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "viet_tier": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "box_size": {
+                "min": 2,
+                "max": 5
+              },
+              "target_item_vi": [
+                "bút chì",
+                "bóng xanh",
+                "kẹo cam"
+              ]
+            },
+            "prompt_template": "Không nhìn vào hộp (mỗi hộp có khoảng {box_size} vật), mỗi bạn lấy 1 vật. Xác định khả năng lấy được {target_item_vi} của Mai, Việt và Nam:",
+            "answer_formula": "'Mai:' + params.mai_tier + ',Nam:' + params.nam_tier + ',Viet:' + params.viet_tier"
+          },
+          {
+            "mode_id": "SINGLE_BOX_MULTI_EVENTS",
+            "params": {
+              "c_red": {
+                "min": 2,
+                "max": 4
+              },
+              "c_blue": [
+                0,
+                2,
+                3
+              ],
+              "c_yellow": [
+                0,
+                2,
+                3
+              ]
+            },
+            "prompt_template": "Trong hộp có {c_red} bóng đỏ, {c_blue} bóng xanh và {c_yellow} bóng vàng. Lấy ngẫu nhiên 1 quả bóng rồi đánh giá ba khả năng:",
+            "answer_formula": "'e_do:co_the,e_do_hoac_xanh:' + (params.c_yellow === 0 ? 'chac_chan' : 'co_the') + ',e_vang:' + (params.c_yellow === 0 ? 'khong_the' : 'co_the')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'PARALLEL_3BOXES_ALL_TIERS' || (params.mai_tier !== params.nam_tier && params.nam_tier !== params.viet_tier && params.mai_tier !== params.viet_tier)",
+          "mode !== 'SINGLE_BOX_MULTI_EVENTS' || ((params.c_blue > 0 && params.c_yellow === 0) || (params.c_blue === 0 && params.c_yellow > 0))"
+        ],
+        "solver_spec": {
+          "type": "EXHAUSTIVE_SINGLE_DRAW_SOLVER",
+          "steps": [
+            "Duyệt toàn bộ không gian mẫu hữu hạn các vật trong từng hộp khi rút 1 vật",
+            "Áp dụng quy tắc 3 mức: valid === total -> chac_chan; valid === 0 -> khong_the; 0 < valid < total -> co_the",
+            "Đồng bộ blanks[] theo sub_mode: PARALLEL_3BOXES_ALL_TIERS xuất [Mai, Nam, Viet]; SINGLE_BOX_MULTI_EVENTS xuất [e_do, e_do_hoac_xanh, e_vang]"
+          ],
+          "invariant": "solution.exhaustive_single_draw_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_PURE_BOX_MARKED_POSSIBLE",
+          "mode_id": "PARALLEL_3BOXES_ALL_TIERS",
+          "rule_js": "(params.mai_tier !== 'co_the' && student.map.Mai === 'co_the') || (params.viet_tier !== 'co_the' && student.map.Viet === 'co_the') || (params.nam_tier !== 'co_the' && student.map.Nam === 'co_the')",
+          "feedback_vi": "Khi hộp chỉ có duy nhất một loại đồ vật (không lẫn loại khác) thì kết quả lấy ra phải là 'Chắc chắn' hoặc 'Không thể', không phải 'Có thể' nhé."
+        },
+        {
+          "code": "PROB_SINGLE_BOX_MISSING_COLOR_ERROR",
+          "mode_id": "SINGLE_BOX_MULTI_EVENTS",
+          "rule_js": "(params.c_yellow === 0 && (student.map.e_vang !== 'khong_the' || student.map.e_do_hoac_xanh === 'co_the')) || (params.c_yellow > 0 && student.map.e_vang === 'khong_the')",
+          "feedback_vi": "Loại bóng không hề có trong hộp thì 'Không thể' rút ra được; còn rút được 1 trong các màu duy nhất có trong hộp thì 'Chắc chắn' nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_15",
+      "name": "Phép thử gieo Xúc xắc 6 mặt (1–6 chấm) & Rút 1 Thẻ số theo điều kiện toán học",
+      "level": "LV2",
+      "pedagogy_goal": "Duyệt không gian mẫu 6 mặt xúc xắc (1 đến 6 chấm) hoặc tập thẻ số hữu hạn để xác định đúng 3 mức xác suất mà không dùng phân số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc điều kiện phép thử với xúc xắc chuẩn 6 mặt hoặc bộ thẻ số rồi chọn mức khả năng đúng:",
+      "example_mode_id": "DICE_6_FACES_BOUNDARY",
+      "public_payload_example": {
+        "prompt": "Mai gieo một xúc xắc chuẩn có 6 mặt (1, 2, 3, 4, 5, 6 chấm). Khả năng số chấm ở mặt trên ÍT HƠN 7 chấm là:",
+        "options": [
+          {
+            "id": "A",
+            "label": "Chắc chắn",
+            "val": "CHAC_CHAN"
+          },
+          {
+            "id": "B",
+            "label": "Có thể",
+            "val": "CO_THE"
+          },
+          {
+            "id": "C",
+            "label": "Không thể",
+            "val": "KHONG_THE"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Cả 6 mặt của xúc xắc (1, 2, 3, 4, 5, 6) đều bé hơn 7 chấm nên sự kiện ít hơn 7 chấm luôn Chắc chắn xảy ra."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DICE_6_FACES_BOUNDARY",
+            "params": {
+              "case_id": [
+                "DICE_LT_7",
+                "DICE_GT_7",
+                "DICE_EQ_4"
+              ],
+              "event_vi": {
+                "derived": "case_id === 'DICE_LT_7' ? 'ít hơn 7 chấm' : (case_id === 'DICE_GT_7' ? 'nhiều hơn 7 chấm' : 'xuất hiện mặt 4 chấm')"
+              }
+            },
+            "prompt_template": "Gieo một xúc xắc chuẩn 6 mặt (từ 1 đến 6 chấm). Khả năng mặt trên có số chấm {event_vi} là:",
+            "answer_formula": "params.case_id === 'DICE_LT_7' ? 'CHAC_CHAN' : (params.case_id === 'DICE_GT_7' ? 'KHONG_THE' : 'CO_THE')"
+          },
+          {
+            "mode_id": "NUMBER_CARDS_1DRAW_CONDITION",
+            "params": {
+              "case_id": [
+                "CARDS_ALL_ROUND_TENS",
+                "CARDS_NO_ZERO_ONES",
+                "CARDS_MIXED_ROUND_TENS"
+              ],
+              "card_desc_vi": {
+                "derived": "case_id === 'CARDS_ALL_ROUND_TENS' ? 'các thẻ số 20, 30, 40, 50' : (case_id === 'CARDS_NO_ZERO_ONES' ? 'các thẻ số 11, 22, 33, 44' : 'các thẻ số 20, 25, 30, 35')"
+              },
+              "cond_vi": {
+                "derived": "case_id === 'CARDS_NO_ZERO_ONES' ? 'có chữ số hàng đơn vị là 0' : 'là số tròn chục'"
+              }
+            },
+            "prompt_template": "Rút ngẫu nhiên 1 thẻ từ hộp chứa {card_desc_vi}. Khả năng rút được thẻ ghi số {cond_vi} là:",
+            "answer_formula": "params.case_id === 'CARDS_ALL_ROUND_TENS' ? 'CHAC_CHAN' : (params.case_id === 'CARDS_NO_ZERO_ONES' ? 'KHONG_THE' : 'CO_THE')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DICE_6_FACES_BOUNDARY' || ((params.case_id === 'DICE_LT_7' && params.event_vi === 'ít hơn 7 chấm') || (params.case_id === 'DICE_GT_7' && params.event_vi === 'nhiều hơn 7 chấm') || (params.case_id === 'DICE_EQ_4' && params.event_vi === 'xuất hiện mặt 4 chấm'))",
+          "mode !== 'NUMBER_CARDS_1DRAW_CONDITION' || ((params.case_id === 'CARDS_ALL_ROUND_TENS' && params.card_desc_vi === 'các thẻ số 20, 30, 40, 50' && params.cond_vi === 'là số tròn chục') || (params.case_id === 'CARDS_NO_ZERO_ONES' && params.card_desc_vi === 'các thẻ số 11, 22, 33, 44' && params.cond_vi === 'có chữ số hàng đơn vị là 0') || (params.case_id === 'CARDS_MIXED_ROUND_TENS' && params.card_desc_vi === 'các thẻ số 20, 25, 30, 35' && params.cond_vi === 'là số tròn chục'))"
+        ],
+        "solver_spec": {
+          "type": "DICE_AND_CARD_SPACE_SOLVER",
+          "steps": [
+            "Khởi tạo tập không gian mẫu hữu hạn: {1, 2, 3, 4, 5, 6} cho xúc xắc hoặc tập giá trị thẻ số cho bài rút thẻ",
+            "Đếm số phần tử thỏa điều kiện: bằng tổng số phần tử -> CHAC_CHAN, bằng 0 -> KHONG_THE, còn lại -> CO_THE",
+            "Tuyệt đối không biểu diễn kết quả bằng phân số hay phần trăm"
+          ],
+          "invariant": "solution.sample_space_exhaustively_verified === true && solution.no_fraction_or_percent === true"
+        },
+        "distractor_rules": [
+          "Luôn hiển thị đầy đủ 3 phương án Chắc chắn, Có thể, Không thể với mã val ngữ nghĩa"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_DICE_BOUNDARY_CONFUSED",
+          "mode_id": "DICE_6_FACES_BOUNDARY",
+          "rule_js": "student.selected_value === (params.case_id === 'DICE_EQ_4' ? 'CHAC_CHAN' : 'CO_THE')",
+          "distractor_formula": "params.case_id === 'DICE_EQ_4' ? 'CHAC_CHAN' : 'CO_THE'",
+          "feedback_vi": "Xúc xắc chuẩn 6 mặt chỉ có từ 1 đến 6 chấm: mọi mặt đều bé hơn 7 và không có mặt nào lớn hơn 6 em nhé."
+        },
+        {
+          "code": "PROB_CARDS_CONDITION_MISJUDGED",
+          "mode_id": "NUMBER_CARDS_1DRAW_CONDITION",
+          "rule_js": "student.selected_value === (params.case_id === 'CARDS_MIXED_ROUND_TENS' ? 'CHAC_CHAN' : 'CO_THE')",
+          "distractor_formula": "params.case_id === 'CARDS_MIXED_ROUND_TENS' ? 'CHAC_CHAN' : 'CO_THE'",
+          "feedback_vi": "Em hãy kiểm tra từng thẻ số có trong hộp xem tất cả đều thỏa điều kiện, một vài thẻ thỏa hay không có thẻ nào thỏa nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_16",
+      "name": "Phép thử rút đồng thời 2 vật không hoàn lại (Nguyên lý Dirichlet sơ cấp)",
+      "level": "LV3",
+      "pedagogy_goal": "Duyệt mọi cặp 2 vật rút cùng lúc không hoàn lại từ hộp để hiểu nguyên lý Dirichlet sơ cấp: khi chỉ có 1 vật màu phụ thì rút 2 vật chắc chắn có ít nhất 1 vật màu chính",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PROBABILITY_EXPERIMENT_LAB"
+      },
+      "prompt_template": "Không nhìn vào hộp, lấy ra cùng lúc 2 đồ vật. Đánh giá khả năng xảy ra cho từng trường hợp sau:",
+      "example_mode_id": "DIRICHLET_2COLORS_DRAW2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PROBABILITY_EXPERIMENT_LAB",
+        "variantId": "D10_16",
+        "prompt": "Trong hộp có 2 quả bóng xanh và 1 quả bóng đỏ. Chọn Chắc chắn, Có thể hoặc Không thể khi lấy cùng lúc 2 quả:",
+        "data": {
+          "mode": "DRAW_2_DIRICHLET_NO_REPLACE",
+          "bagContents": [
+            {
+              "color": "xanh",
+              "label": "Bóng xanh",
+              "count": 2
+            },
+            {
+              "color": "do",
+              "label": "Bóng đỏ",
+              "count": 1
+            }
+          ],
+          "drawCount": 2,
+          "events": [
+            {
+              "id": "ca_2_xanh",
+              "text": "Cả 2 quả lấy ra đều là bóng xanh"
+            },
+            {
+              "id": "ca_2_do",
+              "text": "Cả 2 quả lấy ra đều là bóng đỏ"
+            },
+            {
+              "id": "it_nhat_1_xanh",
+              "text": "Trong 2 quả lấy ra, có ít nhất 1 quả bóng xanh"
+            }
+          ],
+          "tierOptions": [
+            {
+              "id": "chac_chan",
+              "label": "Chắc chắn"
+            },
+            {
+              "id": "co_the",
+              "label": "Có thể"
+            },
+            {
+              "id": "khong_the",
+              "label": "Không thể"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "ca_2_do",
+              "label": "Cả 2 quả đều đỏ"
+            },
+            {
+              "id": "ca_2_xanh",
+              "label": "Cả 2 quả đều xanh"
+            },
+            {
+              "id": "it_nhat_1_xanh",
+              "label": "Có ít nhất 1 bóng xanh"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ca_2_do:khong_the,ca_2_xanh:co_the,it_nhat_1_xanh:chac_chan",
+        "solution_prompt_template": "Vì trong hộp chỉ có 1 quả đỏ nên Không thể rút được 2 quả đỏ, Có thể rút được 2 quả xanh, và Chắc chắn có ít nhất 1 quả bóng xanh."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DIRICHLET_2COLORS_DRAW2",
+            "params": {
+              "c_xanh": {
+                "min": 1,
+                "max": 4
+              },
+              "c_do": {
+                "min": 1,
+                "max": 4
+              }
+            },
+            "prompt_template": "Trong hộp có {c_xanh} quả bóng xanh và {c_do} quả bóng đỏ. Lấy cùng lúc 2 quả bóng rồi đánh giá ba khả năng:",
+            "answer_formula": "'ca_2_do:' + (params.c_do >= 2 ? 'co_the' : 'khong_the') + ',ca_2_xanh:' + (params.c_xanh >= 2 ? 'co_the' : 'khong_the') + ',it_nhat_1_xanh:' + (params.c_do < 2 ? 'chac_chan' : 'co_the')"
+          },
+          {
+            "mode_id": "DIRICHLET_3ITEMS_PAIR_CHECK",
+            "params": {
+              "c_vang": {
+                "min": 1,
+                "max": 4
+              },
+              "c_tim": {
+                "min": 1,
+                "max": 4
+              }
+            },
+            "prompt_template": "Trong túi có {c_vang} viên bi vàng và {c_tim} viên bi tím. Lấy cùng lúc 2 viên bi rồi đánh giá khả năng xảy ra:",
+            "answer_formula": "'ca_2_tim:' + (params.c_tim >= 2 ? 'co_the' : 'khong_the') + ',co_1_tim:co_the,it_nhat_1_vang:' + (params.c_tim < 2 ? 'chac_chan' : 'co_the')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DIRICHLET_2COLORS_DRAW2' || ((params.c_do === 1 && params.c_xanh >= 2) || (params.c_xanh === 1 && params.c_do >= 2))",
+          "mode !== 'DIRICHLET_3ITEMS_PAIR_CHECK' || ((params.c_tim === 1 && params.c_vang >= 2) || (params.c_vang === 1 && params.c_tim >= 2))"
+        ],
+        "solver_spec": {
+          "type": "EXHAUSTIVE_DRAW2_DIRICHLET_SOLVER",
+          "steps": [
+            "Liệt kê toàn bộ cặp 2 vật lấy không hoàn lại từ túi gồm số lượng màu phụ bằng 1 và màu chính tối thiểu bằng 2",
+            "Kiểm tra mọi cặp rút ra đều chứa ít nhất 1 vật màu chính (valid === total -> chac_chan) và không có cặp nào gồm 2 vật màu phụ (valid === 0 -> khong_the)",
+            "Đồng bộ blanks[] theo sub_mode: DIRICHLET_2COLORS_DRAW2 xuất [ca_2_do, ca_2_xanh, it_nhat_1_xanh]; DIRICHLET_3ITEMS_PAIR_CHECK xuất [ca_2_tim, co_1_tim, it_nhat_1_vang]"
+          ],
+          "invariant": "solution.exhaustive_pairs_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_DIRICHLET_2DRAW_MISSED_PIGEONHOLE",
+          "mode_id": "DIRICHLET_2COLORS_DRAW2",
+          "rule_js": "(params.c_do === 1 && student.map.it_nhat_1_xanh === 'co_the') || (params.c_xanh === 1 && student.map.ca_2_xanh === 'co_the')",
+          "feedback_vi": "Trong hộp chỉ có đúng 1 quả thuộc màu ít hơn! Khi lấy ra cùng lúc 2 quả, không thể lấy cả 2 quả cùng màu ít đó và luôn 'Chắc chắn' có ít nhất 1 quả thuộc màu còn lại nhé."
+        },
+        {
+          "code": "PROB_DIRICHLET_3ITEMS_MISSED_CERTAIN",
+          "mode_id": "DIRICHLET_3ITEMS_PAIR_CHECK",
+          "rule_js": "(params.c_tim === 1 && (student.map.it_nhat_1_vang === 'co_the' || student.map.ca_2_tim === 'co_the')) || (params.c_vang === 1 && student.map.it_nhat_1_vang === 'chac_chan')",
+          "feedback_vi": "Khi một màu chỉ có duy nhất 1 viên thì không thể lấy được 2 viên cùng màu đó và luôn chắc chắn có ít nhất 1 viên thuộc màu còn lại em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_17",
+      "name": "Đánh giá khả năng trên tình huống Chia / Phân phối số lượng có ràng buộc toán học",
+      "level": "LV3",
+      "pedagogy_goal": "Duyệt mọi cách chia N đồ vật cho k bạn (mỗi bạn ít nhất 1 vật) để chặn chặt số vật còn lại trong giỏ và số vật tối đa một bạn có thể nhận",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PROBABILITY_EXPERIMENT_LAB"
+      },
+      "prompt_template": "Đọc kỹ điều kiện chia đồ vật cho các bạn rồi chọn Chắc chắn, Có thể hoặc Không thể cho từng nhận xét:",
+      "example_mode_id": "DIST_EXTRA_1_ITEM",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PROBABILITY_EXPERIMENT_LAB",
+        "variantId": "D10_17",
+        "prompt": "Rô-bốt có 5 quả táo tặng cho cả 4 bạn (bạn nào cũng có táo). Chọn mức khả năng cho từng câu:",
+        "data": {
+          "mode": "CONSTRAINED_DISTRIBUTION",
+          "totalItems": 5,
+          "itemLabel": "quả táo",
+          "recipients": 4,
+          "minPerRecipient": 1,
+          "events": [
+            {
+              "id": "ai_cung_co",
+              "text": "Bạn nào cũng nhận được táo"
+            },
+            {
+              "id": "con_vuot_moc",
+              "text": "Trong giỏ còn lại 2 quả táo"
+            },
+            {
+              "id": "con_kha_di",
+              "text": "Trong giỏ còn lại 1 quả táo"
+            },
+            {
+              "id": "ban_vuot_moc",
+              "text": "Một bạn nhận được 4 quả táo"
+            }
+          ],
+          "tierOptions": [
+            {
+              "id": "chac_chan",
+              "label": "Chắc chắn"
+            },
+            {
+              "id": "co_the",
+              "label": "Có thể"
+            },
+            {
+              "id": "khong_the",
+              "label": "Không thể"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "ai_cung_co",
+              "label": "Bạn nào cũng có táo"
+            },
+            {
+              "id": "ban_vuot_moc",
+              "label": "Một bạn nhận 4 quả"
+            },
+            {
+              "id": "con_kha_di",
+              "label": "Trong giỏ còn lại 1 quả"
+            },
+            {
+              "id": "con_vuot_moc",
+              "label": "Trong giỏ còn lại 2 quả"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ai_cung_co:chac_chan,ban_vuot_moc:khong_the,con_kha_di:co_the,con_vuot_moc:khong_the",
+        "solution_prompt_template": "Tặng cả 4 bạn tốn ít nhất 4 quả nên trong giỏ chỉ còn lại 0 hoặc 1 quả (còn lại 2 quả là Không thể, còn lại 1 quả là Có thể) và mỗi bạn nhận nhiều nhất 2 quả (nhận 4 quả là Không thể)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DIST_EXTRA_1_ITEM",
+            "params": {
+              "recipients": [
+                3,
+                4,
+                5
+              ],
+              "total_items": {
+                "derived": "recipients + 1"
+              },
+              "possible_rem": [
+                0,
+                1
+              ],
+              "impossible_rem": [
+                2,
+                3
+              ],
+              "impossible_share": [
+                3,
+                4
+              ]
+            },
+            "prompt_template": "Có {total_items} quả táo tặng cho cả {recipients} bạn (bạn nào cũng nhận ít nhất 1 quả). Đánh giá các khả năng còn lại {possible_rem} quả, còn lại {impossible_rem} quả và một bạn nhận {impossible_share} quả:",
+            "answer_formula": "'ai_cung_co:' + (params.total_items >= params.recipients ? 'chac_chan' : 'khong_the') + ',ban_vuot_moc:' + (params.impossible_share > params.total_items - params.recipients + 1 ? 'khong_the' : 'co_the') + ',con_kha_di:' + (params.possible_rem <= params.total_items - params.recipients ? 'co_the' : 'khong_the') + ',con_vuot_moc:' + (params.impossible_rem > params.total_items - params.recipients ? 'khong_the' : 'co_the')"
+          },
+          {
+            "mode_id": "DIST_EXTRA_2_ITEMS",
+            "params": {
+              "recipients": [
+                3,
+                4
+              ],
+              "total_items": {
+                "derived": "recipients + 2"
+              },
+              "possible_rem": [
+                1,
+                2
+              ],
+              "impossible_rem": [
+                3,
+                4
+              ]
+            },
+            "prompt_template": "Có {total_items} chiếc bánh chia cho cả {recipients} bạn (mỗi bạn ít nhất 1 chiếc). Đánh giá khả năng số bánh còn lại là {possible_rem} hay {impossible_rem} chiếc:",
+            "answer_formula": "'ai_cung_co:' + (params.total_items >= params.recipients ? 'chac_chan' : 'khong_the') + ',con_it_nhat_0:chac_chan,con_kha_di:' + (params.possible_rem <= params.total_items - params.recipients ? 'co_the' : 'khong_the') + ',con_vuot_moc:' + (params.impossible_rem > params.total_items - params.recipients ? 'khong_the' : 'co_the')"
+          }
+        ],
+        "constraints": [
+          "mode !== 'DIST_EXTRA_1_ITEM' || (params.total_items === params.recipients + 1 && params.possible_rem <= params.total_items - params.recipients && params.impossible_rem > params.total_items - params.recipients && params.impossible_share > params.total_items - params.recipients + 1)",
+          "mode !== 'DIST_EXTRA_2_ITEMS' || (params.total_items === params.recipients + 2 && params.possible_rem <= params.total_items - params.recipients && params.impossible_rem > params.total_items - params.recipients)"
+        ],
+        "solver_spec": {
+          "type": "CONSTRAINED_DISTRIBUTION_BOUNDS_SOLVER",
+          "steps": [
+            "Duyệt toàn bộ nghiệm nguyên dương (x1..xk >= 1) thỏa mãn tổng số vật đã phát <= total_items",
+            "Tính miền giá trị khả dĩ của phần còn lại [0, total_items - recipients] và số vật tối đa một người nhận là total_items - recipients + 1",
+            "Đồng bộ blanks[] theo sub_mode: DIST_EXTRA_1_ITEM xuất [ai_cung_co, ban_vuot_moc, con_kha_di, con_vuot_moc]; DIST_EXTRA_2_ITEMS xuất [ai_cung_co, con_it_nhat_0, con_kha_di, con_vuot_moc]"
+          ],
+          "invariant": "solution.exhaustive_distribution_verified === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_DISTRIBUTION_REMAINDER_BOUND_ERROR",
+          "mode_id": "DIST_EXTRA_1_ITEM",
+          "rule_js": "student.map.con_vuot_moc === 'co_the' || student.map.ban_vuot_moc === 'co_the'",
+          "feedback_vi": "Vì bạn nào cũng phải nhận ít nhất 1 vật nên số vật đã chia tối thiểu bằng số bạn; số vật còn lại trong giỏ không thể vượt quá phần chênh lệch đó đâu nhé."
+        },
+        {
+          "code": "PROB_DISTRIBUTION_EXTRA2_BOUND_ERROR",
+          "mode_id": "DIST_EXTRA_2_ITEMS",
+          "rule_js": "student.map.con_vuot_moc === 'co_the' || student.map.con_kha_di === 'khong_the'",
+          "feedback_vi": "Hãy trừ đi số đồ vật tối thiểu phải chia (mỗi bạn 1 phần) để biết trong giỏ còn lại nhiều nhất bao nhiêu đồ vật nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_18",
+      "name": "Hoàn thiện & Tự đặt câu mô tả tình huống mở bằng 3 từ Chắc chắn, Có thể, Không thể (tự động Web + rubric A4)",
+      "level": "LV2",
+      "pedagogy_goal": "Ghép đúng ba từ khóa Chắc chắn, Có thể, Không thể vào ba câu mô tả bối cảnh tranh hoặc đời sống, kết hợp hướng dẫn tự đặt câu trên giấy A4",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PROBABILITY_EXPERIMENT_LAB"
+      },
+      "prompt_template": "Quan sát bối cảnh dưới đây rồi chọn đúng từ Chắc chắn, Có thể hoặc Không thể hoàn thiện cả ba câu:",
+      "example_mode_id": "SCENE_3SENTENCES_COMPLETE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PROBABILITY_EXPERIMENT_LAB",
+        "variantId": "D10_18",
+        "prompt": "Chọn đúng 1 trong 3 từ khóa để điền vào mỗi câu mô tả bức tranh trận đấu bóng đá:",
+        "data": {
+          "mode": "OPEN_SENTENCE_COMPLETION",
+          "sceneLabel": "Trận đấu bóng đá trên sân cỏ",
+          "sentences": [
+            {
+              "id": "cau_1",
+              "text": "Cầu thủ số 10 đang chuẩn bị sút bóng: cầu thủ số 10 ... sút bóng vào lưới."
+            },
+            {
+              "id": "cau_2",
+              "text": "Quả bóng trên sân cỏ ... tự bay lên Mặt Trăng."
+            },
+            {
+              "id": "cau_3",
+              "text": "Đội ghi được nhiều bàn thắng hơn ... giành chiến thắng."
+            }
+          ],
+          "tierOptions": [
+            {
+              "id": "chac_chan",
+              "label": "Chắc chắn"
+            },
+            {
+              "id": "co_the",
+              "label": "Có thể"
+            },
+            {
+              "id": "khong_the",
+              "label": "Không thể"
+            }
+          ],
+          "a4RubricHints": [
+            "Tự viết đủ 3 câu có sử dụng lần lượt các từ: chắc chắn, có thể, không thể",
+            "Mỗi câu đúng ngữ pháp tiếng Việt lớp 2 và hợp logic với bối cảnh tranh"
+          ],
+          "blanks": [
+            {
+              "id": "cau_1",
+              "label": "Câu 1"
+            },
+            {
+              "id": "cau_2",
+              "label": "Câu 2"
+            },
+            {
+              "id": "cau_3",
+              "label": "Câu 3"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cau_1:co_the,cau_2:khong_the,cau_3:chac_chan",
+        "solution_prompt_template": "Câu 1 chưa biết trước kết quả cú sút nên chọn 'Có thể'; Câu 2 trái thực tế nên chọn 'Không thể'; Câu 3 đúng theo luật thi đấu nên chọn 'Chắc chắn'."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SCENE_3SENTENCES_COMPLETE",
+            "params": {
+              "scene_vi": [
+                "trận đấu bóng đá trên sân cỏ",
+                "buổi dã ngoại ở công viên"
+              ],
+              "c1_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "c2_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "c3_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ]
+            },
+            "prompt_template": "Quan sát tranh về {scene_vi} và hoàn thiện 3 câu mô tả bằng các từ Chắc chắn, Có thể, Không thể:",
+            "answer_formula": "'cau_1:' + params.c1_ans + ',cau_2:' + params.c2_ans + ',cau_3:' + params.c3_ans"
+          },
+          {
+            "mode_id": "DAILY_EVENT_3SENTENCES_COMPLETE",
+            "params": {
+              "topic_vi": [
+                "thời tiết và lịch trong tuần",
+                "hoạt động ở trường học"
+              ],
+              "c1_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "c2_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ],
+              "c3_ans": [
+                "chac_chan",
+                "co_the",
+                "khong_the"
+              ]
+            },
+            "prompt_template": "Đọc 3 câu về chủ đề {topic_vi} và điền đúng 3 từ Chắc chắn, Có thể, Không thể vào chỗ chấm:",
+            "answer_formula": "'cau_1:' + params.c1_ans + ',cau_2:' + params.c2_ans + ',cau_3:' + params.c3_ans"
+          }
+        ],
+        "constraints": [
+          "params.c1_ans !== params.c2_ans && params.c2_ans !== params.c3_ans && params.c1_ans !== params.c3_ans"
+        ],
+        "solver_spec": {
+          "type": "THREE_TIER_SENTENCE_SLOT_VERIFIER",
+          "steps": [
+            "Chọn bộ 3 câu trong cùng một bối cảnh tranh hoặc đời sống sao cho đáp án của 3 câu là một hoán vị của {chac_chan, co_the, khong_the}",
+            "Đính kèm hướng dẫn a4RubricHints cho nhiệm vụ tự đặt câu mở rộng trên giấy A4",
+            "Đồng bộ blanks[] gồm [cau_1, cau_2, cau_3] cho cả hai sub_modes"
+          ],
+          "invariant": "solution.uses_all_three_keywords === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "PROB_SCENE_SENTENCE_CERTAIN_TRAP",
+          "mode_id": "SCENE_3SENTENCES_COMPLETE",
+          "rule_js": "(params.c1_ans === 'co_the' && student.map.cau_1 === 'chac_chan') || (params.c2_ans === 'co_the' && student.map.cau_2 === 'chac_chan') || (params.c3_ans === 'co_the' && student.map.cau_3 === 'chac_chan')",
+          "feedback_vi": "Sự việc mới chuẩn bị diễn ra và chưa biết trước kết quả thì phải dùng từ 'Có thể', không dùng 'Chắc chắn' nhé."
+        },
+        {
+          "code": "PROB_DAILY_SENTENCE_SWAPPED",
+          "mode_id": "DAILY_EVENT_3SENTENCES_COMPLETE",
+          "rule_js": "(params.c2_ans === 'co_the' && student.map.cau_2 === 'chac_chan') || (params.c3_ans === 'khong_the' && student.map.cau_3 === 'co_the') || (params.c1_ans === 'chac_chan' && student.map.cau_1 === 'co_the')",
+          "feedback_vi": "Em đọc kỹ lại từng câu để phân biệt điều luôn đúng ('Chắc chắn'), điều chưa biết trước ('Có thể') và điều vô lý ('Không thể') nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_19",
+      "name": "Kiểm toán & Sửa lỗi sai đối chiếu Bảng kiểm đếm ↔ Biểu đồ tranh",
+      "level": "LV3",
+      "pedagogy_goal": "So khớp từng nhóm giữa bảng số liệu chuẩn và biểu đồ tranh đã vẽ sẵn để phát hiện duy nhất một cột bị vẽ sai số biểu tượng và sửa lại cho đúng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PICTOGRAPH_STUDIO_BOARD"
+      },
+      "prompt_template": "Đối chiếu bảng kiểm đếm với biểu đồ tranh đã vẽ sẵn, tìm cột bị vẽ sai và điền số hình đúng cần sửa:",
+      "example_mode_id": "SPOT_AND_FIX_1TO1_MISMATCH",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PICTOGRAPH_STUDIO_BOARD",
+        "variantId": "D10_19",
+        "prompt": "So sánh bảng số liệu đúng với biểu đồ tranh (1 hình = 1 con) rồi chọn cột vẽ sai và nhập số hình đúng của cột đó:",
+        "data": {
+          "mode": "AUDIT_PICTOGRAPH_VS_TABLE",
+          "title": "Kiểm tra biểu đồ tranh số thú cưng của lớp 2A",
+          "iconValue": 1,
+          "usesHalfIcon": false,
+          "tableRows": [
+            {
+              "id": "cho",
+              "label": "Chó",
+              "tableCount": 7,
+              "drawnIcons": 7
+            },
+            {
+              "id": "meo",
+              "label": "Mèo",
+              "tableCount": 5,
+              "drawnIcons": 4
+            },
+            {
+              "id": "ca",
+              "label": "Cá cảnh",
+              "tableCount": 6,
+              "drawnIcons": 6
+            }
+          ],
+          "columnOptions": [
+            {
+              "id": "cho",
+              "label": "Cột Chó"
+            },
+            {
+              "id": "meo",
+              "label": "Cột Mèo"
+            },
+            {
+              "id": "ca",
+              "label": "Cột Cá cảnh"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "cot_sai",
+              "label": "Cột bị vẽ sai"
+            },
+            {
+              "id": "so_hinh_dung",
+              "label": "Số hình đúng của cột đó"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cot_sai:meo,so_hinh_dung:5",
+        "solution_prompt_template": "Đối chiếu từng cột: Chó (7 = 7) đúng, Cá cảnh (6 = 6) đúng, riêng cột Mèo bảng ghi 5 nhưng biểu đồ mới vẽ 4 hình nên cột Mèo bị sai và cần sửa thành 5 hình."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SPOT_AND_FIX_1TO1_MISMATCH",
+            "params": {
+              "wrong_col_id": [
+                "cho",
+                "meo",
+                "ca"
+              ],
+              "correct_icons": {
+                "min": 4,
+                "max": 10
+              },
+              "drawn_icons": {
+                "min": 3,
+                "max": 11
+              }
+            },
+            "prompt_template": "Đối chiếu bảng kiểm đếm với biểu đồ tranh tỉ lệ 1 : 1, chỉ ra cột vẽ sai và nhập số hình đúng cần vẽ ở cột đó:",
+            "answer_formula": "'cot_sai:' + params.wrong_col_id + ',so_hinh_dung:' + params.correct_icons"
+          },
+          {
+            "mode_id": "SPOT_AND_FIX_SCALED_MISMATCH",
+            "params": {
+              "scale": [
+                2,
+                5
+              ],
+              "wrong_col_id": [
+                "to_1",
+                "to_2",
+                "to_3"
+              ],
+              "correct_icons": {
+                "min": 2,
+                "max": 7
+              },
+              "drawn_icons": {
+                "min": 1,
+                "max": 8
+              }
+            },
+            "prompt_template": "Đối chiếu bảng số liệu với biểu đồ tranh tỉ lệ 1 : {scale}, chỉ ra cột vẽ sai và nhập số biểu tượng đúng của cột đó:",
+            "answer_formula": "'cot_sai:' + params.wrong_col_id + ',so_hinh_dung:' + params.correct_icons"
+          }
+        ],
+        "constraints": [
+          "params.drawn_icons !== params.correct_icons",
+          "mode !== 'SPOT_AND_FIX_1TO1_MISMATCH' || (Math.abs(params.drawn_icons - params.correct_icons) <= 2)",
+          "mode !== 'SPOT_AND_FIX_SCALED_MISMATCH' || (params.scale === 2 || params.scale === 5)"
+        ],
+        "solver_spec": {
+          "type": "PICTOGRAPH_TABLE_AUDIT_SOLVER",
+          "steps": [
+            "Sinh bảng kiểm đếm 3 cột và biểu đồ tranh tương ứng sao cho có duy nhất 1 cột bị lệch số biểu tượng (solution.exactly_one_mismatched_column === true)",
+            "Ở chế độ tỉ lệ 1 : 2 hoặc 1 : 5 bảo đảm mọi giá trị trong bảng đều chia hết cho scale để số hình đúng là số tự nhiên",
+            "Đồng bộ blanks[] gồm [cot_sai, so_hinh_dung] cho cả hai sub_modes"
+          ],
+          "invariant": "solution.exactly_one_mismatched_column === true && solution.uses_half_icon === false"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "AUDIT_ENTERED_DRAWN_WRONG_COUNT",
+          "mode_id": "SPOT_AND_FIX_1TO1_MISMATCH",
+          "rule_js": "Number(student.map.so_hinh_dung) === params.drawn_icons",
+          "feedback_vi": "Đó là số hình đang bị vẽ sai trên biểu đồ! Em hãy nhìn lại bảng kiểm đếm chuẩn để nhập số hình đúng cần sửa nhé."
+        },
+        {
+          "code": "AUDIT_ENTERED_RAW_VALUE_INSTEAD_OF_ICONS",
+          "mode_id": "SPOT_AND_FIX_SCALED_MISMATCH",
+          "rule_js": "Number(student.map.so_hinh_dung) === params.correct_icons * params.scale",
+          "feedback_vi": "Đề bài hỏi số biểu tượng cần vẽ theo tỉ lệ của biểu đồ, không phải số liệu thô trong bảng! Em chia cho giá trị 1 biểu tượng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D10_20",
+      "name": "Bài toán ngược Xác suất — Chọn hộp thỏa mãn nhãn khả năng cho trước",
+      "level": "LV3",
+      "pedagogy_goal": "Suy luận ngược từ yêu cầu khả năng (Chắc chắn, Có thể, Không thể khi rút 1 vật hoặc rút đồng thời 2 vật) để chọn đúng hộp đồ vật tương ứng",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PROBABILITY_EXPERIMENT_LAB"
+      },
+      "prompt_template": "Quan sát đồ vật trong ba chiếc hộp rồi chọn đúng chiếc hộp thỏa mãn từng yêu cầu khả năng:",
+      "example_mode_id": "MATCH_TIER_TO_3BOXES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PROBABILITY_EXPERIMENT_LAB",
+        "variantId": "D10_20",
+        "prompt": "Muốn lấy 1 quả bóng xanh ở từng mức Chắc chắn, Có thể hoặc Không thể, em cần chọn chiếc hộp nào?",
+        "data": {
+          "mode": "REVERSE_TARGET_PROB_BOX",
+          "targetItem": "bóng xanh",
+          "boxes": [
+            {
+              "id": "hop_a",
+              "label": "Hộp A",
+              "items": [
+                {
+                  "kind": "bóng đỏ",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "id": "hop_b",
+              "label": "Hộp B",
+              "items": [
+                {
+                  "kind": "bóng xanh",
+                  "count": 2
+                },
+                {
+                  "kind": "bóng đỏ",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "id": "hop_c",
+              "label": "Hộp C",
+              "items": [
+                {
+                  "kind": "bóng xanh",
+                  "count": 4
+                }
+              ]
+            }
+          ],
+          "boxOptions": [
+            {
+              "id": "hop_a",
+              "label": "Hộp A"
+            },
+            {
+              "id": "hop_b",
+              "label": "Hộp B"
+            },
+            {
+              "id": "hop_c",
+              "label": "Hộp C"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "hop_chac_chan",
+              "label": "Chắc chắn lấy được bóng xanh"
+            },
+            {
+              "id": "hop_co_the",
+              "label": "Có thể lấy được bóng xanh"
+            },
+            {
+              "id": "hop_khong_the",
+              "label": "Không thể lấy được bóng xanh"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "hop_chac_chan:hop_c,hop_co_the:hop_b,hop_khong_the:hop_a",
+        "solution_prompt_template": "Hộp C chỉ toàn bóng xanh nên Chắc chắn; Hộp B có cả xanh và đỏ nên Có thể; Hộp A chỉ toàn bóng đỏ nên Không thể lấy được bóng xanh."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_TIER_TO_3BOXES",
+            "params": {
+              "certain_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ],
+              "possible_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ],
+              "impossible_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ],
+              "target_item_vi": [
+                "bóng xanh",
+                "bi vàng",
+                "kẹo dâu"
+              ]
+            },
+            "prompt_template": "Chọn đúng hộp tương ứng với mỗi yêu cầu Chắc chắn, Có thể, Không thể khi rút ngẫu nhiên 1 {target_item_vi}:",
+            "answer_formula": "'hop_chac_chan:' + params.certain_box + ',hop_co_the:' + params.possible_box + ',hop_khong_the:' + params.impossible_box"
+          },
+          {
+            "mode_id": "PICK_BOX_FOR_DRAW2_CERTAIN",
+            "params": {
+              "certain_draw2_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ],
+              "mixed_trap_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ],
+              "impossible_draw2_box": [
+                "hop_a",
+                "hop_b",
+                "hop_c"
+              ]
+            },
+            "prompt_template": "Khi lấy cùng lúc 2 quả bóng, chọn hộp giúp Chắc chắn có ít nhất 1 bóng xanh và hộp Không thể có bóng xanh:",
+            "answer_formula": "'hop_chac_chan_2:' + params.certain_draw2_box + ',hop_khong_the_2:' + params.impossible_draw2_box"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MATCH_TIER_TO_3BOXES' || (params.certain_box !== params.possible_box && params.possible_box !== params.impossible_box && params.certain_box !== params.impossible_box)",
+          "mode !== 'PICK_BOX_FOR_DRAW2_CERTAIN' || (params.certain_draw2_box !== params.mixed_trap_box && params.certain_draw2_box !== params.impossible_draw2_box && params.mixed_trap_box !== params.impossible_draw2_box)"
+        ],
+        "solver_spec": {
+          "type": "REVERSE_PROBABILITY_BOX_SOLVER",
+          "steps": [
+            "Ở chế độ MATCH_TIER_TO_3BOXES tạo đúng 1 hộp thuần vật đích, 1 hộp hỗn hợp và 1 hộp không chứa vật đích rồi xáo trộn thứ tự nhãn A/B/C",
+            "Ở chế độ PICK_BOX_FOR_DRAW2_CERTAIN tạo 1 hộp chỉ có 1 bóng đỏ kèm bóng xanh (rút 2 chắc chắn có xanh), 1 hộp có >= 2 bóng đỏ kèm bóng xanh (bẫy Có thể), và 1 hộp toàn bóng đỏ (Không thể)",
+            "Đồng bộ blanks[] theo sub_mode: MATCH_TIER_TO_3BOXES xuất [hop_chac_chan, hop_co_the, hop_khong_the]; PICK_BOX_FOR_DRAW2_CERTAIN xuất [hop_chac_chan_2, hop_khong_the_2]"
+          ],
+          "invariant": "solution.unique_box_per_requirement === true"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "REVERSE_PROB_SWAPPED_CERTAIN_POSSIBLE",
+          "mode_id": "MATCH_TIER_TO_3BOXES",
+          "rule_js": "student.map.hop_chac_chan === params.possible_box || student.map.hop_co_the === params.certain_box",
+          "feedback_vi": "Hộp hỗn hợp hai màu chỉ cho khả năng 'Có thể'; muốn 'Chắc chắn' rút được vật đích thì trong hộp chỉ được chứa duy nhất loại đó nhé."
+        },
+        {
+          "code": "REVERSE_PROB_DRAW2_PICKED_2RED_TRAP_BOX",
+          "mode_id": "PICK_BOX_FOR_DRAW2_CERTAIN",
+          "rule_js": "student.map.hop_chac_chan_2 === params.mixed_trap_box",
+          "feedback_vi": "Hộp em chọn có từ 2 quả bóng màu khác trở lên nên khi lấy 2 quả vẫn có thể rút trúng cả 2 quả màu khác đó! Hãy chọn hộp chỉ có tối đa 1 quả màu khác nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    },
+    {
+      "symbol": "1 : 1",
+      "read_as": "tỉ lệ một một"
+    },
+    {
+      "symbol": "1 : 2",
+      "read_as": "tỉ lệ một hai"
+    },
+    {
+      "symbol": "1 : 5",
+      "read_as": "tỉ lệ một năm"
+    },
+    {
+      "symbol": "1 : 10",
+      "read_as": "một hình ứng với mười đơn vị"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "+",
+      "read_as": "cộng"
+    },
+    {
+      "symbol": "-",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "Chắc chắn",
+      "read_as": "chắc chắn"
+    },
+    {
+      "symbol": "Có thể",
+      "read_as": "có thể"
+    },
+    {
+      "symbol": "Không thể",
+      "read_as": "không thể"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D10_01_PASS",
+      "variant_id": "D10_01",
+      "mode_id": "CLASSIFY_BY_TYPE",
+      "example_params": {
+        "group_count": 3,
+        "item_count": 5,
+        "criterion_vi": "loại dụng cụ thể thao",
+        "sample_item_id": "item_4",
+        "wrong_bucket_id": "qua_cau"
+      },
+      "student_input": "item_1:qua_bong,item_2:soi_day,item_3:qua_cau,item_4:qua_bong,item_5:qua_cau",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_01_FAIL_WRONG_BUCKET",
+      "variant_id": "D10_01",
+      "mode_id": "CLASSIFY_BY_TYPE",
+      "example_params": {
+        "group_count": 3,
+        "item_count": 5,
+        "criterion_vi": "loại dụng cụ thể thao",
+        "sample_item_id": "item_4",
+        "wrong_bucket_id": "qua_cau"
+      },
+      "student_input": "item_1:qua_bong,item_2:soi_day,item_3:qua_cau,item_4:qua_cau,item_5:qua_cau",
+      "expected_grade": false,
+      "expected_hook": "CLASSIFY_MERGED_WRONG_TYPE"
+    },
+    {
+      "id": "TV_D10_02_PASS",
+      "variant_id": "D10_02",
+      "mode_id": "COUNT_3GROUPS_TOTAL",
+      "example_params": {
+        "g1_count": 6,
+        "g2_count": 5,
+        "g3_count": 8,
+        "scene_topic_vi": "các viên sỏi hình khối"
+      },
+      "student_input": "cau:8,lap_phuong:6,tong:19,tru:5",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_02_FAIL_SUM_MISMATCH",
+      "variant_id": "D10_02",
+      "mode_id": "COUNT_3GROUPS_TOTAL",
+      "example_params": {
+        "g1_count": 6,
+        "g2_count": 5,
+        "g3_count": 8,
+        "scene_topic_vi": "các viên sỏi hình khối"
+      },
+      "student_input": "cau:8,lap_phuong:6,tong:18,tru:5",
+      "expected_grade": false,
+      "expected_hook": "COUNT_3G_TOTAL_MISMATCH"
+    },
+    {
+      "id": "TV_D10_03_PASS",
+      "variant_id": "D10_03",
+      "mode_id": "TALLY5_TO_NUMBER",
+      "example_params": {
+        "b_nang": 2,
+        "s_nang": 2,
+        "b_may": 2,
+        "s_may": 0,
+        "b_mua": 1,
+        "s_mua": 3,
+        "total_days": 30
+      },
+      "student_input": "may:10,mua:8,nang:12",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_03_FAIL_BUNDLE_AS_4",
+      "variant_id": "D10_03",
+      "mode_id": "TALLY5_TO_NUMBER",
+      "example_params": {
+        "b_nang": 2,
+        "s_nang": 2,
+        "b_may": 2,
+        "s_may": 0,
+        "b_mua": 1,
+        "s_mua": 3,
+        "total_days": 30
+      },
+      "student_input": "may:8,mua:7,nang:10",
+      "expected_grade": false,
+      "expected_hook": "TALLY_BUNDLE_COUNTED_AS_4"
+    },
+    {
+      "id": "TV_D10_04_PASS",
+      "variant_id": "D10_04",
+      "mode_id": "LOOKUP_EXTREMES_PV100",
+      "example_params": {
+        "v0": 25,
+        "v1": 14,
+        "v2": 21,
+        "v3": 10,
+        "max_id": "CD10",
+        "min_id": "CD13"
+      },
+      "student_input": "it_nhat:CD13,nhieu_nhat:CD10",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_04_FAIL_SWAPPED",
+      "variant_id": "D10_04",
+      "mode_id": "LOOKUP_EXTREMES_PV100",
+      "example_params": {
+        "v0": 25,
+        "v1": 14,
+        "v2": 21,
+        "v3": 10,
+        "max_id": "CD10",
+        "min_id": "CD13"
+      },
+      "student_input": "it_nhat:CD10,nhieu_nhat:CD13",
+      "expected_grade": false,
+      "expected_hook": "DOCUMENT_TABLE_SWAPPED_MAX_MIN"
+    },
+    {
+      "id": "TV_D10_05_PASS",
+      "variant_id": "D10_05",
+      "mode_id": "SURVEY_3OPT_COLOR_SPORT",
+      "example_params": {
+        "c_do": 2,
+        "c_vang": 2,
+        "c_xanh": 3,
+        "group_size": 7,
+        "max_color_id": "xanh"
+      },
+      "student_input": "do:2,nhieu_nhat:xanh,vang:2,xanh:3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_05_FAIL_SUM_MISMATCH",
+      "variant_id": "D10_05",
+      "mode_id": "SURVEY_3OPT_COLOR_SPORT",
+      "example_params": {
+        "c_do": 2,
+        "c_vang": 2,
+        "c_xanh": 3,
+        "group_size": 7,
+        "max_color_id": "xanh"
+      },
+      "student_input": "do:2,nhieu_nhat:xanh,vang:1,xanh:3",
+      "expected_grade": false,
+      "expected_hook": "SURVEY_3OPT_SUM_MISMATCH"
+    },
+    {
+      "id": "TV_D10_06_PASS",
+      "variant_id": "D10_06",
+      "mode_id": "PICTO_1TO1_4ROWS",
+      "example_params": {
+        "c_vuong": 6,
+        "c_tron": 8,
+        "c_tam_giac": 4,
+        "c_chu_nhat": 5
+      },
+      "student_input": "chu_nhat:5,tam_giac:4,tron:8,vuong:6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_06_FAIL_OFF_BY_ONE",
+      "variant_id": "D10_06",
+      "mode_id": "PICTO_1TO1_4ROWS",
+      "example_params": {
+        "c_vuong": 6,
+        "c_tron": 8,
+        "c_tam_giac": 4,
+        "c_chu_nhat": 5
+      },
+      "student_input": "chu_nhat:5,tam_giac:4,tron:7,vuong:6",
+      "expected_grade": false,
+      "expected_hook": "PICTO_1TO1_4R_OFF_BY_ONE"
+    },
+    {
+      "id": "TV_D10_07_PASS",
+      "variant_id": "D10_07",
+      "mode_id": "MIXED_TEN_BAGS_AND_SINGLES",
+      "example_params": {
+        "cam_bags": 3,
+        "cam_singles": 6,
+        "tao_bags": 5,
+        "tao_singles": 0,
+        "xoai_bags": 4,
+        "xoai_singles": 2
+      },
+      "student_input": "cam:36,tao:50,xoai:42",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_07_FAIL_RAW_ADD",
+      "variant_id": "D10_07",
+      "mode_id": "MIXED_TEN_BAGS_AND_SINGLES",
+      "example_params": {
+        "cam_bags": 3,
+        "cam_singles": 6,
+        "tao_bags": 5,
+        "tao_singles": 0,
+        "xoai_bags": 4,
+        "xoai_singles": 2
+      },
+      "student_input": "cam:9,tao:5,xoai:6",
+      "expected_grade": false,
+      "expected_hook": "PICTO_MIXED_TENS_AND_SINGLES_ADDED_RAW"
+    },
+    {
+      "id": "TV_D10_08_PASS",
+      "variant_id": "D10_08",
+      "mode_id": "COMPARE_EXTREMES_WITH_TIE",
+      "example_params": {
+        "max_val": 6,
+        "tie_val": 4,
+        "min_val": 2,
+        "max_id": "xanh",
+        "min_id": "tim",
+        "tie_pair_id": "do_vang",
+        "wrong_pair_id": "xanh_tim"
+      },
+      "student_input": "bang_nhau:do_vang,it_nhat:tim,nhieu_nhat:xanh",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_08_FAIL_MISSED_TIE",
+      "variant_id": "D10_08",
+      "mode_id": "COMPARE_EXTREMES_WITH_TIE",
+      "example_params": {
+        "max_val": 6,
+        "tie_val": 4,
+        "min_val": 2,
+        "max_id": "xanh",
+        "min_id": "tim",
+        "tie_pair_id": "do_vang",
+        "wrong_pair_id": "xanh_tim"
+      },
+      "student_input": "bang_nhau:xanh_tim,it_nhat:tim,nhieu_nhat:xanh",
+      "expected_grade": false,
+      "expected_hook": "PICTO_MISSED_TIE_PAIR"
+    },
+    {
+      "id": "TV_D10_09_PASS",
+      "variant_id": "D10_09",
+      "mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+      "example_params": {
+        "v_hong": 6,
+        "v_cuc": 4,
+        "v_hd": 10,
+        "target_sum": 16,
+        "target_pair_id": "hong_hd",
+        "wrong_pair_id": "cuc_hd"
+      },
+      "student_input": "cap_tong:hong_hd,hon_kem:2,tong_tat_ca:20",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_09_FAIL_WRONG_PAIR",
+      "variant_id": "D10_09",
+      "mode_id": "CALC_SUM_DIFF_TARGET_PAIR_1TO1",
+      "example_params": {
+        "v_hong": 6,
+        "v_cuc": 4,
+        "v_hd": 10,
+        "target_sum": 16,
+        "target_pair_id": "hong_hd",
+        "wrong_pair_id": "cuc_hd"
+      },
+      "student_input": "cap_tong:cuc_hd,hon_kem:2,tong_tat_ca:20",
+      "expected_grade": false,
+      "expected_hook": "PICTO_TARGET_PAIR_SUM_MISMATCH"
+    },
+    {
+      "id": "TV_D10_10_PASS",
+      "variant_id": "D10_10",
+      "mode_id": "WATER_QUOTA_2L_8CUPS",
+      "example_params": {
+        "cups_per_liter": 4,
+        "target_liters": 2,
+        "linh_cups": 6,
+        "nam_cups": 8,
+        "mai_cups": 10
+      },
+      "student_input": "Linh:chua_du,Mai:nhieu_hon,Nam:du",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_10_FAIL_1L_QUOTA",
+      "variant_id": "D10_10",
+      "mode_id": "WATER_QUOTA_2L_8CUPS",
+      "example_params": {
+        "cups_per_liter": 4,
+        "target_liters": 2,
+        "linh_cups": 6,
+        "nam_cups": 8,
+        "mai_cups": 10
+      },
+      "student_input": "Linh:nhieu_hon,Mai:nhieu_hon,Nam:nhieu_hon",
+      "expected_grade": false,
+      "expected_hook": "PICTO_QUOTA_USED_1L_INSTEAD_OF_2L"
+    },
+    {
+      "id": "TV_D10_11_PASS",
+      "variant_id": "D10_11",
+      "mode_id": "ADD_MISSING_DOTS_1TO1",
+      "example_params": {
+        "t_tho": 8,
+        "d_tho": 6,
+        "t_rua": 5,
+        "d_rua": 5,
+        "t_soc": 6,
+        "d_soc": 5
+      },
+      "student_input": "rua:0,soc:1,tho:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_11_FAIL_TOTAL_TRAP",
+      "variant_id": "D10_11",
+      "mode_id": "ADD_MISSING_DOTS_1TO1",
+      "example_params": {
+        "t_tho": 8,
+        "d_tho": 6,
+        "t_rua": 5,
+        "d_rua": 5,
+        "t_soc": 6,
+        "d_soc": 5
+      },
+      "student_input": "rua:5,soc:6,tho:8",
+      "expected_grade": false,
+      "expected_hook": "PICTO_DREW_TOTAL_INSTEAD_OF_MISSING_DIFF"
+    },
+    {
+      "id": "TV_D10_12_PASS",
+      "variant_id": "D10_12",
+      "mode_id": "WEATHER_2WEEKS_14DAYS",
+      "example_params": {
+        "c_nang": 5,
+        "c_gio": 2,
+        "c_may": 3,
+        "c_mua": 4,
+        "days_total": 14,
+        "max_weather_id": "nang"
+      },
+      "student_input": "gio:2,may:3,mua:4,nang:5,nhieu_nhat:nang,tong_ngay:14",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_12_FAIL_SUM_NOT_14",
+      "variant_id": "D10_12",
+      "mode_id": "WEATHER_2WEEKS_14DAYS",
+      "example_params": {
+        "c_nang": 5,
+        "c_gio": 2,
+        "c_may": 3,
+        "c_mua": 4,
+        "days_total": 14,
+        "max_weather_id": "nang"
+      },
+      "student_input": "gio:2,may:3,mua:4,nang:4,nhieu_nhat:nang,tong_ngay:13",
+      "expected_grade": false,
+      "expected_hook": "PIPELINE_WEATHER_TOTAL_NOT_14"
+    },
+    {
+      "id": "TV_D10_13_PASS",
+      "variant_id": "D10_13",
+      "mode_id": "VISUAL_SPORT_SCENE",
+      "example_params": {
+        "case_id": "GOAL_KEEPER_SAME_SIDE",
+        "scene_desc_vi": "Quả bóng đang bay vào góc khung thành và thủ môn cũng đổ người về hướng đó"
+      },
+      "student_input": "B",
+      "selected_value": "CO_THE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_13_FAIL_CERTAIN_TRAP",
+      "variant_id": "D10_13",
+      "mode_id": "VISUAL_SPORT_SCENE",
+      "example_params": {
+        "case_id": "GOAL_KEEPER_SAME_SIDE",
+        "scene_desc_vi": "Quả bóng đang bay vào góc khung thành và thủ môn cũng đổ người về hướng đó"
+      },
+      "student_input": "A",
+      "selected_value": "CHAC_CHAN",
+      "expected_grade": false,
+      "expected_hook": "PROB_VISUAL_CONFUSED_TIER"
+    },
+    {
+      "id": "TV_D10_14_PASS",
+      "variant_id": "D10_14",
+      "mode_id": "PARALLEL_3BOXES_ALL_TIERS",
+      "example_params": {
+        "mai_tier": "co_the",
+        "nam_tier": "khong_the",
+        "viet_tier": "chac_chan",
+        "box_size": 3,
+        "target_item_vi": "bút chì"
+      },
+      "student_input": "Mai:co_the,Nam:khong_the,Viet:chac_chan",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_14_FAIL_PURE_BOX_POSSIBLE",
+      "variant_id": "D10_14",
+      "mode_id": "PARALLEL_3BOXES_ALL_TIERS",
+      "example_params": {
+        "mai_tier": "co_the",
+        "nam_tier": "khong_the",
+        "viet_tier": "chac_chan",
+        "box_size": 3,
+        "target_item_vi": "bút chì"
+      },
+      "student_input": "Mai:co_the,Nam:khong_the,Viet:co_the",
+      "expected_grade": false,
+      "expected_hook": "PROB_PURE_BOX_MARKED_POSSIBLE"
+    },
+    {
+      "id": "TV_D10_15_PASS",
+      "variant_id": "D10_15",
+      "mode_id": "DICE_6_FACES_BOUNDARY",
+      "example_params": {
+        "case_id": "DICE_LT_7",
+        "event_vi": "ít hơn 7 chấm"
+      },
+      "student_input": "A",
+      "selected_value": "CHAC_CHAN",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_15_FAIL_BOUNDARY_TRAP",
+      "variant_id": "D10_15",
+      "mode_id": "DICE_6_FACES_BOUNDARY",
+      "example_params": {
+        "case_id": "DICE_LT_7",
+        "event_vi": "ít hơn 7 chấm"
+      },
+      "student_input": "B",
+      "selected_value": "CO_THE",
+      "expected_grade": false,
+      "expected_hook": "PROB_DICE_BOUNDARY_CONFUSED"
+    },
+    {
+      "id": "TV_D10_16_PASS",
+      "variant_id": "D10_16",
+      "mode_id": "DIRICHLET_2COLORS_DRAW2",
+      "example_params": {
+        "c_xanh": 2,
+        "c_do": 1
+      },
+      "student_input": "ca_2_do:khong_the,ca_2_xanh:co_the,it_nhat_1_xanh:chac_chan",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_16_FAIL_PIGEONHOLE",
+      "variant_id": "D10_16",
+      "mode_id": "DIRICHLET_2COLORS_DRAW2",
+      "example_params": {
+        "c_xanh": 2,
+        "c_do": 1
+      },
+      "student_input": "ca_2_do:khong_the,ca_2_xanh:co_the,it_nhat_1_xanh:co_the",
+      "expected_grade": false,
+      "expected_hook": "PROB_DIRICHLET_2DRAW_MISSED_PIGEONHOLE"
+    },
+    {
+      "id": "TV_D10_17_PASS",
+      "variant_id": "D10_17",
+      "mode_id": "DIST_EXTRA_1_ITEM",
+      "example_params": {
+        "recipients": 4,
+        "total_items": 5,
+        "impossible_rem": 2,
+        "possible_rem": 1,
+        "impossible_share": 4
+      },
+      "student_input": "ai_cung_co:chac_chan,ban_vuot_moc:khong_the,con_kha_di:co_the,con_vuot_moc:khong_the",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_17_FAIL_REM2_TRAP",
+      "variant_id": "D10_17",
+      "mode_id": "DIST_EXTRA_1_ITEM",
+      "example_params": {
+        "recipients": 4,
+        "total_items": 5,
+        "impossible_rem": 2,
+        "possible_rem": 1,
+        "impossible_share": 4
+      },
+      "student_input": "ai_cung_co:chac_chan,ban_vuot_moc:khong_the,con_kha_di:co_the,con_vuot_moc:co_the",
+      "expected_grade": false,
+      "expected_hook": "PROB_DISTRIBUTION_REMAINDER_BOUND_ERROR"
+    },
+    {
+      "id": "TV_D10_18_PASS",
+      "variant_id": "D10_18",
+      "mode_id": "SCENE_3SENTENCES_COMPLETE",
+      "example_params": {
+        "scene_vi": "trận đấu bóng đá trên sân cỏ",
+        "c1_ans": "co_the",
+        "c2_ans": "khong_the",
+        "c3_ans": "chac_chan"
+      },
+      "student_input": "cau_1:co_the,cau_2:khong_the,cau_3:chac_chan",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_18_FAIL_CERTAIN_TRAP",
+      "variant_id": "D10_18",
+      "mode_id": "SCENE_3SENTENCES_COMPLETE",
+      "example_params": {
+        "scene_vi": "trận đấu bóng đá trên sân cỏ",
+        "c1_ans": "co_the",
+        "c2_ans": "khong_the",
+        "c3_ans": "chac_chan"
+      },
+      "student_input": "cau_1:chac_chan,cau_2:khong_the,cau_3:co_the",
+      "expected_grade": false,
+      "expected_hook": "PROB_SCENE_SENTENCE_CERTAIN_TRAP"
+    },
+    {
+      "id": "TV_D10_19_PASS",
+      "variant_id": "D10_19",
+      "mode_id": "SPOT_AND_FIX_1TO1_MISMATCH",
+      "example_params": {
+        "wrong_col_id": "meo",
+        "correct_icons": 5,
+        "drawn_icons": 4
+      },
+      "student_input": "cot_sai:meo,so_hinh_dung:5",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_19_FAIL_ENTERED_DRAWN",
+      "variant_id": "D10_19",
+      "mode_id": "SPOT_AND_FIX_1TO1_MISMATCH",
+      "example_params": {
+        "wrong_col_id": "meo",
+        "correct_icons": 5,
+        "drawn_icons": 4
+      },
+      "student_input": "cot_sai:meo,so_hinh_dung:4",
+      "expected_grade": false,
+      "expected_hook": "AUDIT_ENTERED_DRAWN_WRONG_COUNT"
+    },
+    {
+      "id": "TV_D10_20_PASS",
+      "variant_id": "D10_20",
+      "mode_id": "MATCH_TIER_TO_3BOXES",
+      "example_params": {
+        "certain_box": "hop_c",
+        "possible_box": "hop_b",
+        "impossible_box": "hop_a",
+        "target_item_vi": "bóng xanh"
+      },
+      "student_input": "hop_chac_chan:hop_c,hop_co_the:hop_b,hop_khong_the:hop_a",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D10_20_FAIL_SWAPPED_CERTAIN_POSSIBLE",
+      "variant_id": "D10_20",
+      "mode_id": "MATCH_TIER_TO_3BOXES",
+      "example_params": {
+        "certain_box": "hop_c",
+        "possible_box": "hop_b",
+        "impossible_box": "hop_a",
+        "target_item_vi": "bóng xanh"
+      },
+      "student_input": "hop_chac_chan:hop_b,hop_co_the:hop_c,hop_khong_the:hop_a",
+      "expected_grade": false,
+      "expected_hook": "REVERSE_PROB_SWAPPED_CERTAIN_POSSIBLE"
+    }
+  ]
+}
