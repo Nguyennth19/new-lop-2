@@ -1,0 +1,707 @@
+{
+  "schema_version": "KL_GUARDRAILS_V1.3.1",
+  "spec_compat": "KL_SPEC_V2.1",
+  "doc_version": "KL_SPEC_V2.1.4",
+  "regex_flags": "iu",
+  "grade": 2,
+  "curriculum": "Ket_Noi_Tri_Thuc_Voi_Cuoc_Song",
+  "standard_ref": "CT GDPT 2018 - Thông tư 32/2018/TT-BGDĐT (cập nhật ngữ liệu địa danh 2025–2026)",
+  "group_registry": {
+    "D01": "Đọc, viết, cấu tạo số & Ước lượng (PV 100 & PV 1 000)",
+    "D02": "Tia số, Số liền trước/liền sau, So sánh & Sắp xếp",
+    "D03": "Đặt tính rồi tính cộng/trừ (PV 100 & PV 1 000)",
+    "D04": "Tính nhẩm, Biểu thức 2 dấu & Bảng nhân/chia 2 và 5",
+    "D05": "Tìm thành phần phép tính & Điền số khuyết 1 bước",
+    "D06": "Trắc nghiệm & Xét Đúng/Sai (Đ, S)",
+    "D07": "Nối ghép tương ứng & Tô màu phân loại",
+    "D08": "Nhận dạng, Đếm hình, Quy luật & Đường gấp khúc",
+    "D09": "Đo lường, Đồng hồ, Lịch & Tiền Việt Nam",
+    "D10": "Thu thập, Kiểm đếm, Biểu đồ tranh & Xác suất",
+    "D11": "Giải toán có lời văn (5 mô hình chuẩn)",
+    "D12": "Bài toán ngược, Tổ hợp, Mê cung & Đố vui"
+  },
+  "scope_profiles": {
+    "HK1": {
+      "lessons_kntt": "toan_b01..toan_b36",
+      "kntt_alignment_note": "Theo SGK Toán 2 KNTT Tập 1: Bài 15 học kg, Bài 16 học l, Bài 29 học giờ–phút (đủ mốc 00, 15, 30 phút; riêng D07_11 có thể khóa HK1 ở mốc 0 phút để luyện đổi 24h cơ bản), Bài 30 học ngày–tháng; các đơn vị dm, m, km và tiền Việt Nam (đồng) học ở Tập 2 (Chủ đề 11).",
+      "number_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_ops": [
+        "+",
+        "-"
+      ],
+      "allowed_units": [
+        "cm",
+        "kg",
+        "l",
+        "giờ",
+        "phút",
+        "ngày",
+        "tháng"
+      ],
+      "forbidden_units_hk1": [
+        "dm",
+        "m",
+        "km",
+        "đồng"
+      ],
+      "allowed_clock_minutes": [
+        0,
+        15,
+        30
+      ],
+      "multiplication_tables": [],
+      "max_regroup_count": 1
+    },
+    "HK2": {
+      "lessons_kntt": "toan_b37..toan_b75",
+      "number_range": {
+        "min": 0,
+        "max": 1000
+      },
+      "max_regroup_pv1000": 1,
+      "allowed_ops": [
+        "+",
+        "-",
+        "×",
+        ":"
+      ],
+      "allowed_ops_js": [
+        "+",
+        "-",
+        "*",
+        "/"
+      ],
+      "allowed_units": [
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "l",
+        "giờ",
+        "phút",
+        "ngày",
+        "tháng",
+        "đồng"
+      ],
+      "allowed_vnd_denominations": [
+        100,
+        200,
+        500,
+        1000
+      ],
+      "allowed_clock_minutes": [
+        0,
+        15,
+        30
+      ],
+      "multiplication_tables": [
+        2,
+        5
+      ]
+    }
+  },
+  "textbook_overrides": {
+    "Canh_Dieu": {
+      "HK1_extra_units": [
+        "dm"
+      ],
+      "note": "Bộ Cánh Diều giới thiệu đơn vị dm ở Chương 1 Tập 1 (chỉ dùng tham khảo mở rộng biến thể, không làm lệch trục HK1 của KNTT)."
+    },
+    "Chan_Troi_Sang_Tao": {
+      "HK1_extra_units": [
+        "dm"
+      ],
+      "HK1_extra_topics": [
+        "D10_basic_stat_prob_1_to_1"
+      ],
+      "note": "Bộ Chân trời sáng tạo giới thiệu dm ở Chương 1 và Thống kê–Xác suất tỉ lệ 1:1 ở Chương 3 Tập 1 (chỉ dùng tham khảo mở rộng biến thể, không làm lệch trục HK1 của KNTT)."
+    }
+  },
+  "approved_2026_place_names": {
+    "description": "Danh sách địa danh ổn định ưu tiên dùng cho các bài toán bản đồ/quãng đường (Bài 55, 59, 70 KNTT) để tránh tên tỉnh cũ đã sáp nhập.",
+    "stable_cities_and_provinces": [
+      "Hà Nội",
+      "Hải Phòng",
+      "Huế",
+      "Đà Nẵng",
+      "TP.HCM",
+      "Thành phố Hồ Chí Minh",
+      "Cần Thơ",
+      "Cao Bằng",
+      "Lạng Sơn",
+      "Quảng Ninh",
+      "Thanh Hóa",
+      "Nghệ An",
+      "Vinh",
+      "Hà Tĩnh",
+      "Ninh Bình",
+      "Hưng Yên",
+      "Khánh Hòa",
+      "Nha Trang",
+      "Đà Lạt"
+    ]
+  },
+  "constraint_policy": {
+    "mode_variable_name": "mode",
+    "allowed_context_variables": [
+      "mode",
+      "semester",
+      "params"
+    ],
+    "forbidden_tokens": [
+      "mode_id",
+      "typeof"
+    ],
+    "forbid_solution_in_constraints": true,
+    "forbid_pseudo_booleans": true,
+    "recommended_scoping_patterns": [
+      "mode !== 'MODE_A' || (params.x > 0)",
+      "mode === 'MODE_A' ? (params.x > 0) : (params.y > 0)",
+      "mode === 'MODE_A' ? (params.x > 0) : true"
+    ],
+    "note": "Toàn bộ biểu thức trong generator_rules.constraints[] phải là JavaScript thuần thực thi trực tiếp trên bộ biến ngữ cảnh { mode, semester, params }. Cấm dùng 'mode_id', 'typeof', 'solution.*' và các cờ mô tả giả (pseudo-booleans như 'all_options_unique === true', 'bfs_reachable === true', 'no_regrouping === true'); mọi bất biến hậu kiểm phải chuyển sang solver_spec.invariant. Mọi nhánh params.* riêng của từng sub_mode phải cô lập bằng ||, && hoặc ?: theo biến mode."
+  },
+  "tts_policy": {
+    "division_rule": {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    "banned_bare_symbols": [
+      ":"
+    ],
+    "digital_clock_rules": [
+      {
+        "symbol": ":00",
+        "read_as": " giờ đúng"
+      },
+      {
+        "symbol": ":15",
+        "read_as": " giờ 15 phút"
+      },
+      {
+        "symbol": ":30",
+        "read_as": " giờ 30 phút"
+      }
+    ],
+    "ratio_precedence_note": "Các quy tắc tỉ lệ biểu đồ dạng `1 : 1`, `1 : 2`, `1 : 5`, `1 : 10` bắt buộc đặt đứng trước quy tắc phép chia `\" : \"` trong `tts_rules[]`.",
+    "single_letter_unit_runtime_boundary": "(?<=\\d\\s)",
+    "single_letter_unit_symbols": [
+      "m",
+      "l"
+    ],
+    "optional_match_boundary_field": "match_boundary",
+    "note": "Trình đọc TTS runtime cần áp dụng ranh giới sau chữ số `(?<=\\d\\s)` cho các đơn vị đơn ký tự (`m`, `l`) để không thay nhầm trong từ tiếng Việt (ví dụ: 'Tóm tắt', 'Tỉ lệ'). Không dùng quy tắc đơn ký tự `:` tránh đọc nhầm 'Câu 1:', 'Đáp số:' hoặc '19:15' thành 'chia'."
+  },
+  "widget_interaction_types": [
+    "tap_numeric_slot",
+    "tap_choice",
+    "word_chips",
+    "stepper_plus_minus",
+    "card_tray",
+    "path_stepper",
+    "hybrid_slot_and_choice"
+  ],
+  "widget_ownership_registry": {
+    "ORDER_SEQUENCE_BOARD": "D02",
+    "STATEMENT_CHIP_LIST": "D02",
+    "VERTICAL_AUDIT_BOARD": "D03",
+    "STEP_EXPR_BOARD": "D04",
+    "COMPONENT_TABLE_BOARD": "D05",
+    "RELATION_DIAGRAM_BOARD": "D05",
+    "TF_STATEMENT_MATRIX": "D06",
+    "MULTI_SELECT_QUIZ_BOARD": "D06",
+    "COLOR_CLASSIFY_BOARD": "D07",
+    "GEOM_LINE_POINT_CANVAS": "D08",
+    "SHAPE_COUNTING_BOARD": "D08",
+    "POLYLINE_LAB_CANVAS": "D08",
+    "GEOM_PATTERN_SEQUENCE": "D08",
+    "GEOM_CONSTRUCT_TRANSFORM": "D08",
+    "BALANCE_SCALE_SOLVER": "D09",
+    "LENGTH_MEASURE_LAB": "D09",
+    "CLOCK_SCHEDULE_BOARD": "D09",
+    "CALENDAR_MONTH_EXPLORER": "D09",
+    "VND_WALLET_COUNTER": "D09",
+    "TALLY_COUNT_BOARD": "D10",
+    "PICTOGRAPH_STUDIO_BOARD": "D10",
+    "PROBABILITY_EXPERIMENT_LAB": "D10",
+    "WORD_SEMANTIC_ROLE_LAB": "D11",
+    "WORD_MULTIMODAL_STUDIO": "D11",
+    "REVERSE_PUZZLE_BOARD": "D12",
+    "COMBO_SWAP_BOARD": "D12",
+    "MAZE_MAGIC_MATCH_LAB": "D12",
+    "LOGIC_RIDDLE_STUDIO": "D12"
+  },
+  "canonical_renderer_contracts": {
+    "D3": {
+      "question_type": "matching",
+      "required_keys": [
+        "leftItems",
+        "rightItems"
+      ],
+      "optional_keys": [
+        "prompt",
+        "leftTitle",
+        "rightTitle",
+        "mappingMode"
+      ],
+      "forbidden_keys": [
+        "left",
+        "right",
+        "allowManyToOne"
+      ],
+      "item_required_keys": [
+        "id",
+        "label"
+      ],
+      "allowed_mapping_modes": [
+        "ONE_TO_ONE",
+        "ONE_TO_ONE_SURPLUS_TARGET",
+        "PAIR_TO_TARGET",
+        "MANY_TO_ONE"
+      ]
+    },
+    "D4": {
+      "question_type": "choice",
+      "required_keys": [
+        "prompt",
+        "options"
+      ],
+      "forbidden_keys": [
+        "stem"
+      ],
+      "option_required_keys": [
+        "id",
+        "label",
+        "val"
+      ],
+      "strip_on_compile": [
+        "val"
+      ]
+    },
+    "D6": {
+      "question_type": "drag_sort",
+      "required_keys": [
+        "mode",
+        "items"
+      ],
+      "optional_keys": [
+        "prompt",
+        "direction",
+        "buckets",
+        "unit",
+        "criterion",
+        "sourceTitle",
+        "bucketTitle"
+      ],
+      "forbidden_keys": [
+        "cards",
+        "targetOrder",
+        "sortMode"
+      ],
+      "allowed_modes": [
+        "SORT_ORDER",
+        "CATEGORY_BUCKETS"
+      ],
+      "mode_required_keys": {
+        "SORT_ORDER": [
+          "direction"
+        ],
+        "CATEGORY_BUCKETS": [
+          "buckets"
+        ]
+      },
+      "allowed_directions": [
+        "ASC",
+        "DESC"
+      ],
+      "item_required_keys": [
+        "id",
+        "label"
+      ]
+    },
+    "missing_digit": {
+      "renderer_id": "",
+      "question_type": "missing_digit",
+      "required_keys": [
+        "op",
+        "rows",
+        "blanks"
+      ],
+      "optional_keys": [
+        "prompt"
+      ],
+      "forbidden_keys": [
+        "topPattern",
+        "bottomPattern",
+        "resultPattern"
+      ],
+      "allowed_ops": [
+        "+",
+        "-"
+      ],
+      "rows_length": 3,
+      "blank_required_keys": [
+        "id",
+        "row",
+        "col"
+      ]
+    },
+    "mental": {
+      "renderer_id": "",
+      "question_type": "mental",
+      "required_keys": [
+        "prompt"
+      ],
+      "optional_keys": [
+        "expression",
+        "unit"
+      ],
+      "forbidden_keys": [
+        "blanks",
+        "semester"
+      ]
+    },
+    "CLUE_MAZE_STEPPER": {
+      "renderer_id": "D1",
+      "template_id": "CLUE_MAZE_STEPPER",
+      "required_data_keys": [
+        "mode"
+      ],
+      "allowed_data_modes": [
+        "STAGE_LIST",
+        "GRAPH_BFS"
+      ],
+      "mode_contracts": {
+        "STAGE_LIST": {
+          "required_keys": [
+            "startLabel",
+            "goalLabel",
+            "stages"
+          ],
+          "optional_keys": [
+            "ruleLabel",
+            "rule"
+          ],
+          "forbidden_keys": [
+            "startNode",
+            "goalNode",
+            "actor",
+            "goal"
+          ],
+          "stage_required_keys": [
+            "stageId",
+            "choices"
+          ],
+          "choice_required_keys": [
+            "id",
+            "label"
+          ]
+        },
+        "GRAPH_BFS": {
+          "required_keys": [
+            "startNode",
+            "goalNode",
+            "nodes"
+          ],
+          "optional_keys": [
+            "ruleLabel",
+            "targetSequence"
+          ],
+          "node_required_keys": [
+            "id",
+            "label",
+            "neighbors"
+          ]
+        }
+      }
+    },
+    "DIGIT_CARD_TRAY": {
+      "renderer_id": "D1",
+      "template_id": "DIGIT_CARD_TRAY",
+      "required_data_keys": [
+        "mode",
+        "cards"
+      ],
+      "allowed_data_modes": [
+        "LIST_NUMBERS",
+        "OPTIMIZE_TWO_NUMBER_SUM"
+      ]
+    },
+    "TF_STATEMENT_MATRIX": {
+      "renderer_id": "D1",
+      "template_id": "TF_STATEMENT_MATRIX",
+      "recommended_runtime_flags": {
+        "shuffleStatements": true
+      },
+      "note": "Bật shuffleStatements: true để runtime xáo trộn 4 mệnh đề Đ/S bằng Fisher-Yates và ánh xạ đáp án/hook theo statement.id gốc, tránh học vẹt dãy cố định."
+    }
+  },
+  "disambiguated_cross_group_boundaries": [
+    {
+      "pair": "D07_21 vs D08_29",
+      "owner_rule": "D08_29 giữ độc quyền mê cung nhận dạng hình khối 3D; D07_21 chỉ giữ mê cung theo kết quả phép tính đơn hoặc tính chất số đơn."
+    },
+    {
+      "pair": "D12_04 vs D05_22",
+      "owner_rule": "D05_22 giữ tháp số 3 tầng tuyến tính 1 chiều (thuận từ đáy lên hoặc ngược từ đỉnh xuống); D12_04 giữ cầu tháp 4 đáy khuyết so le 2 chiều và tam giác tổng cạnh liên kết."
+    },
+    {
+      "pair": "D12_05 vs D01_15-17, D01_25",
+      "owner_rule": "D01_15–17 và D01_25 giữ liệt kê, tìm max/min/hiệu và lọc điều kiện từ 3 thẻ chữ số; D12_05 giữ tối ưu hóa ghép 4 thẻ chữ số (có thẻ 0) thành 2 số hạng đạt tổng bé nhất."
+    },
+    {
+      "pair": "D12_08 vs D02_26",
+      "owner_rule": "D02_26 giữ đổi chỗ 1 cặp để sắp xếp dãy 4 số tăng/giảm; D12_08 chỉ giữ đổi chỗ 1 cặp thẻ/kiện hàng giữa hai nhóm để cân bằng tổng bằng nhau."
+    },
+    {
+      "pair": "D12_11 vs D01_10",
+      "owner_rule": "D01_10 giữ mê cung chỉ dẫn đọc cấu tạo số thuần túy; D12_11 giữ mê cung suy luận chuỗi biến đổi liên hoàn theo chặng (đầu ra chặng trước làm đầu vào chặng sau)."
+    },
+    {
+      "pair": "D09_02 vs D12_16",
+      "owner_rule": "D12_16 (ARCHIMEDES_BOAT_WEIGH) giữ độc quyền bài toán mẹo cân voi bằng thuyền đá (Bài 73 KNTT); D09_02 giữ thuần đọc cân đĩa (trừ ngược cùng bên, cộng đối diện) và cân đồng hồ (kg)."
+    },
+    {
+      "pair": "D08_25 vs D09_07",
+      "owner_rule": "D08_25 (BRIDGE_POST_INTERVALS_M) giữ độc quyền cầu gỗ dạng đường gấp khúc hở 3 nhịp (cọc cách 1 m); D09_07 (FENCEPOST_GAPS_M) giữ độc quyền đoạn cầu thẳng AB đơn nhịp (post_count 4..11, gap_m trong {1, 2, 5})."
+    }
+  ],
+  "exam_assembly_notes": {
+    "dedup_policy": "Các biến thể đóng gói dạng đề thi của D06 có giao thoa chủ đích với nhóm kỹ năng chuyên biệt (D06_09↔D09_06, D06_11↔D09_23, D06_12↔D10_16, D06_13↔D02_12, D06_19↔D09_01) và phép nhân/chia kèm đơn vị (D04_20/25↔D09_04) cần được bộ lắp ráp đề kiểm tra gắn khóa dedup_group để không rút trùng cốt lõi trong cùng một phiên luyện/đề thi."
+  },
+  "scan_scope": {
+    "mode": "ALL_STRING_LEAVES_EXCEPT_TECHNICAL_KEYS",
+    "do_not_stringify_objects": true,
+    "apply_forbidden_patterns_to": [
+      "variants[].prompt_template",
+      "variants[].public_payload_example",
+      "variants[].grading_spec.solution_prompt_template",
+      "variants[].generator_rules.sub_modes[].prompt_template"
+    ],
+    "unit_value_keys": [
+      "unit",
+      "resultUnit",
+      "startUnit",
+      "targetUnit",
+      "toUnit"
+    ],
+    "unit_validation_rule": "Mọi giá trị chuỗi trong các khóa thuộc unit_value_keys phải được đối chiếu riêng với scope_profiles[HK1|HK2].allowed_units (hoặc là danh từ đếm đồ vật như 'quả', 'bạn', 'quyển' — không chứa 'g', 'gam', 'mm', 'ml', '°C', 'giây', và không chứa 'dm', 'm', 'km', 'đồng' ở biến thể khóa HK1).",
+    "excluded_technical_leaf_keys": [
+      "id",
+      "slotId",
+      "variantId",
+      "templateId",
+      "schema",
+      "mode",
+      "subPattern",
+      "sequenceType",
+      "icon",
+      "color",
+      "solid",
+      "kind",
+      "action",
+      "tool",
+      "targetShape",
+      "targetKind",
+      "baseShape",
+      "direction",
+      "targetOrder",
+      "semester",
+      "op",
+      "groupId",
+      "startNode",
+      "goalNode",
+      "targetFigureId",
+      "polylineName",
+      "onEdge",
+      "choice",
+      "rawWeather14Days",
+      "val",
+      "visualTheme",
+      "visualPreset",
+      "mappingMode",
+      "sortMode",
+      "bwPattern",
+      "colorId",
+      "shapeKind",
+      "hex",
+      "examWindow",
+      "strand",
+      "stageId",
+      "branchId",
+      "colId",
+      "rowId",
+      "roleId",
+      "period",
+      "tilt",
+      "rule",
+      "filterRule",
+      "groupLayout",
+      "containerTheme",
+      "columnOrderType",
+      "layout",
+      "operandMode",
+      "operation",
+      "inputMode",
+      "objective",
+      "targetSlotId",
+      "neighbors",
+      "type"
+    ],
+    "exclude_metadata_fields": [
+      "meta.name",
+      "meta.local_guardrails",
+      "variants[].name",
+      "variants[].pedagogy_goal"
+    ],
+    "note": "Duyệt đệ quy tất cả giá trị chuỗi lá hiển thị cho học sinh và bỏ qua các khóa kỹ thuật trong excluded_technical_leaf_keys; riêng các khóa đơn vị đo (unit_value_keys) kiểm tra độc lập bằng bộ quy tắc đơn vị hợp lệ để không lọt đơn vị vượt cấp (g, gam, mm, ml, °C, giây). Không JSON.stringify() cả object."
+  },
+  "zero_leak_forbidden_keys": [
+    "answer",
+    "answers",
+    "answerKey",
+    "correctAnswer",
+    "correct",
+    "correctValue",
+    "correctOptionId",
+    "correctStatementId",
+    "expectedAnswer",
+    "expectedResult",
+    "expectedCarry",
+    "solution",
+    "solutionPrompt",
+    "gradingKey",
+    "isCorrect",
+    "teacherSolution",
+    "prefilledSolution",
+    "valid_path_ids",
+    "exact_count",
+    "exactCount",
+    "estimated_tens",
+    "estimatedTens"
+  ],
+  "student_variable_dictionary": {
+    "context_mode": {
+      "mode": "mode (chuỗi mode_id hiện hành dùng trong generator_rules.constraints[])",
+      "semester": "semester (chuỗi 'HK1' hoặc 'HK2' hiện hành dùng trong generator_rules.constraints[])"
+    },
+    "choice_D4": {
+      "option_id": "student.option_id (mã phương án A/B/C/D chỉ dùng chấm khớp đáp án)",
+      "selected_value": "student.selected_value (giá trị ngữ nghĩa từ option.val, dùng trong error_hooks[].rule_js để bất biến với Fisher-Yates Shuffle)"
+    },
+    "single_input_mental_D8": {
+      "value": "student.value (giá trị học sinh nhập ở ô đơn)"
+    },
+    "row_or_slot_map_D1_D2_D3_D7": {
+      "map": "student.map.<slotId> (giá trị học sinh điền tại từng slotId)"
+    },
+    "set_or_sequence_D5_D6_D1": {
+      "set": "student.set (mảng chuỗi không thứ tự cho UNORDERED_SET)",
+      "seq": "student.seq (mảng chuỗi có thứ tự cho ORDERED_SEQ)"
+    },
+    "word_problem_D10": {
+      "equation_parts": "student.op, student.n1, student.n2, student.result (các thành phần của phép tính lời văn)"
+    }
+  },
+  "global_invariants": [
+    "Khong_sinh_ket_qua_am",
+    "Khong_sinh_so_thap_phan_hoac_phan_so",
+    "Khong_sinh_phep_chia_co_du",
+    "Tong_va_tich_khong_vuot_pham_vi_hoc_ky",
+    "Phep_cong_tru_PV1000_toi_da_1_luot_nho",
+    "Khong_trung_prompt_vo_va_prompt_ruot",
+    "Khong_hard_code_so_mau_trong_rule_js",
+    "Constraint_dung_bien_mode_khong_dung_mode_id_hoac_typeof",
+    "TTS_dung_dau_chia_co_khoang_trang_hai_dau",
+    "Constraints_la_JS_thuc_thi_tren_mode_semester_params_khong_chua_pseudo_var",
+    "Canonical_schema_dong_nhat_cho_D3_D4_D6_missing_digit_mental_CLUE_MAZE_STEPPER",
+    "Test_vector_PASS_khong_kich_hoat_nham_error_hook"
+  ],
+  "forbidden_patterns": [
+    {
+      "id": "NO_ALGEBRAIC_X",
+      "description": "Chặn phương trình ẩn chữ x kiểu cấp trên ở cả hai vế (chỉ dùng ô trống ? hoặc hình vẽ)",
+      "regex": "(?:tìm|giải)\\s+[xX]\\b|\\b[xX]\\s*[+\\-×*÷/:=]|[+\\-×*÷/:=]\\s*[xX]\\b|phương\\s+trình|ẩn\\s+[xX]"
+    },
+    {
+      "id": "NO_NON_GRADE2_MULT_TABLES",
+      "description": "Chặn bảng nhân/chia 3, 4, 6, 7, 8, 9 vượt chương trình Toán 2 (bắt đủ cả 3 × 10, 3 × 1, 12 : 3 bạn, 24:4 = 6; không chặn 'lưới 3×3', 'bảng 3×3', 'Câu 1: 3 bạn', '4 × 2 = 8', '6 × 5 = 30'; hỗ trợ miễn trừ qua exempt_rules cho Bài 37–38 KNTT)",
+      "regex": "(?<!lưới\\s)(?<!bảng\\s)\\b(?:3|4|6|7|8|9)\\s*[×*]\\s*(?:1|3|4|6|7|8|9|10)\\b|\\b[1-9]\\d?(?:\\s*(?:kg|l|cm|dm|m|km))?\\s*÷\\s*(?:3|4|6|7|8|9)\\b|\\b[1-9]\\d?(?:\\s*(?:kg|l|cm|dm|m|km))?\\s+:\\s+(?:3|4|6|7|8|9)\\b|(?<!câu\\s)(?<!bài\\s)(?<!bước\\s)(?<!mục\\s)(?<!hình\\s)(?<!phần\\s)(?<!tổ\\s)(?<!nhóm\\s)(?<!hàng\\s)(?<!cột\\s)(?<!tháng\\s)\\b[1-9]\\d?(?:\\s*(?:kg|l|cm|dm|m|km))?:\\s*(?:3|4|6|7|8|9)\\s*=",
+      "allow_variant_exemption_for_lessons": [
+        "toan_b37",
+        "toan_b38"
+      ]
+    },
+    {
+      "id": "NO_GRADE3_UNITS_AND_TIME",
+      "description": "Chặn đơn vị đo và mốc giờ Lớp 3: g/gam, mm, ml, °C, độ C, giây, giờ kém, phút lẻ ngoài {00, 15, 30} (không chặn nhầm 'độ cao')",
+      "regex": "\\b\\d+\\s*g\\b|(?<!-)\\bgam\\b|\\bmm\\b|mi-li-mét|\\bml\\b|mi-li-lít|°C|\\bđộ\\s*C\\b|\\bgiây\\b|giờ\\s+kém|\\d+\\s*giờ\\s+(?:0?[1-9]|1[0-4]|1[6-9]|2[0-9]|3[1-9]|[45]\\d)\\s*phút"
+    },
+    {
+      "id": "NO_LARGE_BANKNOTES",
+      "description": "Chặn tiền mệnh giá lớn từ 2 000 đến 1 000 000 đồng trở lên (Lớp 3+), gồm cả dạng có dấu chấm và viết tắt đ/vnđ; giữ sạch 100, 200, 500 và 1 000 đồng",
+      "regex": "(?:\\b(?:2|5|10|20|50|100|200|500)[\\s.]*000|\\b[1-9]\\d*[\\s.]*000[\\s.]*000)\\s*(?:đồng|vnđ|đ\\b)"
+    },
+    {
+      "id": "NO_GRADE3_GEOMETRY",
+      "description": "Chặn chu vi, diện tích, góc vuông, ê-ke, trung điểm, bán kính/đường kính (Lớp 3)",
+      "regex": "chu\\s+vi|diện\\s+tích|góc\\s+vuông|ê-ke|trung\\s+điểm|bán\\s+kính|đường\\s+kính"
+    },
+    {
+      "id": "NO_GRADE3_4_STAT_PROB",
+      "description": "Chặn biểu đồ cột, trung bình cộng, xác suất phân số/phần trăm, nửa hình, tần suất lặp",
+      "regex": "biểu\\s+đồ\\s+cột|trung\\s+bình\\s+cộng|phần\\s+trăm|\\d+\\s*%|nửa\\s+hình|nửa\\s+biểu\\s+tượng|tần\\s+suất|nhiều\\s+khả\\s+năng\\s+hơn|ít\\s+khả\\s+năng\\s+hơn"
+    },
+    {
+      "id": "NO_GRADE3_WORD_MODELS",
+      "description": "Chặn bài toán 2 bước tính tách lời giải, gấp/giảm lần, chia có dư, rút về đơn vị, tổng–hiệu",
+      "regex": "2\\s*bước\\s*tính|hai\\s*bước\\s*tính|lời\\s+giải\\s+[12]\\b|gấp\\s+(?:lên\\s+)?\\d+\\s+lần|giảm\\s+(?:đi\\s+)?\\d+\\s+lần|gấp\\s+mấy\\s+lần|phép\\s+chia\\s+có\\s+dư|còn\\s+(?:thừa|dư)\\s+\\d+|rút\\s+về\\s+đơn\\s+vị|tổng\\s+và\\s+hiệu"
+    },
+    {
+      "id": "NO_FACTORIAL_COMBINATORICS",
+      "description": "Chặn giai thừa n!, tổ hợp C(n,k), chỉnh hợp A(n,k) (bắt cả 'Tính 5!' và 'Có 4! cách xếp'; không chặn dấu chấm than cảm thán như 'Đáp số là 5! Em làm đúng rồi!')",
+      "regex": "\\b\\d+!(?=\\s*(?:[=×*+\\-/:÷]|cách\\b|tổ\\s+hợp|hoán\\s+vị))|(?:tính|giá\\s+trị(?:\\s+của)?)\\s+\\d+!|(?:bằng|là)\\s+\\d+!\\s*=|\\b[CA]\\(\\s*\\d+\\s*,\\s*\\d+\\s*\\)|giai\\s+thừa|chỉnh\\s+hợp"
+    },
+    {
+      "id": "NO_CHICKEN_RABBIT_ASSUMPTION",
+      "description": "Chặn bài toán giả thiết tạm kiểu 36 con 100 chân (Lớp 4–5)",
+      "regex": "giả\\s+thiết\\s+tạm|vừa\\s+gà\\s+vừa\\s+chó|36\\s+con.{0,20}100\\s+chân"
+    },
+    {
+      "id": "NO_LARGE_MAGIC_SQUARE_OR_SUDOKU",
+      "description": "Chặn ma phương >= 4x4 và Sudoku >= 6x6",
+      "regex": "ma\\s+phương\\s*[4-9]\\s*[x×]\\s*[4-9]|sudoku\\s*[6-9]\\s*[x×]\\s*[6-9]"
+    },
+    {
+      "id": "NO_GEOMETRIC_PROGRESSION",
+      "description": "Chặn cấp số nhân hoặc lũy thừa",
+      "regex": "cấp\\s+số\\s+nhân|lũy\\s+thừa|\\^\\s*\\d+"
+    },
+    {
+      "id": "NO_NEGATIVE_OR_UNIT_FRACTION",
+      "description": "Chặn số âm (cả dạng chữ và số '= -5' / 'kết quả là -5'), phân số (cả dạng đứng đầu câu như '1/2 số quả cam', 'Tính 2/3 của 9', 'gấp thành 1/4 hình vuông'), số thập phân; giữ sạch ngày tháng như 8/3, 30/4, 18/7, 1/6",
+      "regex": "số\\s+âm|(?:kết\\s+quả|đáp\\s+số|giá\\s+trị)\\s+(?:là|bằng)\\s*-\\s*\\d+|=\\s*-\\s*\\d+|phân\\s+số|số\\s+thập\\s+phân|một\\s+phần\\s+(?:hai|ba|tư|năm)|(?:tìm|tính|lấy|chiếm|xác\\s+suất|khả\\s+năng|bằng|là|có|thành|được)\\s+[1-9]\\s*/\\s*[2-9]\\b(?!\\s*(?:là\\s+ngày|tháng))|\\b[1-9]\\s*/\\s*[2-9]\\s+(?:số|của|phần|hình|cái|quả|chiếc|bạn|học\\s+sinh|tờ|bông|viên|miếng|đoạn|mét|lít|kg|cm|dm)\\b"
+    },
+    {
+      "id": "NO_PSEUDO_SCIENCE_EGG_SPHERE",
+      "description": "Chặn lỗi khoa học thực tế: quả trứng gà không phải khối cầu",
+      "regex": "trứng\\s+gà.{0,30}khối\\s+cầu"
+    }
+  ],
+  "hk1_forbidden_patterns_kntt": [
+    {
+      "id": "NO_HK2_LENGTH_OR_VND_IN_HK1",
+      "description": "Chặn dm, m, km và tiền Việt Nam (đồng) lọt vào bài học HK1 KNTT (không chặn nhầm 'đồng hồ' hay 'đồng xu' phi mệnh giá khi chưa có đơn vị tiền)",
+      "regex": "\\bdm\\b|đề-xi-mét|\\d+\\s*m\\b|(?<!-)\\bmét\\b|\\bkm\\b|ki-lô-mét|(?:\\d+|trăm|nghìn)\\s+đồng\\b(?!\\s+(?:hồ|xu))"
+    },
+    {
+      "id": "NO_MULDIV_IN_HK1",
+      "description": "Chặn phép nhân, phép chia lọt vào HK1 KNTT (không chặn nhầm 'lưới 2×3', 'bảng 2×5', 'Câu 2: 5 bạn', 'Tổ 1: 2 bạn', 'Ngày 15 tháng 10: 5 bạn' hay giờ '10:05')",
+      "regex": "(?<!lưới\\s)(?<!bảng\\s)\\b\\d+\\s*[×*]\\s*\\d+(?!\\s*ô\\s+vuông)|\\b\\d+\\s*÷\\s*\\d+\\b|\\b[1-9]\\d?\\s+:\\s+[2-9]\\b|(?<!câu\\s)(?<!bài\\s)(?<!bước\\s)(?<!mục\\s)(?<!hình\\s)(?<!phần\\s)(?<!tổ\\s)(?<!nhóm\\s)(?<!hàng\\s)(?<!cột\\s)(?<!tháng\\s)\\b[1-9]\\d?:\\s*[2-9]\\s*="
+    }
+  ]
+}

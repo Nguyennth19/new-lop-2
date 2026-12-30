@@ -1,0 +1,4425 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D07",
+    "name": "Nối ghép tương ứng & Tô màu phân loại",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b01",
+      "toan_b02",
+      "toan_b03",
+      "toan_b05",
+      "toan_b06",
+      "toan_b07",
+      "toan_b08",
+      "toan_b09",
+      "toan_b10",
+      "toan_b11",
+      "toan_b12",
+      "toan_b13",
+      "toan_b15",
+      "toan_b16",
+      "toan_b17",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b22",
+      "toan_b23",
+      "toan_b24",
+      "toan_b26",
+      "toan_b29",
+      "toan_b30",
+      "toan_b31",
+      "toan_b32",
+      "toan_b33",
+      "toan_b34",
+      "toan_b36",
+      "toan_b37",
+      "toan_b38",
+      "toan_b39",
+      "toan_b40",
+      "toan_b41",
+      "toan_b42",
+      "toan_b43",
+      "toan_b44",
+      "toan_b45",
+      "toan_b46",
+      "toan_b47",
+      "toan_b48",
+      "toan_b49",
+      "toan_b50",
+      "toan_b51",
+      "toan_b52",
+      "toan_b54",
+      "toan_b55",
+      "toan_b56",
+      "toan_b58",
+      "toan_b59",
+      "toan_b60",
+      "toan_b61",
+      "toan_b62",
+      "toan_b64",
+      "toan_b65",
+      "toan_b68",
+      "toan_b70",
+      "toan_b71",
+      "toan_b72",
+      "toan_b73"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "l",
+        "giờ",
+        "phút",
+        "ngày",
+        "tháng",
+        "đồng"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng điền bảng cấu tạo số, tự viết số và ước lượng đếm chấm của D01",
+        "Không trùng điền ô khuyết trên tia số, đổi chỗ 2 toa tàu sắp xếp và mê cung ngã rẽ so sánh của D02",
+        "Không trùng đặt tính rồi tính cột dọc của D03, tính nhẩm mental/biểu thức 2 dấu của D04 và điền chữ số khuyết/bảng thành phần của D05",
+        "Không trùng nối ô tô vào nhà Đúng/nhà Sai (Bài 53) mang bản chất xét nhị phân Đ/S của D06",
+        "Không trùng gấp, cắt, ghép hình, vẽ đoạn thẳng, đếm hình tổ hợp và mê cung nhận dạng hình khối 3D (thuộc độc quyền D08_29; D07_21 chỉ giữ mê cung phép tính và tính chất số) của D08; không trùng tự đo thước, tự quay đồng hồ, tự đổi đơn vị điền số của D09",
+        "Không trùng đọc biểu đồ tranh/xác suất của D10, giải toán lời văn viết phép tính của D11 và bài toán ngược/tổ hợp đố vui của D12"
+      ],
+      "extra_forbidden_regex": [
+        "(?:tô\\s+màu|khoanh\\s+vào|chia\\s+thành|tìm)\\s+(?:một\\s+phần\\s+(?:hai|ba|tư|bốn|năm)|1\\s*/\\s*[2345])",
+        "nhớ\\s+(?:2|hai)\\s+lượt|mượn\\s+(?:2|hai)\\s+lượt",
+        "mười\\s+mốt|mười\\s+tư|linh\\s+lăm|mươi\\s+một|mươi\\s+năm|mười\\s+trăm",
+        "(?<!năm\\s)\\b(?:1\\s?(?:00[1-9]|0[1-9]\\d|[1-9]\\d\\d)|[2-9]\\s?\\d{3}|[1-9]\\d{1,2}\\s?\\d{3}|[1-9]\\d{4,})\\b"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "COLOR_CLASSIFY_BOARD",
+      "covers_variants": [
+        "D07_14",
+        "D07_15",
+        "D07_16",
+        "D07_17",
+        "D07_18",
+        "D07_19",
+        "D07_20",
+        "D07_22",
+        "D07_23"
+      ],
+      "interaction_type": "tap_choice",
+      "uses_shared_keypad": false
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D07_01",
+      "name": "Nối số với cách đọc số (PV 100 & PV 1 000)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện và nối chính xác chữ số với cách đọc chuẩn chính tả tiếng Việt trong phạm vi 100 và 1 000, phân biệt quy tắc linh, mốt, lăm, tư và vị trí hàng.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi số với cách đọc thích hợp:",
+      "example_mode_id": "MATCH_READ_PV1000",
+      "public_payload_example": {
+        "prompt": "Nối mỗi số ở cột trái với cách đọc đúng ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Viết số",
+        "rightTitle": "Đọc số",
+        "leftItems": [
+          {
+            "id": "L1",
+            "label": "305"
+          },
+          {
+            "id": "L2",
+            "label": "350"
+          },
+          {
+            "id": "L3",
+            "label": "315"
+          },
+          {
+            "id": "L4",
+            "label": "321"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R1",
+            "label": "Ba trăm năm mươi"
+          },
+          {
+            "id": "R2",
+            "label": "Ba trăm hai mươi mốt"
+          },
+          {
+            "id": "R3",
+            "label": "Ba trăm linh năm"
+          },
+          {
+            "id": "R4",
+            "label": "Ba trăm mười lăm"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L1:R3,L2:R1,L3:R4,L4:R2",
+        "solution_prompt_template": "Số 305 đọc là ba trăm linh năm; 350 là ba trăm năm mươi; 315 là ba trăm mười lăm; 321 là ba trăm hai mươi mốt."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_READ_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 99
+            },
+            "prompt_template": "Nối {pair_count} số có hai chữ số (đến {max_val}) với cách đọc đúng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "MATCH_READ_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 999
+            },
+            "prompt_template": "Nối {pair_count} số có ba chữ số (đến {max_val}) với cách đọc đúng:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 6",
+          "params.max_val <= 999"
+        ],
+        "solver_spec": {
+          "type": "BIPARTITE_1TO1_SHUFFLE",
+          "steps": [
+            "Sinh tập pair_count số nguyên đôi một phân biệt thuộc phạm vi max_val, ưu tiên cặp chữ số đảo nhau (như 305 và 350) cùng các mốc mốt, lăm, tư, linh.",
+            "Chuyển mỗi số sang cách đọc chuẩn chính tả Tiếng Việt KNTT.",
+            "Xáo trộn cột phải bằng Fisher-Yates cho đến khi số cặp nằm thẳng hàng đối diện nhau <= 1 và xuất bản đồ đáp án ROW_MAP theo thứ tự khóa tăng dần."
+          ],
+          "invariant": "leftItems.length === rightItems.length && distinct_values === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_VI_ZERO_TENS_SWAP",
+          "mode_id": "MATCH_READ_PV1000",
+          "rule_js": "student.map[solution.zero_tens_left_id] === solution.zero_ones_right_id",
+          "feedback_vi": "Chú ý phân biệt chữ số 0 ở hàng chục đọc là linh với chữ số 0 ở hàng đơn vị đọc là mươi."
+        },
+        {
+          "code": "MATCH_VI_SPELLING_CONFUSION",
+          "rule_js": "student.map[solution.spelling_trap_left_id] !== solution.expected_map[solution.spelling_trap_left_id]",
+          "feedback_vi": "Đọc kỹ chữ số hàng đơn vị: số 1 sau hàng chục từ 2 trở lên đọc là mốt, số 5 sau hàng chục từ 1 trở lên đọc là lăm."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_02",
+      "name": "Nối số với tổng cấu tạo hàng (trăm, chục, đơn vị) & mô hình khối trực quan",
+      "level": "LV2",
+      "pedagogy_goal": "Liên kết biểu diễn số tự nhiên với tổng khai triển các hàng trăm, chục, đơn vị (rút gọn không cộng 0 thừa) và mô hình khối trực quan.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi số với tổng cấu tạo các hàng tương ứng:",
+      "example_mode_id": "MATCH_EXPAND_PV1000",
+      "public_payload_example": {
+        "prompt": "Nối mỗi thùng hàng ghi số với toa tàu ghi tổng các trăm, chục, đơn vị thích hợp:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Thùng hàng (Số)",
+        "rightTitle": "Toa tàu (Tổng cấu tạo)",
+        "leftItems": [
+          {
+            "id": "L1",
+            "label": "814"
+          },
+          {
+            "id": "L2",
+            "label": "840"
+          },
+          {
+            "id": "L3",
+            "label": "480"
+          },
+          {
+            "id": "L4",
+            "label": "408"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R1",
+            "label": "400 + 8"
+          },
+          {
+            "id": "R2",
+            "label": "800 + 10 + 4"
+          },
+          {
+            "id": "R3",
+            "label": "800 + 40"
+          },
+          {
+            "id": "R4",
+            "label": "400 + 80"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L1:R2,L2:R3,L3:R4,L4:R1",
+        "solution_prompt_template": "814 gồm 800 + 10 + 4; 840 gồm 800 + 40; 480 gồm 400 + 80; 408 gồm 400 + 8."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_EXPAND_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 99
+            },
+            "prompt_template": "Nối {pair_count} số có hai chữ số (đến {max_val}) với tổng các chục và đơn vị tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "MATCH_EXPAND_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 999
+            },
+            "prompt_template": "Nối {pair_count} số có ba chữ số (đến {max_val}) với tổng các trăm, chục, đơn vị tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 6",
+          "params.max_val <= 999"
+        ],
+        "solver_spec": {
+          "type": "BIPARTITE_1TO1_SHUFFLE",
+          "steps": [
+            "Sinh tập pair_count số đôi một phân biệt; với PV 1 000 bắt buộc cài cặp khuyết chục và khuyết đơn vị cùng bộ chữ số (như 408 và 480).",
+            "Khai triển mỗi số thành tổng giá trị các hàng khác 0 (bỏ qua số hạng 0).",
+            "Xáo trộn cột phải Fisher-Yates sao cho tối đa 1 cặp thẳng hàng ngang và xác nhận ánh xạ 1-1 duy nhất."
+          ],
+          "invariant": "distinct_values === true && straight_aligned_count <= 1 && has_zero_term_literal === false"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_PLACE_VALUE_ZERO_OMIT_CONFUSION",
+          "mode_id": "MATCH_EXPAND_PV1000",
+          "rule_js": "student.map[solution.zero_tens_left_id] === solution.zero_ones_right_id",
+          "feedback_vi": "Hãy phân biệt kỹ chữ số 0 ở hàng chục (tổng gồm trăm và đơn vị) với chữ số 0 ở hàng đơn vị (tổng gồm trăm và chục)."
+        },
+        {
+          "code": "MATCH_PLACE_VALUE_DIGIT_SWAP",
+          "rule_js": "student.map[solution.swap_trap_left_id] !== solution.expected_map[solution.swap_trap_left_id]",
+          "feedback_vi": "Xem kỹ giá trị của từng chữ số theo đúng vị trí hàng chục và hàng đơn vị trước khi nối."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_03",
+      "name": "Nối số hoặc phép tính vào đúng vạch tương ứng trên tia số",
+      "level": "LV2",
+      "pedagogy_goal": "Tính nhẩm giá trị phép tính hoặc cấu tạo số rồi gắn chính xác vào vạch số tương ứng trên đoạn tia số có các vạch dư chống loại trừ.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Tính nhẩm phép tính rồi nối vào đúng vạch số trên tia số:",
+      "example_mode_id": "TICK_EXPR_PV20",
+      "public_payload_example": {
+        "prompt": "Nối mỗi quả bóng ghi phép tính với đúng vạch số trên tia số từ 11 đến 16:",
+        "mappingMode": "ONE_TO_ONE_SURPLUS_TARGET",
+        "leftTitle": "Quả bóng phép tính",
+        "rightTitle": "Vạch trên tia số",
+        "leftItems": [
+          {
+            "id": "B1",
+            "label": "9 + 4"
+          },
+          {
+            "id": "B2",
+            "label": "8 + 7"
+          },
+          {
+            "id": "B3",
+            "label": "6 + 5"
+          },
+          {
+            "id": "B4",
+            "label": "7 + 7"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "T11",
+            "label": "11"
+          },
+          {
+            "id": "T12",
+            "label": "12"
+          },
+          {
+            "id": "T13",
+            "label": "13"
+          },
+          {
+            "id": "T14",
+            "label": "14"
+          },
+          {
+            "id": "T15",
+            "label": "15"
+          },
+          {
+            "id": "T16",
+            "label": "16"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "B1:T13,B2:T15,B3:T11,B4:T14",
+        "solution_prompt_template": "Tính từng phép cộng qua 10: 9 + 4 = 13, 8 + 7 = 15, 6 + 5 = 11, 7 + 7 = 14 (vạch 12 và 16 không nối)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "TICK_EXPR_PV20",
+            "semester_lock": "HK1",
+            "params": {
+              "ball_count": 4,
+              "start_tick": {
+                "min": 10,
+                "max": 11
+              },
+              "end_tick": {
+                "min": 16,
+                "max": 18
+              }
+            },
+            "prompt_template": "Nối {ball_count} quả bóng ghi phép tính với đúng vạch trên tia số từ {start_tick} đến {end_tick}:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "TICK_ROUND_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "ball_count": 4,
+              "start_tick": 100,
+              "step": 100,
+              "end_tick": 600
+            },
+            "prompt_template": "Nối {ball_count} thẻ phép tính tròn trăm với đúng vạch trên tia số từ {start_tick} đến {end_tick} (mỗi vạch cách nhau {step}):",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.ball_count >= 3 && params.ball_count <= 5",
+          "mode !== 'TICK_EXPR_PV20' || (params.end_tick - params.start_tick >= params.ball_count + 1)",
+          "mode !== 'TICK_ROUND_PV1000' || ((params.end_tick - params.start_tick) / params.step >= params.ball_count + 1)"
+        ],
+        "solver_spec": {
+          "type": "NUMBER_LINE_SURPLUS_MATCH",
+          "steps": [
+            "Tạo dãy vạch chia đều từ start_tick đến end_tick sao cho số vạch >= ball_count + 2 (luôn dư ít nhất 2 vạch để chống đoán bằng loại trừ).",
+            "Chọn ball_count vạch đích đôi một khác nhau và sinh biểu thức tương ứng (HK1 cộng/trừ qua 10 PV 20; HK2 cộng/trừ tròn trăm PV 1 000).",
+            "Giữ thứ tự tăng dần tự nhiên cho cột vạch tia số và xuất bản đồ đáp án ROW_MAP theo thứ tự khóa nguồn."
+          ],
+          "invariant": "rightItems.length >= leftItems.length + 2 && distinct_values === true && surplus_tick_count >= 2"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_NUMBER_LINE_TICK_OFFSET",
+          "rule_js": "solution.surplus_tick_ids.indexOf(student.map[solution.primary_left_id]) !== -1",
+          "feedback_vi": "Em đã nối vào vạch số dư bị lệch kết quả! Hãy tính nhẩm cẩn thận lại phép tính rồi đếm đúng vạch trên tia số."
+        },
+        {
+          "code": "MATCH_NUMBER_LINE_PAIR_SWAPPED_PV20",
+          "mode_id": "TICK_EXPR_PV20",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Kiểm tra lại kết quả từng quả bóng phép tính qua 10 để nối khớp đúng vị trí vạch trên tia số nhé."
+        },
+        {
+          "code": "MATCH_NUMBER_LINE_PAIR_SWAPPED_PV1000",
+          "mode_id": "TICK_ROUND_PV1000",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Kiểm tra lại kết quả từng thẻ phép tính tròn trăm để nối khớp đúng vạch trên tia số nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_04",
+      "name": "Nối Tổng các số hạng bằng nhau / Tranh nhóm vật với Phép nhân–chia (bảng 2 & 5)",
+      "level": "LV1",
+      "pedagogy_goal": "Chuyển đổi chính xác giữa tổng các số hạng bằng nhau hoặc mô tả tranh nhóm đều với phép nhân, phép chia thuộc bảng 2 và 5.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi tổng hoặc nhóm đồ vật với phép nhân, phép chia thích hợp:",
+      "example_mode_id": "SUM_TO_MUL_2_5",
+      "public_payload_example": {
+        "prompt": "Nối mỗi tổng các số hạng bằng nhau ở cột trái với phép nhân đúng ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Tổng các số hạng bằng nhau",
+        "rightTitle": "Phép nhân tương ứng",
+        "leftItems": [
+          {
+            "id": "L1",
+            "label": "2 + 2 + 2 + 2"
+          },
+          {
+            "id": "L2",
+            "label": "5 + 5 + 5"
+          },
+          {
+            "id": "L3",
+            "label": "2 + 2 + 2 + 2 + 2"
+          },
+          {
+            "id": "L4",
+            "label": "5 + 5 + 5 + 5 + 5"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R1",
+            "label": "2 × 5"
+          },
+          {
+            "id": "R2",
+            "label": "5 × 5"
+          },
+          {
+            "id": "R3",
+            "label": "2 × 4"
+          },
+          {
+            "id": "R4",
+            "label": "5 × 3"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L1:R3,L2:R4,L3:R1,L4:R2",
+        "solution_prompt_template": "Đếm số lần lặp lại của mỗi số hạng: 2 lấy 4 lần là 2 × 4; 5 lấy 3 lần là 5 × 3; 2 lấy 5 lần là 2 × 5; 5 lấy 5 lần là 5 × 5."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SUM_TO_MUL_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Nối {pair_count} tổng các số hạng bằng nhau với phép nhân tương ứng trong bảng 2 và 5:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "SCENE_GROUPS_TO_MULDIV_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Quan sát {pair_count} mô tả nhóm đồ vật bằng nhau rồi nối với phép nhân hoặc phép chia bảng 2 và 5 thích hợp:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5",
+          "params.allowed_tables.every(function(t){ return t === 2 || t === 5; })"
+        ],
+        "solver_spec": {
+          "type": "BIPARTITE_1TO1_SHUFFLE",
+          "steps": [
+            "Chỉ chọn số hạng lặp (hoặc số chia) thuộc params.allowed_tables ({2, 5}) với số lần lặp trong [2, 9] sao cho các cặp phép tính đôi một khác nhau.",
+            "Chặn tuyệt đối bảng nhân/chia 3, 4, 6, 7, 8, 9.",
+            "Xáo trộn cột phải Fisher-Yates (tối đa 1 cặp thẳng hàng ngang) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "uses_only_tables_2_5 === true && distinct_values === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_MUL_REPEAT_COUNT_ERROR",
+          "mode_id": "SUM_TO_MUL_2_5",
+          "rule_js": "student.map[solution.repeat_trap_left_id] === solution.neighbor_repeat_right_id",
+          "feedback_vi": "Em hãy đếm lại thật cẩn thận số lần số hạng đó xuất hiện trong phép cộng rồi mới nối với phép nhân nhé."
+        },
+        {
+          "code": "MATCH_MUL_FACTOR_ORDER_ERROR",
+          "mode_id": "SUM_TO_MUL_2_5",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Số hạng giống nhau đứng trước dấu ×, số lần lặp lại đứng sau dấu × nhé."
+        },
+        {
+          "code": "MATCH_SCENE_MULDIV_OP_CONFUSED",
+          "mode_id": "SCENE_GROUPS_TO_MULDIV_2_5",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Quan sát kỹ tranh: gộp nhiều nhóm bằng nhau dùng phép nhân (×), còn chia đều thành các phần bằng nhau dùng phép chia (:) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_05",
+      "name": "Nối 1–1 Phép tính Cộng, Trừ, Nhân, Chia với Kết quả đơn (PV 20, 100 & 1 000)",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hiện đúng các phép cộng, trừ (PV 20, 100, 1 000 nhớ tối đa 1 lượt) và nhân, chia bảng 2 và 5 rồi nối 1–1 với kết quả duy nhất.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Tính kết quả từng phép tính rồi nối vào đúng ô số tương ứng:",
+      "example_mode_id": "MATCH_1TO1_PV1000",
+      "public_payload_example": {
+        "prompt": "Tìm địa chỉ cho mỗi bức thư bằng cách nối phép tính trên thư với đúng số nhà:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Bức thư (Phép tính)",
+        "rightTitle": "Số nhà (Kết quả)",
+        "leftItems": [
+          {
+            "id": "L1",
+            "label": "382 - 190"
+          },
+          {
+            "id": "L2",
+            "label": "364 - 126"
+          },
+          {
+            "id": "L3",
+            "label": "560 - 226"
+          },
+          {
+            "id": "L4",
+            "label": "900 - 700"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R1",
+            "label": "334"
+          },
+          {
+            "id": "R2",
+            "label": "200"
+          },
+          {
+            "id": "R3",
+            "label": "192"
+          },
+          {
+            "id": "R4",
+            "label": "238"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L1:R3,L2:R4,L3:R1,L4:R2",
+        "solution_prompt_template": "Đặt tính hoặc tính nhẩm từng phép trừ: 382 - 190 = 192; 364 - 126 = 238; 560 - 226 = 334; 900 - 700 = 200."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MATCH_1TO1_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 100
+            },
+            "prompt_template": "Nối {pair_count} phép cộng, trừ trong phạm vi {max_val} với kết quả đúng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "MATCH_1TO1_MULDIV_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Giúp {pair_count} chú chim về đúng chuồng bằng cách nối mỗi phép nhân, chia bảng 2 và 5 với kết quả đúng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "MATCH_1TO1_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 4,
+                "max": 5
+              },
+              "max_val": 1000,
+              "max_val_label": "1 000"
+            },
+            "prompt_template": "Nối {pair_count} bức thư ghi phép tính trong phạm vi {max_val_label} với đúng số nhà:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 6",
+          "mode !== 'MATCH_1TO1_PV100' || params.max_val <= 100",
+          "mode !== 'MATCH_1TO1_PV1000' || params.max_val <= 1000",
+          "mode !== 'MATCH_1TO1_MULDIV_2_5' || params.allowed_tables.every(function(t){ return t === 2 || t === 5; })"
+        ],
+        "solver_spec": {
+          "type": "BIPARTITE_1TO1_SHUFFLE",
+          "steps": [
+            "Sinh pair_count phép tính theo phạm vi của mode (HK1: +/- <= 100; HK2 nhân/chia: bảng 2 & 5; HK2 PV 1 000: kiểm tra từng cột đảm bảo max_regroup_count <= 1 và kết quả trong [0, 1000]).",
+            "Kiểm tra toàn bộ kết quả cột trái đôi một phân biệt để không gây mơ hồ khi nối 1-1.",
+            "Xáo trộn cột phải bằng Fisher-Yates (<= 1 cặp thẳng hàng) và xuất bản đồ đáp án ROW_MAP."
+          ],
+          "invariant": "distinct_results === true && max_regroup_count <= 1 && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_CALC_REGROUP_ERROR",
+          "mode_id": "MATCH_1TO1_PV1000",
+          "rule_js": "student.map[solution.regroup_trap_left_id] !== solution.expected_map[solution.regroup_trap_left_id]",
+          "feedback_vi": "Đặt tính ra nháp và kiểm tra kỹ bước nhớ hoặc mượn ở hàng chục, hàng trăm trước khi nối nhé."
+        },
+        {
+          "code": "MATCH_CALC_PV100_ERROR",
+          "mode_id": "MATCH_1TO1_PV100",
+          "rule_js": "student.map[solution.regroup_trap_left_id] !== solution.expected_map[solution.regroup_trap_left_id]",
+          "feedback_vi": "Đặt tính kiểm tra lại bước nhớ hoặc mượn từ hàng đơn vị sang hàng chục rồi nối lại nhé."
+        },
+        {
+          "code": "MATCH_CALC_MULDIV_2_5_ERROR",
+          "mode_id": "MATCH_1TO1_MULDIV_2_5",
+          "rule_js": "student.map[solution.regroup_trap_left_id] !== solution.expected_map[solution.regroup_trap_left_id]",
+          "feedback_vi": "Nhẩm lại bảng nhân 2, bảng nhân 5 và bảng chia tương ứng trước khi đưa chú chim về chuồng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_06",
+      "name": "Nối Nhiều–1 (Many-to-One): Gom nhiều phép tính về cùng một đích số",
+      "level": "LV2",
+      "pedagogy_goal": "Tính nhiều phép tính rồi phân nhóm các phép tính có cùng kết quả về chung một đích số (nhiều mục vào 1 đích).",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Đưa mỗi phép tính về đúng nhóm kết quả tương ứng (mỗi nhóm có thể nhận nhiều phép tính):",
+      "example_mode_id": "MANY_TO_ONE_MULDIV_2_5",
+      "public_payload_example": {
+        "prompt": "Đưa mỗi củ cà rốt ghi phép tính về đúng chú thỏ mang kết quả tương ứng (mỗi chú thỏ có thể nhận nhiều củ cà rốt):",
+        "mode": "CATEGORY_BUCKETS",
+        "sourceTitle": "Củ cà rốt (Phép tính)",
+        "bucketTitle": "Chú thỏ (Kết quả)",
+        "items": [
+          {
+            "id": "C1",
+            "label": "2 × 3"
+          },
+          {
+            "id": "C2",
+            "label": "30 : 5"
+          },
+          {
+            "id": "C3",
+            "label": "16 : 2"
+          },
+          {
+            "id": "C4",
+            "label": "40 : 5"
+          },
+          {
+            "id": "C5",
+            "label": "2 × 4"
+          },
+          {
+            "id": "C6",
+            "label": "2 × 5"
+          },
+          {
+            "id": "C7",
+            "label": "50 : 5"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "B6",
+            "label": "Thỏ 6"
+          },
+          {
+            "id": "B8",
+            "label": "Thỏ 8"
+          },
+          {
+            "id": "B10",
+            "label": "Thỏ 10"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "C1:B6,C2:B6,C3:B8,C4:B8,C5:B8,C6:B10,C7:B10",
+        "solution_prompt_template": "Thỏ 6 nhận 2 × 3 và 30 : 5; Thỏ 8 nhận 16 : 2, 40 : 5 và 2 × 4; Thỏ 10 nhận 2 × 5 và 50 : 5."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MANY_TO_ONE_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": {
+                "min": 6,
+                "max": 8
+              },
+              "bucket_count": 3,
+              "max_val": 100
+            },
+            "prompt_template": "Gom {item_count} phép cộng, trừ trong phạm vi {max_val} vào {bucket_count} sọt kết quả đúng (mỗi sọt có thể nhận nhiều phép tính):",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "MANY_TO_ONE_MULDIV_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": {
+                "min": 6,
+                "max": 8
+              },
+              "bucket_count": 3,
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Gom {item_count} củ cà rốt ghi phép nhân, chia bảng 2 và 5 về {bucket_count} chú thỏ ghi kết quả đúng (mỗi chú thỏ nhận nhiều củ):",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 4 && params.item_count <= 10",
+          "params.bucket_count >= 2 && params.bucket_count <= 4",
+          "mode !== 'MANY_TO_ONE_PV100' || params.max_val <= 100",
+          "mode !== 'MANY_TO_ONE_MULDIV_2_5' || params.allowed_tables.every(function(t){ return t === 2 || t === 5; })"
+        ],
+        "solver_spec": {
+          "type": "MANY_TO_ONE_BUCKET_VERIFIER",
+          "steps": [
+            "Chọn bucket_count giá trị đích đôi một phân biệt phù hợp học kỳ (HK1: PV 100; HK2: kết quả chung giữa bảng 2 và bảng 5 như 6, 8, 10).",
+            "Sinh item_count phép tính khác nhau sao cho mọi đích đều nhận >= 1 mục và ít nhất 1 đích nhận >= 2 mục.",
+            "Công bố tường minh quy tắc mỗi đích nhận nhiều mục trong đề bài và xuất bản đồ ROW_MAP theo thứ tự item id."
+          ],
+          "invariant": "all_buckets_non_empty === true && max_bucket_load >= 2"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_BUCKET_MISASSIGNMENT",
+          "rule_js": "student.map[solution.tricky_item_id] !== solution.expected_map[solution.tricky_item_id]",
+          "feedback_vi": "Tính cẩn thận từng phép tính một rồi kiểm tra lại xem kết quả khớp với nhóm đích nào nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_07",
+      "name": "Nối 1–1 Hai phép tính có cùng kết quả (Ong–Hoa, Hai đoàn tàu)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính đồng thời giá trị hai vế biểu thức ở hai cột rồi ghép cặp 1–1 các phép tính có cùng kết quả.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối hai phép tính ở hai cột có cùng kết quả:",
+      "example_mode_id": "EQUIV_MULDIV_2_5",
+      "public_payload_example": {
+        "prompt": "Mỗi chú ong sẽ đậu vào bông hoa nào? Hãy nối hai phép tính có cùng kết quả:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Chú ong (Phép nhân 2)",
+        "rightTitle": "Bông hoa (Phép chia 2)",
+        "leftItems": [
+          {
+            "id": "O1",
+            "label": "2 × 3"
+          },
+          {
+            "id": "O2",
+            "label": "2 × 5"
+          },
+          {
+            "id": "O3",
+            "label": "2 × 4"
+          },
+          {
+            "id": "O4",
+            "label": "2 × 2"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "H1",
+            "label": "8 : 2"
+          },
+          {
+            "id": "H2",
+            "label": "16 : 2"
+          },
+          {
+            "id": "H3",
+            "label": "12 : 2"
+          },
+          {
+            "id": "H4",
+            "label": "20 : 2"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "O1:H3,O2:H4,O3:H2,O4:H1",
+        "solution_prompt_template": "2 × 3 = 12 : 2 = 6; 2 × 5 = 20 : 2 = 10; 2 × 4 = 16 : 2 = 8; 2 × 2 = 8 : 2 = 4."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EQUIV_ADDSUB_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4,
+              "max_val": 100
+            },
+            "prompt_template": "Nối {pair_count} cặp phép cộng, trừ ở hai cột (phạm vi {max_val}) có cùng kết quả:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "EQUIV_MULDIV_2_5",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Nối {pair_count} chú ong với bông hoa ghi phép nhân, chia bảng 2 và 5 có cùng kết quả:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5",
+          "mode !== 'EQUIV_ADDSUB_PV100' || params.max_val <= 100",
+          "mode !== 'EQUIV_MULDIV_2_5' || params.allowed_tables.every(function(t){ return t === 2 || t === 5; })"
+        ],
+        "solver_spec": {
+          "type": "BIPARTITE_1TO1_SHUFFLE",
+          "steps": [
+            "Chọn pair_count giá trị mục tiêu đôi một phân biệt.",
+            "Với mỗi giá trị, sinh 1 biểu thức cột trái và 1 biểu thức cột phải khác dạng nhau nhưng cho cùng kết quả (HK2 chỉ dùng bảng nhân/chia 2 và 5).",
+            "Xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng ngang) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "distinct_pair_values === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_EQUIV_EXPR_EVAL_ERROR",
+          "rule_js": "student.map[solution.check_left_id] !== solution.expected_map[solution.check_left_id]",
+          "feedback_vi": "Hãy tính kết quả của tất cả các phép tính ở cả hai cột ra nháp rồi mới nối các cặp bằng nhau nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_08",
+      "name": "Nối ghép có phần tử dư (chống loại trừ) & Nối kết quả với Chữ cái giải ô chữ",
+      "level": "LV3",
+      "pedagogy_goal": "Tính chính xác mọi phép tính để nối khớp khi cột đích có thẻ dư sinh từ lỗi quên nhớ/trả, tránh đoán theo phương pháp loại trừ.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Tính kết quả từng phép tính rồi nối vào thẻ số thích hợp (cột phải có thẻ dư):",
+      "example_mode_id": "SURPLUS_CIPHER_PV1000",
+      "public_payload_example": {
+        "prompt": "Nối mỗi phép tính ở cột trái với đúng thẻ kết quả và chữ cái tương ứng ở cột phải (chú ý có 2 thẻ bị thừa):",
+        "mappingMode": "ONE_TO_ONE_SURPLUS_TARGET",
+        "leftTitle": "Phép tính",
+        "rightTitle": "Thẻ kết quả & Chữ cái",
+        "leftItems": [
+          {
+            "id": "L1",
+            "label": "521 - 140"
+          },
+          {
+            "id": "L2",
+            "label": "145 - 38"
+          },
+          {
+            "id": "L3",
+            "label": "1 000 - 600"
+          },
+          {
+            "id": "L4",
+            "label": "231 + 427"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "R1",
+            "label": "107 (N)"
+          },
+          {
+            "id": "R2",
+            "label": "481 (X)"
+          },
+          {
+            "id": "R3",
+            "label": "658 (R)"
+          },
+          {
+            "id": "R4",
+            "label": "381 (H)"
+          },
+          {
+            "id": "R5",
+            "label": "117 (K)"
+          },
+          {
+            "id": "R6",
+            "label": "400 (G)"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "L1:R4,L2:R1,L3:R6,L4:R3",
+        "solution_prompt_template": "521 - 140 = 381 (H); 145 - 38 = 107 (N); 1 000 - 600 = 400 (G); 231 + 427 = 658 (R). Hai thẻ 481 và 117 không được nối."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SURPLUS_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "left_count": 4,
+              "surplus_count": 2,
+              "max_val": 100
+            },
+            "prompt_template": "Nối {left_count} phép cộng, trừ trong phạm vi {max_val} với thẻ kết quả đúng (cột phải có {surplus_count} thẻ thừa):",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "SURPLUS_CIPHER_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "left_count": 4,
+              "surplus_count": 2,
+              "max_val": 1000,
+              "max_val_label": "1 000"
+            },
+            "prompt_template": "Nối {left_count} phép tính trong phạm vi {max_val_label} với thẻ kết quả kèm chữ cái đúng (cột phải có {surplus_count} thẻ thừa):",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.left_count >= 3 && params.left_count <= 5",
+          "params.surplus_count >= 1 && params.surplus_count <= 2",
+          "params.max_val <= 1000"
+        ],
+        "solver_spec": {
+          "type": "SURPLUS_TARGET_GRAPH_VERIFIER",
+          "steps": [
+            "Sinh left_count phép tính có kết quả đôi một phân biệt và max_regroup_count <= 1.",
+            "Sinh surplus_count thẻ dư bằng cách áp dụng lỗi nhận thức thật (HK1 quên trả 1 chục; HK2 quên trả 1 chục hoặc 1 trăm) và xác nhận giá trị thẻ dư không trùng bất kỳ đáp án đúng nào.",
+            "Xáo trộn cột phải Fisher-Yates sao cho tối đa 1 cặp đúng nằm thẳng hàng ngang."
+          ],
+          "invariant": "rightItems.length === leftItems.length + params.surplus_count && surplus_disjoint_from_answers === true && max_regroup_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_PICKED_SURPLUS_DISTRACTOR_HK1",
+          "mode_id": "SURPLUS_PV100",
+          "rule_js": "solution.trap_left_ids.some(function(lid){ return solution.surplus_ids.indexOf(student.map[lid]) !== -1; })",
+          "feedback_vi": "Em đã nối nhầm vào thẻ số bị thừa do quên nhớ hoặc quên trả 1 chục! Hãy đặt tính kiểm tra lại nhé."
+        },
+        {
+          "code": "MATCH_PICKED_SURPLUS_DISTRACTOR",
+          "mode_id": "SURPLUS_CIPHER_PV1000",
+          "rule_js": "solution.trap_left_ids.some(function(lid){ return solution.surplus_ids.indexOf(student.map[lid]) !== -1; })",
+          "feedback_vi": "Em đã nối nhầm vào thẻ số bị thừa do quên trả nhớ 1 chục hoặc 1 trăm! Hãy đặt tính kiểm tra lại nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_09",
+      "name": "Nối ghép cặp số / vật tạo Tổng hoặc Hiệu mục tiêu (Cặp tròn chục, Đĩa cân thăng bằng)",
+      "level": "LV3",
+      "pedagogy_goal": "Nhẩm cặp số bù tròn chục, tổng bằng 20, tổng bằng 100 hoặc cân nặng tương ứng để ghép đôi 1–1 đạt đúng giá trị mục tiêu.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi thẻ ở cột trái với một thẻ ở cột phải để được tổng mục tiêu:",
+      "example_mode_id": "PAIR_SUM_100_HK1",
+      "public_payload_example": {
+        "prompt": "Nối mỗi thẻ số ở cột trái với một thẻ số ở cột phải để tạo thành cặp có tổng bằng 100:",
+        "mappingMode": "PAIR_TO_TARGET",
+        "leftTitle": "Thẻ số A",
+        "rightTitle": "Thẻ số B",
+        "leftItems": [
+          {
+            "id": "A1",
+            "label": "34"
+          },
+          {
+            "id": "A2",
+            "label": "75"
+          },
+          {
+            "id": "A3",
+            "label": "48"
+          },
+          {
+            "id": "A4",
+            "label": "60"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "B1",
+            "label": "52"
+          },
+          {
+            "id": "B2",
+            "label": "40"
+          },
+          {
+            "id": "B3",
+            "label": "66"
+          },
+          {
+            "id": "B4",
+            "label": "25"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "A1:B3,A2:B4,A3:B1,A4:B2",
+        "solution_prompt_template": "Ghép từng cặp có tổng bằng 100: 34 + 66 = 100; 75 + 25 = 100; 48 + 52 = 100; 60 + 40 = 100."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "PAIR_SUM_20_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4,
+              "target_total": 20
+            },
+            "prompt_template": "Nối {pair_count} cặp thẻ số (mỗi cột một thẻ) để mỗi cặp có tổng bằng {target_total}:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "PAIR_SUM_100_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4,
+              "target_total": 100
+            },
+            "prompt_template": "Nối {pair_count} cặp thẻ số (mỗi cột một thẻ) để mỗi cặp có tổng bằng {target_total}:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "PAIR_SCALE_KG_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 3,
+              "target_total": {
+                "min": 10,
+                "max": 20
+              }
+            },
+            "prompt_template": "Nối {pair_count} cặp túi đồ (mỗi cột một túi) để mỗi cặp cân nặng đúng {target_total} kg:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5",
+          "params.target_total >= 10 && params.target_total <= 100"
+        ],
+        "solver_spec": {
+          "type": "PAIR_TO_TARGET_UNIQUE",
+          "steps": [
+            "Sinh pair_count số nguyên dương đôi một khác nhau cho cột trái (nhỏ hơn target_total) và tính phần bù target_total - x cho cột phải.",
+            "Kiểm tra tập giá trị cột trái đôi một phân biệt để đảm bảo tập cạnh ghép cặp có tổng bằng target_total là duy nhất.",
+            "Xáo trộn cột phải Fisher-Yates (tối đa 1 cặp thẳng hàng ngang) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "distinct_left_values === true && unique_pairing === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_PAIR_SUM_TARGET_MISMATCH",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Cộng thử từng cặp em vừa nối: chú ý tổng hàng đơn vị khi có nhớ 1 chục để tổng cả hai số đạt đúng mục tiêu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_10",
+      "name": "Nối đồ vật thực tế với Hình phẳng hoặc Hình khối 3D tương ứng",
+      "level": "LV1",
+      "pedagogy_goal": "Liên hệ hình dạng đồ vật quen thuộc trong đời sống với 4 hình phẳng rời nhau (HK1) hoặc 4 hình khối 3D chuẩn lớp 2 (HK2), đảm bảo đơn trị và chính xác khoa học thực tế.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi đồ vật thực tế với tên hình hoặc hình khối thích hợp:",
+      "example_mode_id": "OBJ_TO_3D_SOLID",
+      "public_payload_example": {
+        "prompt": "Nối mỗi đồ vật quen thuộc ở cột trái với đúng dạng hình khối ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Đồ vật thực tế",
+        "rightTitle": "Hình khối",
+        "leftItems": [
+          {
+            "id": "O1",
+            "label": "Lon nước ngọt"
+          },
+          {
+            "id": "O2",
+            "label": "Quả địa cầu"
+          },
+          {
+            "id": "O3",
+            "label": "Con xúc xắc"
+          },
+          {
+            "id": "O4",
+            "label": "Quyển sách giáo khoa"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "S1",
+            "label": "Khối cầu"
+          },
+          {
+            "id": "S2",
+            "label": "Khối lập phương"
+          },
+          {
+            "id": "S3",
+            "label": "Khối hộp chữ nhật"
+          },
+          {
+            "id": "S4",
+            "label": "Khối trụ"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "O1:S4,O2:S1,O3:S2,O4:S3",
+        "solution_prompt_template": "Lon nước ngọt dạng khối trụ; quả địa cầu dạng khối cầu; con xúc xắc dạng khối lập phương; quyển sách dạng khối hộp chữ nhật."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "OBJ_TO_2D_SHAPE",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4
+            },
+            "prompt_template": "Nối {pair_count} đồ vật thực tế với tên hình phẳng tương ứng (hình tròn, hình tam giác, hình vuông, hình chữ nhật):",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "OBJ_TO_3D_SOLID",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4
+            },
+            "prompt_template": "Nối {pair_count} đồ vật thực tế với đúng dạng hình khối (khối trụ, khối cầu, khối lập phương, khối hộp chữ nhật):",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 4"
+        ],
+        "solver_spec": {
+          "type": "CANONICAL_OBJECT_SHAPE_MATCH",
+          "steps": [
+            "Với OBJ_TO_2D_SHAPE dùng đúng 4 nhóm hình phẳng rời nhau (hình tròn, hình tam giác, hình vuông, hình chữ nhật); cấm đặt đồng thời hình vuông và hình tứ giác trong cùng cột đích nối 1-1.",
+            "Với OBJ_TO_3D_SOLID chọn đúng 4 hình khối chuẩn lớp 2 với đồ vật chuẩn SGK (tuyệt đối loại trừ quả trứng gà cho khối cầu).",
+            "Xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng ngang) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "scientific_objects_only === true && mutually_disjoint_shapes === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_3D_CUBE_CUBOID_CONFUSED",
+          "mode_id": "OBJ_TO_3D_SOLID",
+          "rule_js": "student.map[solution.cube_left_id] === solution.cuboid_right_id",
+          "feedback_vi": "Phân biệt kỹ: khối lập phương có 6 mặt vuông bằng nhau, còn khối hộp chữ nhật có các mặt hình chữ nhật dài hơn."
+        },
+        {
+          "code": "MATCH_2D_SQUARE_RECT_CONFUSED",
+          "mode_id": "OBJ_TO_2D_SHAPE",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Quan sát kỹ hình dạng bề mặt đồ vật: 4 cạnh bằng nhau là hình vuông, 2 cạnh dài và 2 cạnh ngắn là hình chữ nhật nhé."
+        },
+        {
+          "code": "MATCH_SHAPE_REAL_OBJECT_ERROR",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Quan sát kỹ mặt phẳng, cạnh thẳng hoặc mặt cong của đồ vật để nối đúng tên hình tương ứng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_11",
+      "name": "Nối Đồng hồ kim với Đồng hồ điện tử (hệ 24h) hoặc Tranh hoạt động theo buổi",
+      "level": "LV2",
+      "pedagogy_goal": "Quy đổi chính xác các mốc giờ đúng theo buổi chiều, tối sang hệ 24 giờ (HK1 Bài 29) và mốc 00, 15, 30 phút (HK2), đồng thời gắn thời điểm hợp lý với hoạt động trong ngày.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi cách đọc giờ với đồng hồ điện tử hoặc hoạt động phù hợp:",
+      "example_mode_id": "CLOCK_12H_TO_24H_HK2",
+      "public_payload_example": {
+        "prompt": "Nối mỗi giờ buổi chiều hoặc buổi tối ở cột trái với đồng hồ điện tử hệ 24 giờ ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Giờ kèm buổi",
+        "rightTitle": "Đồng hồ điện tử 24 giờ",
+        "leftItems": [
+          {
+            "id": "C1",
+            "label": "2 giờ chiều"
+          },
+          {
+            "id": "C2",
+            "label": "4 giờ 30 phút chiều"
+          },
+          {
+            "id": "C3",
+            "label": "7 giờ 15 phút tối"
+          },
+          {
+            "id": "C4",
+            "label": "9 giờ tối"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "D1",
+            "label": "19:15"
+          },
+          {
+            "id": "D2",
+            "label": "21:00"
+          },
+          {
+            "id": "D3",
+            "label": "14:00"
+          },
+          {
+            "id": "D4",
+            "label": "16:30"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "C1:D3,C2:D4,C3:D1,C4:D2",
+        "solution_prompt_template": "Cộng thêm 12 vào số giờ buổi chiều hoặc tối: 2 giờ chiều là 14:00; 4 giờ 30 phút chiều là 16:30; 7 giờ 15 phút tối là 19:15; 9 giờ tối là 21:00."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CLOCK_12H_TO_24H_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4,
+              "allowed_minutes": [
+                0
+              ]
+            },
+            "prompt_template": "Nối {pair_count} cách đọc giờ đúng buổi chiều, tối với đồng hồ điện tử hệ 24 giờ tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "CLOCK_12H_TO_24H_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_minutes": [
+                0,
+                15,
+                30
+              ]
+            },
+            "prompt_template": "Nối {pair_count} cách đọc giờ buổi chiều, tối (mốc 00, 15, 30 phút) với đồng hồ điện tử hệ 24 giờ tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "CLOCK_TO_ACTIVITY_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4,
+              "allowed_minutes": [
+                0
+              ]
+            },
+            "prompt_template": "Nối {pair_count} đồng hồ chỉ giờ đúng trong ngày với hoạt động sinh hoạt hợp lý:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5",
+          "params.allowed_minutes.every(function(m){ return m === 0 || m === 15 || m === 30; })"
+        ],
+        "solver_spec": {
+          "type": "CLOCK_TIME_MATCH_VERIFIER",
+          "steps": [
+            "Chỉ sinh số phút thuộc params.allowed_minutes (HK1 Bài 29 khóa giờ đúng 0 phút; HK2 mở rộng mốc 00, 15, 30 phút; cấm tuyệt đối giờ kém hoặc phút lẻ).",
+            "Với quy đổi 24 giờ, khóa giờ buổi chiều trong 1..5 (13..17 giờ) và buổi tối trong 6..9 (18..21 giờ), tính giờ 24h = giờ 12h + 12.",
+            "Đảm bảo 4 mốc thời gian đôi một khác nhau, xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng)."
+          ],
+          "invariant": "minutes_in_allowed_set === true && valid_period_hours === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_CLOCK_12H_24H_OFFSET_ERROR_HK1",
+          "mode_id": "CLOCK_12H_TO_24H_HK1",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Để đổi giờ đúng buổi chiều hoặc buổi tối sang hệ 24 giờ, em lấy số giờ cộng thêm 12 nhé."
+        },
+        {
+          "code": "MATCH_CLOCK_12H_24H_OFFSET_ERROR",
+          "mode_id": "CLOCK_12H_TO_24H_HK2",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Để đổi giờ buổi chiều hoặc buổi tối sang hệ 24 giờ, em lấy số giờ cộng thêm 12 và giữ nguyên số phút nhé."
+        },
+        {
+          "code": "MATCH_CLOCK_ACTIVITY_PERIOD_ERROR",
+          "mode_id": "CLOCK_TO_ACTIVITY_HK1",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Xem kỹ đồng hồ chỉ buổi sáng, buổi trưa, buổi chiều hay buổi tối để nối đúng với hoạt động sinh hoạt phù hợp nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_12",
+      "name": "Nối đối tượng với Số đo hợp lý (độ dài, khối lượng, dung tích) & Quy đổi đơn vị đo",
+      "level": "LV2",
+      "pedagogy_goal": "Ước lượng số đo thực tế phù hợp theo đơn vị HK1 (cm, kg, l) và nối tương đương các cặp quy đổi đơn vị độ dài HK2 (cm, dm, m, km).",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối đối tượng với số đo hợp lý hoặc hai số đo bằng nhau:",
+      "example_mode_id": "UNIT_CONVERSION_HK2",
+      "public_payload_example": {
+        "prompt": "Nối hai số đo độ dài có giá trị bằng nhau ở hai cột:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Số đo A",
+        "rightTitle": "Số đo tương đương",
+        "leftItems": [
+          {
+            "id": "M1",
+            "label": "1 dm"
+          },
+          {
+            "id": "M2",
+            "label": "1 m"
+          },
+          {
+            "id": "M3",
+            "label": "3 m"
+          },
+          {
+            "id": "M4",
+            "label": "1 km"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "N1",
+            "label": "30 dm"
+          },
+          {
+            "id": "N2",
+            "label": "1 000 m"
+          },
+          {
+            "id": "N3",
+            "label": "10 cm"
+          },
+          {
+            "id": "N4",
+            "label": "100 cm"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "M1:N3,M2:N4,M3:N1,M4:N2",
+        "solution_prompt_template": "Nhớ bảng đổi đơn vị độ dài: 1 dm = 10 cm; 1 m = 100 cm; 3 m = 30 dm; 1 km = 1 000 m."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ESTIMATE_MEASURE_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": 4
+            },
+            "prompt_template": "Nối {pair_count} đồ vật quen thuộc với số đo độ dài (cm), khối lượng (kg) hoặc dung tích (l) hợp lý:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "UNIT_CONVERSION_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4
+            },
+            "prompt_template": "Nối {pair_count} cặp số đo độ dài bằng nhau (theo đơn vị cm, dm, m, km):",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5"
+        ],
+        "solver_spec": {
+          "type": "MEASURE_EQUIV_MATCH_VERIFIER",
+          "steps": [
+            "Với ESTIMATE_MEASURE_HK1 chỉ dùng đơn vị cm, kg, l và giá trị thực tế tách biệt rõ rệt.",
+            "Với UNIT_CONVERSION_HK2 quy đổi toàn bộ về đơn vị chuẩn chung (1 dm = 10 cm, 1 m = 10 dm = 100 cm, 1 km = 1 000 m) để xác nhận 4 cặp tương đương đôi một phân biệt.",
+            "Xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng ngang)."
+          ],
+          "invariant": "semester_units_compliant === true && distinct_values === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_MEASURE_METER_DECIMETER_SWAP",
+          "mode_id": "UNIT_CONVERSION_HK2",
+          "rule_js": "student.map[solution.meter_left_id] === solution.dm_equiv_right_id",
+          "feedback_vi": "Chú ý bảng đổi đơn vị: 1 dm bằng 10 cm, còn 1 m bằng 10 dm và bằng 100 cm nhé."
+        },
+        {
+          "code": "MATCH_MEASURE_ESTIMATE_MISMATCH",
+          "mode_id": "ESTIMATE_MEASURE_HK1",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Xem kỹ đồ vật đó đo độ dài (cm), cân nặng (kg) hay sức chứa nước (l) rồi ước lượng số đo hợp lý nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_13",
+      "name": "Nối tình huống / tóm tắt tranh bài toán với Phép tính giải tương ứng",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc hiểu ngữ nghĩa tình huống bài toán một bước (thêm, bớt, nhiều hơn, ít hơn ở HK1; gộp nhóm đều, chia đều bảng 2 và 5 ở HK2) để nối đúng phép tính giải.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi tình huống bài toán ngắn với phép tính giải thích hợp:",
+      "example_mode_id": "STORY_MULDIV_2_5_HK2",
+      "public_payload_example": {
+        "prompt": "Đọc kỹ từng tình huống ở cột trái rồi nối với phép tính giải đúng ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Tình huống bài toán",
+        "rightTitle": "Phép tính giải",
+        "leftItems": [
+          {
+            "id": "P1",
+            "label": "Có 10 cái bánh, xếp vào mỗi hộp 2 cái. Được mấy hộp?"
+          },
+          {
+            "id": "P2",
+            "label": "Có 6 que tính chia đều thành 2 bó. Mỗi bó mấy que?"
+          },
+          {
+            "id": "P3",
+            "label": "Mỗi đĩa có 5 quả cam. Hỏi 3 đĩa có mấy quả cam?"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "E1",
+            "label": "5 × 3"
+          },
+          {
+            "id": "E2",
+            "label": "10 : 2"
+          },
+          {
+            "id": "E3",
+            "label": "6 : 2"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "P1:E2,P2:E3,P3:E1",
+        "solution_prompt_template": "Xếp 10 cái bánh (2 cái mỗi hộp) dùng 10 : 2; chia đều 6 que cho 2 bó dùng 6 : 2; 3 đĩa mỗi đĩa 5 quả cam dùng 5 × 3."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "STORY_ADDSUB_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": {
+                "min": 3,
+                "max": 4
+              },
+              "max_val": 100
+            },
+            "prompt_template": "Nối {pair_count} tình huống bài toán ngắn (phạm vi {max_val}) với phép cộng hoặc phép trừ tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "STORY_MULDIV_2_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 3,
+                "max": 4
+              },
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Nối {pair_count} tình huống gộp nhóm đều hoặc chia đều với phép nhân, phép chia bảng 2 và 5 tương ứng:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 4",
+          "mode !== 'STORY_ADDSUB_HK1' || params.max_val <= 100",
+          "mode !== 'STORY_MULDIV_2_5_HK2' || params.allowed_tables.every(function(t){ return t === 2 || t === 5; })"
+        ],
+        "solver_spec": {
+          "type": "STORY_MODEL_MATCH_VERIFIER",
+          "steps": [
+            "Sinh pair_count tình huống 1 bước độc lập với bộ số đôi một phân biệt (HK1: +, - trong 100; HK2: ×, : chỉ bảng 2 và 5, chia hết không dư).",
+            "Xác nhận mỗi tình huống ánh xạ 1-1 tới đúng 1 biểu thức ở cột phải.",
+            "Xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng ngang)."
+          ],
+          "invariant": "distinct_expressions === true && one_step_only === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_STORY_ADDSUB_OP_REVERSAL",
+          "mode_id": "STORY_ADDSUB_HK1",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Đọc kỹ từ khóa trong tình huống: thêm vào hoặc nhiều hơn dùng phép cộng (+), bớt đi hoặc ít hơn dùng phép trừ (-) nhé."
+        },
+        {
+          "code": "MATCH_STORY_OP_MODEL_REVERSAL",
+          "mode_id": "STORY_MULDIV_2_5_HK2",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Đọc kỹ hành động trong bài toán: chia đều hoặc xếp đều vào từng phần dùng phép chia (:), gộp nhiều nhóm bằng nhau dùng phép nhân (×)."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_14",
+      "name": "Tô màu phân loại theo cấu tạo số & tính chất số học",
+      "level": "LV2",
+      "pedagogy_goal": "Phân loại các số theo hai tiêu chí cấu tạo hàng xung khắc (số tròn chục với hàng đơn vị bằng 5 ở HK1; số tròn trăm với số khuyết chục ở HK2) bằng tối đa 2 màu an toàn in ấn.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Chọn đúng màu để tô vào các ô số thỏa mãn yêu cầu (các ô còn lại để trắng):",
+      "example_mode_id": "PROP_RT_VS_UNIT5_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_14",
+        "prompt": "Tô màu Đỏ vào các ô ghi số tròn chục, màu Vàng vào các ô ghi số có chữ số hàng đơn vị là 5 (các ô còn lại để trắng):",
+        "data": {
+          "mode": "COLOR_CARDS_PROPERTY",
+          "maxColors": 2,
+          "allowUncolored": true,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Số tròn chục (tận cùng là 0)"
+            },
+            {
+              "colorId": "YELLOW",
+              "label": "Vàng",
+              "hex": "#EAB308",
+              "bwPattern": "CROSSHATCH",
+              "ruleText": "Số có chữ số hàng đơn vị là 5"
+            }
+          ],
+          "items": [
+            {
+              "id": "I1",
+              "label": "50"
+            },
+            {
+              "id": "I2",
+              "label": "35"
+            },
+            {
+              "id": "I3",
+              "label": "54"
+            },
+            {
+              "id": "I4",
+              "label": "80"
+            },
+            {
+              "id": "I5",
+              "label": "95"
+            },
+            {
+              "id": "I6",
+              "label": "42"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "I1:RED,I2:YELLOW,I3:NONE,I4:RED,I5:YELLOW,I6:NONE",
+        "solution_prompt_template": "Số tròn chục tô Đỏ: 50, 80. Số có chữ số hàng đơn vị là 5 tô Vàng: 35, 95. Hai số 54 và 42 để trắng."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "PROP_RT_VS_UNIT5_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": 6,
+              "max_val": 99
+            },
+            "prompt_template": "Trong {item_count} ô số có hai chữ số (đến {max_val}), tô màu Đỏ vào số tròn chục và màu Vàng vào số có chữ số hàng đơn vị là 5:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "PROP_RH_VS_ZERO_TENS_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": 6,
+              "max_val": 999
+            },
+            "prompt_template": "Trong {item_count} ô số có ba chữ số (đến {max_val}), tô màu Đỏ vào số tròn trăm và màu Xanh lam vào số có chữ số hàng chục bằng 0 nhưng khác số tròn trăm:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 5 && params.item_count <= 8",
+          "params.max_val <= 999"
+        ],
+        "solver_spec": {
+          "type": "PRINT_SAFE_COLOR_PARTITION",
+          "steps": [
+            "Chọn 2 quy tắc số học đôi một xung khắc (HK1: hàng đơn vị là 0 với hàng đơn vị là 5; HK2: số tròn trăm với số khuyết chục có đơn vị khác 0).",
+            "Sinh item_count số đôi một khác nhau gồm ít nhất 2 số cho mỗi màu và 2 số để trắng (NONE), cài số bẫy có chữ số 5 ở hàng chục cho HK1.",
+            "Gán bảng màu tương phản cao kèm họa tiết in đen trắng A4 phân biệt và xuất bản đồ ROW_MAP theo thứ tự ID."
+          ],
+          "invariant": "mutually_exclusive_rules === true && color_count <= 3 && distinct_bw_patterns === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_STRUCTURE_TENS_DIGIT_TRAP",
+          "mode_id": "PROP_RT_VS_UNIT5_HK1",
+          "rule_js": "student.map[solution.tens_five_trap_id] === 'YELLOW' || student.map[solution.round_fifty_trap_id] === 'YELLOW'",
+          "feedback_vi": "Hãy xem đúng vị trí hàng: chữ số 5 đứng ở hàng CHỤC thì không phải là số có chữ số hàng đơn vị là 5 nhé."
+        },
+        {
+          "code": "COLOR_STRUCTURE_PROPERTY_MISSED_HK1",
+          "mode_id": "PROP_RT_VS_UNIT5_HK1",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Kiểm tra lại chữ số hàng chục và hàng đơn vị của mỗi số trước khi chọn màu tô nhé."
+        },
+        {
+          "code": "COLOR_STRUCTURE_PROPERTY_MISSED_HK2",
+          "mode_id": "PROP_RH_VS_ZERO_TENS_HK2",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Kiểm tra lại từng hàng trăm, hàng chục, hàng đơn vị của mỗi số có ba chữ số trước khi tô màu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_15",
+      "name": "Tô màu phân loại theo ngưỡng so sánh đơn & khoảng kẹp (< a, > a, a < x < b)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính kết quả các phép tính rồi tô màu chọn lọc đúng các phần tử thỏa mãn bất đẳng thức chặt (không lấy hai đầu mút bằng ngưỡng).",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tính kết quả từng phép tính rồi tô màu các ô thỏa mãn điều kiện so sánh:",
+      "example_mode_id": "STRICT_RANGE_PV20_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_15",
+        "prompt": "Tô màu Xanh lam vào các quả bóng ghi phép tính có kết quả lớn hơn 12 và bé hơn 16:",
+        "data": {
+          "mode": "COLOR_CARDS_PROPERTY",
+          "maxColors": 1,
+          "allowUncolored": true,
+          "palette": [
+            {
+              "colorId": "BLUE",
+              "label": "Xanh lam",
+              "hex": "#1D4ED8",
+              "bwPattern": "DOTS",
+              "ruleText": "Kết quả lớn hơn 12 và bé hơn 16"
+            }
+          ],
+          "items": [
+            {
+              "id": "B1",
+              "label": "9 + 4"
+            },
+            {
+              "id": "B2",
+              "label": "8 + 7"
+            },
+            {
+              "id": "B3",
+              "label": "6 + 6"
+            },
+            {
+              "id": "B4",
+              "label": "7 + 7"
+            },
+            {
+              "id": "B5",
+              "label": "9 + 7"
+            },
+            {
+              "id": "B6",
+              "label": "8 + 9"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "B1,B2,B4",
+        "solution_prompt_template": "Các phép tính có kết quả lớn hơn 12 và bé hơn 16 là 9 + 4 = 13, 8 + 7 = 15 và 7 + 7 = 14 (hai quả bóng bằng đúng 12 và 16 không tô)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "STRICT_RANGE_PV20_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": 6,
+              "low": {
+                "min": 11,
+                "max": 12
+              },
+              "high": {
+                "min": 15,
+                "max": 17
+              }
+            },
+            "prompt_template": "Trong {item_count} quả bóng phép tính, tô màu Xanh lam vào các quả bóng có kết quả lớn hơn {low} và bé hơn {high}:",
+            "answer_formula": "solution.expected_set_str"
+          },
+          {
+            "mode_id": "THRESHOLD_EXPR_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": 6,
+              "threshold": [
+                300,
+                500,
+                600
+              ]
+            },
+            "prompt_template": "Trong {item_count} thẻ phép tính, tô màu Xanh lam vào các thẻ có kết quả bé hơn {threshold}:",
+            "answer_formula": "solution.expected_set_str"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 5 && params.item_count <= 8",
+          "mode !== 'STRICT_RANGE_PV20_HK1' || (params.high - params.low >= 3)",
+          "mode !== 'THRESHOLD_EXPR_PV1000_HK2' || (params.threshold >= 100 && params.threshold <= 900)"
+        ],
+        "solver_spec": {
+          "type": "STRICT_BOUNDARY_COLOR_FILTER",
+          "steps": [
+            "Sinh item_count phép tính sao cho có 2–3 phần tử thỏa bất đẳng thức chặt và bắt buộc có ít nhất 1 phần tử có kết quả bằng đúng đầu mút biên (low, high hoặc threshold).",
+            "Với HK2 PV 1 000 giữ max_regroup_count <= 1.",
+            "Xuất tập ID các ô cần tô theo dạng UNORDERED_SET."
+          ],
+          "invariant": "has_boundary_trap === true && expected_count >= 2 && color_count === 1 && max_regroup_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_BOUNDARY_STRICT_INEQUALITY_ERROR",
+          "rule_js": "solution.boundary_ids.some(function(id){ return student.set.indexOf(id) !== -1; })",
+          "feedback_vi": "Đề bài yêu cầu lớn hơn hoặc bé hơn hẳn mốc cho trước, nên phép tính có kết quả BẰNG ĐÚNG mốc biên thì không tô màu nhé."
+        },
+        {
+          "code": "COLOR_THRESHOLD_CALC_MISSED",
+          "rule_js": "student.set.length !== solution.expected_set.length || student.set.some(function(id){ return solution.expected_set.indexOf(id) === -1; })",
+          "feedback_vi": "Hãy tính kỹ từng phép tính rồi đối chiếu lại xem đã tô đủ và đúng các ô thỏa điều kiện chưa nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_16",
+      "name": "Tô màu chỉ điểm Cực trị (Lớn nhất / Bé nhất, 3 nhóm cực trị & Đường ngắn nhất)",
+      "level": "LV3",
+      "pedagogy_goal": "Tính toàn bộ các phép tính rồi so sánh tìm duy nhất kết quả lớn nhất và bé nhất để tô màu đúng quy ước 2 màu hoặc 3 màu.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tính kết quả từng ô rồi tô màu theo quy ước lớn nhất và bé nhất:",
+      "example_mode_id": "DUAL_MAX_MIN_PV100",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_16",
+        "prompt": "Tô màu Đỏ vào toa tàu ghi phép tính có kết quả lớn nhất, màu Xanh lam vào toa tàu có kết quả bé nhất (các toa còn lại để trắng):",
+        "data": {
+          "mode": "COLOR_CARDS_PROPERTY",
+          "maxColors": 2,
+          "allowUncolored": true,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Phép tính có kết quả lớn nhất"
+            },
+            {
+              "colorId": "BLUE",
+              "label": "Xanh lam",
+              "hex": "#1D4ED8",
+              "bwPattern": "DOTS",
+              "ruleText": "Phép tính có kết quả bé nhất"
+            }
+          ],
+          "items": [
+            {
+              "id": "C1",
+              "label": "50 - 6"
+            },
+            {
+              "id": "C2",
+              "label": "61 - 13"
+            },
+            {
+              "id": "C3",
+              "label": "73 - 23"
+            },
+            {
+              "id": "C4",
+              "label": "82 - 35"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "C1:BLUE,C2:NONE,C3:RED,C4:NONE",
+        "solution_prompt_template": "Tính từng phép trừ: 50 - 6 = 44 (bé nhất, tô Xanh lam); 82 - 35 = 47; 61 - 13 = 48; 73 - 23 = 50 (lớn nhất, tô Đỏ)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "DUAL_MAX_MIN_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": 4,
+              "max_val": 100
+            },
+            "prompt_template": "Trong {item_count} ô phép tính (phạm vi {max_val}), tô màu Đỏ vào ô có kết quả lớn nhất và màu Xanh lam vào ô có kết quả bé nhất:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "TRI_MAX_MIN_REST_B22",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": 4,
+              "max_val": 100
+            },
+            "prompt_template": "Trong {item_count} bông hoa phép tính (phạm vi {max_val}), tô màu Vàng cho kết quả lớn nhất, Xanh lam cho kết quả bé nhất và Đỏ cho các bông còn lại:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 4 && params.item_count <= 5",
+          "params.max_val <= 100"
+        ],
+        "solver_spec": {
+          "type": "EXTREME_COLOR_VERIFIER",
+          "steps": [
+            "Sinh item_count phép cộng/trừ PV 100 có kết quả đôi một phân biệt (gần nhau trong khoảng rộng 6..15 để buộc học sinh phải tính đủ mọi ô).",
+            "Xác định duy nhất argmax và argmin; gán bảng màu <= 3 màu kèm họa tiết B&W phân biệt.",
+            "Xuất bản đồ ROW_MAP theo thứ tự ID."
+          ],
+          "invariant": "unique_max === true && unique_min === true && color_count <= 3"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_EXTREME_MAX_MIN_SWAPPED",
+          "rule_js": "student.map[solution.max_id] === solution.min_color && student.map[solution.min_id] === solution.max_color",
+          "feedback_vi": "Em đã tô ngược màu giữa kết quả lớn nhất và kết quả bé nhất rồi! Hãy đọc kỹ lại chú thích màu nhé."
+        },
+        {
+          "code": "COLOR_EXTREME_CALC_ERROR",
+          "rule_js": "student.map[solution.max_id] !== solution.max_color || student.map[solution.min_id] !== solution.min_color",
+          "feedback_vi": "Đặt tính nháp tất cả các phép tính rồi so sánh lại để chọn đúng ô lớn nhất và ô bé nhất nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_17",
+      "name": "Tô màu mã hóa Thành phần phép tính & Tô màu lọc Phép tính Đúng",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt vai trò các thành phần phép tính (thừa số–tích ở bảng 2 và 5) hoặc kiểm tra tính đúng sai để tô màu riêng các phép tính ghi đúng.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tô màu theo đúng vai trò thành phần phép tính hoặc lọc các phép tính ghi đúng:",
+      "example_mode_id": "COLOR_FACTOR_PRODUCT_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_17",
+        "prompt": "Trong hai phép nhân 2 × 7 = 14 và 5 × 6 = 30, tô màu Đỏ vào các Thừa số và màu Xanh lam vào các Tích:",
+        "data": {
+          "mode": "COLOR_CARDS_PROPERTY",
+          "maxColors": 2,
+          "allowUncolored": false,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Thừa số"
+            },
+            {
+              "colorId": "BLUE",
+              "label": "Xanh lam",
+              "hex": "#1D4ED8",
+              "bwPattern": "DOTS",
+              "ruleText": "Tích"
+            }
+          ],
+          "items": [
+            {
+              "id": "T1",
+              "label": "2 (trong 2 × 7 = 14)"
+            },
+            {
+              "id": "T2",
+              "label": "7 (trong 2 × 7 = 14)"
+            },
+            {
+              "id": "T3",
+              "label": "14 (trong 2 × 7 = 14)"
+            },
+            {
+              "id": "T4",
+              "label": "5 (trong 5 × 6 = 30)"
+            },
+            {
+              "id": "T5",
+              "label": "6 (trong 5 × 6 = 30)"
+            },
+            {
+              "id": "T6",
+              "label": "30 (trong 5 × 6 = 30)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "T1:RED,T2:RED,T3:BLUE,T4:RED,T5:RED,T6:BLUE",
+        "solution_prompt_template": "Trong mỗi phép nhân, hai số đứng trước dấu bằng là Thừa số (tô Đỏ: 2, 7, 5, 6), còn kết quả sau dấu bằng là Tích (tô Xanh lam: 14, 30)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COLOR_VALID_OPS_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "item_count": 4,
+              "max_val": 100
+            },
+            "prompt_template": "Trong {item_count} bông hoa ghi phép tính (phạm vi {max_val}), tô màu Đỏ vào các phép tính ghi đúng và để trắng phép tính sai:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "COLOR_FACTOR_PRODUCT_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "eq_count": 2,
+              "allowed_tables": [
+                2,
+                5
+              ]
+            },
+            "prompt_template": "Trong {eq_count} phép nhân bảng 2 và 5 dưới đây, tô màu Đỏ vào các Thừa số và màu Xanh lam vào các Tích:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "COLOR_VALID_OPS_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "item_count": 4,
+              "max_val": 1000,
+              "max_val_label": "1 000"
+            },
+            "prompt_template": "Trong {item_count} ô ghi phép cộng, trừ (phạm vi {max_val_label}), tô màu Xanh lá vào các phép tính đúng và để trắng phép tính sai:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COLOR_VALID_OPS_PV100' || params.max_val <= 100",
+          "mode !== 'COLOR_VALID_OPS_PV1000' || params.max_val <= 1000",
+          "mode !== 'COLOR_FACTOR_PRODUCT_HK2' || (params.eq_count === 2 && params.allowed_tables.every(function(t){ return t === 2 || t === 5; }))"
+        ],
+        "solver_spec": {
+          "type": "COMPONENT_OR_VALID_OP_COLOR",
+          "steps": [
+            "Với COLOR_FACTOR_PRODUCT_HK2: sinh eq_count phép nhân đúng trong bảng 2 và 5, tách thành 3 thẻ mỗi phép (2 Thừa số -> RED, 1 Tích -> BLUE).",
+            "Với COLOR_VALID_OPS_PV100/PV1000: sinh item_count phép tính gồm 2 phép đúng (tô màu) và 2 phép sai do lỗi nhớ/mượn (NONE), đảm bảo max_regroup_count <= 1.",
+            "Xuất bản đồ ROW_MAP theo thứ tự ID."
+          ],
+          "invariant": "color_count <= 2 && max_regroup_count <= 1 && distinct_bw_patterns === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_COMPONENT_ROLE_SWAPPED",
+          "mode_id": "COLOR_FACTOR_PRODUCT_HK2",
+          "rule_js": "student.map[solution.product_id] === 'RED' || student.map[solution.factor_id] === 'BLUE'",
+          "feedback_vi": "Trong phép nhân, các số đứng quanh dấu × là Thừa số (tô Đỏ), còn kết quả đứng sau dấu = là Tích (tô Xanh lam) nhé."
+        },
+        {
+          "code": "COLOR_VALID_OP_PV100_MISSED",
+          "mode_id": "COLOR_VALID_OPS_PV100",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Đặt tính kiểm tra lại các phép cộng, trừ trong phạm vi 100 xem phép nào tính đúng, phép nào quên nhớ hoặc mượn nhé."
+        },
+        {
+          "code": "COLOR_VALID_OP_PV1000_MISSED",
+          "mode_id": "COLOR_VALID_OPS_PV1000",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Đặt tính kiểm tra lại các phép cộng, trừ trong phạm vi 1 000 xem phép nào tính đúng, phép nào bị sai lượt nhớ hoặc mượn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_18",
+      "name": "Tô màu theo mã màu – kết quả (Color-by-Number / Bức tranh ẩn toán học)",
+      "level": "LV2",
+      "pedagogy_goal": "Tính nhẩm nhanh các phép tính trên từng mảng hình rồi đối chiếu đúng bảng chú thích 3 màu tương phản để hoàn thiện bức tranh.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tính kết quả từng mảnh tranh rồi tô màu theo bảng chú thích 3 màu:",
+      "example_mode_id": "CBN_3COLOR_PV20_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_18",
+        "prompt": "Tính kết quả trên mỗi cánh hoa rồi tô màu theo chú thích (12 tô Đỏ, 14 tô Vàng, 16 tô Xanh lam):",
+        "data": {
+          "mode": "COLOR_BY_NUMBER_REGIONS",
+          "maxColors": 3,
+          "allowUncolored": false,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Kết quả bằng 12"
+            },
+            {
+              "colorId": "YELLOW",
+              "label": "Vàng",
+              "hex": "#EAB308",
+              "bwPattern": "CROSSHATCH",
+              "ruleText": "Kết quả bằng 14"
+            },
+            {
+              "colorId": "BLUE",
+              "label": "Xanh lam",
+              "hex": "#1D4ED8",
+              "bwPattern": "DOTS",
+              "ruleText": "Kết quả bằng 16"
+            }
+          ],
+          "items": [
+            {
+              "id": "P1",
+              "label": "7 + 5"
+            },
+            {
+              "id": "P2",
+              "label": "8 + 6"
+            },
+            {
+              "id": "P3",
+              "label": "9 + 7"
+            },
+            {
+              "id": "P4",
+              "label": "19 - 7"
+            },
+            {
+              "id": "P5",
+              "label": "9 + 5"
+            },
+            {
+              "id": "P6",
+              "label": "8 + 8"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "P1:RED,P2:YELLOW,P3:BLUE,P4:RED,P5:YELLOW,P6:BLUE",
+        "solution_prompt_template": "Màu Đỏ (12): 7 + 5, 19 - 7; Màu Vàng (14): 8 + 6, 9 + 5; Màu Xanh lam (16): 9 + 7, 8 + 8."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CBN_3COLOR_PV20_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "region_count": {
+                "min": 6,
+                "max": 9
+              },
+              "val_red": [
+                11,
+                12,
+                13
+              ],
+              "val_yellow": [
+                14,
+                15
+              ],
+              "val_blue": [
+                16,
+                17,
+                18
+              ]
+            },
+            "prompt_template": "Tính kết quả {region_count} mảnh tranh rồi tô theo mã: {val_red} tô Đỏ, {val_yellow} tô Vàng, {val_blue} tô Xanh lam:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "CBN_3COLOR_MULDIV_2_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "region_count": {
+                "min": 6,
+                "max": 9
+              },
+              "val_red": [
+                4,
+                6,
+                8,
+                10
+              ],
+              "val_yellow": [
+                12,
+                14,
+                15,
+                16
+              ],
+              "val_blue": [
+                18,
+                20,
+                25,
+                30
+              ]
+            },
+            "prompt_template": "Tính nhẩm {region_count} mảnh tranh phép nhân, chia bảng 2 và 5 rồi tô theo mã: {val_red} tô Đỏ, {val_yellow} tô Vàng, {val_blue} tô Xanh lam:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.region_count >= 6 && params.region_count <= 9",
+          "params.val_red !== params.val_yellow && params.val_yellow !== params.val_blue && params.val_red !== params.val_blue"
+        ],
+        "solver_spec": {
+          "type": "COLOR_BY_NUMBER_LEGEND_VERIFIER",
+          "steps": [
+            "Cố định đúng 3 giá trị mã màu đôi một khác nhau (RED, YELLOW, BLUE) kèm 3 họa tiết A4 phân biệt (STRIPES, CROSSHATCH, DOTS).",
+            "Sinh region_count biểu thức (mỗi màu có >= 2 mảnh) thuộc phạm vi học kỳ (HK1: cộng/trừ qua 10; HK2: bảng nhân/chia 2 và 5).",
+            "Xác nhận mọi mảnh tranh đều có kết quả khớp đúng 1 mã màu trong chú thích và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "color_count === 3 && all_regions_mapped === true && distinct_bw_patterns === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_LEGEND_RESULT_MISMATCH",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Tính lại phép tính trên mảnh tranh đó rồi đối chiếu thật kỹ số kết quả với bảng chú thích 3 màu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_19",
+      "name": "Tô màu phân loại Hình phẳng (Hình tứ giác, Hình tam giác, Hình ghép)",
+      "level": "LV2",
+      "pedagogy_goal": "Đếm chính xác số cạnh thẳng khép kín để phân loại hình tứ giác (kể cả hình thang và hình tứ giác xoay nghiêng) với hình tam giác, loại trừ hình tròn và hình ngũ giác.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Quan sát các hình phẳng và tô màu đúng hình tứ giác, hình tam giác:",
+      "example_mode_id": "PLANE_QUAD_VS_TRI",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_19",
+        "prompt": "Tô màu Đỏ vào tất cả các hình tứ giác, màu Vàng vào các hình tam giác (các hình khác để trắng):",
+        "data": {
+          "mode": "COLOR_SHAPE_OR_SOLID_GRID",
+          "maxColors": 2,
+          "allowUncolored": true,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Hình tứ giác (4 cạnh thẳng)"
+            },
+            {
+              "colorId": "YELLOW",
+              "label": "Vàng",
+              "hex": "#EAB308",
+              "bwPattern": "CROSSHATCH",
+              "ruleText": "Hình tam giác (3 cạnh thẳng)"
+            }
+          ],
+          "items": [
+            {
+              "id": "H1",
+              "label": "Hình A (hình thang)",
+              "shapeKind": "TRAPEZOID"
+            },
+            {
+              "id": "H2",
+              "label": "Hình B (tam giác nghiêng)",
+              "shapeKind": "TRIANGLE_TILTED"
+            },
+            {
+              "id": "H3",
+              "label": "Hình C (hình tròn)",
+              "shapeKind": "CIRCLE"
+            },
+            {
+              "id": "H4",
+              "label": "Hình D (tứ giác nghiêng)",
+              "shapeKind": "QUAD_ROTATED"
+            },
+            {
+              "id": "H5",
+              "label": "Hình E (hình 5 cạnh)",
+              "shapeKind": "PENTAGON"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "H1:RED,H2:YELLOW,H3:NONE,H4:RED,H5:NONE",
+        "solution_prompt_template": "Hình A và Hình D có đúng 4 cạnh thẳng nên là hình tứ giác (tô Đỏ); Hình B có 3 cạnh là hình tam giác (tô Vàng); Hình C và Hình E để trắng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "PLANE_QUAD_VS_TRI",
+            "semester_lock": "HK1",
+            "params": {
+              "shape_count": 5
+            },
+            "prompt_template": "Trong {shape_count} hình phẳng sau, tô màu Đỏ vào các hình tứ giác và màu Vàng vào các hình tam giác:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "PLANE_QUAD_TILTED_TRAP",
+            "semester_lock": "HK1",
+            "params": {
+              "shape_count": 6
+            },
+            "prompt_template": "Quan sát {shape_count} hình phẳng ở nhiều tư thế khác nhau, tô màu Đỏ vào hình tứ giác và màu Vàng vào hình tam giác:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.shape_count >= 5 && params.shape_count <= 8"
+        ],
+        "solver_spec": {
+          "type": "PLANE_SHAPE_EDGE_CLASSIFIER",
+          "steps": [
+            "Sinh tập shape_count hình phẳng luôn gồm ít nhất 1 hình tứ giác xoay nghiêng hoặc hình thang (4 cạnh -> RED), 1–2 hình tam giác (3 cạnh -> YELLOW), và 1–2 hình nhiễu (hình tròn hoặc ngũ giác 5 cạnh -> NONE).",
+            "Kiểm tra hai nhóm màu hoàn toàn xung khắc (4 cạnh vs 3 cạnh) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "includes_rotated_quad === true && mutually_exclusive_rules === true && color_count <= 2 && includes_non_quad_distractor === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_PLANE_ROTATED_QUAD_MISSED",
+          "rule_js": "student.map[solution.rotated_quad_id] === 'NONE'",
+          "feedback_vi": "Mọi hình khép kín có đúng 4 cạnh thẳng, dù xoay nghiêng hay là hình thang, đều là hình tứ giác nhé."
+        },
+        {
+          "code": "COLOR_PLANE_PENTAGON_AS_QUAD",
+          "rule_js": "student.map[solution.pentagon_id] === 'RED'",
+          "feedback_vi": "Hãy đếm lại từng cạnh của hình đó: hình có 5 cạnh không phải là hình tứ giác em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_20",
+      "name": "Tô màu phân loại Hình khối 3D theo bộ mã màu đa nhóm",
+      "level": "LV2",
+      "pedagogy_goal": "Phân loại các đồ vật thực tế chuẩn khoa học về đúng 3 nhóm hình khối 3D (khối trụ, khối cầu, khối hộp chữ nhật hoặc khối lập phương) theo bảng mã tối đa 3 màu.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tô màu các đồ vật theo đúng nhóm hình khối 3D trong chú thích:",
+      "example_mode_id": "SOLID_3D_3COLOR_B47",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_20",
+        "prompt": "Tô màu Đỏ vào vật dạng khối trụ, Xanh lá vào vật dạng khối cầu và Vàng vào vật dạng khối hộp chữ nhật:",
+        "data": {
+          "mode": "COLOR_SHAPE_OR_SOLID_GRID",
+          "maxColors": 3,
+          "allowUncolored": false,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Khối trụ"
+            },
+            {
+              "colorId": "GREEN",
+              "label": "Xanh lá",
+              "hex": "#15803D",
+              "bwPattern": "BORDER_DOUBLE",
+              "ruleText": "Khối cầu"
+            },
+            {
+              "colorId": "YELLOW",
+              "label": "Vàng",
+              "hex": "#EAB308",
+              "bwPattern": "CROSSHATCH",
+              "ruleText": "Khối hộp chữ nhật"
+            }
+          ],
+          "items": [
+            {
+              "id": "V1",
+              "label": "Hộp sữa hình trụ"
+            },
+            {
+              "id": "V2",
+              "label": "Quả bóng đá"
+            },
+            {
+              "id": "V3",
+              "label": "Hộp phấn viết bảng"
+            },
+            {
+              "id": "V4",
+              "label": "Cuộn giấy vệ sinh"
+            },
+            {
+              "id": "V5",
+              "label": "Viên bi tròn"
+            },
+            {
+              "id": "V6",
+              "label": "Viên gạch xây nhà"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "V1:RED,V2:GREEN,V3:YELLOW,V4:RED,V5:GREEN,V6:YELLOW",
+        "solution_prompt_template": "Khối trụ tô Đỏ: hộp sữa hình trụ, cuộn giấy; Khối cầu tô Xanh lá: quả bóng đá, viên bi tròn; Khối hộp chữ nhật tô Vàng: hộp phấn, viên gạch."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SOLID_3D_3COLOR_B47",
+            "semester_lock": "HK2",
+            "params": {
+              "object_count": 6
+            },
+            "prompt_template": "Trong {object_count} đồ vật sau, tô Đỏ cho khối trụ, Xanh lá cho khối cầu và Vàng cho khối hộp chữ nhật:",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "SOLID_3D_CUBE_VS_CUBOID",
+            "semester_lock": "HK2",
+            "params": {
+              "object_count": 6
+            },
+            "prompt_template": "Trong {object_count} đồ vật sau, tô Đỏ cho khối lập phương và Xanh lam cho khối hộp chữ nhật:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.object_count >= 4 && params.object_count <= 8"
+        ],
+        "solver_spec": {
+          "type": "SOLID_3D_MULTI_COLOR_VERIFIER",
+          "steps": [
+            "Chỉ chọn đồ vật chuẩn từ ngân hàng khoa học thực tế cho từng khối (tuyệt đối không đưa quả trứng gà vào khối cầu).",
+            "Gán bảng tối đa 3 màu tương phản kèm họa tiết A4 phân biệt (STRIPES, BORDER_DOUBLE, CROSSHATCH).",
+            "Xuất bản đồ ROW_MAP theo thứ tự ID."
+          ],
+          "invariant": "scientific_objects_only === true && color_count <= 3 && distinct_bw_patterns === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_3D_CYLINDER_SPHERE_SWAPPED",
+          "mode_id": "SOLID_3D_3COLOR_B47",
+          "rule_js": "student.map[solution.cylinder_id] === 'GREEN' || student.map[solution.sphere_id] === 'RED'",
+          "feedback_vi": "Phân biệt kỹ khối trụ (có 2 mặt đáy tròn phẳng) với khối cầu (tròn đều mọi phía như quả bóng, viên bi) nhé."
+        },
+        {
+          "code": "COLOR_3D_MULTI_GROUP_SWAPPED",
+          "rule_js": "student.map[solution.primary_check_id] !== solution.expected_map[solution.primary_check_id]",
+          "feedback_vi": "Đối chiếu lại hình dạng thực tế của đồ vật với đúng mã màu từng hình khối trong chú thích nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_21",
+      "name": "Tô màu / Vẽ đường đi Mê cung theo quy luật kết quả phép tính hoặc tính chất số",
+      "level": "LV3",
+      "pedagogy_goal": "Lần theo đúng thứ tự kết quả phép tính hoặc số tròn chục để tìm ra con đường duy nhất từ điểm xuất phát đến đích trong mê cung.",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLUE_MAZE_STEPPER"
+      },
+      "prompt_template": "Chọn lần lượt các ô liền kề theo đúng quy luật để tìm đường đi duy nhất đến đích:",
+      "example_mode_id": "MAZE_ORDERED_PV1000_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLUE_MAZE_STEPPER",
+        "variantId": "D07_21",
+        "prompt": "Tìm con đường duy nhất giúp Rô-bốt đi đến Kho báu qua các ô phép tính có kết quả lần lượt là 292, 195, 537 và 380:",
+        "data": {
+          "mode": "GRAPH_BFS",
+          "startNode": "START",
+          "goalNode": "TREASURE",
+          "targetSequence": [
+            292,
+            195,
+            537,
+            380
+          ],
+          "nodes": [
+            {
+              "id": "START",
+              "label": "Rô-bốt",
+              "neighbors": [
+                "N1",
+                "D1"
+              ]
+            },
+            {
+              "id": "N1",
+              "label": "392 - 100",
+              "neighbors": [
+                "N2",
+                "D2"
+              ]
+            },
+            {
+              "id": "D1",
+              "label": "380 - 342",
+              "neighbors": [
+                "D2"
+              ]
+            },
+            {
+              "id": "N2",
+              "label": "615 - 420",
+              "neighbors": [
+                "N3",
+                "D3"
+              ]
+            },
+            {
+              "id": "D2",
+              "label": "650 - 329",
+              "neighbors": [
+                "N3"
+              ]
+            },
+            {
+              "id": "N3",
+              "label": "782 - 245",
+              "neighbors": [
+                "N4"
+              ]
+            },
+            {
+              "id": "D3",
+              "label": "500 + 500",
+              "neighbors": [
+                "TREASURE"
+              ]
+            },
+            {
+              "id": "N4",
+              "label": "728 - 348",
+              "neighbors": [
+                "TREASURE"
+              ]
+            },
+            {
+              "id": "TREASURE",
+              "label": "Kho báu",
+              "neighbors": []
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "START,N1,N2,N3,N4,TREASURE",
+        "solution_prompt_template": "Đi lần lượt qua các phép tính đúng thứ tự: 392 - 100 = 292, 615 - 420 = 195, 782 - 245 = 537, 728 - 348 = 380 để tới Kho báu."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MAZE_EQUAL_RESULT_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "step_count": 3,
+              "target_val": {
+                "min": 25,
+                "max": 85
+              }
+            },
+            "prompt_template": "Tìm con đường duy nhất đi qua {step_count} ô phép tính đều có kết quả bằng {target_val} để về đích:",
+            "answer_formula": "solution.expected_path_str"
+          },
+          {
+            "mode_id": "MAZE_ORDERED_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "step_count": 4,
+              "max_val": 1000,
+              "max_val_label": "1 000"
+            },
+            "prompt_template": "Tìm đường đi duy nhất giúp Rô-bốt đến Kho báu qua {step_count} ô phép tính (phạm vi {max_val_label}) theo đúng dãy kết quả chỉ dẫn:",
+            "answer_formula": "solution.expected_path_str"
+          },
+          {
+            "mode_id": "MAZE_ROUND_TENS_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "step_count": 4,
+              "max_val": 1000,
+              "max_val_label": "1 000"
+            },
+            "prompt_template": "Tìm đường đi duy nhất giúp chú thỏ đến củ cà rốt bằng cách chỉ đi qua {step_count} ô ghi số tròn chục (phạm vi {max_val_label}):",
+            "answer_formula": "solution.expected_path_str"
+          }
+        ],
+        "constraints": [
+          "params.step_count >= 3 && params.step_count <= 5",
+          "mode !== 'MAZE_EQUAL_RESULT_HK1' || (params.target_val >= 25 && params.target_val <= 85)",
+          "mode === 'MAZE_EQUAL_RESULT_HK1' || params.max_val <= 1000"
+        ],
+        "solver_spec": {
+          "type": "MAZE_BFS_DFS_UNIQUE_PATH",
+          "steps": [
+            "Dựng đồ thị mê cung gồm startNode, goalNode, step_count nút đúng luật trên trục chính và 3–5 nút nhánh nhiễu vi phạm luật (giữ max_regroup_count <= 1 cho mọi phép tính PV 1 000).",
+            "Chạy BFS từ startNode chỉ duyệt các nút thỏa điều kiện để xác nhận tính liên thông đến goalNode (bfs_reachable === true).",
+            "Chạy DFS liệt kê toàn bộ đường đi đơn hợp lệ từ startNode đến goalNode (kiểm tra khớp đúng thứ tự targetSequence nếu có).",
+            "CHỈ CHẤP NHẬN mê cung khi dfs_valid_path_count === 1; tự động loại bỏ mê cung có >= 2 lộ trình hoặc 0 lộ trình."
+          ],
+          "invariant": "bfs_reachable === true && dfs_valid_path_count === 1 && max_regroup_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MAZE_STEPPED_INTO_DISTRACTOR_NODE",
+          "rule_js": "student.seq.some(function(nid){ return solution.distractor_node_ids.indexOf(nid) !== -1; })",
+          "feedback_vi": "Em đã bước sang một ô không thỏa mãn quy luật của mê cung rồi! Hãy kiểm tra lại kết quả hoặc tính chất số của ô đó trước khi bước tiếp nhé."
+        },
+        {
+          "code": "MAZE_INVALID_STEP_OR_WRONG_ORDER",
+          "rule_js": "student.seq.join(',') !== solution.expected_path_str",
+          "feedback_vi": "Hãy bám sát đúng thứ tự các ô liền kề từ điểm xuất phát cho tới đích nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_22",
+      "name": "Tô màu trực quan trên Tờ lịch tháng, Cột kiểm đếm & Chia nhóm đều (bảng 2 & 5)",
+      "level": "LV1",
+      "pedagogy_goal": "Xác định và tô màu đúng các ngày cùng thứ trên tờ lịch tháng (quy luật cộng 7 ngày), tô liên tiếp từ dưới lên trên đúng số ô kiểm đếm hoặc tô chọn các nhóm đều có đúng 2 hay 5 đồ vật (không dùng phân số).",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tô màu đúng các ô trên tờ lịch, cột kiểm đếm hoặc nhóm đồ vật theo yêu cầu:",
+      "example_mode_id": "COLOR_CALENDAR_WEEKDAY_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_22",
+        "prompt": "Biết ngày 7 tháng 12 là Chủ nhật. Em hãy tô màu Đỏ vào tất cả các ngày Chủ nhật trong danh sách các ngày tháng 12 sau:",
+        "data": {
+          "mode": "COLOR_CALENDAR_OR_GROUPS",
+          "maxColors": 1,
+          "allowUncolored": true,
+          "palette": [
+            {
+              "colorId": "RED",
+              "label": "Đỏ",
+              "hex": "#D62828",
+              "bwPattern": "STRIPES",
+              "ruleText": "Ngày Chủ nhật trong tháng 12"
+            }
+          ],
+          "items": [
+            {
+              "id": "D1",
+              "label": "Ngày 7"
+            },
+            {
+              "id": "D2",
+              "label": "Ngày 13"
+            },
+            {
+              "id": "D3",
+              "label": "Ngày 14"
+            },
+            {
+              "id": "D4",
+              "label": "Ngày 21"
+            },
+            {
+              "id": "D5",
+              "label": "Ngày 27"
+            },
+            {
+              "id": "D6",
+              "label": "Ngày 28"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "D1,D3,D4,D6",
+        "solution_prompt_template": "Mỗi tuần có 7 ngày nên từ Chủ nhật ngày 7 tháng 12, cộng dần 7 ngày ta được các ngày Chủ nhật là ngày 7, ngày 14, ngày 21 và ngày 28 tháng 12."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COLOR_CALENDAR_WEEKDAY_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "first_day": {
+                "min": 1,
+                "max": 7
+              },
+              "month_num": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "days_in_month": [
+                30,
+                31
+              ]
+            },
+            "prompt_template": "Biết ngày {first_day} tháng {month_num} (tháng có {days_in_month} ngày) là Chủ nhật. Hãy tô màu Đỏ vào tất cả các ngày Chủ nhật trong danh sách sau:",
+            "answer_formula": "solution.expected_set_str"
+          },
+          {
+            "mode_id": "COLOR_COUNT_CELLS_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "target_count": {
+                "min": 3,
+                "max": 8
+              },
+              "total_cells": 10
+            },
+            "prompt_template": "Dựa vào số liệu kiểm đếm có {target_count} bạn, hãy tô màu Xanh lam liên tiếp từ ô 1 ở dưới lên trên đúng {target_count} ô trong cột gồm {total_cells} ô:",
+            "answer_formula": "solution.expected_set_str"
+          },
+          {
+            "mode_id": "COLOR_EQUAL_GROUPS_2_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "group_size": [
+                2,
+                5
+              ],
+              "tray_count": 6
+            },
+            "prompt_template": "Trong {tray_count} khay đồ vật sau, hãy tô màu Xanh lam vào tất cả các khay có đúng {group_size} đồ vật:",
+            "answer_formula": "solution.expected_set_str"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COLOR_CALENDAR_WEEKDAY_HK1' || (params.first_day >= 1 && params.first_day <= 7 && (([4, 6, 9, 11].indexOf(params.month_num) !== -1 && params.days_in_month === 30) || ([1, 3, 5, 7, 8, 10, 12].indexOf(params.month_num) !== -1 && params.days_in_month === 31)))",
+          "mode !== 'COLOR_COUNT_CELLS_HK2' || (params.target_count < params.total_cells)",
+          "mode !== 'COLOR_EQUAL_GROUPS_2_5_HK2' || (params.group_size === 2 || params.group_size === 5)"
+        ],
+        "solver_spec": {
+          "type": "CALENDAR_AND_GROUP_COLOR_VERIFIER",
+          "steps": [
+            "Với COLOR_CALENDAR_WEEKDAY_HK1: khớp chính xác số ngày của từng tháng (tháng 4, 6, 9, 11 có 30 ngày; tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày), tính chuỗi ngày d = first_day + 7*k <= days_in_month và cài 2 ngày thứ Bảy nhiễu sát vách.",
+            "Với COLOR_COUNT_CELLS_HK2: quy ước tô liên tiếp từ ô 1 ở dưới lên trên (C1..Ck) để tập ID đáp án là duy nhất.",
+            "Với COLOR_EQUAL_GROUPS_2_5_HK2: tạo tray_count khay đồ vật gồm 3 khay có đúng group_size (2 hoặc 5) đồ vật và 3 khay lệch ±1 đồ vật để tập ID khay cần tô là duy nhất, chặn tuyệt đối ngôn ngữ phân số 1/2..1/5."
+          ],
+          "invariant": "unique_expected_set === true && no_unit_fraction_wording === true && color_count === 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_CALENDAR_SATURDAY_DRIFT",
+          "mode_id": "COLOR_CALENDAR_WEEKDAY_HK1",
+          "rule_js": "solution.adjacent_weekday_ids.some(function(id){ return student.set.indexOf(id) !== -1; })",
+          "feedback_vi": "Mỗi tuần có đúng 7 ngày: em hãy cộng thêm 7 vào ngày Chủ nhật trước đó, tránh nhầm sang ngày thứ Bảy liền kề nhé."
+        },
+        {
+          "code": "COLOR_CALENDAR_OR_EQUAL_GROUP_DRIFT",
+          "rule_js": "student.set.length !== solution.expected_set.length || student.set.some(function(id){ return solution.expected_set.indexOf(id) === -1; })",
+          "feedback_vi": "Đếm kỹ lại các ngày Chủ nhật, số ô cần tô từ dưới lên trên hoặc số đồ vật trong mỗi khay để chọn đúng và đủ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_23",
+      "name": "Tô màu chọn lọc theo điều kiện quan hệ cặp mục tiêu (Bóng đèn phát sáng / Cặp tổng–hiệu đích)",
+      "level": "LV3",
+      "pedagogy_goal": "Tính tổng hai số nối với mỗi bóng đèn rồi chỉ tô màu vàng những bóng đèn phát sáng đạt đúng tổng mục tiêu, loại trừ các cặp lệch 1 chục do quên nhớ.",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "COLOR_CLASSIFY_BOARD"
+      },
+      "prompt_template": "Tính tổng hai số gắn với mỗi bóng đèn rồi tô màu Vàng cho các bóng đèn phát sáng:",
+      "example_mode_id": "BULB_PAIR_SUM_ROUND_TEN_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "COLOR_CLASSIFY_BOARD",
+        "variantId": "D07_23",
+        "prompt": "Bóng đèn sẽ phát sáng khi được nối với hai số có tổng bằng 60. Em hãy tô màu Vàng cho những bóng đèn phát sáng:",
+        "data": {
+          "mode": "COLOR_PAIR_LINK_BULBS",
+          "maxColors": 1,
+          "allowUncolored": true,
+          "targetTotal": 60,
+          "palette": [
+            {
+              "colorId": "YELLOW",
+              "label": "Vàng",
+              "hex": "#EAB308",
+              "bwPattern": "CROSSHATCH",
+              "ruleText": "Hai số nối vào bóng đèn có tổng bằng 60"
+            }
+          ],
+          "items": [
+            {
+              "id": "B1",
+              "label": "Bóng 1 (24 và 36)"
+            },
+            {
+              "id": "B2",
+              "label": "Bóng 2 (24 và 26)"
+            },
+            {
+              "id": "B3",
+              "label": "Bóng 3 (18 và 42)"
+            },
+            {
+              "id": "B4",
+              "label": "Bóng 4 (35 và 35)"
+            },
+            {
+              "id": "B5",
+              "label": "Bóng 5 (47 và 13)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "B1,B3,B5",
+        "solution_prompt_template": "Các cặp có tổng bằng 60 là 24 + 36 = 60 (Bóng 1), 18 + 42 = 60 (Bóng 3) và 47 + 13 = 60 (Bóng 5). Hai bóng còn lại có tổng 50 và 70 nên không phát sáng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "BULB_PAIR_SUM_ROUND_TEN_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "bulb_count": 5,
+              "target_total": [
+                50,
+                60,
+                70,
+                80
+              ]
+            },
+            "prompt_template": "Trong {bulb_count} bóng đèn sau, tô màu Vàng vào các bóng đèn được nối bởi hai số có tổng đúng bằng {target_total}:",
+            "answer_formula": "solution.expected_set_str"
+          },
+          {
+            "mode_id": "BULB_PAIR_SUM_100_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "bulb_count": 5,
+              "target_total": 100
+            },
+            "prompt_template": "Trong {bulb_count} bóng đèn sau, tô màu Vàng vào các bóng đèn được nối bởi hai số có tổng đúng bằng {target_total}:",
+            "answer_formula": "solution.expected_set_str"
+          }
+        ],
+        "constraints": [
+          "params.bulb_count >= 4 && params.bulb_count <= 6",
+          "params.target_total >= 50 && params.target_total <= 100"
+        ],
+        "solver_spec": {
+          "type": "PAIR_BULB_COLOR_VERIFIER",
+          "steps": [
+            "Sinh 2–3 cặp số có nhớ ở hàng đơn vị đạt đúng tổng target_total (lit_ids).",
+            "Sinh 2 cặp nhiễu có chữ số đơn vị cộng bằng 10 nhưng tổng lệch đúng ±10 so với target_total (như 24 + 26 = 50 và 35 + 35 = 70 khi đích là 60) để chẩn đoán lỗi cộng nhầm nhớ hàng chục.",
+            "Xuất tập ID các bóng phát sáng dạng UNORDERED_SET."
+          ],
+          "invariant": "has_off_by_ten_distractor === true && lit_count >= 2 && color_count === 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "COLOR_BULB_OFF_BY_TEN_TRAP",
+          "rule_js": "solution.off_by_ten_ids.some(function(id){ return student.set.indexOf(id) !== -1; })",
+          "feedback_vi": "Chú ý bước nhớ 1 chục từ hàng đơn vị sang hàng chục: cặp số em chọn có tổng bị thiếu hoặc thừa 10 so với mục tiêu nhé."
+        },
+        {
+          "code": "COLOR_BULB_MISSED_LIT_PAIR",
+          "rule_js": "student.set.length !== solution.expected_set.length || student.set.some(function(id){ return solution.expected_set.indexOf(id) === -1; })",
+          "feedback_vi": "Hãy cộng kiểm tra lại tất cả các cặp số gắn với từng bóng đèn để không bỏ sót hoặc tô nhầm bóng đèn nào nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D07_24",
+      "name": "Nối nhóm tờ tiền Việt Nam (100, 200, 500, 1 000 đồng) với nhãn giá hoặc mệnh giá tương đương",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận biết chính xác 4 mệnh giá tiền Việt Nam lớp 2 (100, 200, 500, 1 000 đồng) và nối nhóm tờ tiền với tổng giá trị tương đương.",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi tờ tiền hoặc nhóm tờ tiền với giá trị tương ứng:",
+      "example_mode_id": "VND_BUNDLE_TO_EQUIV_HK2",
+      "public_payload_example": {
+        "prompt": "Nối mỗi nhóm tờ tiền ở cột trái với mệnh giá tổng tương đương ở cột phải:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftTitle": "Nhóm tờ tiền",
+        "rightTitle": "Giá trị tương đương",
+        "leftItems": [
+          {
+            "id": "V1",
+            "label": "2 tờ 100 đồng"
+          },
+          {
+            "id": "V2",
+            "label": "1 tờ 500 đồng"
+          },
+          {
+            "id": "V3",
+            "label": "2 tờ 500 đồng"
+          },
+          {
+            "id": "V4",
+            "label": "1 tờ 100 đồng"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "P1",
+            "label": "1 000 đồng"
+          },
+          {
+            "id": "P2",
+            "label": "100 đồng"
+          },
+          {
+            "id": "P3",
+            "label": "200 đồng"
+          },
+          {
+            "id": "P4",
+            "label": "500 đồng"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "V1:P3,V2:P4,V3:P1,V4:P2",
+        "solution_prompt_template": "2 tờ 100 đồng bằng 200 đồng; 1 tờ 500 đồng bằng 500 đồng; 2 tờ 500 đồng bằng 1 000 đồng; 1 tờ 100 đồng bằng 100 đồng."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "VND_NOTE_TO_PRICE_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_notes": [
+                100,
+                200,
+                500,
+                1000
+              ]
+            },
+            "prompt_template": "Nối {pair_count} tờ tiền Việt Nam với nhãn giá món đồ tương ứng (trong các mệnh giá 100, 200, 500 và 1 000 đồng):",
+            "answer_formula": "solution.expected_map_str"
+          },
+          {
+            "mode_id": "VND_BUNDLE_TO_EQUIV_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": 4,
+              "allowed_notes": [
+                100,
+                200,
+                500,
+                1000
+              ]
+            },
+            "prompt_template": "Tính tổng giá trị của {pair_count} nhóm tờ tiền Việt Nam rồi nối với mệnh giá tương đương:",
+            "answer_formula": "solution.expected_map_str"
+          }
+        ],
+        "constraints": [
+          "params.pair_count === 4",
+          "params.allowed_notes.every(function(n){ return n === 100 || n === 200 || n === 500 || n === 1000; })"
+        ],
+        "solver_spec": {
+          "type": "VND_100_1000_MATCH_VERIFIER",
+          "steps": [
+            "Chỉ sử dụng 4 mệnh giá chuẩn lớp 2 trong params.allowed_notes: 100, 200, 500 và 1 000 đồng (chặn tuyệt đối tờ tiền từ 2 000 đồng trở lên).",
+            "Tạo 4 nhóm tờ tiền có tổng giá trị đôi một khác nhau khớp đúng 4 mốc {100, 200, 500, 1000}.",
+            "Xáo trộn cột phải Fisher-Yates (<= 1 cặp thẳng hàng ngang) và xuất bản đồ ROW_MAP."
+          ],
+          "invariant": "max_vnd_value <= 1000 && distinct_values === true && straight_aligned_count <= 1"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "MATCH_VND_100_1000_ZERO_CONFUSION",
+          "rule_js": "student.map[solution.note_100_left_id] === solution.note_1000_right_id || student.map[solution.note_1000_left_id] === solution.note_100_right_id",
+          "feedback_vi": "Đếm kỹ số chữ số 0 trên tờ tiền: 100 đồng có hai chữ số 0, còn 1 000 đồng có ba chữ số 0 nhé."
+        },
+        {
+          "code": "MATCH_VND_BUNDLE_SUM_ERROR",
+          "rule_js": "student.map[solution.primary_left_id] !== solution.expected_map[solution.primary_left_id]",
+          "feedback_vi": "Cộng lại tổng giá trị các tờ tiền trong nhóm trước khi nối với mệnh giá tương đương nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    },
+    {
+      "symbol": "đồng",
+      "read_as": "đồng"
+    },
+    {
+      "symbol": "1 000",
+      "read_as": "một nghìn"
+    },
+    {
+      "symbol": ":00",
+      "read_as": " giờ đúng"
+    },
+    {
+      "symbol": ":15",
+      "read_as": " giờ 15 phút"
+    },
+    {
+      "symbol": ":30",
+      "read_as": " giờ 30 phút"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D07_01_PASS",
+      "variant_id": "D07_01",
+      "mode_id": "MATCH_READ_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 999
+      },
+      "example_solution": {
+        "zero_tens_left_id": "L1",
+        "zero_ones_right_id": "R1",
+        "spelling_trap_left_id": "L4",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R1",
+          "L3": "R4",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R1,L3:R4,L4:R2"
+      },
+      "student_input": "L1:R3,L2:R1,L3:R4,L4:R2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_01_FAIL_ZERO_TENS_SWAP",
+      "variant_id": "D07_01",
+      "mode_id": "MATCH_READ_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 999
+      },
+      "example_solution": {
+        "zero_tens_left_id": "L1",
+        "zero_ones_right_id": "R1",
+        "spelling_trap_left_id": "L4",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R1",
+          "L3": "R4",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R1,L3:R4,L4:R2"
+      },
+      "student_input": "L1:R1,L2:R3,L3:R4,L4:R2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_VI_ZERO_TENS_SWAP"
+    },
+    {
+      "id": "TV_D07_02_PASS",
+      "variant_id": "D07_02",
+      "mode_id": "MATCH_EXPAND_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 999
+      },
+      "example_solution": {
+        "zero_tens_left_id": "L4",
+        "zero_ones_right_id": "R4",
+        "swap_trap_left_id": "L2",
+        "expected_map": {
+          "L1": "R2",
+          "L2": "R3",
+          "L3": "R4",
+          "L4": "R1"
+        },
+        "expected_map_str": "L1:R2,L2:R3,L3:R4,L4:R1"
+      },
+      "student_input": "L1:R2,L2:R3,L3:R4,L4:R1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_02_FAIL_ZERO_OMIT",
+      "variant_id": "D07_02",
+      "mode_id": "MATCH_EXPAND_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 999
+      },
+      "example_solution": {
+        "zero_tens_left_id": "L4",
+        "zero_ones_right_id": "R4",
+        "swap_trap_left_id": "L2",
+        "expected_map": {
+          "L1": "R2",
+          "L2": "R3",
+          "L3": "R4",
+          "L4": "R1"
+        },
+        "expected_map_str": "L1:R2,L2:R3,L3:R4,L4:R1"
+      },
+      "student_input": "L1:R2,L2:R3,L3:R1,L4:R4",
+      "expected_grade": false,
+      "expected_hook": "MATCH_PLACE_VALUE_ZERO_OMIT_CONFUSION"
+    },
+    {
+      "id": "TV_D07_03_PASS",
+      "variant_id": "D07_03",
+      "mode_id": "TICK_EXPR_PV20",
+      "example_params": {
+        "ball_count": 4,
+        "start_tick": 11,
+        "end_tick": 16
+      },
+      "example_solution": {
+        "primary_left_id": "B1",
+        "surplus_tick_ids": [
+          "T12",
+          "T16"
+        ],
+        "expected_map": {
+          "B1": "T13",
+          "B2": "T15",
+          "B3": "T11",
+          "B4": "T14"
+        },
+        "expected_map_str": "B1:T13,B2:T15,B3:T11,B4:T14"
+      },
+      "student_input": "B1:T13,B2:T15,B3:T11,B4:T14",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_03_FAIL_TICK_OFFSET",
+      "variant_id": "D07_03",
+      "mode_id": "TICK_EXPR_PV20",
+      "example_params": {
+        "ball_count": 4,
+        "start_tick": 11,
+        "end_tick": 16
+      },
+      "example_solution": {
+        "primary_left_id": "B1",
+        "surplus_tick_ids": [
+          "T12",
+          "T16"
+        ],
+        "expected_map": {
+          "B1": "T13",
+          "B2": "T15",
+          "B3": "T11",
+          "B4": "T14"
+        },
+        "expected_map_str": "B1:T13,B2:T15,B3:T11,B4:T14"
+      },
+      "student_input": "B1:T12,B2:T15,B3:T11,B4:T14",
+      "expected_grade": false,
+      "expected_hook": "MATCH_NUMBER_LINE_TICK_OFFSET"
+    },
+    {
+      "id": "TV_D07_04_PASS",
+      "variant_id": "D07_04",
+      "mode_id": "SUM_TO_MUL_2_5",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "repeat_trap_left_id": "L1",
+        "neighbor_repeat_right_id": "R1",
+        "primary_left_id": "L2",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R4",
+          "L3": "R1",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R4,L3:R1,L4:R2"
+      },
+      "student_input": "L1:R3,L2:R4,L3:R1,L4:R2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_04_FAIL_REPEAT_COUNT",
+      "variant_id": "D07_04",
+      "mode_id": "SUM_TO_MUL_2_5",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "repeat_trap_left_id": "L1",
+        "neighbor_repeat_right_id": "R1",
+        "primary_left_id": "L2",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R4",
+          "L3": "R1",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R4,L3:R1,L4:R2"
+      },
+      "student_input": "L1:R1,L2:R4,L3:R3,L4:R2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_MUL_REPEAT_COUNT_ERROR"
+    },
+    {
+      "id": "TV_D07_05_PASS",
+      "variant_id": "D07_05",
+      "mode_id": "MATCH_1TO1_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "regroup_trap_left_id": "L2",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R4",
+          "L3": "R1",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R4,L3:R1,L4:R2"
+      },
+      "student_input": "L1:R3,L2:R4,L3:R1,L4:R2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_05_FAIL_REGROUP",
+      "variant_id": "D07_05",
+      "mode_id": "MATCH_1TO1_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "regroup_trap_left_id": "L2",
+        "expected_map": {
+          "L1": "R3",
+          "L2": "R4",
+          "L3": "R1",
+          "L4": "R2"
+        },
+        "expected_map_str": "L1:R3,L2:R4,L3:R1,L4:R2"
+      },
+      "student_input": "L1:R3,L2:R2,L3:R1,L4:R4",
+      "expected_grade": false,
+      "expected_hook": "MATCH_CALC_REGROUP_ERROR"
+    },
+    {
+      "id": "TV_D07_06_PASS",
+      "variant_id": "D07_06",
+      "mode_id": "MANY_TO_ONE_MULDIV_2_5",
+      "example_params": {
+        "item_count": 7,
+        "bucket_count": 3,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "tricky_item_id": "C4",
+        "expected_map": {
+          "C1": "B6",
+          "C2": "B6",
+          "C3": "B8",
+          "C4": "B8",
+          "C5": "B8",
+          "C6": "B10",
+          "C7": "B10"
+        },
+        "expected_map_str": "C1:B6,C2:B6,C3:B8,C4:B8,C5:B8,C6:B10,C7:B10"
+      },
+      "student_input": "C1:B6,C2:B6,C3:B8,C4:B8,C5:B8,C6:B10,C7:B10",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_06_FAIL_BUCKET",
+      "variant_id": "D07_06",
+      "mode_id": "MANY_TO_ONE_MULDIV_2_5",
+      "example_params": {
+        "item_count": 7,
+        "bucket_count": 3,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "tricky_item_id": "C4",
+        "expected_map": {
+          "C1": "B6",
+          "C2": "B6",
+          "C3": "B8",
+          "C4": "B8",
+          "C5": "B8",
+          "C6": "B10",
+          "C7": "B10"
+        },
+        "expected_map_str": "C1:B6,C2:B6,C3:B8,C4:B8,C5:B8,C6:B10,C7:B10"
+      },
+      "student_input": "C1:B6,C2:B6,C3:B8,C4:B6,C5:B8,C6:B10,C7:B10",
+      "expected_grade": false,
+      "expected_hook": "MATCH_BUCKET_MISASSIGNMENT"
+    },
+    {
+      "id": "TV_D07_07_PASS",
+      "variant_id": "D07_07",
+      "mode_id": "EQUIV_MULDIV_2_5",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "check_left_id": "O1",
+        "expected_map": {
+          "O1": "H3",
+          "O2": "H4",
+          "O3": "H2",
+          "O4": "H1"
+        },
+        "expected_map_str": "O1:H3,O2:H4,O3:H2,O4:H1"
+      },
+      "student_input": "O1:H3,O2:H4,O3:H2,O4:H1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_07_FAIL_EVAL",
+      "variant_id": "D07_07",
+      "mode_id": "EQUIV_MULDIV_2_5",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "check_left_id": "O1",
+        "expected_map": {
+          "O1": "H3",
+          "O2": "H4",
+          "O3": "H2",
+          "O4": "H1"
+        },
+        "expected_map_str": "O1:H3,O2:H4,O3:H2,O4:H1"
+      },
+      "student_input": "O1:H1,O2:H4,O3:H2,O4:H3",
+      "expected_grade": false,
+      "expected_hook": "MATCH_EQUIV_EXPR_EVAL_ERROR"
+    },
+    {
+      "id": "TV_D07_08_PASS",
+      "variant_id": "D07_08",
+      "mode_id": "SURPLUS_CIPHER_PV1000",
+      "example_params": {
+        "left_count": 4,
+        "surplus_count": 2,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "trap_left_ids": [
+          "L1",
+          "L2"
+        ],
+        "surplus_ids": [
+          "R2",
+          "R5"
+        ],
+        "expected_map": {
+          "L1": "R4",
+          "L2": "R1",
+          "L3": "R6",
+          "L4": "R3"
+        },
+        "expected_map_str": "L1:R4,L2:R1,L3:R6,L4:R3"
+      },
+      "student_input": "L1:R4,L2:R1,L3:R6,L4:R3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_08_FAIL_SURPLUS_TRAP",
+      "variant_id": "D07_08",
+      "mode_id": "SURPLUS_CIPHER_PV1000",
+      "example_params": {
+        "left_count": 4,
+        "surplus_count": 2,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "trap_left_ids": [
+          "L1",
+          "L2"
+        ],
+        "surplus_ids": [
+          "R2",
+          "R5"
+        ],
+        "expected_map": {
+          "L1": "R4",
+          "L2": "R1",
+          "L3": "R6",
+          "L4": "R3"
+        },
+        "expected_map_str": "L1:R4,L2:R1,L3:R6,L4:R3"
+      },
+      "student_input": "L1:R2,L2:R1,L3:R6,L4:R3",
+      "expected_grade": false,
+      "expected_hook": "MATCH_PICKED_SURPLUS_DISTRACTOR"
+    },
+    {
+      "id": "TV_D07_09_PASS",
+      "variant_id": "D07_09",
+      "mode_id": "PAIR_SUM_100_HK1",
+      "example_params": {
+        "pair_count": 4,
+        "target_total": 100
+      },
+      "example_solution": {
+        "primary_left_id": "A1",
+        "expected_map": {
+          "A1": "B3",
+          "A2": "B4",
+          "A3": "B1",
+          "A4": "B2"
+        },
+        "expected_map_str": "A1:B3,A2:B4,A3:B1,A4:B2"
+      },
+      "student_input": "A1:B3,A2:B4,A3:B1,A4:B2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_09_FAIL_PAIR_MISMATCH",
+      "variant_id": "D07_09",
+      "mode_id": "PAIR_SUM_100_HK1",
+      "example_params": {
+        "pair_count": 4,
+        "target_total": 100
+      },
+      "example_solution": {
+        "primary_left_id": "A1",
+        "expected_map": {
+          "A1": "B3",
+          "A2": "B4",
+          "A3": "B1",
+          "A4": "B2"
+        },
+        "expected_map_str": "A1:B3,A2:B4,A3:B1,A4:B2"
+      },
+      "student_input": "A1:B1,A2:B4,A3:B3,A4:B2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_PAIR_SUM_TARGET_MISMATCH"
+    },
+    {
+      "id": "TV_D07_10_PASS",
+      "variant_id": "D07_10",
+      "mode_id": "OBJ_TO_3D_SOLID",
+      "example_params": {
+        "pair_count": 4
+      },
+      "example_solution": {
+        "cube_left_id": "O3",
+        "cuboid_right_id": "S3",
+        "primary_left_id": "O1",
+        "expected_map": {
+          "O1": "S4",
+          "O2": "S1",
+          "O3": "S2",
+          "O4": "S3"
+        },
+        "expected_map_str": "O1:S4,O2:S1,O3:S2,O4:S3"
+      },
+      "student_input": "O1:S4,O2:S1,O3:S2,O4:S3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_10_FAIL_CUBE_CUBOID",
+      "variant_id": "D07_10",
+      "mode_id": "OBJ_TO_3D_SOLID",
+      "example_params": {
+        "pair_count": 4
+      },
+      "example_solution": {
+        "cube_left_id": "O3",
+        "cuboid_right_id": "S3",
+        "primary_left_id": "O1",
+        "expected_map": {
+          "O1": "S4",
+          "O2": "S1",
+          "O3": "S2",
+          "O4": "S3"
+        },
+        "expected_map_str": "O1:S4,O2:S1,O3:S2,O4:S3"
+      },
+      "student_input": "O1:S4,O2:S1,O3:S3,O4:S2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_3D_CUBE_CUBOID_CONFUSED"
+    },
+    {
+      "id": "TV_D07_11_PASS",
+      "variant_id": "D07_11",
+      "mode_id": "CLOCK_12H_TO_24H_HK2",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_minutes": [
+          0,
+          15,
+          30
+        ]
+      },
+      "example_solution": {
+        "primary_left_id": "C2",
+        "expected_map": {
+          "C1": "D3",
+          "C2": "D4",
+          "C3": "D1",
+          "C4": "D2"
+        },
+        "expected_map_str": "C1:D3,C2:D4,C3:D1,C4:D2"
+      },
+      "student_input": "C1:D3,C2:D4,C3:D1,C4:D2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_11_FAIL_CLOCK_OFFSET",
+      "variant_id": "D07_11",
+      "mode_id": "CLOCK_12H_TO_24H_HK2",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_minutes": [
+          0,
+          15,
+          30
+        ]
+      },
+      "example_solution": {
+        "primary_left_id": "C2",
+        "expected_map": {
+          "C1": "D3",
+          "C2": "D4",
+          "C3": "D1",
+          "C4": "D2"
+        },
+        "expected_map_str": "C1:D3,C2:D4,C3:D1,C4:D2"
+      },
+      "student_input": "C1:D4,C2:D3,C3:D1,C4:D2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_CLOCK_12H_24H_OFFSET_ERROR"
+    },
+    {
+      "id": "TV_D07_12_PASS",
+      "variant_id": "D07_12",
+      "mode_id": "UNIT_CONVERSION_HK2",
+      "example_params": {
+        "pair_count": 4
+      },
+      "example_solution": {
+        "meter_left_id": "M2",
+        "dm_equiv_right_id": "N3",
+        "primary_left_id": "M1",
+        "expected_map": {
+          "M1": "N3",
+          "M2": "N4",
+          "M3": "N1",
+          "M4": "N2"
+        },
+        "expected_map_str": "M1:N3,M2:N4,M3:N1,M4:N2"
+      },
+      "student_input": "M1:N3,M2:N4,M3:N1,M4:N2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_12_FAIL_M_DM_SWAP",
+      "variant_id": "D07_12",
+      "mode_id": "UNIT_CONVERSION_HK2",
+      "example_params": {
+        "pair_count": 4
+      },
+      "example_solution": {
+        "meter_left_id": "M2",
+        "dm_equiv_right_id": "N3",
+        "primary_left_id": "M1",
+        "expected_map": {
+          "M1": "N3",
+          "M2": "N4",
+          "M3": "N1",
+          "M4": "N2"
+        },
+        "expected_map_str": "M1:N3,M2:N4,M3:N1,M4:N2"
+      },
+      "student_input": "M1:N4,M2:N3,M3:N1,M4:N2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_MEASURE_METER_DECIMETER_SWAP"
+    },
+    {
+      "id": "TV_D07_13_PASS",
+      "variant_id": "D07_13",
+      "mode_id": "STORY_MULDIV_2_5_HK2",
+      "example_params": {
+        "pair_count": 3,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "primary_left_id": "P1",
+        "expected_map": {
+          "P1": "E2",
+          "P2": "E3",
+          "P3": "E1"
+        },
+        "expected_map_str": "P1:E2,P2:E3,P3:E1"
+      },
+      "student_input": "P1:E2,P2:E3,P3:E1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_13_FAIL_OP_MODEL",
+      "variant_id": "D07_13",
+      "mode_id": "STORY_MULDIV_2_5_HK2",
+      "example_params": {
+        "pair_count": 3,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "primary_left_id": "P1",
+        "expected_map": {
+          "P1": "E2",
+          "P2": "E3",
+          "P3": "E1"
+        },
+        "expected_map_str": "P1:E2,P2:E3,P3:E1"
+      },
+      "student_input": "P1:E1,P2:E3,P3:E2",
+      "expected_grade": false,
+      "expected_hook": "MATCH_STORY_OP_MODEL_REVERSAL"
+    },
+    {
+      "id": "TV_D07_14_PASS",
+      "variant_id": "D07_14",
+      "mode_id": "PROP_RT_VS_UNIT5_HK1",
+      "example_params": {
+        "item_count": 6,
+        "max_val": 99
+      },
+      "example_solution": {
+        "tens_five_trap_id": "I3",
+        "round_fifty_trap_id": "I1",
+        "primary_check_id": "I2",
+        "expected_map": {
+          "I1": "RED",
+          "I2": "YELLOW",
+          "I3": "NONE",
+          "I4": "RED",
+          "I5": "YELLOW",
+          "I6": "NONE"
+        },
+        "expected_map_str": "I1:RED,I2:YELLOW,I3:NONE,I4:RED,I5:YELLOW,I6:NONE"
+      },
+      "student_input": "I1:RED,I2:YELLOW,I3:NONE,I4:RED,I5:YELLOW,I6:NONE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_14_FAIL_TENS_FIVE_TRAP",
+      "variant_id": "D07_14",
+      "mode_id": "PROP_RT_VS_UNIT5_HK1",
+      "example_params": {
+        "item_count": 6,
+        "max_val": 99
+      },
+      "example_solution": {
+        "tens_five_trap_id": "I3",
+        "round_fifty_trap_id": "I1",
+        "primary_check_id": "I2",
+        "expected_map": {
+          "I1": "RED",
+          "I2": "YELLOW",
+          "I3": "NONE",
+          "I4": "RED",
+          "I5": "YELLOW",
+          "I6": "NONE"
+        },
+        "expected_map_str": "I1:RED,I2:YELLOW,I3:NONE,I4:RED,I5:YELLOW,I6:NONE"
+      },
+      "student_input": "I1:RED,I2:YELLOW,I3:YELLOW,I4:RED,I5:YELLOW,I6:NONE",
+      "expected_grade": false,
+      "expected_hook": "COLOR_STRUCTURE_TENS_DIGIT_TRAP"
+    },
+    {
+      "id": "TV_D07_15_PASS",
+      "variant_id": "D07_15",
+      "mode_id": "STRICT_RANGE_PV20_HK1",
+      "example_params": {
+        "item_count": 6,
+        "low": 12,
+        "high": 16
+      },
+      "example_solution": {
+        "boundary_ids": [
+          "B3",
+          "B5"
+        ],
+        "expected_set": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "expected_set_str": "B1,B2,B4"
+      },
+      "student_input": "B4,B1,B2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_15_FAIL_BOUNDARY_INCLUDED",
+      "variant_id": "D07_15",
+      "mode_id": "STRICT_RANGE_PV20_HK1",
+      "example_params": {
+        "item_count": 6,
+        "low": 12,
+        "high": 16
+      },
+      "example_solution": {
+        "boundary_ids": [
+          "B3",
+          "B5"
+        ],
+        "expected_set": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "expected_set_str": "B1,B2,B4"
+      },
+      "student_input": "B1,B2,B3,B4",
+      "expected_grade": false,
+      "expected_hook": "COLOR_BOUNDARY_STRICT_INEQUALITY_ERROR"
+    },
+    {
+      "id": "TV_D07_15_FAIL_SAME_LEN_SWAP",
+      "variant_id": "D07_15",
+      "mode_id": "STRICT_RANGE_PV20_HK1",
+      "example_params": {
+        "item_count": 6,
+        "low": 12,
+        "high": 16
+      },
+      "example_solution": {
+        "boundary_ids": [
+          "B3",
+          "B5"
+        ],
+        "expected_set": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "expected_set_str": "B1,B2,B4"
+      },
+      "student_input": "B1,B2,B6",
+      "expected_grade": false,
+      "expected_hook": "COLOR_THRESHOLD_CALC_MISSED"
+    },
+    {
+      "id": "TV_D07_16_PASS",
+      "variant_id": "D07_16",
+      "mode_id": "DUAL_MAX_MIN_PV100",
+      "example_params": {
+        "item_count": 4,
+        "max_val": 100
+      },
+      "example_solution": {
+        "max_id": "C3",
+        "min_id": "C1",
+        "max_color": "RED",
+        "min_color": "BLUE",
+        "expected_map_str": "C1:BLUE,C2:NONE,C3:RED,C4:NONE"
+      },
+      "student_input": "C1:BLUE,C2:NONE,C3:RED,C4:NONE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_16_FAIL_SWAPPED",
+      "variant_id": "D07_16",
+      "mode_id": "DUAL_MAX_MIN_PV100",
+      "example_params": {
+        "item_count": 4,
+        "max_val": 100
+      },
+      "example_solution": {
+        "max_id": "C3",
+        "min_id": "C1",
+        "max_color": "RED",
+        "min_color": "BLUE",
+        "expected_map_str": "C1:BLUE,C2:NONE,C3:RED,C4:NONE"
+      },
+      "student_input": "C1:RED,C2:NONE,C3:BLUE,C4:NONE",
+      "expected_grade": false,
+      "expected_hook": "COLOR_EXTREME_MAX_MIN_SWAPPED"
+    },
+    {
+      "id": "TV_D07_17_PASS",
+      "variant_id": "D07_17",
+      "mode_id": "COLOR_FACTOR_PRODUCT_HK2",
+      "example_params": {
+        "eq_count": 2,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "factor_id": "T1",
+        "product_id": "T3",
+        "primary_check_id": "T6",
+        "expected_map": {
+          "T1": "RED",
+          "T2": "RED",
+          "T3": "BLUE",
+          "T4": "RED",
+          "T5": "RED",
+          "T6": "BLUE"
+        },
+        "expected_map_str": "T1:RED,T2:RED,T3:BLUE,T4:RED,T5:RED,T6:BLUE"
+      },
+      "student_input": "T1:RED,T2:RED,T3:BLUE,T4:RED,T5:RED,T6:BLUE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_17_FAIL_ROLE_SWAPPED",
+      "variant_id": "D07_17",
+      "mode_id": "COLOR_FACTOR_PRODUCT_HK2",
+      "example_params": {
+        "eq_count": 2,
+        "allowed_tables": [
+          2,
+          5
+        ]
+      },
+      "example_solution": {
+        "factor_id": "T1",
+        "product_id": "T3",
+        "primary_check_id": "T6",
+        "expected_map": {
+          "T1": "RED",
+          "T2": "RED",
+          "T3": "BLUE",
+          "T4": "RED",
+          "T5": "RED",
+          "T6": "BLUE"
+        },
+        "expected_map_str": "T1:RED,T2:RED,T3:BLUE,T4:RED,T5:RED,T6:BLUE"
+      },
+      "student_input": "T1:BLUE,T2:RED,T3:RED,T4:RED,T5:RED,T6:BLUE",
+      "expected_grade": false,
+      "expected_hook": "COLOR_COMPONENT_ROLE_SWAPPED"
+    },
+    {
+      "id": "TV_D07_18_PASS",
+      "variant_id": "D07_18",
+      "mode_id": "CBN_3COLOR_PV20_HK1",
+      "example_params": {
+        "region_count": 6,
+        "val_red": 12,
+        "val_yellow": 14,
+        "val_blue": 16
+      },
+      "example_solution": {
+        "primary_check_id": "P2",
+        "expected_map": {
+          "P1": "RED",
+          "P2": "YELLOW",
+          "P3": "BLUE",
+          "P4": "RED",
+          "P5": "YELLOW",
+          "P6": "BLUE"
+        },
+        "expected_map_str": "P1:RED,P2:YELLOW,P3:BLUE,P4:RED,P5:YELLOW,P6:BLUE"
+      },
+      "student_input": "P1:RED,P2:YELLOW,P3:BLUE,P4:RED,P5:YELLOW,P6:BLUE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_18_FAIL_LEGEND",
+      "variant_id": "D07_18",
+      "mode_id": "CBN_3COLOR_PV20_HK1",
+      "example_params": {
+        "region_count": 6,
+        "val_red": 12,
+        "val_yellow": 14,
+        "val_blue": 16
+      },
+      "example_solution": {
+        "primary_check_id": "P2",
+        "expected_map": {
+          "P1": "RED",
+          "P2": "YELLOW",
+          "P3": "BLUE",
+          "P4": "RED",
+          "P5": "YELLOW",
+          "P6": "BLUE"
+        },
+        "expected_map_str": "P1:RED,P2:YELLOW,P3:BLUE,P4:RED,P5:YELLOW,P6:BLUE"
+      },
+      "student_input": "P1:RED,P2:BLUE,P3:BLUE,P4:RED,P5:YELLOW,P6:BLUE",
+      "expected_grade": false,
+      "expected_hook": "COLOR_LEGEND_RESULT_MISMATCH"
+    },
+    {
+      "id": "TV_D07_19_PASS",
+      "variant_id": "D07_19",
+      "mode_id": "PLANE_QUAD_VS_TRI",
+      "example_params": {
+        "shape_count": 5
+      },
+      "example_solution": {
+        "rotated_quad_id": "H4",
+        "pentagon_id": "H5",
+        "expected_map_str": "H1:RED,H2:YELLOW,H3:NONE,H4:RED,H5:NONE"
+      },
+      "student_input": "H1:RED,H2:YELLOW,H3:NONE,H4:RED,H5:NONE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_19_FAIL_ROTATED_QUAD",
+      "variant_id": "D07_19",
+      "mode_id": "PLANE_QUAD_VS_TRI",
+      "example_params": {
+        "shape_count": 5
+      },
+      "example_solution": {
+        "rotated_quad_id": "H4",
+        "pentagon_id": "H5",
+        "expected_map_str": "H1:RED,H2:YELLOW,H3:NONE,H4:RED,H5:NONE"
+      },
+      "student_input": "H1:RED,H2:YELLOW,H3:NONE,H4:NONE,H5:NONE",
+      "expected_grade": false,
+      "expected_hook": "COLOR_PLANE_ROTATED_QUAD_MISSED"
+    },
+    {
+      "id": "TV_D07_20_PASS",
+      "variant_id": "D07_20",
+      "mode_id": "SOLID_3D_3COLOR_B47",
+      "example_params": {
+        "object_count": 6
+      },
+      "example_solution": {
+        "cylinder_id": "V1",
+        "sphere_id": "V2",
+        "primary_check_id": "V3",
+        "expected_map": {
+          "V1": "RED",
+          "V2": "GREEN",
+          "V3": "YELLOW",
+          "V4": "RED",
+          "V5": "GREEN",
+          "V6": "YELLOW"
+        },
+        "expected_map_str": "V1:RED,V2:GREEN,V3:YELLOW,V4:RED,V5:GREEN,V6:YELLOW"
+      },
+      "student_input": "V1:RED,V2:GREEN,V3:YELLOW,V4:RED,V5:GREEN,V6:YELLOW",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_20_FAIL_CYL_SPH",
+      "variant_id": "D07_20",
+      "mode_id": "SOLID_3D_3COLOR_B47",
+      "example_params": {
+        "object_count": 6
+      },
+      "example_solution": {
+        "cylinder_id": "V1",
+        "sphere_id": "V2",
+        "primary_check_id": "V3",
+        "expected_map": {
+          "V1": "RED",
+          "V2": "GREEN",
+          "V3": "YELLOW",
+          "V4": "RED",
+          "V5": "GREEN",
+          "V6": "YELLOW"
+        },
+        "expected_map_str": "V1:RED,V2:GREEN,V3:YELLOW,V4:RED,V5:GREEN,V6:YELLOW"
+      },
+      "student_input": "V1:GREEN,V2:RED,V3:YELLOW,V4:RED,V5:GREEN,V6:YELLOW",
+      "expected_grade": false,
+      "expected_hook": "COLOR_3D_CYLINDER_SPHERE_SWAPPED"
+    },
+    {
+      "id": "TV_D07_21_PASS",
+      "variant_id": "D07_21",
+      "mode_id": "MAZE_ORDERED_PV1000_HK2",
+      "example_params": {
+        "step_count": 4,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "distractor_node_ids": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "expected_path_str": "START,N1,N2,N3,N4,TREASURE"
+      },
+      "student_input": "START,N1,N2,N3,N4,TREASURE",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_21_FAIL_DISTRACTOR_NODE",
+      "variant_id": "D07_21",
+      "mode_id": "MAZE_ORDERED_PV1000_HK2",
+      "example_params": {
+        "step_count": 4,
+        "max_val": 1000,
+        "max_val_label": "1 000"
+      },
+      "example_solution": {
+        "distractor_node_ids": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "expected_path_str": "START,N1,N2,N3,N4,TREASURE"
+      },
+      "student_input": "START,N1,N2,D3,TREASURE",
+      "expected_grade": false,
+      "expected_hook": "MAZE_STEPPED_INTO_DISTRACTOR_NODE"
+    },
+    {
+      "id": "TV_D07_22_PASS",
+      "variant_id": "D07_22",
+      "mode_id": "COLOR_CALENDAR_WEEKDAY_HK1",
+      "example_params": {
+        "first_day": 7,
+        "month_num": 12,
+        "days_in_month": 31
+      },
+      "example_solution": {
+        "adjacent_weekday_ids": [
+          "D2",
+          "D5"
+        ],
+        "expected_set": [
+          "D1",
+          "D3",
+          "D4",
+          "D6"
+        ],
+        "expected_set_str": "D1,D3,D4,D6"
+      },
+      "student_input": "D1,D3,D4,D6",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_22_FAIL_SATURDAY_DRIFT",
+      "variant_id": "D07_22",
+      "mode_id": "COLOR_CALENDAR_WEEKDAY_HK1",
+      "example_params": {
+        "first_day": 7,
+        "month_num": 12,
+        "days_in_month": 31
+      },
+      "example_solution": {
+        "adjacent_weekday_ids": [
+          "D2",
+          "D5"
+        ],
+        "expected_set": [
+          "D1",
+          "D3",
+          "D4",
+          "D6"
+        ],
+        "expected_set_str": "D1,D3,D4,D6"
+      },
+      "student_input": "D1,D2,D4,D6",
+      "expected_grade": false,
+      "expected_hook": "COLOR_CALENDAR_SATURDAY_DRIFT"
+    },
+    {
+      "id": "TV_D07_23_PASS",
+      "variant_id": "D07_23",
+      "mode_id": "BULB_PAIR_SUM_ROUND_TEN_HK1",
+      "example_params": {
+        "bulb_count": 5,
+        "target_total": 60
+      },
+      "example_solution": {
+        "off_by_ten_ids": [
+          "B2",
+          "B4"
+        ],
+        "expected_set": [
+          "B1",
+          "B3",
+          "B5"
+        ],
+        "expected_set_str": "B1,B3,B5"
+      },
+      "student_input": "B1,B3,B5",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_23_FAIL_OFF_BY_TEN",
+      "variant_id": "D07_23",
+      "mode_id": "BULB_PAIR_SUM_ROUND_TEN_HK1",
+      "example_params": {
+        "bulb_count": 5,
+        "target_total": 60
+      },
+      "example_solution": {
+        "off_by_ten_ids": [
+          "B2",
+          "B4"
+        ],
+        "expected_set": [
+          "B1",
+          "B3",
+          "B5"
+        ],
+        "expected_set_str": "B1,B3,B5"
+      },
+      "student_input": "B1,B2,B3,B5",
+      "expected_grade": false,
+      "expected_hook": "COLOR_BULB_OFF_BY_TEN_TRAP"
+    },
+    {
+      "id": "TV_D07_24_PASS",
+      "variant_id": "D07_24",
+      "mode_id": "VND_BUNDLE_TO_EQUIV_HK2",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_notes": [
+          100,
+          200,
+          500,
+          1000
+        ]
+      },
+      "example_solution": {
+        "note_100_left_id": "V4",
+        "note_1000_left_id": "V3",
+        "note_100_right_id": "P2",
+        "note_1000_right_id": "P1",
+        "primary_left_id": "V1",
+        "expected_map": {
+          "V1": "P3",
+          "V2": "P4",
+          "V3": "P1",
+          "V4": "P2"
+        },
+        "expected_map_str": "V1:P3,V2:P4,V3:P1,V4:P2"
+      },
+      "student_input": "V1:P3,V2:P4,V3:P1,V4:P2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D07_24_FAIL_ZERO_CONFUSION",
+      "variant_id": "D07_24",
+      "mode_id": "VND_BUNDLE_TO_EQUIV_HK2",
+      "example_params": {
+        "pair_count": 4,
+        "allowed_notes": [
+          100,
+          200,
+          500,
+          1000
+        ]
+      },
+      "example_solution": {
+        "note_100_left_id": "V4",
+        "note_1000_left_id": "V3",
+        "note_100_right_id": "P2",
+        "note_1000_right_id": "P1",
+        "primary_left_id": "V1",
+        "expected_map": {
+          "V1": "P3",
+          "V2": "P4",
+          "V3": "P1",
+          "V4": "P2"
+        },
+        "expected_map_str": "V1:P3,V2:P4,V3:P1,V4:P2"
+      },
+      "student_input": "V1:P3,V2:P4,V3:P2,V4:P1",
+      "expected_grade": false,
+      "expected_hook": "MATCH_VND_100_1000_ZERO_CONFUSION"
+    }
+  ]
+}

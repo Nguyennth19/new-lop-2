@@ -1,0 +1,47 @@
+name: KL Spec V2.1.4 Hard QA/QC
+
+on:
+  pull_request:
+    branches: [be-hoc]
+    paths:
+      - 'schemas/specs/**'
+      - 'tools/validate_kl_spec_v2_1.py'
+      - '.github/workflows/kl-spec-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-specs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run KL_SPEC_V2.1.4 Validator (12 Gates + Self-Test)
+        run: |
+          python3 tools/validate_kl_spec_v2_1.py \
+            --self-test \
+            --strict-warnings \
+            --show-info \
+            --guardrails schemas/specs/global_grade2_guardrails.json \
+            schemas/specs/d01_spec.json \
+            schemas/specs/d02_spec.json \
+            schemas/specs/d03_spec.json \
+            schemas/specs/d04_spec.json \
+            schemas/specs/d05_spec.json \
+            schemas/specs/d06_spec.json \
+            schemas/specs/d07_spec.json \
+            schemas/specs/d08_spec.json \
+            schemas/specs/d09_spec.json \
+            schemas/specs/d10_spec.json \
+            schemas/specs/d11_spec.json \
+            schemas/specs/d12_spec.json

@@ -1,0 +1,3824 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D11",
+    "name": "Giải toán có lời văn (5 mô hình chuẩn)",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b04",
+      "toan_b05",
+      "toan_b06",
+      "toan_b07",
+      "toan_b09",
+      "toan_b10",
+      "toan_b12",
+      "toan_b13",
+      "toan_b14",
+      "toan_b15",
+      "toan_b16",
+      "toan_b18",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b22",
+      "toan_b23",
+      "toan_b24",
+      "toan_b33",
+      "toan_b35",
+      "toan_b36",
+      "toan_b39",
+      "toan_b40",
+      "toan_b41",
+      "toan_b42",
+      "toan_b43",
+      "toan_b44",
+      "toan_b45",
+      "toan_b55",
+      "toan_b58",
+      "toan_b59",
+      "toan_b60",
+      "toan_b61",
+      "toan_b62",
+      "toan_b63",
+      "toan_b69",
+      "toan_b70",
+      "toan_b71",
+      "toan_b73",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cây",
+        "quyển",
+        "viên bi",
+        "cái",
+        "bạn",
+        "tuổi",
+        "hộp bánh",
+        "bó hoa",
+        "con gà",
+        "con thỏ",
+        "hành khách",
+        "thùng",
+        "túi gạo",
+        "đôi đũa",
+        "cm",
+        "dm",
+        "m",
+        "km",
+        "kg",
+        "l"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Tách sang D04: Phép tính trần, biểu thức 2 dấu không có lời văn và chuyển tổng các số hạng bằng nhau sang phép nhân (Bài 37-38)",
+        "Tách sang D05: Điền số khuyết dạng biểu thức a + ? = c và bảng thành phần phép tính không lời văn",
+        "Tách sang D06 và D07: Đóng gói trắc nghiệm 1 lựa chọn thuần A-D trên lời văn (D06) và nối tình huống ngắn với phép tính (D07_13)",
+        "Tách sang D08, D09 và D10: Bài toán độ dài đường gấp khúc (D08), xem đồng hồ/lịch/đếm tiền thừa (D09) và bài toán từ bảng kiểm đếm/biểu đồ tranh (D10)",
+        "Tách sang D12: Bài toán tính ngược nhiều bước liên tiếp, xếp hàng +-1, cưa gỗ (n-1) và tổ hợp bắt tay"
+      ],
+      "extra_forbidden_regex": [
+        "bước\\s*[12]\\b|bước\\s+(?:một|hai)\\b|(?:lời\\s+giải|phép\\s+tính)\\s+thứ\\s+(?:nhất|hai)|giải\\s+bằng\\s+nhiều\\s+bước",
+        "tìm\\s+số\\s+lớn\\s+và\\s+số\\s+bé|hiệu\\s+hai\\s+số|tổng\\s+số\\s+tuổi\\s+của\\s+hai|trung\\s+bình\\s+(?:mỗi|của)",
+        "(?:\\bkm\\b|ki-lô-mét).{0,40}(?:\\b(?:dm|cm)\\b|đề-xi-mét|xăng-ti-mét)|(?:\\b(?:dm|cm)\\b|đề-xi-mét|xăng-ti-mét).{0,40}(?:\\bkm\\b|ki-lô-mét)|(?:\\d+\\s*m\\b|(?<!-)\\bmét\\b).{0,40}(?:\\bcm\\b|xăng-ti-mét)|(?:\\bcm\\b|xăng-ti-mét).{0,40}(?:\\d+\\s*m\\b|(?<!-)\\bmét\\b)",
+        "(?<!năm\\s)\\b(?:1[\\s.]?(?:00[1-9]|0[1-9]\\d|[1-9]\\d\\d)|[2-9][\\s.]?\\d{3}|[1-9]\\d[\\s.]?\\d{3,})\\b"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "WORD_SEMANTIC_ROLE_LAB",
+      "covers_variants": [
+        "D11_05",
+        "D11_10",
+        "D11_13",
+        "D11_14"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    },
+    {
+      "template_id": "WORD_MULTIMODAL_STUDIO",
+      "covers_variants": [
+        "D11_15",
+        "D11_16",
+        "D11_17",
+        "D11_18",
+        "D11_19",
+        "D11_20",
+        "D11_21"
+      ],
+      "interaction_type": "tap_numeric_slot",
+      "uses_shared_keypad": true
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D11_01",
+      "name": "Mô hình Gộp: Tìm tổng hai nhóm tách biệt (PV 20 / 100 / 1 000)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện tình huống gộp hai nhóm đối tượng rời nhau thành một tổng bằng đúng 1 phép cộng (PV 1 000 giữ tối đa 1 lượt nhớ)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán gộp hai nhóm đối tượng rồi viết phép tính và đáp số:",
+      "example_mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+      "public_payload_example": {
+        "story": "Trong ngày hội trồng cây, trường Tiểu học Lê Lợi trồng được 264 cây, trường Tiểu học Nguyễn Trãi trồng được 318 cây. Hỏi cả hai trường trồng được tất cả bao nhiêu cây?",
+        "summaryLines": [
+          "Trường Lê Lợi: 264 cây",
+          "Trường Nguyễn Trãi: 318 cây",
+          "Cả hai trường: ... cây?"
+        ],
+        "statementLabel": "Cả hai trường trồng được tất cả số cây là:",
+        "unit": "cây"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "264 + 318 = 582",
+        "solution_prompt_template": "Cả hai trường trồng được tất cả số cây là: 264 + 318 = 582 (cây). Đáp số: 582 cây."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "JOIN_2_GROUPS_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "entity_a": [
+                "Tổ Một",
+                "Lớp 2A",
+                "Nhóm Xanh"
+              ],
+              "entity_b": [
+                "Tổ Hai",
+                "Lớp 2B",
+                "Nhóm Đỏ"
+              ],
+              "a": {
+                "min": 6,
+                "max": 65
+              },
+              "b": {
+                "min": 5,
+                "max": 34
+              },
+              "unit": [
+                "cây",
+                "quyển vở",
+                "bông hoa",
+                "quyển truyện"
+              ]
+            },
+            "prompt_template": "{entity_a} có {a} {unit}, {entity_b} có {b} {unit}. Hỏi cả hai có tất cả bao nhiêu {unit}?",
+            "answer_formula": "String(params.a) + ' + ' + String(params.b) + ' = ' + String(params.a + params.b)"
+          },
+          {
+            "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "entity_a": [
+                "Trường Lê Lợi",
+                "Đội Một",
+                "Thôn Đông"
+              ],
+              "entity_b": [
+                "Trường Nguyễn Trãi",
+                "Đội Hai",
+                "Thôn Tây"
+              ],
+              "a": {
+                "min": 120,
+                "max": 680
+              },
+              "b": {
+                "min": 105,
+                "max": 450
+              },
+              "unit": [
+                "cây",
+                "quyển sách",
+                "kg thóc"
+              ],
+              "unit_question": [
+                "cây",
+                "quyển sách",
+                "ki-lô-gam thóc"
+              ]
+            },
+            "prompt_template": "{entity_a} có {a} {unit}, {entity_b} có {b} {unit}. Hỏi cả hai có tất cả bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.a) + ' + ' + String(params.b) + ' = ' + String(params.a + params.b)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'JOIN_2_GROUPS_HK1' || (params.a + params.b <= 100)",
+          "mode !== 'JOIN_2_GROUPS_PV1000_HK2' || (params.a + params.b <= 1000 && (Number((params.a % 10) + (params.b % 10) >= 10) + Number((Math.floor(params.a / 10) % 10) + (Math.floor(params.b / 10) % 10) + ((params.a % 10) + (params.b % 10) >= 10 ? 1 : 0) >= 10)) <= 1)",
+          "mode !== 'JOIN_2_GROUPS_HK1' || ((params.entity_a === 'Tổ Một' && params.entity_b === 'Tổ Hai') || (params.entity_a === 'Lớp 2A' && params.entity_b === 'Lớp 2B') || (params.entity_a === 'Nhóm Xanh' && params.entity_b === 'Nhóm Đỏ'))",
+          "mode !== 'JOIN_2_GROUPS_PV1000_HK2' || (((params.entity_a === 'Trường Lê Lợi' && params.entity_b === 'Trường Nguyễn Trãi') || (params.entity_a === 'Đội Một' && params.entity_b === 'Đội Hai') || (params.entity_a === 'Thôn Đông' && params.entity_b === 'Thôn Tây')) && ((params.unit === 'cây' && params.unit_question === 'cây') || (params.unit === 'quyển sách' && params.unit_question === 'quyển sách') || (params.unit === 'kg thóc' && params.unit_question === 'ki-lô-gam thóc')))"
+        ],
+        "solver_spec": {
+          "type": "DIRECT_WORD_MODEL_1",
+          "steps": [
+            "Chọn tiểu dạng HK1 (PV 100) hoặc HK2 (PV 1 000) từ bộ đối tượng và đơn vị hoàn toàn tương thích",
+            "Kiểm tra tổng nằm trong trần học kỳ và với PV 1 000 chỉ có tối đa 1 lượt nhớ",
+            "Tính solution.sum = params.a + params.b và tạo tóm tắt 3 dòng chuẩn không lộ đáp án"
+          ],
+          "invariant": "params.a > 0 && params.b > 0 && solution.sum === params.a + params.b"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "JOIN_2_GROUPS_HK1",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Đề bài hỏi cả hai có tất cả là gộp hai phần lại nên em cần làm phép cộng nhé."
+        },
+        {
+          "code": "WORD_FORGOT_CARRY_PV100",
+          "mode_id": "JOIN_2_GROUPS_HK1",
+          "rule_js": "(params.a % 10) + (params.b % 10) >= 10 && (Number(student.result) === params.a + params.b - 10 || (typeof student.value === 'string' && student.value.indexOf('+') !== -1 && Number(student.value.split('=').pop()) === params.a + params.b - 10))",
+          "feedback_vi": "Em đã chọn đúng phép cộng nhưng quên cộng thêm 1 chục vừa nhớ từ hàng đơn vị rồi nhé."
+        },
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Đề bài hỏi cả hai có tất cả là gộp hai nhóm lại nên em cần dùng phép cộng nhé."
+        },
+        {
+          "code": "WORD_FORGOT_CARRY_PV1000",
+          "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+          "rule_js": "((params.a % 10) + (params.b % 10) >= 10 && (Number(student.result) === params.a + params.b - 10 || (typeof student.value === 'string' && student.value.indexOf('+') !== -1 && Number(student.value.split('=').pop()) === params.a + params.b - 10))) || ((Math.floor(params.a / 10) % 10) + (Math.floor(params.b / 10) % 10) >= 10 && (Number(student.result) === params.a + params.b - 100 || (typeof student.value === 'string' && student.value.indexOf('+') !== -1 && Number(student.value.split('=').pop()) === params.a + params.b - 100)))",
+          "feedback_vi": "Em đã chọn đúng phép cộng nhưng quên cộng thêm 1 lượt nhớ sang hàng liền trước rồi nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_02",
+      "name": "Mô hình Thêm một số đơn vị (Ban đầu + Thêm = Lúc sau)",
+      "level": "LV1",
+      "pedagogy_goal": "Xác định đại lượng ban đầu được tăng thêm một số đơn vị cùng loại để giải bằng 1 phép cộng chuẩn 3 phần",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán về đại lượng tăng thêm rồi viết phép tính và đáp số:",
+      "example_mode_id": "ADD_MORE_PV100_HK1",
+      "public_payload_example": {
+        "story": "Mẹ mua một con lợn cân nặng 25 kg về nuôi. Sau một thời gian, con lợn tăng thêm 18 kg. Hỏi lúc này con lợn cân nặng bao nhiêu ki-lô-gam?",
+        "summaryLines": [
+          "Lúc đầu: 25 kg",
+          "Tăng thêm: 18 kg",
+          "Lúc sau: ... kg?"
+        ],
+        "statementLabel": "Lúc này con lợn cân nặng số ki-lô-gam là:",
+        "unit": "kg"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "25 + 18 = 43",
+        "solution_prompt_template": "Lúc này con lợn cân nặng số ki-lô-gam là: 25 + 18 = 43 (kg). Đáp số: 43 kg."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ADD_MORE_PV100_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "subject": [
+                "Con lợn",
+                "Con bê",
+                "Bao gạo",
+                "Thùng hàng"
+              ],
+              "start_val": {
+                "min": 8,
+                "max": 70
+              },
+              "added_val": {
+                "min": 3,
+                "max": 29
+              },
+              "unit": [
+                "kg"
+              ]
+            },
+            "prompt_template": "Lúc đầu {subject} cân nặng {start_val} {unit}, sau đó tăng thêm {added_val} {unit}. Hỏi lúc này {subject} cân nặng bao nhiêu ki-lô-gam?",
+            "answer_formula": "String(params.start_val) + ' + ' + String(params.added_val) + ' = ' + String(params.start_val + params.added_val)"
+          },
+          {
+            "mode_id": "ADD_MORE_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "subject": [
+                "Cửa hàng",
+                "Siêu thị",
+                "Nhà kho"
+              ],
+              "start_val": {
+                "min": 150,
+                "max": 690
+              },
+              "added_val": {
+                "min": 35,
+                "max": 295
+              },
+              "unit": [
+                "quyển sách",
+                "kg gạo",
+                "l dầu",
+                "thùng hàng"
+              ],
+              "unit_question": [
+                "quyển sách",
+                "ki-lô-gam gạo",
+                "lít dầu",
+                "thùng hàng"
+              ]
+            },
+            "prompt_template": "Lúc đầu {subject} có {start_val} {unit}, sau đó nhập thêm {added_val} {unit}. Hỏi lúc này có tất cả bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.start_val) + ' + ' + String(params.added_val) + ' = ' + String(params.start_val + params.added_val)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ADD_MORE_PV100_HK1' || (params.start_val + params.added_val <= 100)",
+          "mode !== 'ADD_MORE_PV1000_HK2' || (params.start_val + params.added_val <= 1000 && (Number((params.start_val % 10) + (params.added_val % 10) >= 10) + Number((Math.floor(params.start_val / 10) % 10) + (Math.floor(params.added_val / 10) % 10) + ((params.start_val % 10) + (params.added_val % 10) >= 10 ? 1 : 0) >= 10)) <= 1)",
+          "mode !== 'ADD_MORE_PV1000_HK2' || ((params.unit === 'quyển sách' && params.unit_question === 'quyển sách') || (params.unit === 'kg gạo' && params.unit_question === 'ki-lô-gam gạo') || (params.unit === 'l dầu' && params.unit_question === 'lít dầu') || (params.unit === 'thùng hàng' && params.unit_question === 'thùng hàng'))"
+        ],
+        "solver_spec": {
+          "type": "DIRECT_WORD_MODEL_1",
+          "steps": [
+            "Sinh giá trị ban đầu start_val và lượng thêm added_val phù hợp phạm vi học kỳ",
+            "Kiểm tra tổng nằm trong giới hạn và giữ tối đa 1 lượt nhớ đối với PV 1 000",
+            "Tính solution.after_val = params.start_val + params.added_val"
+          ],
+          "invariant": "params.added_val > 0 && solution.after_val === params.start_val + params.added_val"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "ADD_MORE_PV100_HK1",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Khi có thêm hoặc tăng thêm một số đơn vị, số lượng nhiều lên nên em phải làm phép cộng nhé."
+        },
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "ADD_MORE_PV1000_HK2",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Khi nhập thêm một số đơn vị, em cần dùng phép cộng để tìm số lượng lúc sau nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_03",
+      "name": "Mô hình Bớt một số đơn vị (Ban đầu - Bớt = Còn lại)",
+      "level": "LV1",
+      "pedagogy_goal": "Nhận diện hành động cho đi, bán đi, rót ra hoặc đã đi được làm giảm số lượng ban đầu để tìm phần còn lại bằng 1 phép trừ",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán tìm phần còn lại sau khi bớt rồi viết phép tính và đáp số:",
+      "example_mode_id": "SUB_REMAIN_PV100_HK1",
+      "public_payload_example": {
+        "story": "Nam có 16 quyển truyện, Nam cho Hoa 5 quyển truyện. Hỏi Nam còn lại bao nhiêu quyển truyện?",
+        "summaryLines": [
+          "Có: 16 quyển",
+          "Cho Hoa: 5 quyển",
+          "Còn lại: ... quyển?"
+        ],
+        "statementLabel": "Nam còn lại số quyển truyện là:",
+        "unit": "quyển"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "16 - 5 = 11",
+        "solution_prompt_template": "Nam còn lại số quyển truyện là: 16 - 5 = 11 (quyển). Đáp số: 11 quyển truyện."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "SUB_REMAIN_PV100_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "owner": [
+                "Nam",
+                "Mai",
+                "Lan",
+                "Minh"
+              ],
+              "start_val": {
+                "min": 11,
+                "max": 95
+              },
+              "removed_val": {
+                "min": 2,
+                "max": 45
+              },
+              "unit": [
+                "quyển",
+                "cái bánh",
+                "viên bi",
+                "quả cam"
+              ]
+            },
+            "prompt_template": "{owner} có {start_val} {unit}, đã cho bạn {removed_val} {unit}. Hỏi {owner} còn lại bao nhiêu {unit}?",
+            "answer_formula": "String(params.start_val) + ' - ' + String(params.removed_val) + ' = ' + String(params.start_val - params.removed_val)"
+          },
+          {
+            "mode_id": "SUB_REMAIN_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "owner": [
+                "Cửa hàng",
+                "Nhà kho",
+                "Siêu thị"
+              ],
+              "start_val": {
+                "min": 210,
+                "max": 980
+              },
+              "removed_val": {
+                "min": 35,
+                "max": 450
+              },
+              "unit": [
+                "cây giống",
+                "quyển truyện",
+                "kg gạo",
+                "l dầu"
+              ],
+              "unit_question": [
+                "cây giống",
+                "quyển truyện",
+                "ki-lô-gam gạo",
+                "lít dầu"
+              ]
+            },
+            "prompt_template": "{owner} có {start_val} {unit}, đã bán đi {removed_val} {unit}. Hỏi còn lại bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.start_val) + ' - ' + String(params.removed_val) + ' = ' + String(params.start_val - params.removed_val)"
+          }
+        ],
+        "constraints": [
+          "params.start_val > params.removed_val && params.start_val - params.removed_val >= 1",
+          "mode !== 'SUB_REMAIN_PV1000_HK2' || ((Number((params.start_val % 10) < (params.removed_val % 10)) + Number(((Math.floor(params.start_val / 10) % 10) - ((params.start_val % 10) < (params.removed_val % 10) ? 1 : 0)) < (Math.floor(params.removed_val / 10) % 10))) <= 1)",
+          "mode !== 'SUB_REMAIN_PV1000_HK2' || ((params.unit === 'cây giống' && params.unit_question === 'cây giống') || (params.unit === 'quyển truyện' && params.unit_question === 'quyển truyện') || (params.unit === 'kg gạo' && params.unit_question === 'ki-lô-gam gạo') || (params.unit === 'l dầu' && params.unit_question === 'lít dầu'))"
+        ],
+        "solver_spec": {
+          "type": "DIRECT_WORD_MODEL_1",
+          "steps": [
+            "Sinh số lượng ban đầu lớn hơn số lượng bớt đi để bảo đảm kết quả dương",
+            "Với PV 1 000 kiểm tra số lượt mượn nhỏ hơn hoặc bằng 1",
+            "Tính solution.remaining = params.start_val - params.removed_val"
+          ],
+          "invariant": "solution.remaining >= 1 && solution.remaining === params.start_val - params.removed_val"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CHOSE_ADD_INSTEAD_OF_SUB",
+          "mode_id": "SUB_REMAIN_PV100_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Khi cho đi, bán đi hoặc dùng bớt đi để tìm phần còn lại, em cần làm phép trừ nhé."
+        },
+        {
+          "code": "WORD_CHOSE_ADD_INSTEAD_OF_SUB",
+          "mode_id": "SUB_REMAIN_PV1000_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Tìm phần còn lại sau khi đã bán hoặc dùng bớt đi luôn thực hiện bằng phép trừ em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_04",
+      "name": "Mô hình Tách và tìm thành phần ẩn trong lời văn (không dùng ẩn chữ)",
+      "level": "LV2",
+      "pedagogy_goal": "Dựa vào quan hệ phần – toàn thể (tìm bộ phận còn lại, tìm số đã bớt hoặc tìm số ban đầu) để giải bằng 1 phép tính mà không dùng ẩn chữ",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ quan hệ phần – toàn thể trong bài toán rồi viết phép tính và đáp số:",
+      "example_mode_id": "FIND_REMOVED_HK1",
+      "public_payload_example": {
+        "story": "An có 25 viên bi. Sau khi An cho Bình một số viên bi thì An còn lại 18 viên bi. Hỏi An đã cho Bình bao nhiêu viên bi?",
+        "summaryLines": [
+          "Lúc đầu: 25 viên bi",
+          "Còn lại: 18 viên bi",
+          "Đã cho: ... viên bi?"
+        ],
+        "statementLabel": "An đã cho Bình số viên bi là:",
+        "unit": "viên bi"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "25 - 18 = 7",
+        "solution_prompt_template": "Muốn tìm số bi đã cho đi, ta lấy số bi ban đầu trừ số bi còn lại: 25 - 18 = 7 (viên bi). Đáp số: 7 viên bi."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "FIND_OTHER_PART_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "total_val": {
+                "min": 18,
+                "max": 95
+              },
+              "part_a": {
+                "min": 5,
+                "max": 50
+              },
+              "unit": [
+                "bạn",
+                "quả",
+                "bông hoa",
+                "quyển vở"
+              ]
+            },
+            "prompt_template": "Cả lớp có tất cả {total_val} {unit}, trong đó nhóm thứ nhất có {part_a} {unit}. Hỏi nhóm còn lại có bao nhiêu {unit}?",
+            "answer_formula": "String(params.total_val) + ' - ' + String(params.part_a) + ' = ' + String(params.total_val - params.part_a)"
+          },
+          {
+            "mode_id": "FIND_REMOVED_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "start_val": {
+                "min": 20,
+                "max": 95
+              },
+              "left_val": {
+                "min": 6,
+                "max": 60
+              },
+              "unit": [
+                "viên bi",
+                "cái kẹo",
+                "quyển truyện",
+                "quả bóng"
+              ]
+            },
+            "prompt_template": "Lúc đầu có {start_val} {unit}. Sau khi cho đi một số {unit} thì còn lại {left_val} {unit}. Hỏi đã cho đi bao nhiêu {unit}?",
+            "answer_formula": "String(params.start_val) + ' - ' + String(params.left_val) + ' = ' + String(params.start_val - params.left_val)"
+          },
+          {
+            "mode_id": "FIND_INITIAL_START_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "removed_val": {
+                "min": 5,
+                "max": 40
+              },
+              "left_val": {
+                "min": 8,
+                "max": 55
+              },
+              "unit": [
+                "quả cam",
+                "chiếc bánh",
+                "quyển vở",
+                "l dầu"
+              ],
+              "unit_question": [
+                "quả cam",
+                "chiếc bánh",
+                "quyển vở",
+                "lít dầu"
+              ]
+            },
+            "prompt_template": "Sau khi bán đi {removed_val} {unit}, cửa hàng còn lại {left_val} {unit}. Hỏi lúc đầu cửa hàng có bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.left_val) + ' + ' + String(params.removed_val) + ' = ' + String(params.left_val + params.removed_val)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FIND_OTHER_PART_HK1' || (params.total_val > params.part_a && params.total_val - params.part_a >= 2)",
+          "mode !== 'FIND_REMOVED_HK1' || (params.start_val > params.left_val && params.start_val - params.left_val >= 2)",
+          "mode !== 'FIND_INITIAL_START_HK1' || (params.left_val + params.removed_val <= 100)",
+          "mode !== 'FIND_INITIAL_START_HK1' || ((params.unit === 'quả cam' && params.unit_question === 'quả cam') || (params.unit === 'chiếc bánh' && params.unit_question === 'chiếc bánh') || (params.unit === 'quyển vở' && params.unit_question === 'quyển vở') || (params.unit === 'l dầu' && params.unit_question === 'lít dầu'))"
+        ],
+        "solver_spec": {
+          "type": "PART_WHOLE_ROLE_SOLVER",
+          "steps": [
+            "Xác định vai trò phần đã biết và phần cần tìm trên sơ đồ phần – toàn thể",
+            "Nếu tìm 1 bộ phận hoặc số đã bớt: lấy toàn thể trừ phần còn lại",
+            "Nếu tìm toàn thể ban đầu: lấy phần còn lại cộng phần đã bớt đi"
+          ],
+          "invariant": "solution.answer >= 2 && solution.answer <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_PART_WHOLE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "FIND_OTHER_PART_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Biết tổng cả hai nhóm và một nhóm, muốn tìm nhóm còn lại ta lấy tổng trừ đi nhóm đã biết nhé."
+        },
+        {
+          "code": "WORD_REMOVED_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "FIND_REMOVED_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Phần đã bớt đi phải bé hơn số lượng lúc đầu. Em lấy số lúc đầu trừ số còn lại nhé."
+        },
+        {
+          "code": "WORD_INITIAL_SUBTRACTED_INSTEAD_OF_ADD",
+          "mode_id": "FIND_INITIAL_START_HK1",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Số lượng lúc đầu gồm cả phần đã bán và phần còn lại, nên em cần gộp bằng phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_05",
+      "name": "So sánh hơn/kém nhau bao nhiêu về số lượng đếm (đối xứng 2 chiều)",
+      "level": "LV2",
+      "pedagogy_goal": "Hiểu tính đối xứng hai chiều của phép so sánh: đối tượng lớn hơn đối tượng bé bao nhiêu cũng chính là đối tượng bé kém đối tượng lớn bấy nhiêu",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_SEMANTIC_ROLE_LAB"
+      },
+      "prompt_template": "Đọc số lượng của hai bạn rồi điền đồng thời hai câu hỏi so sánh hơn – kém đối xứng:",
+      "example_mode_id": "SYM_COMPARE_PV20_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_SEMANTIC_ROLE_LAB",
+        "variantId": "D11_05",
+        "prompt": "Mai gấp được 8 cái thuyền giấy, Nam gấp được 6 cái thuyền giấy. Điền số thích hợp vào hai ô trống:",
+        "data": {
+          "mode": "SYMMETRIC_COMPARE_2WAY",
+          "unit": "cái thuyền",
+          "entityA": {
+            "label": "Mai",
+            "count": 8
+          },
+          "entityB": {
+            "label": "Nam",
+            "count": 6
+          },
+          "blanks": [
+            {
+              "id": "a_hon_b",
+              "label": "Mai nhiều hơn Nam (? cái)"
+            },
+            {
+              "id": "b_kem_a",
+              "label": "Nam ít hơn Mai (? cái)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a_hon_b:2,b_kem_a:2",
+        "solution_prompt_template": "Ta lấy số lớn trừ số bé: 8 - 6 = 2 (cái). Mai gấp nhiều hơn Nam 2 cái cũng chính là Nam gấp ít hơn Mai 2 cái."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SYM_COMPARE_PV20_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "entity_a": [
+                "Mai",
+                "Lan",
+                "Hà"
+              ],
+              "entity_b": [
+                "Nam",
+                "Minh",
+                "Việt"
+              ],
+              "val_a": {
+                "min": 7,
+                "max": 20
+              },
+              "val_b": {
+                "min": 3,
+                "max": 16
+              },
+              "unit": [
+                "cái thuyền",
+                "bông hoa",
+                "ngôi sao"
+              ]
+            },
+            "prompt_template": "{entity_a} có {val_a} {unit}, {entity_b} có {val_b} {unit}. Hỏi {entity_a} nhiều hơn {entity_b} mấy {unit} và {entity_b} ít hơn {entity_a} mấy {unit}?",
+            "answer_formula": "'a_hon_b:' + String(params.val_a - params.val_b) + ',b_kem_a:' + String(params.val_a - params.val_b)"
+          },
+          {
+            "mode_id": "SYM_COMPARE_PV100_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "entity_a": [
+                "Tổ Một",
+                "Lớp 2A",
+                "Nhóm Xanh"
+              ],
+              "entity_b": [
+                "Tổ Hai",
+                "Lớp 2B",
+                "Nhóm Đỏ"
+              ],
+              "val_a": {
+                "min": 25,
+                "max": 95
+              },
+              "val_b": {
+                "min": 12,
+                "max": 75
+              },
+              "unit": [
+                "quyển vở",
+                "bông hoa",
+                "cây xanh"
+              ]
+            },
+            "prompt_template": "{entity_a} có {val_a} {unit}, {entity_b} có {val_b} {unit}. Tìm phần nhiều hơn và phần ít hơn giữa hai nhóm:",
+            "answer_formula": "'a_hon_b:' + String(params.val_a - params.val_b) + ',b_kem_a:' + String(params.val_a - params.val_b)"
+          }
+        ],
+        "constraints": [
+          "params.val_a > params.val_b && params.val_a - params.val_b >= 1",
+          "mode !== 'SYM_COMPARE_PV100_HK1' || ((params.entity_a === 'Tổ Một' && params.entity_b === 'Tổ Hai') || (params.entity_a === 'Lớp 2A' && params.entity_b === 'Lớp 2B') || (params.entity_a === 'Nhóm Xanh' && params.entity_b === 'Nhóm Đỏ'))"
+        ],
+        "solver_spec": {
+          "type": "SYMMETRIC_DIFF_SOLVER",
+          "steps": [
+            "Sinh hai số lượng nguyên dương sao cho val_a > val_b trong giới hạn học kỳ",
+            "Tính hiệu đối xứng diff = params.val_a - params.val_b",
+            "Gán cùng giá trị diff cho cả hai ô a_hon_b và b_kem_a"
+          ],
+          "invariant": "params.val_a > params.val_b && solution.diff === params.val_a - params.val_b"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "SYM_COMPARE_PV20_HK1",
+          "rule_js": "Number(student.map.a_hon_b) === params.val_a + params.val_b || Number(student.map.b_kem_a) === params.val_a + params.val_b",
+          "feedback_vi": "Muốn biết hơn nhau hay kém nhau bao nhiêu, em luôn lấy số lớn trừ số bé chứ không cộng hai số lại nhé."
+        },
+        {
+          "code": "WORD_COMPARE_ASYMMETRIC_ANSWERS",
+          "mode_id": "SYM_COMPARE_PV20_HK1",
+          "rule_js": "Number(student.map.a_hon_b) !== Number(student.map.b_kem_a)",
+          "feedback_vi": "Hai câu hỏi hơn nhau và kém nhau giữa cùng hai đối tượng luôn có kết quả giống hệt nhau em nhé."
+        },
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "SYM_COMPARE_PV100_HK1",
+          "rule_js": "Number(student.map.a_hon_b) === params.val_a + params.val_b || Number(student.map.b_kem_a) === params.val_a + params.val_b",
+          "feedback_vi": "Để tìm phần chênh lệch giữa hai nhóm, em lấy số lớn trừ số bé nhé."
+        },
+        {
+          "code": "WORD_COMPARE_ASYMMETRIC_ANSWERS",
+          "mode_id": "SYM_COMPARE_PV100_HK1",
+          "rule_js": "Number(student.map.a_hon_b) !== Number(student.map.b_kem_a)",
+          "feedback_vi": "Phần nhiều hơn và phần ít hơn giữa cùng hai nhóm luôn bằng nhau em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_06",
+      "name": "So sánh dài hơn/ngắn hơn, cao hơn/thấp hơn, nặng hơn/nhẹ hơn (PV 100 & PV 1 000)",
+      "level": "LV2",
+      "pedagogy_goal": "Tìm hiệu hai số đo cùng đơn vị đo lường trong phạm vi 100 (HK1) và phạm vi 1 000 giữ tối đa 1 lượt mượn (HK2)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán so sánh hai số đo cùng đơn vị rồi viết phép tính và đáp số:",
+      "example_mode_id": "COMPARE_MEAS_HEIGHT_PV1000_HK2",
+      "public_payload_example": {
+        "story": "Bạn Mai cao 119 cm, em Mi cao 98 cm. Hỏi Mai cao hơn Mi bao nhiêu xăng-ti-mét?",
+        "summaryLines": [
+          "Mai cao: 119 cm",
+          "Mi cao: 98 cm",
+          "Mai cao hơn Mi: ... cm?"
+        ],
+        "statementLabel": "Mai cao hơn Mi số xăng-ti-mét là:",
+        "unit": "cm"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "119 - 98 = 21",
+        "solution_prompt_template": "Mai cao hơn Mi số xăng-ti-mét là: 119 - 98 = 21 (cm). Đáp số: 21 cm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_MEAS_WEIGHT_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "larger_entity": [
+                "Bao gạo tẻ",
+                "Bao ngô",
+                "Thùng cam"
+              ],
+              "smaller_entity": [
+                "Bao gạo nếp",
+                "Bao đỗ",
+                "Thùng quýt"
+              ],
+              "larger_val": {
+                "min": 25,
+                "max": 98
+              },
+              "smaller_val": {
+                "min": 10,
+                "max": 75
+              },
+              "unit": [
+                "kg"
+              ]
+            },
+            "prompt_template": "{larger_entity} nặng {larger_val} {unit}, {smaller_entity} nặng {smaller_val} {unit}. Hỏi {larger_entity} nặng hơn {smaller_entity} bao nhiêu ki-lô-gam?",
+            "answer_formula": "String(params.larger_val) + ' - ' + String(params.smaller_val) + ' = ' + String(params.larger_val - params.smaller_val)"
+          },
+          {
+            "mode_id": "COMPARE_MEAS_HEIGHT_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "larger_entity": [
+                "Bạn Mai",
+                "Bạn Nam",
+                "Anh Minh"
+              ],
+              "smaller_entity": [
+                "Em Mi",
+                "Em Bi",
+                "Em Bo"
+              ],
+              "larger_val": {
+                "min": 115,
+                "max": 165
+              },
+              "smaller_val": {
+                "min": 85,
+                "max": 110
+              },
+              "unit": [
+                "cm"
+              ]
+            },
+            "prompt_template": "{larger_entity} cao {larger_val} {unit}, {smaller_entity} cao {smaller_val} {unit}. Hỏi {larger_entity} cao hơn {smaller_entity} bao nhiêu xăng-ti-mét?",
+            "answer_formula": "String(params.larger_val) + ' - ' + String(params.smaller_val) + ' = ' + String(params.larger_val - params.smaller_val)"
+          },
+          {
+            "mode_id": "COMPARE_MEAS_LENGTH_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "larger_entity": [
+                "Cây cầu A",
+                "Con đường A",
+                "Đoạn đê A"
+              ],
+              "smaller_entity": [
+                "Cây cầu B",
+                "Con đường B",
+                "Đoạn đê B"
+              ],
+              "larger_val": {
+                "min": 220,
+                "max": 986
+              },
+              "smaller_val": {
+                "min": 110,
+                "max": 750
+              },
+              "unit": [
+                "m"
+              ]
+            },
+            "prompt_template": "{larger_entity} dài {larger_val} {unit}, {smaller_entity} dài {smaller_val} {unit}. Hỏi {larger_entity} dài hơn {smaller_entity} bao nhiêu mét?",
+            "answer_formula": "String(params.larger_val) + ' - ' + String(params.smaller_val) + ' = ' + String(params.larger_val - params.smaller_val)"
+          }
+        ],
+        "constraints": [
+          "params.larger_val > params.smaller_val && params.larger_val - params.smaller_val >= 2",
+          "mode === 'COMPARE_MEAS_WEIGHT_HK1' || ((Number((params.larger_val % 10) < (params.smaller_val % 10)) + Number(((Math.floor(params.larger_val / 10) % 10) - ((params.larger_val % 10) < (params.smaller_val % 10) ? 1 : 0)) < (Math.floor(params.smaller_val / 10) % 10))) <= 1)",
+          "mode !== 'COMPARE_MEAS_WEIGHT_HK1' || ((params.larger_entity === 'Bao gạo tẻ' && params.smaller_entity === 'Bao gạo nếp') || (params.larger_entity === 'Bao ngô' && params.smaller_entity === 'Bao đỗ') || (params.larger_entity === 'Thùng cam' && params.smaller_entity === 'Thùng quýt'))",
+          "mode !== 'COMPARE_MEAS_HEIGHT_PV1000_HK2' || ((params.larger_entity === 'Bạn Mai' && params.smaller_entity === 'Em Mi') || (params.larger_entity === 'Bạn Nam' && params.smaller_entity === 'Em Bi') || (params.larger_entity === 'Anh Minh' && params.smaller_entity === 'Em Bo'))",
+          "mode !== 'COMPARE_MEAS_LENGTH_PV1000_HK2' || ((params.larger_entity === 'Cây cầu A' && params.smaller_entity === 'Cây cầu B') || (params.larger_entity === 'Con đường A' && params.smaller_entity === 'Con đường B') || (params.larger_entity === 'Đoạn đê A' && params.smaller_entity === 'Đoạn đê B'))"
+        ],
+        "solver_spec": {
+          "type": "MEASUREMENT_DIFF_SOLVER",
+          "steps": [
+            "Chọn cặp đại lượng và đơn vị đo đồng nhất hợp lệ theo học kỳ (HK1: kg; HK2: cm chiều cao hoặc m độ dài)",
+            "Bảo đảm larger_val > smaller_val và với PV 1 000 giữ tối đa 1 lượt mượn",
+            "Tính solution.diff = params.larger_val - params.smaller_val"
+          ],
+          "invariant": "solution.diff >= 2 && solution.diff === params.larger_val - params.smaller_val"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "COMPARE_MEAS_WEIGHT_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Để biết vật này nặng hơn vật kia bao nhiêu, em lấy số đo lớn hơn trừ số đo bé hơn nhé."
+        },
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "COMPARE_MEAS_HEIGHT_PV1000_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Muốn tìm phần cao hơn bao nhiêu, em phải lấy chiều cao lớn hơn trừ chiều cao bé hơn nhé."
+        },
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "COMPARE_MEAS_LENGTH_PV1000_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Muốn tìm phần dài hơn bao nhiêu, em phải làm phép trừ giữa hai độ dài nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_07",
+      "name": "Bài toán so sánh hiệu tuổi (hiện tại và bất biến hiệu tuổi sau k năm)",
+      "level": "LV3",
+      "pedagogy_goal": "Tìm hiệu tuổi hiện tại và vận dụng tính chất bất biến hiệu tuổi (mỗi năm hai người cùng tăng thêm 1 tuổi nên hiệu số tuổi không thay đổi sau k năm)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán so sánh tuổi giữa hai người rồi viết phép tính và đáp số:",
+      "example_mode_id": "AGE_DIFF_AFTER_K_YEARS_HK1",
+      "public_payload_example": {
+        "story": "Năm nay ông 59 tuổi, Việt 7 tuổi. Hỏi 3 năm nữa ông hơn Việt bao nhiêu tuổi?",
+        "summaryLines": [
+          "Năm nay ông: 59 tuổi",
+          "Năm nay Việt: 7 tuổi",
+          "3 năm nữa ông hơn Việt: ... tuổi?"
+        ],
+        "statementLabel": "3 năm nữa ông vẫn hơn Việt số tuổi là:",
+        "unit": "tuổi"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "59 - 7 = 52",
+        "solution_prompt_template": "Mỗi năm cả ông và Việt cùng tăng thêm 1 tuổi nên hiệu số tuổi không thay đổi: 59 - 7 = 52 (tuổi). Đáp số: 52 tuổi."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "AGE_DIFF_PRESENT_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "older_person": [
+                "Bố",
+                "Mẹ",
+                "Anh",
+                "Bà"
+              ],
+              "younger_person": [
+                "An",
+                "Lan",
+                "Minh",
+                "Việt"
+              ],
+              "older_age": {
+                "min": 14,
+                "max": 75
+              },
+              "younger_age": {
+                "min": 5,
+                "max": 10
+              }
+            },
+            "prompt_template": "Năm nay {older_person} {older_age} tuổi, {younger_person} {younger_age} tuổi. Hỏi {older_person} hơn {younger_person} bao nhiêu tuổi?",
+            "answer_formula": "String(params.older_age) + ' - ' + String(params.younger_age) + ' = ' + String(params.older_age - params.younger_age)"
+          },
+          {
+            "mode_id": "AGE_DIFF_AFTER_K_YEARS_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "older_person": [
+                "Ông",
+                "Bà",
+                "Bố",
+                "Mẹ"
+              ],
+              "younger_person": [
+                "Việt",
+                "Mai",
+                "Nam",
+                "Hà"
+              ],
+              "older_age": {
+                "min": 32,
+                "max": 75
+              },
+              "younger_age": {
+                "min": 5,
+                "max": 10
+              },
+              "shift_years": {
+                "min": 2,
+                "max": 6
+              }
+            },
+            "prompt_template": "Năm nay {older_person} {older_age} tuổi, {younger_person} {younger_age} tuổi. Hỏi {shift_years} năm nữa {older_person} hơn {younger_person} bao nhiêu tuổi?",
+            "answer_formula": "String(params.older_age) + ' - ' + String(params.younger_age) + ' = ' + String(params.older_age - params.younger_age)"
+          }
+        ],
+        "constraints": [
+          "params.older_age > params.younger_age && params.older_age - params.younger_age >= 4",
+          "mode !== 'AGE_DIFF_AFTER_K_YEARS_HK1' || ((params.older_age + params.shift_years) - (params.younger_age + params.shift_years) === params.older_age - params.younger_age)"
+        ],
+        "solver_spec": {
+          "type": "AGE_DIFF_INVARIANT_SOLVER",
+          "steps": [
+            "Sinh tuổi người lớn hơn và tuổi người nhỏ hơn hợp lý trong phạm vi 100",
+            "Với tiểu dạng sau k năm, xác nhận tính bất biến (older + k) - (younger + k) === older - younger",
+            "Trả về phép trừ trực tiếp older_age - younger_age"
+          ],
+          "invariant": "solution.age_diff === params.older_age - params.younger_age"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB",
+          "mode_id": "AGE_DIFF_PRESENT_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Để biết người lớn hơn người nhỏ bao nhiêu tuổi, em lấy số tuổi lớn trừ số tuổi bé nhé."
+        },
+        {
+          "code": "WORD_AGE_DIFF_CHANGED_AFTER_K_YEARS",
+          "mode_id": "AGE_DIFF_AFTER_K_YEARS_HK1",
+          "rule_js": "Number(student.result) === (params.older_age - params.younger_age) + params.shift_years || (typeof student.value === 'string' && Number(student.value.split('=').pop()) === (params.older_age - params.younger_age) + params.shift_years)",
+          "feedback_vi": "Sau mỗi năm, cả hai người cùng tăng thêm 1 tuổi nên hiệu số tuổi giữa hai người không hề thay đổi em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_08",
+      "name": "Bài toán về nhiều hơn một số đơn vị – Dạng thuận (Số bé + Phần hơn = Số lớn)",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định đúng đối tượng cần tìm đóng vai lớn hơn để giải bằng 1 phép cộng trong PV 100 (HK1) và PV 1 000 tối đa 1 lượt nhớ (HK2)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán về nhiều hơn một số đơn vị rồi viết phép tính và đáp số:",
+      "example_mode_id": "MORE_FORWARD_HK1",
+      "public_payload_example": {
+        "story": "Lớp học bơi có 9 bạn nam, số bạn nữ nhiều hơn số bạn nam là 2 bạn. Hỏi lớp học bơi có bao nhiêu bạn nữ?",
+        "summaryLines": [
+          "Bạn nam: 9 bạn",
+          "Bạn nữ nhiều hơn nam: 2 bạn",
+          "Bạn nữ: ... bạn?"
+        ],
+        "statementLabel": "Lớp học bơi có số bạn nữ là:",
+        "unit": "bạn"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "9 + 2 = 11",
+        "solution_prompt_template": "Lớp học bơi có số bạn nữ là: 9 + 2 = 11 (bạn). Đáp số: 11 bạn nữ."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MORE_FORWARD_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "smaller_entity": [
+                "số bạn nam",
+                "số bạn tổ Một",
+                "số bạn lớp 2A"
+              ],
+              "larger_entity": [
+                "số bạn nữ",
+                "số bạn tổ Hai",
+                "số bạn lớp 2B"
+              ],
+              "known_smaller": {
+                "min": 6,
+                "max": 68
+              },
+              "diff_val": {
+                "min": 2,
+                "max": 28
+              },
+              "unit": [
+                "bạn"
+              ]
+            },
+            "prompt_template": "Biết {smaller_entity} là {known_smaller} {unit}, {larger_entity} nhiều hơn {smaller_entity} là {diff_val} {unit}. Hỏi {larger_entity} là bao nhiêu {unit}?",
+            "answer_formula": "String(params.known_smaller) + ' + ' + String(params.diff_val) + ' = ' + String(params.known_smaller + params.diff_val)"
+          },
+          {
+            "mode_id": "MORE_FORWARD_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "smaller_entity": [
+                "Vườn A",
+                "Nông trại A",
+                "Đội Một"
+              ],
+              "larger_entity": [
+                "Vườn B",
+                "Nông trại B",
+                "Đội Hai"
+              ],
+              "known_smaller": {
+                "min": 125,
+                "max": 680
+              },
+              "diff_val": {
+                "min": 24,
+                "max": 290
+              },
+              "unit": [
+                "cây",
+                "kg cam",
+                "kg vải"
+              ],
+              "unit_question": [
+                "cây",
+                "ki-lô-gam cam",
+                "ki-lô-gam vải"
+              ]
+            },
+            "prompt_template": "{smaller_entity} có {known_smaller} {unit}, {larger_entity} có nhiều hơn {smaller_entity} {diff_val} {unit}. Hỏi {larger_entity} có bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.known_smaller) + ' + ' + String(params.diff_val) + ' = ' + String(params.known_smaller + params.diff_val)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MORE_FORWARD_HK1' || (params.known_smaller + params.diff_val <= 100)",
+          "mode !== 'MORE_FORWARD_PV1000_HK2' || (params.known_smaller + params.diff_val <= 1000 && (Number((params.known_smaller % 10) + (params.diff_val % 10) >= 10) + Number((Math.floor(params.known_smaller / 10) % 10) + (Math.floor(params.diff_val / 10) % 10) + ((params.known_smaller % 10) + (params.diff_val % 10) >= 10 ? 1 : 0) >= 10)) <= 1)",
+          "mode !== 'MORE_FORWARD_HK1' || ((params.smaller_entity === 'số bạn nam' && params.larger_entity === 'số bạn nữ') || (params.smaller_entity === 'số bạn tổ Một' && params.larger_entity === 'số bạn tổ Hai') || (params.smaller_entity === 'số bạn lớp 2A' && params.larger_entity === 'số bạn lớp 2B'))",
+          "mode !== 'MORE_FORWARD_PV1000_HK2' || (((params.smaller_entity === 'Vườn A' && params.larger_entity === 'Vườn B') || (params.smaller_entity === 'Nông trại A' && params.larger_entity === 'Nông trại B') || (params.smaller_entity === 'Đội Một' && params.larger_entity === 'Đội Hai')) && ((params.unit === 'cây' && params.unit_question === 'cây') || (params.unit === 'kg cam' && params.unit_question === 'ki-lô-gam cam') || (params.unit === 'kg vải' && params.unit_question === 'ki-lô-gam vải')))"
+        ],
+        "solver_spec": {
+          "type": "ROLE_RESOLVER_FORWARD",
+          "steps": [
+            "Xác nhận đối tượng đã biết giữ vai SMALLER và đối tượng cần tìm giữ vai LARGER",
+            "Kiểm tra tổng nằm trong trần học kỳ và tối đa 1 lượt nhớ đối với PV 1 000",
+            "Tính solution.target = params.known_smaller + params.diff_val"
+          ],
+          "invariant": "solution.target > params.known_smaller && solution.target === params.known_smaller + params.diff_val"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "MORE_FORWARD_HK1",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Đối tượng cần tìm nhiều hơn phần đã biết nên là số lớn hơn, em làm phép cộng nhé."
+        },
+        {
+          "code": "WORD_CHOSE_SUB_INSTEAD_OF_ADD",
+          "mode_id": "MORE_FORWARD_PV1000_HK2",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Muốn tìm số lớn hơn khi biết số bé hơn và phần hơn, em thực hiện phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_09",
+      "name": "Bài toán về ít hơn một số đơn vị – Dạng thuận (Số lớn - Phần kém = Số bé)",
+      "level": "LV2",
+      "pedagogy_goal": "Xác định đúng đối tượng cần tìm đóng vai bé hơn để giải bằng 1 phép trừ trong PV 100 (HK1) và PV 1 000 tối đa 1 lượt mượn (HK2)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán về ít hơn một số đơn vị rồi viết phép tính và đáp số:",
+      "example_mode_id": "LESS_FORWARD_PV1000_HK2",
+      "public_payload_example": {
+        "story": "Vườn A có 350 cây vải, vườn B có ít hơn vườn A 108 cây vải. Hỏi vườn B có bao nhiêu cây vải?",
+        "summaryLines": [
+          "Vườn A: 350 cây",
+          "Vườn B ít hơn vườn A: 108 cây",
+          "Vườn B: ... cây?"
+        ],
+        "statementLabel": "Vườn B có số cây vải là:",
+        "unit": "cây"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "350 - 108 = 242",
+        "solution_prompt_template": "Vườn B có số cây vải là: 350 - 108 = 242 (cây). Đáp số: 242 cây vải."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "LESS_FORWARD_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "larger_entity": [
+                "Tổ Một",
+                "Lớp 2A",
+                "Nhóm Xanh"
+              ],
+              "smaller_entity": [
+                "Tổ Hai",
+                "Lớp 2B",
+                "Nhóm Đỏ"
+              ],
+              "known_larger": {
+                "min": 25,
+                "max": 95
+              },
+              "diff_val": {
+                "min": 5,
+                "max": 40
+              },
+              "unit": [
+                "quyển vở",
+                "bông hoa",
+                "cây xanh"
+              ]
+            },
+            "prompt_template": "{larger_entity} có {known_larger} {unit}, {smaller_entity} ít hơn {larger_entity} là {diff_val} {unit}. Hỏi {smaller_entity} có bao nhiêu {unit}?",
+            "answer_formula": "String(params.known_larger) + ' - ' + String(params.diff_val) + ' = ' + String(params.known_larger - params.diff_val)"
+          },
+          {
+            "mode_id": "LESS_FORWARD_PV1000_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "larger_entity": [
+                "Vườn A",
+                "Nông trại A",
+                "Đội Một"
+              ],
+              "smaller_entity": [
+                "Vườn B",
+                "Nông trại B",
+                "Đội Hai"
+              ],
+              "known_larger": {
+                "min": 180,
+                "max": 950
+              },
+              "diff_val": {
+                "min": 25,
+                "max": 350
+              },
+              "unit": [
+                "cây",
+                "kg vải",
+                "kg nhãn"
+              ],
+              "unit_question": [
+                "cây",
+                "ki-lô-gam vải",
+                "ki-lô-gam nhãn"
+              ]
+            },
+            "prompt_template": "{larger_entity} có {known_larger} {unit}, {smaller_entity} có ít hơn {larger_entity} {diff_val} {unit}. Hỏi {smaller_entity} có bao nhiêu {unit_question}?",
+            "answer_formula": "String(params.known_larger) + ' - ' + String(params.diff_val) + ' = ' + String(params.known_larger - params.diff_val)"
+          }
+        ],
+        "constraints": [
+          "params.known_larger > params.diff_val && params.known_larger - params.diff_val >= 2",
+          "mode !== 'LESS_FORWARD_PV1000_HK2' || ((Number((params.known_larger % 10) < (params.diff_val % 10)) + Number(((Math.floor(params.known_larger / 10) % 10) - ((params.known_larger % 10) < (params.diff_val % 10) ? 1 : 0)) < (Math.floor(params.diff_val / 10) % 10))) <= 1)",
+          "mode !== 'LESS_FORWARD_HK1' || ((params.larger_entity === 'Tổ Một' && params.smaller_entity === 'Tổ Hai') || (params.larger_entity === 'Lớp 2A' && params.smaller_entity === 'Lớp 2B') || (params.larger_entity === 'Nhóm Xanh' && params.smaller_entity === 'Nhóm Đỏ'))",
+          "mode !== 'LESS_FORWARD_PV1000_HK2' || (((params.larger_entity === 'Vườn A' && params.smaller_entity === 'Vườn B') || (params.larger_entity === 'Nông trại A' && params.smaller_entity === 'Nông trại B') || (params.larger_entity === 'Đội Một' && params.smaller_entity === 'Đội Hai')) && ((params.unit === 'cây' && params.unit_question === 'cây') || (params.unit === 'kg vải' && params.unit_question === 'ki-lô-gam vải') || (params.unit === 'kg nhãn' && params.unit_question === 'ki-lô-gam nhãn')))"
+        ],
+        "solver_spec": {
+          "type": "ROLE_RESOLVER_FORWARD",
+          "steps": [
+            "Xác nhận đối tượng đã biết giữ vai LARGER và đối tượng cần tìm giữ vai SMALLER",
+            "Kiểm tra hiệu dương và tối đa 1 lượt mượn đối với PV 1 000",
+            "Tính solution.target = params.known_larger - params.diff_val"
+          ],
+          "invariant": "solution.target >= 2 && solution.target === params.known_larger - params.diff_val"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CHOSE_ADD_INSTEAD_OF_SUB",
+          "mode_id": "LESS_FORWARD_HK1",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Đối tượng cần tìm ít hơn số đã biết nên là số bé hơn, em làm phép trừ nhé."
+        },
+        {
+          "code": "WORD_CHOSE_ADD_INSTEAD_OF_SUB",
+          "mode_id": "LESS_FORWARD_PV1000_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Muốn tìm số bé hơn khi biết số lớn và phần kém, em thực hiện phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_10",
+      "name": "Bài toán nhiều hơn / ít hơn – Dạng ngược bẫy ngôn từ (chống học vẹt từ khóa)",
+      "level": "LV3",
+      "pedagogy_goal": "Phân tích đúng vai đối tượng lớn hơn và bé hơn trước khi chọn phép tính (đề có từ dài hơn nhưng hỏi vai bé thì trừ; đề có từ ít hơn nhưng hỏi vai lớn thì cộng)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_SEMANTIC_ROLE_LAB"
+      },
+      "prompt_template": "Đọc kỹ câu bẫy ngôn từ, xác định đúng đối tượng lớn hơn, chọn phép tính rồi tính kết quả:",
+      "example_mode_id": "INVERTED_MORE_CUE_SUB_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_SEMANTIC_ROLE_LAB",
+        "variantId": "D11_10",
+        "prompt": "Xác định tấm vải dài hơn, chọn phép tính tìm tấm vải đỏ rồi điền độ dài tấm vải đỏ (dm):",
+        "data": {
+          "mode": "INVERTED_ROLE_RESOLVER",
+          "story": "Tấm vải xanh dài 34 dm. Biết tấm vải xanh dài hơn tấm vải đỏ 13 dm. Hỏi tấm vải đỏ dài bao nhiêu đề-xi-mét?",
+          "unit": "dm",
+          "knownValue": 34,
+          "diffValue": 13,
+          "entityOptions": [
+            {
+              "id": "doi_tuong_1",
+              "label": "Tấm vải xanh"
+            },
+            {
+              "id": "doi_tuong_2",
+              "label": "Tấm vải đỏ"
+            }
+          ],
+          "opOptions": [
+            {
+              "id": "cong",
+              "label": "Phép cộng (+)"
+            },
+            {
+              "id": "tru",
+              "label": "Phép trừ (-)"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "vai_lon",
+              "label": "Tấm vải nào dài hơn"
+            },
+            {
+              "id": "phep_tinh",
+              "label": "Chọn phép tính tìm vải đỏ"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Độ dài tấm vải đỏ (dm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ket_qua:21,phep_tinh:tru,vai_lon:doi_tuong_1",
+        "solution_prompt_template": "Tấm vải xanh dài hơn tấm vải đỏ nghĩa là tấm vải đỏ ngắn hơn tấm vải xanh, nên ta làm phép trừ: 34 - 13 = 21 (dm)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "INVERTED_MORE_CUE_SUB_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "known_entity_label": [
+                "Tấm vải xanh",
+                "Sợi dây xanh",
+                "Cuộn băng xanh"
+              ],
+              "target_entity_label": [
+                "Tấm vải đỏ",
+                "Sợi dây đỏ",
+                "Cuộn băng đỏ"
+              ],
+              "known_val": {
+                "min": 24,
+                "max": 95
+              },
+              "diff_val": {
+                "min": 5,
+                "max": 35
+              },
+              "unit": [
+                "dm",
+                "m"
+              ]
+            },
+            "prompt_template": "{known_entity_label} dài {known_val} {unit} và dài hơn {target_entity_label} là {diff_val} {unit}. Xác định đối tượng dài hơn, chọn phép tính rồi tính độ dài {target_entity_label}:",
+            "answer_formula": "'ket_qua:' + String(params.known_val - params.diff_val) + ',phep_tinh:tru,vai_lon:doi_tuong_1'"
+          },
+          {
+            "mode_id": "INVERTED_LESS_CUE_ADD_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "known_entity_label": [
+                "Thùng thứ nhất",
+                "Can thứ nhất",
+                "Bình thứ nhất"
+              ],
+              "target_entity_label": [
+                "Thùng thứ hai",
+                "Can thứ hai",
+                "Bình thứ hai"
+              ],
+              "known_val": {
+                "min": 12,
+                "max": 60
+              },
+              "diff_val": {
+                "min": 4,
+                "max": 28
+              },
+              "unit": [
+                "l"
+              ]
+            },
+            "prompt_template": "{known_entity_label} đựng {known_val} {unit} và ít hơn {target_entity_label} là {diff_val} {unit}. Xác định đối tượng đựng nhiều hơn, chọn phép tính rồi tính xem {target_entity_label} đựng bao nhiêu lít:",
+            "answer_formula": "'ket_qua:' + String(params.known_val + params.diff_val) + ',phep_tinh:cong,vai_lon:doi_tuong_2'"
+          }
+        ],
+        "constraints": [
+          "mode !== 'INVERTED_MORE_CUE_SUB_HK2' || (params.known_val > params.diff_val && params.known_val - params.diff_val >= 3)",
+          "mode !== 'INVERTED_LESS_CUE_ADD_HK1' || (params.known_val + params.diff_val <= 100)",
+          "mode !== 'INVERTED_MORE_CUE_SUB_HK2' || ((params.known_entity_label === 'Tấm vải xanh' && params.target_entity_label === 'Tấm vải đỏ') || (params.known_entity_label === 'Sợi dây xanh' && params.target_entity_label === 'Sợi dây đỏ') || (params.known_entity_label === 'Cuộn băng xanh' && params.target_entity_label === 'Cuộn băng đỏ'))",
+          "mode !== 'INVERTED_LESS_CUE_ADD_HK1' || ((params.known_entity_label === 'Thùng thứ nhất' && params.target_entity_label === 'Thùng thứ hai') || (params.known_entity_label === 'Can thứ nhất' && params.target_entity_label === 'Can thứ hai') || (params.known_entity_label === 'Bình thứ nhất' && params.target_entity_label === 'Bình thứ hai'))"
+        ],
+        "solver_spec": {
+          "type": "SEMANTIC_ROLE_RESOLVER",
+          "steps": [
+            "Gắn mã trung tính doi_tuong_1 cho đối tượng đã biết và doi_tuong_2 cho đối tượng cần tìm",
+            "Nếu đối tượng cần tìm giữ vai SMALLER dù đề dùng chữ dài hơn/nhiều hơn -> vai_lon = 'doi_tuong_1', phep_tinh = 'tru', ket_qua = known_val - diff_val",
+            "Nếu đối tượng cần tìm giữ vai LARGER dù đề dùng chữ ít hơn/ngắn hơn -> vai_lon = 'doi_tuong_2', phep_tinh = 'cong', ket_qua = known_val + diff_val"
+          ],
+          "invariant": "solution.is_inverted_trap === true && solution.ket_qua > 0"
+        },
+        "distractor_rules": [
+          "Gài bẫy học vẹt từ khóa: thấy dài hơn/nhiều hơn thì cộng, thấy ít hơn/ngắn hơn thì trừ"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_INVERTED_MORE_CUE_ADDED_TRAP",
+          "mode_id": "INVERTED_MORE_CUE_SUB_HK2",
+          "rule_js": "student.map.phep_tinh === 'cong' || Number(student.map.ket_qua) === params.known_val + params.diff_val",
+          "feedback_vi": "Cẩn thận bẫy từ khóa nhé! Đối tượng đã biết dài hơn nên đối tượng cần tìm là phần ngắn hơn, em phải dùng phép trừ."
+        },
+        {
+          "code": "WORD_INVERTED_LESS_CUE_SUBTRACTED_TRAP",
+          "mode_id": "INVERTED_LESS_CUE_ADD_HK1",
+          "rule_js": "student.map.phep_tinh === 'tru' || Number(student.map.ket_qua) === params.known_val - params.diff_val",
+          "feedback_vi": "Cẩn thận bẫy từ khóa nhé! Đối tượng đã biết ít hơn nên đối tượng cần tìm là phần lớn hơn, em phải dùng phép cộng."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_11",
+      "name": "Bài toán phép nhân (Giá trị 1 nhóm × Số nhóm, bảng nhân 2 và 5)",
+      "level": "LV2",
+      "pedagogy_goal": "Viết đúng thứ tự thừa số giá trị 1 nhóm × số nhóm (bảng 2 và 5), đặc biệt trong trường hợp đề bài đảo vị trí số nhóm lên trước",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán phép nhân (chú ý viết giá trị của 1 nhóm đứng trước số nhóm) rồi viết phép tính và đáp số:",
+      "example_mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+      "public_payload_example": {
+        "story": "Bà Năm mua 5 chai nước mắm, mỗi chai đựng 2 l nước mắm. Hỏi bà Năm đã mua tất cả bao nhiêu lít nước mắm?",
+        "summaryLines": [
+          "Mỗi chai: 2 l",
+          "5 chai: ... l?"
+        ],
+        "statementLabel": "Bà Năm đã mua tất cả số lít nước mắm là:",
+        "unit": "l"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "2 × 5 = 10",
+        "solution_prompt_template": "Mỗi chai đựng 2 l, lấy 5 lần nên phép nhân đúng thứ tự thừa số là: 2 × 5 = 10 (l). Đáp số: 10 l nước mắm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MUL_2_5_DIRECT_ORDER_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "unit_value": [
+                2,
+                5
+              ],
+              "group_count": {
+                "min": 2,
+                "max": 10
+              },
+              "group_noun": [
+                "đĩa",
+                "hộp",
+                "túi",
+                "giỏ"
+              ],
+              "item_unit": [
+                "quả cam",
+                "chiếc bánh",
+                "quả táo",
+                "cái kẹo"
+              ]
+            },
+            "prompt_template": "Mỗi {group_noun} có {unit_value} {item_unit}. Hỏi {group_count} {group_noun} như thế có tất cả bao nhiêu {item_unit}?",
+            "answer_formula": "String(params.unit_value) + ' × ' + String(params.group_count) + ' = ' + String(params.unit_value * params.group_count)"
+          },
+          {
+            "mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "unit_value": [
+                2,
+                5
+              ],
+              "group_count": {
+                "min": 3,
+                "max": 10
+              },
+              "group_noun": [
+                "chai",
+                "can",
+                "bình"
+              ],
+              "item_unit": [
+                "l"
+              ]
+            },
+            "prompt_template": "Cô bán hàng xếp {group_count} {group_noun}, mỗi {group_noun} đựng {unit_value} {item_unit}. Hỏi có tất cả bao nhiêu lít?",
+            "answer_formula": "String(params.unit_value) + ' × ' + String(params.group_count) + ' = ' + String(params.unit_value * params.group_count)"
+          }
+        ],
+        "constraints": [
+          "(params.unit_value === 2 || params.unit_value === 5) && params.group_count >= 2 && params.group_count <= 10",
+          "mode !== 'MUL_2_5_SWAPPED_TEXT_HK2' || (params.unit_value !== params.group_count)"
+        ],
+        "solver_spec": {
+          "type": "MUL_FACTOR_ORDER_VALIDATOR",
+          "steps": [
+            "Chọn giá trị một nhóm unit_value thuộc {2, 5} và số nhóm group_count thuộc [2, 10]",
+            "Với tiểu dạng đảo câu chữ, bảo đảm unit_value !== group_count để phân biệt rõ lỗi đảo thừa số",
+            "Chuẩn hóa biểu thức duy nhất unit_value × group_count = product mang đơn vị của item_unit"
+          ],
+          "invariant": "(params.unit_value === 2 || params.unit_value === 5) && solution.product === params.unit_value * params.group_count"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_MUL_FACTOR_ORDER_SWAPPED",
+          "mode_id": "MUL_2_5_DIRECT_ORDER_HK2",
+          "rule_js": "params.unit_value !== params.group_count && ((Number(student.n1) === params.group_count && Number(student.n2) === params.unit_value) || (typeof student.value === 'string' && student.value.split(' ').join('').indexOf(String(params.group_count) + '×' + String(params.unit_value)) === 0))",
+          "feedback_vi": "Đơn vị đáp số gắn với giá trị của một nhóm nên số chỉ giá trị một nhóm viết trước, số nhóm viết sau em nhé."
+        },
+        {
+          "code": "WORD_MUL_USED_ADD_INSTEAD_OF_MUL",
+          "mode_id": "MUL_2_5_DIRECT_ORDER_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Có nhiều nhóm giống nhau nên em dùng phép nhân để tìm tổng số lượng nhé."
+        },
+        {
+          "code": "WORD_MUL_FACTOR_ORDER_SWAPPED",
+          "mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+          "rule_js": "params.unit_value !== params.group_count && ((Number(student.n1) === params.group_count && Number(student.n2) === params.unit_value) || (typeof student.value === 'string' && student.value.split(' ').join('').indexOf(String(params.group_count) + '×' + String(params.unit_value)) === 0))",
+          "feedback_vi": "Đơn vị cần tìm gắn với giá trị của một nhóm nên số chỉ giá trị một nhóm phải viết ở thừa số thứ nhất, số nhóm viết ở thừa số thứ hai nhé."
+        },
+        {
+          "code": "WORD_MUL_USED_ADD_INSTEAD_OF_MUL",
+          "mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+          "rule_js": "student.op === '+' || (typeof student.value === 'string' && student.value.indexOf('+') !== -1)",
+          "feedback_vi": "Nhiều nhóm có số lượng bằng nhau được lấy lặp lại nên em cần dùng phép nhân thay vì phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_12",
+      "name": "Bài toán phép chia đều thành các phần bằng nhau (chia theo phần – bảng chia 2 và 5)",
+      "level": "LV2",
+      "pedagogy_goal": "Nhận diện tình huống chia đều hết cho 2 hoặc 5 phần bằng nhau để tìm giá trị mỗi phần kèm đơn vị vật được chia",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D10",
+        "question_type": "word_problem"
+      },
+      "prompt_template": "Đọc kỹ bài toán chia đều thành các phần bằng nhau rồi viết phép chia và đáp số:",
+      "example_mode_id": "DIV_PARTITIVE_BY_5_HK2",
+      "public_payload_example": {
+        "story": "Liên hoan tết Trung thu, cô giáo mua về cho lớp 15 hộp bánh. Cô chia đều bánh cho 5 tổ. Hỏi mỗi tổ được mấy hộp bánh?",
+        "summaryLines": [
+          "Có: 15 hộp bánh",
+          "Chia đều cho: 5 tổ",
+          "Mỗi tổ: ... hộp bánh?"
+        ],
+        "statementLabel": "Mỗi tổ được số hộp bánh là:",
+        "unit": "hộp bánh"
+      },
+      "grading_spec": {
+        "primitive": "EQUATION_ANSWER",
+        "answer_example": "15 : 5 = 3",
+        "solution_prompt_template": "Mỗi tổ được số hộp bánh là: 15 : 5 = 3 (hộp bánh). Đáp số: 3 hộp bánh."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DIV_PARTITIVE_BY_2_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "dividend": [
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20
+              ],
+              "divisor": [
+                2
+              ],
+              "item_unit": [
+                "quyển vở",
+                "quả cam",
+                "cái bánh",
+                "cái kẹo"
+              ],
+              "group_noun": [
+                "bạn",
+                "tổ",
+                "túi",
+                "giỏ"
+              ]
+            },
+            "prompt_template": "Có {dividend} {item_unit} chia đều cho {divisor} {group_noun}. Hỏi mỗi {group_noun} được mấy {item_unit}?",
+            "answer_formula": "String(params.dividend) + ' : ' + String(params.divisor) + ' = ' + String(params.dividend / params.divisor)"
+          },
+          {
+            "mode_id": "DIV_PARTITIVE_BY_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "dividend": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "divisor": [
+                5
+              ],
+              "item_unit": [
+                "hộp bánh",
+                "quyển truyện",
+                "cái kẹo",
+                "quyển vở"
+              ],
+              "group_noun": [
+                "tổ",
+                "bạn",
+                "nhóm"
+              ]
+            },
+            "prompt_template": "Cô giáo có {dividend} {item_unit}, chia đều cho {divisor} {group_noun}. Hỏi mỗi {group_noun} được mấy {item_unit}?",
+            "answer_formula": "String(params.dividend) + ' : ' + String(params.divisor) + ' = ' + String(params.dividend / params.divisor)"
+          }
+        ],
+        "constraints": [
+          "(params.divisor === 2 || params.divisor === 5) && params.dividend % params.divisor === 0 && params.dividend / params.divisor >= 2 && params.dividend / params.divisor <= 10"
+        ],
+        "solver_spec": {
+          "type": "DIV_PARTITIVE_EXACT_VALIDATOR",
+          "steps": [
+            "Chọn divisor thuộc {2, 5} và dividend là bội của divisor với thương từ 2 đến 10",
+            "Xác nhận chia hết hoàn toàn (params.dividend % params.divisor === 0), tuyệt đối không có dư",
+            "Gắn đơn vị đáp số khớp với item_unit"
+          ],
+          "invariant": "params.dividend % params.divisor === 0 && solution.quotient === params.dividend / params.divisor"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_DIV_USED_SUB_INSTEAD_OF_DIV",
+          "mode_id": "DIV_PARTITIVE_BY_2_HK2",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Chia đều thành các phần bằng nhau phải dùng phép chia, không phải phép trừ em nhé."
+        },
+        {
+          "code": "WORD_DIV_USED_SUB_INSTEAD_OF_DIV",
+          "mode_id": "DIV_PARTITIVE_BY_5_HK2",
+          "rule_js": "student.op === '-' || (typeof student.value === 'string' && student.value.indexOf('-') !== -1)",
+          "feedback_vi": "Chia đều một số vật cho các phần bằng nhau là phép chia chứ không phải phép trừ em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_13",
+      "name": "Bài toán phép chia theo nhóm / chia chứa đựng (tìm số nhóm – kiểm chuẩn đơn vị)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt chia theo nhóm với chia đều để tính đúng thương bảng 2 và 5 đồng thời chọn đúng đơn vị nhóm (không ghi nhầm đơn vị vật lẻ)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_SEMANTIC_ROLE_LAB"
+      },
+      "prompt_template": "Đọc kỹ bài toán chia theo nhóm đều nhau, tính số nhóm và chọn đúng đơn vị ghi trong ngoặc của đáp số:",
+      "example_mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_SEMANTIC_ROLE_LAB",
+        "variantId": "D11_13",
+        "prompt": "Tính kết quả phép chia 20 : 5 rồi chọn đúng đơn vị cho đáp số:",
+        "data": {
+          "mode": "QUOTITIVE_DIV_UNIT_CHECK",
+          "story": "Có 20 bông hoa cúc, người ta bó thành các bó, mỗi bó có 5 bông hoa. Hỏi bó được tất cả mấy bó hoa?",
+          "dividend": 20,
+          "divisor": 5,
+          "unitOptions": [
+            {
+              "id": "don_vi_nhom",
+              "label": "bó hoa"
+            },
+            {
+              "id": "don_vi_le",
+              "label": "bông hoa"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "so_nhom",
+              "label": "Kết quả phép chia"
+            },
+            {
+              "id": "don_vi",
+              "label": "Đơn vị trong ngoặc"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "don_vi:don_vi_nhom,so_nhom:4",
+        "solution_prompt_template": "Bó được tất cả số bó hoa là: 20 : 5 = 4 (bó hoa). Vì đề hỏi số bó nên đơn vị đáp số phải là bó hoa, không phải bông hoa."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "DIV_QUOTITIVE_BY_2_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "dividend": [
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20
+              ],
+              "divisor": [
+                2
+              ],
+              "item_unit_label": [
+                "quả cam",
+                "quả táo",
+                "cái bánh"
+              ],
+              "group_unit_label": [
+                "đĩa",
+                "túi",
+                "hộp"
+              ]
+            },
+            "prompt_template": "Có {dividend} {item_unit_label}, xếp đều vào các {group_unit_label}, mỗi {group_unit_label} có {divisor} {item_unit_label}. Tìm số {group_unit_label} và chọn đúng đơn vị đáp số:",
+            "answer_formula": "'don_vi:don_vi_nhom,so_nhom:' + String(params.dividend / params.divisor)"
+          },
+          {
+            "mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "dividend": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "divisor": [
+                5
+              ],
+              "item_unit_label": [
+                "bông hoa",
+                "cành hoa"
+              ],
+              "group_unit_label": [
+                "bó hoa",
+                "lọ hoa"
+              ]
+            },
+            "prompt_template": "Có {dividend} {item_unit_label}, chia thành các {group_unit_label}, mỗi {group_unit_label} có {divisor} {item_unit_label}. Tìm số {group_unit_label} và chọn đúng đơn vị đáp số:",
+            "answer_formula": "'don_vi:don_vi_nhom,so_nhom:' + String(params.dividend / params.divisor)"
+          }
+        ],
+        "constraints": [
+          "(params.divisor === 2 || params.divisor === 5) && params.dividend % params.divisor === 0"
+        ],
+        "solver_spec": {
+          "type": "DIV_QUOTITIVE_UNIT_VALIDATOR",
+          "steps": [
+            "Gắn mã trung tính don_vi_nhom cho nhãn group_unit_label và don_vi_le cho nhãn item_unit_label",
+            "Kiểm tra dividend chia hết cho divisor trong bảng 2 hoặc 5 với thương từ 2 đến 10",
+            "Khóa đơn vị đáp số bắt buộc bằng don_vi_nhom và xáo trộn thứ tự hiển thị 2 nút chọn đơn vị"
+          ],
+          "invariant": "params.dividend % params.divisor === 0 && solution.expected_unit_id === 'don_vi_nhom'"
+        },
+        "distractor_rules": [
+          "Đưa nhãn đơn vị vật lẻ (don_vi_le) làm phương án nhiễu đối lập với đơn vị nhóm (don_vi_nhom)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_DIV_WRONG_UNIT_ITEM_VS_GROUP",
+          "mode_id": "DIV_QUOTITIVE_BY_2_HK2",
+          "rule_js": "student.map.don_vi === 'don_vi_le'",
+          "feedback_vi": "Hãy đọc kỹ câu hỏi xem đề hỏi số đĩa, số túi hay số hộp để chọn đúng đơn vị nhóm nhé."
+        },
+        {
+          "code": "WORD_DIV_USED_SUB_INSTEAD_OF_DIV",
+          "mode_id": "DIV_QUOTITIVE_BY_2_HK2",
+          "rule_js": "Number(student.map.so_nhom) === params.dividend - params.divisor",
+          "feedback_vi": "Chia thành các nhóm có số lượng bằng nhau phải dùng phép chia chứ không phải phép trừ em nhé."
+        },
+        {
+          "code": "WORD_DIV_WRONG_UNIT_ITEM_VS_GROUP",
+          "mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+          "rule_js": "student.map.don_vi === 'don_vi_le'",
+          "feedback_vi": "Đề bài hỏi tìm số nhóm chia được nên đơn vị trong ngoặc phải là đơn vị nhóm, không phải đơn vị vật lẻ em nhé."
+        },
+        {
+          "code": "WORD_DIV_USED_SUB_INSTEAD_OF_DIV",
+          "mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+          "rule_js": "Number(student.map.so_nhom) === params.dividend - params.divisor",
+          "feedback_vi": "Chia thành các nhóm có số lượng bằng nhau phải dùng phép chia chứ không phải phép trừ em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_14",
+      "name": "Bài toán nhân/chia ẩn dữ kiện đời sống và thử chọn suy luận chân gà – thỏ",
+      "level": "LV3",
+      "pedagogy_goal": "Nhận diện dữ kiện ẩn quen thuộc trong đời sống (2 chiếc mỗi đôi, 5 ngón mỗi bàn tay) và giải bài toán thử chọn trực quan có nghiệm duy nhất không dùng ẩn chữ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_SEMANTIC_ROLE_LAB"
+      },
+      "prompt_template": "Vận dụng hiểu biết thực tế và phương pháp thử chọn trực quan để điền số thích hợp vào các ô trống:",
+      "example_mode_id": "TRIAL_ANIMAL_LEGS_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_SEMANTIC_ROLE_LAB",
+        "variantId": "D11_14",
+        "prompt": "Rô-bốt đếm trong chuồng có cả gà và thỏ thấy có tất cả 8 cái chân. Biết mỗi con thỏ có 4 chân, mỗi con gà có 2 chân. Điền số con mỗi loại:",
+        "data": {
+          "mode": "TRIAL_ANIMAL_LEGS_BOARD",
+          "totalLegs": 8,
+          "legsPerRabbit": 4,
+          "legsPerChicken": 2,
+          "mustHaveBoth": true,
+          "blanks": [
+            {
+              "id": "so_ga",
+              "label": "Số con gà"
+            },
+            {
+              "id": "so_tho",
+              "label": "Số con thỏ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "so_ga:2,so_tho:1",
+        "solution_prompt_template": "Thử 1 con thỏ (4 chân) thì còn 8 - 4 = 4 chân gà, tức 4 : 2 = 2 con gà (thỏa mãn có cả gà và thỏ). Không thể có 2 con thỏ vì khi đó có 0 con gà."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TRIAL_ANIMAL_LEGS_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_legs": [
+                6,
+                8
+              ]
+            },
+            "prompt_template": "Trong chuồng có cả gà và thỏ, đếm được tất cả {total_legs} cái chân. Dùng cách thử chọn để tìm số con gà và số con thỏ:",
+            "answer_formula": "'so_ga:' + String((params.total_legs - 4) / 2) + ',so_tho:1'"
+          },
+          {
+            "mode_id": "IMPLICIT_DAILY_FACT_2_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_items": [
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20
+              ],
+              "implicit_per_unit": [
+                2
+              ],
+              "pair_noun": [
+                "đôi đũa",
+                "đôi giày",
+                "đôi tất"
+              ]
+            },
+            "prompt_template": "Có tất cả {total_items} chiếc xếp thành các {pair_noun}. Cho biết mỗi {pair_noun} có mấy chiếc rồi tìm số {pair_noun} tương ứng:",
+            "answer_formula": "'don_vi_an:' + String(params.implicit_per_unit) + ',ket_qua:' + String(params.total_items / params.implicit_per_unit)"
+          },
+          {
+            "mode_id": "IMPLICIT_DAILY_FACT_5_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "total_items": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ],
+              "implicit_per_unit": [
+                5
+              ]
+            },
+            "prompt_template": "Trong bức tranh có tất cả {total_items} ngón tay trên các bàn tay. Cho biết mỗi bàn tay có mấy ngón tay rồi tìm số bàn tay tương ứng:",
+            "answer_formula": "'don_vi_an:' + String(params.implicit_per_unit) + ',ket_qua:' + String(params.total_items / params.implicit_per_unit)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TRIAL_ANIMAL_LEGS_HK2' || (params.total_legs === 6 || params.total_legs === 8)",
+          "mode === 'TRIAL_ANIMAL_LEGS_HK2' || (params.total_items % params.implicit_per_unit === 0)"
+        ],
+        "solver_spec": {
+          "type": "EXHAUSTIVE_TRIAL_LEGS_SOLVER",
+          "steps": [
+            "Với TRIAL_ANIMAL_LEGS_HK2: chạy widget mode TRIAL_ANIMAL_LEGS_BOARD (blanks: ['so_ga', 'so_tho']), duyệt cặp nguyên dương so_tho >= 1, so_ga >= 1 thỏa 4*so_tho + 2*so_ga === total_legs và xác nhận nghiệm duy nhất",
+            "Với IMPLICIT_DAILY_FACT_2_HK2: chạy widget mode IMPLICIT_DAILY_FACT_BOARD (blanks: ['don_vi_an', 'ket_qua']) với dữ kiện ẩn đời sống hệ số 2 (mỗi đôi có 2 chiếc)",
+            "Với IMPLICIT_DAILY_FACT_5_HK2: chạy widget mode IMPLICIT_DAILY_FACT_BOARD (blanks: ['don_vi_an', 'ket_qua']) với dữ kiện ẩn đời sống hệ số 5 (mỗi bàn tay có 5 ngón tay)"
+          ],
+          "invariant": "solution.unique_solution_count === 1"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_TRIAL_LEGS_ZERO_ANIMAL_INVALID",
+          "mode_id": "TRIAL_ANIMAL_LEGS_HK2",
+          "rule_js": "Number(student.map.so_ga) === 0 || Number(student.map.so_tho) === 0 || Number(student.map.so_tho) * 4 === params.total_legs",
+          "feedback_vi": "Đề bài nêu rõ trong chuồng có cả hai loại con vật nên không thể có loại nào bằng 0 con em nhé."
+        },
+        {
+          "code": "WORD_IMPLICIT_FACTOR_2_MISSED",
+          "mode_id": "IMPLICIT_DAILY_FACT_2_HK2",
+          "rule_js": "Number(student.map.ket_qua) === params.total_items || Number(student.map.don_vi_an) !== params.implicit_per_unit",
+          "feedback_vi": "Mỗi đôi luôn gồm 2 chiếc nên em cần điền 2 và lấy tổng số chiếc chia cho 2 nhé."
+        },
+        {
+          "code": "WORD_IMPLICIT_FACTOR_5_MISSED",
+          "mode_id": "IMPLICIT_DAILY_FACT_5_HK2",
+          "rule_js": "Number(student.map.ket_qua) === params.total_items || Number(student.map.don_vi_an) !== params.implicit_per_unit",
+          "feedback_vi": "Mỗi bàn tay có 5 ngón tay nên em cần điền 5 và lấy tổng số ngón tay chia cho 5 nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_15",
+      "name": "Giải bài toán trực tiếp từ tóm tắt cho sẵn hoặc sơ đồ đoạn thẳng",
+      "level": "LV2",
+      "pedagogy_goal": "Đọc hiểu khung tóm tắt dạng lời hoặc sơ đồ đoạn thẳng để chọn đúng phép tính và tính đáp số trong PV 100",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Quan sát khung tóm tắt cho sẵn rồi chọn phép tính đúng và nhập đáp số:",
+      "example_mode_id": "SUMMARY_LESS_SUB_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_15",
+        "prompt": "Từ tóm tắt chiều cao của bé Lan và gấu bông, chọn dấu phép tính (+ hoặc -) rồi điền chiều cao gấu bông (cm):",
+        "data": {
+          "mode": "SUMMARY_DIAGRAM_SOLVE",
+          "unit": "cm",
+          "summaryLines": [
+            "Bé Lan cao: 95 cm",
+            "Gấu bông thấp hơn: 51 cm",
+            "Gấu bông cao: ... cm?"
+          ],
+          "opOptions": [
+            {
+              "id": "cong",
+              "label": "Phép cộng (+)"
+            },
+            {
+              "id": "tru",
+              "label": "Phép trừ (-)"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "phep_tinh",
+              "label": "Phép tính cần dùng"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Chiều cao gấu bông (cm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ket_qua:44,phep_tinh:tru",
+        "solution_prompt_template": "Gấu bông thấp hơn bé Lan 51 cm nên ta làm phép trừ: 95 - 51 = 44 (cm). Đáp số: 44 cm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUMMARY_LESS_SUB_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 30,
+                "max": 99
+              },
+              "b": {
+                "min": 10,
+                "max": 58
+              },
+              "unit": [
+                "cm",
+                "kg",
+                "l",
+                "quyển"
+              ]
+            },
+            "prompt_template": "Giải bài toán theo tóm tắt: Đối tượng thứ nhất {a} {unit}; Đối tượng thứ hai ít hơn {b} {unit}. Chọn phép tính và tìm số đo của đối tượng thứ hai:",
+            "answer_formula": "'ket_qua:' + String(params.a - params.b) + ',phep_tinh:tru'"
+          },
+          {
+            "mode_id": "SUMMARY_MORE_ADD_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 15,
+                "max": 68
+              },
+              "b": {
+                "min": 6,
+                "max": 30
+              },
+              "unit": [
+                "cm",
+                "kg",
+                "l",
+                "bông hoa"
+              ]
+            },
+            "prompt_template": "Giải bài toán theo tóm tắt: Đối tượng thứ nhất {a} {unit}; Đối tượng thứ hai nhiều hơn {b} {unit}. Chọn phép tính và tìm số đo của đối tượng thứ hai:",
+            "answer_formula": "'ket_qua:' + String(params.a + params.b) + ',phep_tinh:cong'"
+          }
+        ],
+        "constraints": [
+          "mode !== 'SUMMARY_LESS_SUB_HK1' || (params.a > params.b && params.a - params.b >= 2)",
+          "mode !== 'SUMMARY_MORE_ADD_HK1' || (params.a + params.b <= 100)"
+        ],
+        "solver_spec": {
+          "type": "SUMMARY_DIAGRAM_SOLVER",
+          "steps": [
+            "Sinh hai số nguyên dương a, b phù hợp phạm vi HK1",
+            "Dựng 3 dòng tóm tắt tương ứng chế độ ít hơn/thấp hơn (trừ) hoặc nhiều hơn/cao hơn (cộng)",
+            "Tính đáp án cặp khóa ['ket_qua', 'phep_tinh'] đã sắp xếp theo bảng chữ cái"
+          ],
+          "invariant": "solution.ket_qua >= 2 && solution.ket_qua <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_SUMMARY_MISREAD_TARGET",
+          "mode_id": "SUMMARY_LESS_SUB_HK1",
+          "rule_js": "student.map.phep_tinh === 'cong' || Number(student.map.ket_qua) === params.a + params.b",
+          "feedback_vi": "Dòng tóm tắt cho biết đối tượng cần tìm thấp hơn hoặc ít hơn nên em phải làm phép trừ nhé."
+        },
+        {
+          "code": "WORD_SUMMARY_MISREAD_TARGET",
+          "mode_id": "SUMMARY_MORE_ADD_HK1",
+          "rule_js": "student.map.phep_tinh === 'tru' || Number(student.map.ket_qua) === params.a - params.b",
+          "feedback_vi": "Dòng tóm tắt cho biết đối tượng cần tìm nhiều hơn nên em cần làm phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_16",
+      "name": "Trích xuất số liệu từ bản đồ tuyến đường (lọc dữ kiện thừa) rồi giải",
+      "level": "LV2",
+      "pedagogy_goal": "Lọc đúng 2 chặng cần thiết trên bản đồ 4 chặng (dùng địa danh an toàn 2026) để tính tổng hoặc hiệu quãng đường PV 1 000 tối đa 1 lượt nhớ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Quan sát bản đồ 4 chặng đường bộ, lọc đúng 2 chặng theo yêu cầu rồi tính quãng đường:",
+      "example_mode_id": "MAP_2SEG_SUM_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_16",
+        "prompt": "Ghi đúng độ dài 2 chặng thuộc tuyến Hà Nội đi qua Vinh đến Đà Nẵng rồi tính tổng quãng đường (km):",
+        "data": {
+          "mode": "MAP_FILTER_EXTRA_DATA",
+          "unit": "km",
+          "routes": [
+            {
+              "id": "HN_V",
+              "label": "Hà Nội – Vinh",
+              "km": 308
+            },
+            {
+              "id": "V_DN",
+              "label": "Vinh – Đà Nẵng",
+              "km": 463
+            },
+            {
+              "id": "DN_HCM",
+              "label": "Đà Nẵng – TP.HCM",
+              "km": 858
+            },
+            {
+              "id": "HCM_CT",
+              "label": "TP.HCM – Cần Thơ",
+              "km": 174
+            }
+          ],
+          "blanks": [
+            {
+              "id": "chang_1",
+              "label": "Hà Nội – Vinh (km)"
+            },
+            {
+              "id": "chang_2",
+              "label": "Vinh – Đà Nẵng (km)"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Tổng quãng đường (km)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "chang_1:308,chang_2:463,ket_qua:771",
+        "solution_prompt_template": "Lọc đúng 2 chặng thuộc tuyến yêu cầu: 308 km và 463 km. Tổng quãng đường là: 308 + 463 = 771 (km)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MAP_2SEG_SUM_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "city_a": [
+                "Hà Nội",
+                "Hải Phòng"
+              ],
+              "city_b": [
+                "Thanh Hóa",
+                "Vinh"
+              ],
+              "city_c": [
+                "Huế",
+                "Đà Nẵng"
+              ],
+              "seg_1": {
+                "min": 120,
+                "max": 480
+              },
+              "seg_2": {
+                "min": 130,
+                "max": 490
+              },
+              "extra_1": {
+                "min": 520,
+                "max": 890
+              },
+              "extra_2": {
+                "min": 105,
+                "max": 260
+              }
+            },
+            "prompt_template": "Trên bản đồ có 4 chặng: {city_a} – {city_b} ({seg_1} km), {city_b} – {city_c} ({seg_2} km) và 2 chặng khác ({extra_1} km, {extra_2} km). Lọc đúng 2 chặng để tính quãng đường từ {city_a} qua {city_b} đến {city_c}:",
+            "answer_formula": "'chang_1:' + String(params.seg_1) + ',chang_2:' + String(params.seg_2) + ',ket_qua:' + String(params.seg_1 + params.seg_2)"
+          },
+          {
+            "mode_id": "MAP_2SEG_DIFF_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "route_a": [
+                "Đà Nẵng – TP.HCM",
+                "Vinh – Đà Nẵng"
+              ],
+              "route_b": [
+                "Hà Nội – Vinh",
+                "TP.HCM – Cần Thơ"
+              ],
+              "seg_1": {
+                "min": 440,
+                "max": 960
+              },
+              "seg_2": {
+                "min": 165,
+                "max": 325
+              },
+              "extra_1": {
+                "min": 120,
+                "max": 450
+              },
+              "extra_2": {
+                "min": 140,
+                "max": 520
+              }
+            },
+            "prompt_template": "Trên bản đồ có 4 chặng, trong đó {route_a} dài {seg_1} km, {route_b} dài {seg_2} km (cùng 2 chặng khác dài {extra_1} km và {extra_2} km). Lọc đúng 2 chặng để tính xem {route_a} dài hơn {route_b} bao nhiêu ki-lô-mét:",
+            "answer_formula": "'chang_1:' + String(params.seg_1) + ',chang_2:' + String(params.seg_2) + ',ket_qua:' + String(params.seg_1 - params.seg_2)"
+          }
+        ],
+        "constraints": [
+          "params.seg_1 !== params.extra_1 && params.seg_1 !== params.extra_2 && params.seg_2 !== params.extra_1 && params.seg_2 !== params.extra_2",
+          "mode !== 'MAP_2SEG_SUM_HK2' || (params.seg_1 + params.seg_2 <= 1000 && (Number((params.seg_1 % 10) + (params.seg_2 % 10) >= 10) + Number((Math.floor(params.seg_1 / 10) % 10) + (Math.floor(params.seg_2 / 10) % 10) + ((params.seg_1 % 10) + (params.seg_2 % 10) >= 10 ? 1 : 0) >= 10)) <= 1)",
+          "mode !== 'MAP_2SEG_DIFF_HK2' || (params.seg_1 > params.seg_2 && (Number((params.seg_1 % 10) < (params.seg_2 % 10)) + Number(((Math.floor(params.seg_1 / 10) % 10) - ((params.seg_1 % 10) < (params.seg_2 % 10) ? 1 : 0)) < (Math.floor(params.seg_2 / 10) % 10))) <= 1)",
+          "mode !== 'MAP_2SEG_DIFF_HK2' || ((params.route_a !== 'Đà Nẵng – TP.HCM' || (params.seg_1 >= 840 && params.seg_1 <= 960)) && (params.route_a !== 'Vinh – Đà Nẵng' || (params.seg_1 >= 440 && params.seg_1 <= 500)) && (params.route_b !== 'Hà Nội – Vinh' || (params.seg_2 >= 290 && params.seg_2 <= 325)) && (params.route_b !== 'TP.HCM – Cần Thơ' || (params.seg_2 >= 165 && params.seg_2 <= 195)))"
+        ],
+        "solver_spec": {
+          "type": "MAP_FILTER_EXTRA_SOLVER",
+          "steps": [
+            "Chỉ chọn địa danh trong approved_2026_place_names theo 3 nhóm địa lý Bắc – Bắc Trung Bộ – Trung Bộ đôi một rời nhau (không trùng đầu/cuối)",
+            "Bảo đảm 2 chặng mục tiêu tách biệt hoàn toàn với 2 chặng dữ kiện thừa extra_1, extra_2",
+            "Kiểm tra phép cộng hoặc trừ của 2 chặng mục tiêu giữ tối đa 1 lượt nhớ/mượn trong PV 1 000",
+            "Với MAP_2SEG_DIFF_HK2, khóa dải khoảng cách thực tế theo từng tuyến địa lý Việt Nam (Đà Nẵng – TP.HCM: 840..960 km; Vinh – Đà Nẵng: 440..500 km; Hà Nội – Vinh: 290..325 km; TP.HCM – Cần Thơ: 165..195 km)"
+          ],
+          "invariant": "solution.used_count === 2 && solution.extra_count === 2"
+        },
+        "distractor_rules": [
+          "Đặt 2 chặng ngoài tuyến làm dữ kiện thừa để kiểm tra kỹ năng đọc lọc số liệu"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_MAP_USED_DISTRACTOR_DATA",
+          "mode_id": "MAP_2SEG_SUM_HK2",
+          "rule_js": "Number(student.map.chang_1) === params.extra_1 || Number(student.map.chang_1) === params.extra_2 || Number(student.map.chang_2) === params.extra_1 || Number(student.map.chang_2) === params.extra_2",
+          "feedback_vi": "Em hãy đối chiếu kỹ tên điểm đầu và điểm cuối trên bản đồ để chỉ lấy đúng 2 chặng nằm trên tuyến yêu cầu, bỏ qua các chặng thừa nhé."
+        },
+        {
+          "code": "WORD_MAP_USED_DISTRACTOR_DATA",
+          "mode_id": "MAP_2SEG_DIFF_HK2",
+          "rule_js": "Number(student.map.chang_1) === params.extra_1 || Number(student.map.chang_1) === params.extra_2 || Number(student.map.chang_2) === params.extra_1 || Number(student.map.chang_2) === params.extra_2",
+          "feedback_vi": "Em đã lấy nhầm số đo của chặng thừa rồi! Hãy nhìn đúng tên hai tuyến đường đề bài yêu cầu so sánh nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_17",
+      "name": "Bài toán lời văn kết hợp 1 bước đổi đơn vị đo độ dài liền kề (m sang dm, dm sang cm)",
+      "level": "LV3",
+      "pedagogy_goal": "Thực hiện đúng 1 bước đổi đơn vị đo độ dài liền kề (hệ số 10, khóa HK2 KNTT) về cùng đơn vị bé hơn trước khi cộng hoặc trừ",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Đọc kỹ bài toán có hai đơn vị đo độ dài liền kề, đổi về cùng đơn vị bé hơn rồi tính kết quả:",
+      "example_mode_id": "CONVERT_M_TO_DM_SUB_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_17",
+        "prompt": "Đổi 1 m sang đơn vị dm rồi tính độ dài sợi dây còn lại (dm):",
+        "data": {
+          "mode": "ONE_STEP_UNIT_CONVERT",
+          "story": "Một sợi dây dài 1 m, bác thợ cắt đi một đoạn dài 3 dm. Hỏi sợi dây còn lại dài bao nhiêu đề-xi-mét?",
+          "startLength": 1,
+          "startUnit": "m",
+          "deltaLength": 3,
+          "targetUnit": "dm",
+          "blanks": [
+            {
+              "id": "buoc_doi",
+              "label": "Đổi 1 m = ? dm"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Sợi dây còn lại (dm)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "buoc_doi:10,ket_qua:7",
+        "solution_prompt_template": "Đổi 1 m = 10 dm. Sợi dây còn lại dài số đề-xi-mét là: 10 - 3 = 7 (dm). Đáp số: 7 dm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "CONVERT_M_TO_DM_SUB_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "large_val": {
+                "min": 1,
+                "max": 5
+              },
+              "small_val": {
+                "min": 2,
+                "max": 18
+              }
+            },
+            "prompt_template": "Một sợi dây dài {large_val} m, bác thợ cắt đi {small_val} dm. Đổi {large_val} m sang dm rồi tính độ dài sợi dây còn lại (dm):",
+            "answer_formula": "'buoc_doi:' + String(params.large_val * 10) + ',ket_qua:' + String(params.large_val * 10 - params.small_val)"
+          },
+          {
+            "mode_id": "CONVERT_DM_TO_CM_ADD_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "large_val": {
+                "min": 1,
+                "max": 6
+              },
+              "small_val": {
+                "min": 5,
+                "max": 35
+              }
+            },
+            "prompt_template": "Băng giấy thứ nhất dài {large_val} dm, băng giấy thứ hai dài {small_val} cm. Đổi {large_val} dm sang cm rồi tính tổng độ dài cả hai băng giấy (cm):",
+            "answer_formula": "'buoc_doi:' + String(params.large_val * 10) + ',ket_qua:' + String(params.large_val * 10 + params.small_val)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'CONVERT_M_TO_DM_SUB_HK2' || (params.large_val * 10 > params.small_val && params.small_val !== params.large_val && params.large_val * 10 - params.small_val !== params.small_val - params.large_val)",
+          "mode !== 'CONVERT_DM_TO_CM_ADD_HK2' || (params.large_val * 10 + params.small_val <= 100)"
+        ],
+        "solver_spec": {
+          "type": "ONE_STEP_UNIT_CONVERT_SOLVER",
+          "steps": [
+            "Khóa cặp đơn vị liền kề hệ số 10 (m sang dm hoặc dm sang cm), chỉ mở ở HK2",
+            "Tính bước đổi trung gian buoc_doi = params.large_val * 10 và loại cặp va chạm số học 10*large_val - small_val === small_val - large_val",
+            "Tính kết quả cùng đơn vị nhỏ hơn (trừ hoặc cộng với params.small_val) bảo đảm dương"
+          ],
+          "invariant": "solution.buoc_doi === params.large_val * 10 && solution.ket_qua > 0"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CONVERT_SUBTRACTED_MIXED_UNITS_RAW",
+          "mode_id": "CONVERT_M_TO_DM_SUB_HK2",
+          "rule_js": "Number(student.map.buoc_doi) === params.large_val || (Number(student.map.ket_qua) !== params.large_val * 10 - params.small_val && (Number(student.map.ket_qua) === params.small_val - params.large_val || Number(student.map.ket_qua) === params.large_val - params.small_val))",
+          "feedback_vi": "Hai số đo đang khác đơn vị nên không thể trừ thẳng cho nhau! Em phải đổi về cùng đơn vị bé hơn (nhân với 10) trước rồi mới trừ nhé."
+        },
+        {
+          "code": "WORD_CONVERT_ADDED_MIXED_UNITS_RAW",
+          "mode_id": "CONVERT_DM_TO_CM_ADD_HK2",
+          "rule_js": "Number(student.map.buoc_doi) === params.large_val || Number(student.map.ket_qua) === params.large_val + params.small_val",
+          "feedback_vi": "Hai số đo đang khác đơn vị nên không thể cộng thẳng cho nhau! Em đổi về cùng đơn vị xăng-ti-mét (1 dm = 10 cm) trước rồi mới cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_18",
+      "name": "Bài toán lời văn có 2 hành động cộng–trừ nối tiếp gộp trong 1 phép tính 2 dấu",
+      "level": "LV3",
+      "pedagogy_goal": "Mô hình hóa 2 biến động cộng–trừ nối tiếp gọn trong đúng 1 lời giải và 1 phép tính 2 dấu tính từ trái sang phải (không tách lời giải Lớp 3)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Đọc kỹ hai biến động nối tiếp trong câu chuyện, chọn hai dấu phép tính rồi tính kết quả từ trái sang phải:",
+      "example_mode_id": "TWO_ACT_SUB_THEN_ADD_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_18",
+        "prompt": "Hoàn thiện 1 phép tính 38 [?] 4 [?] 7 = [?] để tìm số hành khách trên xe lúc này:",
+        "data": {
+          "mode": "TWO_ACTION_SINGLE_EXPR",
+          "story": "Trên xe buýt đang có 38 hành khách. Đến bến, có 4 hành khách xuống xe và 7 hành khách lên xe.",
+          "startVal": 38,
+          "step1Val": 4,
+          "step2Val": 7,
+          "unit": "hành khách",
+          "signOptions": [
+            {
+              "id": "cong",
+              "label": "+"
+            },
+            {
+              "id": "tru",
+              "label": "-"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "dau_1",
+              "label": "Dấu thứ nhất"
+            },
+            {
+              "id": "dau_2",
+              "label": "Dấu thứ hai"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Số lượng lúc này"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "dau_1:tru,dau_2:cong,ket_qua:41",
+        "solution_prompt_template": "Gộp trong một phép tính từ trái sang phải: 38 - 4 + 7 = 34 + 7 = 41 (hành khách). Đáp số: 41 hành khách."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "TWO_ACT_SUB_THEN_ADD_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "start_val": {
+                "min": 20,
+                "max": 75
+              },
+              "step1_val": {
+                "min": 3,
+                "max": 15
+              },
+              "step2_val": {
+                "min": 3,
+                "max": 18
+              },
+              "unit": [
+                "hành khách",
+                "con chim",
+                "quyển sách"
+              ]
+            },
+            "prompt_template": "Lúc đầu có {start_val} {unit}, sau đó bớt đi {step1_val} {unit} rồi thêm vào {step2_val} {unit}. Chọn hai dấu phép tính và tìm số {unit} lúc này:",
+            "answer_formula": "'dau_1:tru,dau_2:cong,ket_qua:' + String(params.start_val - params.step1_val + params.step2_val)"
+          },
+          {
+            "mode_id": "TWO_ACT_ADD_THEN_SUB_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "start_val": {
+                "min": 18,
+                "max": 65
+              },
+              "step1_val": {
+                "min": 4,
+                "max": 20
+              },
+              "step2_val": {
+                "min": 3,
+                "max": 18
+              },
+              "unit": [
+                "quả táo",
+                "cái bánh",
+                "bạn"
+              ]
+            },
+            "prompt_template": "Lúc đầu có {start_val} {unit}, sau đó thêm vào {step1_val} {unit} rồi bớt đi {step2_val} {unit}. Chọn hai dấu phép tính và tìm số {unit} lúc này:",
+            "answer_formula": "'dau_1:cong,dau_2:tru,ket_qua:' + String(params.start_val + params.step1_val - params.step2_val)"
+          },
+          {
+            "mode_id": "TWO_ACT_JOIN_3_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "start_val": {
+                "min": 10,
+                "max": 40
+              },
+              "step1_val": {
+                "min": 8,
+                "max": 30
+              },
+              "step2_val": {
+                "min": 5,
+                "max": 25
+              },
+              "unit": [
+                "bông hoa",
+                "cây",
+                "quyển vở"
+              ]
+            },
+            "prompt_template": "Ba nhóm lần lượt có {start_val} {unit}, {step1_val} {unit} và {step2_val} {unit}. Chọn hai dấu phép tính để gộp cả ba nhóm thành một tổng:",
+            "answer_formula": "'dau_1:cong,dau_2:cong,ket_qua:' + String(params.start_val + params.step1_val + params.step2_val)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'TWO_ACT_SUB_THEN_ADD_HK1' || (params.start_val - params.step1_val >= 2 && params.start_val - params.step1_val + params.step2_val <= 100)",
+          "mode !== 'TWO_ACT_ADD_THEN_SUB_HK1' || (params.start_val + params.step1_val <= 100 && params.start_val + params.step1_val - params.step2_val >= 2)",
+          "mode !== 'TWO_ACT_JOIN_3_HK1' || (params.start_val + params.step1_val + params.step2_val <= 100)"
+        ],
+        "solver_spec": {
+          "type": "TWO_ACTION_SINGLE_EXPR_SOLVER",
+          "steps": [
+            "Sinh start_val, step1_val, step2_val bảo đảm mọi kết quả trung gian và kết quả cuối nằm trong [2, 100]",
+            "Ánh xạ trực tiếp hai hành động vào một biểu thức 2 dấu tính từ trái sang phải (không tách 2 lời giải)",
+            "Trả về chuỗi khóa ['dau_1', 'dau_2', 'ket_qua'] theo thứ tự bảng chữ cái"
+          ],
+          "invariant": "solution.intermediate >= 2 && solution.ket_qua >= 2 && solution.ket_qua <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_2ACTION_WRONG_SECOND_SIGN",
+          "mode_id": "TWO_ACT_SUB_THEN_ADD_HK1",
+          "rule_js": "student.map.dau_2 === 'tru' || Number(student.map.ket_qua) === params.start_val - params.step1_val - params.step2_val",
+          "feedback_vi": "Hành động thứ nhất là bớt đi (dấu trừ), còn hành động thứ hai là thêm vào (dấu cộng). Em tính lần lượt từ trái sang phải nhé."
+        },
+        {
+          "code": "WORD_2ACTION_WRONG_SECOND_SIGN",
+          "mode_id": "TWO_ACT_ADD_THEN_SUB_HK1",
+          "rule_js": "student.map.dau_2 === 'cong' || Number(student.map.ket_qua) === params.start_val + params.step1_val + params.step2_val",
+          "feedback_vi": "Hành động thứ hai là bớt đi nên dấu thứ hai phải là dấu trừ em nhé."
+        },
+        {
+          "code": "WORD_2ACTION_SUBTRACTED_IN_JOIN3",
+          "mode_id": "TWO_ACT_JOIN_3_HK1",
+          "rule_js": "student.map.dau_1 === 'tru' || student.map.dau_2 === 'tru'",
+          "feedback_vi": "Gộp cả ba nhóm thành một tổng thì cả hai dấu phép tính đều phải là dấu cộng em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_19",
+      "name": "Tự nêu / chọn đề toán khớp tóm tắt cho sẵn rồi giải (kèm rubric A4)",
+      "level": "LV3",
+      "pedagogy_goal": "Chọn đúng câu đề toán khớp đủ số liệu, hành động và câu hỏi của khung tóm tắt rồi giải tìm đáp số (kèm gợi ý tự sáng tác đề trên giấy A4)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Dựa vào khung tóm tắt cho sẵn, chọn câu đề toán phù hợp nhất rồi tính đáp số:",
+      "example_mode_id": "BUILD_ADD_PROBLEM_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_19",
+        "prompt": "Chọn đề toán khớp chính xác với tóm tắt rồi nhập số thùng nước mắm có tất cả:",
+        "data": {
+          "mode": "BUILD_PROBLEM_FROM_SUMMARY",
+          "summaryLines": [
+            "Có: 18 thùng nước mắm",
+            "Thêm: 4 thùng nước mắm",
+            "Có tất cả: ... thùng nước mắm?"
+          ],
+          "problemOptions": [
+            {
+              "id": "DE_A",
+              "label": "Cửa hàng có 18 thùng nước mắm, nhập thêm 4 thùng nữa. Hỏi cửa hàng có tất cả bao nhiêu thùng nước mắm?"
+            },
+            {
+              "id": "DE_B",
+              "label": "Cửa hàng có 18 thùng nước mắm, đã bán đi 4 thùng. Hỏi cửa hàng còn lại bao nhiêu thùng nước mắm?"
+            },
+            {
+              "id": "DE_C",
+              "label": "Cửa hàng có 18 chai nước mắm và 4 bao gạo. Hỏi có tất cả bao nhiêu đồ vật?"
+            }
+          ],
+          "a4RubricHints": [
+            "Đề tự đặt có đủ 2 số liệu khớp tóm tắt và đúng đơn vị",
+            "Câu hỏi khớp yêu cầu tìm tổng số lượng có tất cả",
+            "Trình bày đủ 3 phần bài giải: câu lời giải, phép tính có đơn vị trong ngoặc và Đáp số"
+          ],
+          "blanks": [
+            {
+              "id": "chon_de",
+              "label": "Đề toán khớp tóm tắt"
+            },
+            {
+              "id": "dap_so",
+              "label": "Đáp số"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "chon_de:DE_A,dap_so:22",
+        "solution_prompt_template": "Tóm tắt ghi thêm 4 thùng và hỏi có tất cả nên chọn Đề A. Phép tính: 18 + 4 = 22 (thùng). Đáp số: 22 thùng nước mắm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "BUILD_ADD_PROBLEM_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 12,
+                "max": 65
+              },
+              "b": {
+                "min": 3,
+                "max": 28
+              },
+              "unit": [
+                "thùng nước mắm",
+                "quyển vở",
+                "kg gạo"
+              ],
+              "correct_opt_id": [
+                "DE_A",
+                "DE_B",
+                "DE_C"
+              ],
+              "wrong_action_opt_id": [
+                "DE_B",
+                "DE_C",
+                "DE_A"
+              ],
+              "wrong_unit_opt_id": [
+                "DE_C",
+                "DE_A",
+                "DE_B"
+              ]
+            },
+            "prompt_template": "Từ tóm tắt (Có: {a} {unit} / Thêm: {b} {unit} / Có tất cả: ... {unit}?), chọn đề toán phù hợp và tính đáp số:",
+            "answer_formula": "'chon_de:' + params.correct_opt_id + ',dap_so:' + String(params.a + params.b)"
+          },
+          {
+            "mode_id": "BUILD_SUB_PROBLEM_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 25,
+                "max": 90
+              },
+              "b": {
+                "min": 5,
+                "max": 35
+              },
+              "unit": [
+                "quả trứng",
+                "quyển truyện",
+                "l dầu"
+              ],
+              "correct_opt_id": [
+                "DE_A",
+                "DE_B",
+                "DE_C"
+              ],
+              "wrong_action_opt_id": [
+                "DE_B",
+                "DE_C",
+                "DE_A"
+              ],
+              "wrong_unit_opt_id": [
+                "DE_C",
+                "DE_A",
+                "DE_B"
+              ]
+            },
+            "prompt_template": "Từ tóm tắt (Có: {a} {unit} / Đã bán: {b} {unit} / Còn lại: ... {unit}?), chọn đề toán phù hợp và tính đáp số:",
+            "answer_formula": "'chon_de:' + params.correct_opt_id + ',dap_so:' + String(params.a - params.b)"
+          }
+        ],
+        "constraints": [
+          "params.correct_opt_id !== params.wrong_action_opt_id && params.correct_opt_id !== params.wrong_unit_opt_id && params.wrong_action_opt_id !== params.wrong_unit_opt_id",
+          "mode !== 'BUILD_ADD_PROBLEM_HK1' || (params.a + params.b <= 100)",
+          "mode !== 'BUILD_SUB_PROBLEM_HK1' || (params.a > params.b && params.a - params.b >= 3)"
+        ],
+        "solver_spec": {
+          "type": "PROBLEM_CREATION_MATCH_SOLVER",
+          "steps": [
+            "Sinh 3 phương án đề toán và gán hoán vị đôi một khác nhau vào 3 mã DE_A, DE_B, DE_C (correct_opt_id, wrong_action_opt_id, wrong_unit_opt_id)",
+            "Bảo đảm phương án đúng khớp trọn vẹn 2 số liệu, hành động và đơn vị trong tóm tắt",
+            "Tính đáp số khớp với hành động trong tóm tắt (cộng hoặc trừ)"
+          ],
+          "invariant": "params.correct_opt_id !== params.wrong_action_opt_id && params.correct_opt_id !== params.wrong_unit_opt_id && solution.dap_so > 0"
+        },
+        "distractor_rules": [
+          "Đưa 1 phương án đảo ngược hành động (thêm thành bán hoặc bán thành thêm) và 1 phương án sai đơn vị"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_CREATED_PROBLEM_MISMATCH_SUMMARY",
+          "mode_id": "BUILD_ADD_PROBLEM_HK1",
+          "rule_js": "student.map.chon_de === params.wrong_action_opt_id || Number(student.map.dap_so) === params.a - params.b",
+          "feedback_vi": "Tóm tắt ghi thêm vào và hỏi có tất cả nên đề toán phải nói về việc thêm vào và giải bằng phép cộng em nhé."
+        },
+        {
+          "code": "WORD_CREATED_PROBLEM_WRONG_UNIT",
+          "mode_id": "BUILD_ADD_PROBLEM_HK1",
+          "rule_js": "student.map.chon_de === params.wrong_unit_opt_id",
+          "feedback_vi": "Đề toán em chọn chưa khớp đúng đơn vị và tên đồ vật trong khung tóm tắt rồi nhé."
+        },
+        {
+          "code": "WORD_CREATED_PROBLEM_MISMATCH_SUMMARY",
+          "mode_id": "BUILD_SUB_PROBLEM_HK1",
+          "rule_js": "student.map.chon_de === params.wrong_action_opt_id || Number(student.map.dap_so) === params.a + params.b",
+          "feedback_vi": "Tóm tắt ghi đã bán đi và hỏi còn lại nên đề toán phải nêu hành động bớt đi và giải bằng phép trừ em nhé."
+        },
+        {
+          "code": "WORD_CREATED_PROBLEM_WRONG_UNIT",
+          "mode_id": "BUILD_SUB_PROBLEM_HK1",
+          "rule_js": "student.map.chon_de === params.wrong_unit_opt_id",
+          "feedback_vi": "Đề toán em chọn chưa khớp đúng tên đơn vị trong khung tóm tắt nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_20",
+      "name": "Đọc đề bài toán lời văn, hoàn thành khung tóm tắt rồi tính đáp số",
+      "level": "LV2",
+      "pedagogy_goal": "Rèn kỹ năng đọc hiểu đề bài để trích xuất đúng 2 số liệu điền vào khung tóm tắt trước khi chọn phép tính và tìm đáp số",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Đọc kỹ bài toán lời văn, điền số liệu còn thiếu vào khung tóm tắt rồi chọn phép tính và tính đáp số:",
+      "example_mode_id": "FILL_SUMM_MORE_HK1",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_20",
+        "prompt": "Hoàn thành khung tóm tắt rồi chọn dấu phép tính và tìm cân nặng của con nghé (kg):",
+        "data": {
+          "mode": "FILL_SUMMARY_AND_SOLVE",
+          "story": "Con bê cân nặng 47 kg. Con nghé cân nặng hơn con bê 18 kg. Hỏi con nghé cân nặng bao nhiêu ki-lô-gam?",
+          "unit": "kg",
+          "summaryTemplate": [
+            "Con bê nặng: [tt_so_1] kg",
+            "Con nghé nặng hơn con bê: [tt_so_2] kg",
+            "Con nghé nặng: ... kg?"
+          ],
+          "opOptions": [
+            {
+              "id": "cong",
+              "label": "Phép cộng (+)"
+            },
+            {
+              "id": "tru",
+              "label": "Phép trừ (-)"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "tt_so_1",
+              "label": "Tóm tắt: con bê (kg)"
+            },
+            {
+              "id": "tt_so_2",
+              "label": "Tóm tắt: phần nặng hơn (kg)"
+            },
+            {
+              "id": "phep_tinh",
+              "label": "Phép tính cần dùng"
+            },
+            {
+              "id": "ket_qua",
+              "label": "Con nghé nặng (kg)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "ket_qua:65,phep_tinh:cong,tt_so_1:47,tt_so_2:18",
+        "solution_prompt_template": "Tóm tắt: Con bê 47 kg, con nghé nặng hơn 18 kg. Con nghé cân nặng số ki-lô-gam là: 47 + 18 = 65 (kg). Đáp số: 65 kg."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "FILL_SUMM_MORE_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "entity_1": [
+                "Con bê",
+                "Bao gạo tẻ",
+                "Thùng cam"
+              ],
+              "entity_2": [
+                "Con nghé",
+                "Bao gạo nếp",
+                "Thùng quýt"
+              ],
+              "val_1": {
+                "min": 18,
+                "max": 68
+              },
+              "diff_val": {
+                "min": 6,
+                "max": 29
+              },
+              "unit": [
+                "kg"
+              ]
+            },
+            "prompt_template": "{entity_1} nặng {val_1} {unit}. {entity_2} nặng hơn {entity_1} là {diff_val} {unit}. Điền số vào tóm tắt rồi tìm cân nặng của {entity_2}:",
+            "answer_formula": "'ket_qua:' + String(params.val_1 + params.diff_val) + ',phep_tinh:cong,tt_so_1:' + String(params.val_1) + ',tt_so_2:' + String(params.diff_val)"
+          },
+          {
+            "mode_id": "FILL_SUMM_LESS_HK1",
+            "semester_lock": "HK1",
+            "params": {
+              "entity_1": [
+                "Bao gạo tẻ",
+                "Bao ngô",
+                "Thùng cam"
+              ],
+              "entity_2": [
+                "Bao gạo nếp",
+                "Bao đỗ",
+                "Thùng quýt"
+              ],
+              "val_1": {
+                "min": 32,
+                "max": 95
+              },
+              "diff_val": {
+                "min": 8,
+                "max": 40
+              },
+              "unit": [
+                "kg"
+              ]
+            },
+            "prompt_template": "{entity_1} nặng {val_1} {unit}. {entity_2} nhẹ hơn {entity_1} là {diff_val} {unit}. Điền số vào tóm tắt rồi tìm cân nặng của {entity_2}:",
+            "answer_formula": "'ket_qua:' + String(params.val_1 - params.diff_val) + ',phep_tinh:tru,tt_so_1:' + String(params.val_1) + ',tt_so_2:' + String(params.diff_val)"
+          }
+        ],
+        "constraints": [
+          "params.val_1 !== params.diff_val",
+          "mode !== 'FILL_SUMM_MORE_HK1' || (params.val_1 + params.diff_val <= 100)",
+          "mode !== 'FILL_SUMM_LESS_HK1' || (params.val_1 > params.diff_val && params.val_1 - params.diff_val >= 3)",
+          "mode !== 'FILL_SUMM_MORE_HK1' || ((params.entity_1 === 'Con bê' && params.entity_2 === 'Con nghé') || (params.entity_1 === 'Bao gạo tẻ' && params.entity_2 === 'Bao gạo nếp') || (params.entity_1 === 'Thùng cam' && params.entity_2 === 'Thùng quýt'))",
+          "mode !== 'FILL_SUMM_LESS_HK1' || ((params.entity_1 === 'Bao gạo tẻ' && params.entity_2 === 'Bao gạo nếp') || (params.entity_1 === 'Bao ngô' && params.entity_2 === 'Bao đỗ') || (params.entity_1 === 'Thùng cam' && params.entity_2 === 'Thùng quýt'))"
+        ],
+        "solver_spec": {
+          "type": "FILL_SUMMARY_AND_SOLVE_VALIDATOR",
+          "steps": [
+            "Sinh hai số liệu phân biệt val_1 và diff_val phù hợp phạm vi HK1",
+            "Khóa vị trí tóm tắt tt_so_1 = val_1 (số đo đối tượng đã biết) và tt_so_2 = diff_val (phần hơn/kém)",
+            "Tính đáp số theo đúng phép cộng (nặng hơn) hoặc phép trừ (nhẹ hơn)"
+          ],
+          "invariant": "params.val_1 !== params.diff_val && solution.ket_qua >= 3 && solution.ket_qua <= 100"
+        },
+        "distractor_rules": []
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_SUMMARY_SWAPPED_SLOTS",
+          "mode_id": "FILL_SUMM_MORE_HK1",
+          "rule_js": "Number(student.map.tt_so_1) === params.diff_val && Number(student.map.tt_so_2) === params.val_1",
+          "feedback_vi": "Em đã điền đổi chỗ hai số liệu trong khung tóm tắt rồi! Hãy đọc kỹ xem số nào là số đã biết và số nào là phần hơn nhé."
+        },
+        {
+          "code": "WORD_SUMMARY_WRONG_OP_MORE",
+          "mode_id": "FILL_SUMM_MORE_HK1",
+          "rule_js": "student.map.phep_tinh === 'tru' || Number(student.map.ket_qua) === params.val_1 - params.diff_val",
+          "feedback_vi": "Đối tượng cần tìm nặng hơn hoặc nhiều hơn nên em phải dùng phép cộng nhé."
+        },
+        {
+          "code": "WORD_SUMMARY_SWAPPED_SLOTS",
+          "mode_id": "FILL_SUMM_LESS_HK1",
+          "rule_js": "Number(student.map.tt_so_1) === params.diff_val && Number(student.map.tt_so_2) === params.val_1",
+          "feedback_vi": "Em đã điền đổi chỗ hai số liệu trong khung tóm tắt rồi! Hãy đọc kỹ xem số nào là số đã biết và số nào là phần kém nhé."
+        },
+        {
+          "code": "WORD_SUMMARY_WRONG_OP_LESS",
+          "mode_id": "FILL_SUMM_LESS_HK1",
+          "rule_js": "student.map.phep_tinh === 'cong' || Number(student.map.ket_qua) === params.val_1 + params.diff_val",
+          "feedback_vi": "Đối tượng cần tìm nhẹ hơn hoặc ít hơn nên em phải dùng phép trừ nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D11_21",
+      "name": "Giải bài toán lời văn 2 câu hỏi riêng biệt (a, b) từ bảng số liệu nhiều đối tượng",
+      "level": "LV3",
+      "pedagogy_goal": "Khai thác bảng số liệu 4 đối tượng để giải đồng thời 2 câu hỏi riêng biệt (mỗi ý đúng 1 phép tính 1 bước trong PV 1 000, tối đa 1 lượt nhớ/mượn)",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "WORD_MULTIMODAL_STUDIO"
+      },
+      "prompt_template": "Quan sát bảng số liệu 4 đối tượng rồi trả lời hai câu hỏi riêng biệt a và b:",
+      "example_mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "WORD_MULTIMODAL_STUDIO",
+        "variantId": "D11_21",
+        "prompt": "Xem bảng cân nặng của 4 con bò rồi tính riêng kết quả cho câu a và câu b (kg):",
+        "data": {
+          "mode": "DUAL_INDEPENDENT_QUESTIONS_TABLE",
+          "unit": "kg",
+          "items": [
+            {
+              "id": "A",
+              "label": "Bò A",
+              "value": 392
+            },
+            {
+              "id": "B",
+              "label": "Bò B",
+              "value": 358
+            },
+            {
+              "id": "C",
+              "label": "Bò C",
+              "value": 402
+            },
+            {
+              "id": "D",
+              "label": "Bò D",
+              "value": 380
+            }
+          ],
+          "questions": [
+            {
+              "id": "cau_a",
+              "text": "a) Cả bò A và bò C cân nặng tất cả bao nhiêu ki-lô-gam?"
+            },
+            {
+              "id": "cau_b",
+              "text": "b) Bò A nặng hơn bò B bao nhiêu ki-lô-gam?"
+            }
+          ],
+          "blanks": [
+            {
+              "id": "cau_a",
+              "label": "Đáp số câu a (kg)"
+            },
+            {
+              "id": "cau_b",
+              "label": "Đáp số câu b (kg)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "cau_a:794,cau_b:34",
+        "solution_prompt_template": "a) Tổng cân nặng bò A và bò C là: 392 + 402 = 794 (kg). b) Bò A nặng hơn bò B là: 392 - 358 = 34 (kg)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "v_a": {
+                "min": 220,
+                "max": 495
+              },
+              "v_b": {
+                "min": 140,
+                "max": 450
+              },
+              "v_c": {
+                "min": 200,
+                "max": 480
+              },
+              "v_d": {
+                "min": 180,
+                "max": 470
+              }
+            },
+            "prompt_template": "Bảng cân nặng 4 con bò: A ({v_a} kg), B ({v_b} kg), C ({v_c} kg), D ({v_d} kg). Tính riêng hai câu: a) Tổng cân nặng bò A và bò C; b) Bò A nặng hơn bò B bao nhiêu ki-lô-gam:",
+            "answer_formula": "'cau_a:' + String(params.v_a + params.v_c) + ',cau_b:' + String(params.v_a - params.v_b)"
+          },
+          {
+            "mode_id": "TABLE_SUM_AND_DIFF_KM_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "v_a": {
+                "min": 250,
+                "max": 490
+              },
+              "v_b": {
+                "min": 120,
+                "max": 390
+              },
+              "v_c": {
+                "min": 180,
+                "max": 480
+              },
+              "v_d": {
+                "min": 140,
+                "max": 460
+              }
+            },
+            "prompt_template": "Bảng 4 chặng đường: Hà Nội – Vinh ({v_a} km), TP.HCM – Cần Thơ ({v_b} km), Vinh – Đà Nẵng ({v_c} km), Huế – Nha Trang ({v_d} km). Tính riêng hai câu: a) Tổng quãng đường Hà Nội qua Vinh đến Đà Nẵng; b) Chặng Hà Nội – Vinh dài hơn chặng TP.HCM – Cần Thơ bao nhiêu ki-lô-mét:",
+            "answer_formula": "'cau_a:' + String(params.v_a + params.v_c) + ',cau_b:' + String(params.v_a - params.v_b)"
+          }
+        ],
+        "constraints": [
+          "params.v_a + params.v_c <= 1000 && params.v_a > params.v_b && params.v_a - params.v_b >= 5",
+          "params.v_a !== params.v_c && params.v_b !== params.v_c && params.v_d !== params.v_a && params.v_d !== params.v_b && params.v_d !== params.v_c",
+          "(Number((params.v_a % 10) + (params.v_c % 10) >= 10) + Number((Math.floor(params.v_a / 10) % 10) + (Math.floor(params.v_c / 10) % 10) + ((params.v_a % 10) + (params.v_c % 10) >= 10 ? 1 : 0) >= 10)) <= 1",
+          "(Number((params.v_a % 10) < (params.v_b % 10)) + Number(((Math.floor(params.v_a / 10) % 10) - ((params.v_a % 10) < (params.v_b % 10) ? 1 : 0)) < (Math.floor(params.v_b / 10) % 10))) <= 1"
+        ],
+        "solver_spec": {
+          "type": "DUAL_INDEPENDENT_TABLE_SOLVER",
+          "steps": [
+            "Sinh 4 số đo v_a, v_b, v_c, v_d đôi một khác nhau trong PV 1 000 với v_d làm dữ kiện phụ tách biệt",
+            "Kiểm tra ý a (v_a + v_c <= 1 000, tối đa 1 lượt nhớ) và ý b (v_a - v_b >= 5, tối đa 1 lượt mượn) tách riêng nhau hoàn toàn",
+            "Trả về bản đồ khóa ['cau_a', 'cau_b'] đã sắp xếp theo bảng chữ cái"
+          ],
+          "invariant": "solution.cau_a <= 1000 && solution.cau_b >= 5"
+        },
+        "distractor_rules": [
+          "Đưa đối tượng D làm dữ kiện nhiễu trên bảng để kiểm tra kỹ năng dóng đúng hàng/cột"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "WORD_TABLE_WRONG_PAIR_USED",
+          "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+          "rule_js": "Number(student.map.cau_a) === params.v_a + params.v_d || Number(student.map.cau_a) === params.v_a + params.v_b",
+          "feedback_vi": "Ở câu a, em hãy dóng lại đúng tên hai đối tượng trong bảng để cộng đúng cặp số liệu nhé."
+        },
+        {
+          "code": "WORD_TABLE_ADDED_INSTEAD_OF_DIFF",
+          "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+          "rule_js": "Number(student.map.cau_b) === params.v_a + params.v_b",
+          "feedback_vi": "Câu b hỏi nặng hơn bao nhiêu nên em cần lấy số lớn trừ số bé, không phải cộng hai số lại nhé."
+        },
+        {
+          "code": "WORD_TABLE_WRONG_PAIR_USED",
+          "mode_id": "TABLE_SUM_AND_DIFF_KM_HK2",
+          "rule_js": "Number(student.map.cau_a) === params.v_a + params.v_d || Number(student.map.cau_a) === params.v_a + params.v_b",
+          "feedback_vi": "Ở câu a, em hãy dóng đúng tên hai chặng thuộc tuyến Hà Nội qua Vinh đến Đà Nẵng nhé."
+        },
+        {
+          "code": "WORD_TABLE_ADDED_INSTEAD_OF_DIFF",
+          "mode_id": "TABLE_SUM_AND_DIFF_KM_HK2",
+          "rule_js": "Number(student.map.cau_b) === params.v_a + params.v_b",
+          "feedback_vi": "Câu b hỏi dài hơn bao nhiêu km nên em thực hiện phép trừ giữa hai chặng đường nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "+",
+      "read_as": "cộng"
+    },
+    {
+      "symbol": "-",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "×",
+      "read_as": "nhân"
+    },
+    {
+      "symbol": " : ",
+      "read_as": " chia "
+    },
+    {
+      "symbol": "=",
+      "read_as": "bằng"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "dm",
+      "read_as": "đề-xi-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D11_01_PASS",
+      "variant_id": "D11_01",
+      "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+      "example_params": {
+        "entity_a": "Trường Lê Lợi",
+        "entity_b": "Trường Nguyễn Trãi",
+        "a": 264,
+        "b": 318,
+        "unit": "cây",
+        "unit_question": "cây"
+      },
+      "student_input": "264 + 318 = 582",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_01_FAIL_SUB",
+      "variant_id": "D11_01",
+      "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+      "example_params": {
+        "entity_a": "Trường Lê Lợi",
+        "entity_b": "Trường Nguyễn Trãi",
+        "a": 264,
+        "b": 318,
+        "unit": "cây",
+        "unit_question": "cây"
+      },
+      "student_input": "318 - 264 = 54",
+      "expected_grade": false,
+      "expected_hook": "WORD_CHOSE_SUB_INSTEAD_OF_ADD"
+    },
+    {
+      "id": "TV_D11_01_FAIL_CARRY",
+      "variant_id": "D11_01",
+      "mode_id": "JOIN_2_GROUPS_PV1000_HK2",
+      "example_params": {
+        "entity_a": "Trường Lê Lợi",
+        "entity_b": "Trường Nguyễn Trãi",
+        "a": 264,
+        "b": 318,
+        "unit": "cây",
+        "unit_question": "cây"
+      },
+      "student_input": "264 + 318 = 572",
+      "expected_grade": false,
+      "expected_hook": "WORD_FORGOT_CARRY_PV1000"
+    },
+    {
+      "id": "TV_D11_02_PASS",
+      "variant_id": "D11_02",
+      "mode_id": "ADD_MORE_PV100_HK1",
+      "example_params": {
+        "subject": "Con lợn",
+        "start_val": 25,
+        "added_val": 18,
+        "unit": "kg"
+      },
+      "student_input": "25 + 18 = 43",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_02_FAIL_SUB",
+      "variant_id": "D11_02",
+      "mode_id": "ADD_MORE_PV100_HK1",
+      "example_params": {
+        "subject": "Con lợn",
+        "start_val": 25,
+        "added_val": 18,
+        "unit": "kg"
+      },
+      "student_input": "25 - 18 = 7",
+      "expected_grade": false,
+      "expected_hook": "WORD_CHOSE_SUB_INSTEAD_OF_ADD"
+    },
+    {
+      "id": "TV_D11_03_PASS",
+      "variant_id": "D11_03",
+      "mode_id": "SUB_REMAIN_PV100_HK1",
+      "example_params": {
+        "owner": "Nam",
+        "start_val": 16,
+        "removed_val": 5,
+        "unit": "quyển"
+      },
+      "student_input": "16 - 5 = 11",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_03_FAIL_ADD",
+      "variant_id": "D11_03",
+      "mode_id": "SUB_REMAIN_PV100_HK1",
+      "example_params": {
+        "owner": "Nam",
+        "start_val": 16,
+        "removed_val": 5,
+        "unit": "quyển"
+      },
+      "student_input": "16 + 5 = 21",
+      "expected_grade": false,
+      "expected_hook": "WORD_CHOSE_ADD_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D11_04_PASS",
+      "variant_id": "D11_04",
+      "mode_id": "FIND_REMOVED_HK1",
+      "example_params": {
+        "start_val": 25,
+        "left_val": 18,
+        "unit": "viên bi"
+      },
+      "student_input": "25 - 18 = 7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_04_FAIL_ADD",
+      "variant_id": "D11_04",
+      "mode_id": "FIND_REMOVED_HK1",
+      "example_params": {
+        "start_val": 25,
+        "left_val": 18,
+        "unit": "viên bi"
+      },
+      "student_input": "25 + 18 = 43",
+      "expected_grade": false,
+      "expected_hook": "WORD_REMOVED_ADDED_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D11_05_PASS",
+      "variant_id": "D11_05",
+      "mode_id": "SYM_COMPARE_PV20_HK1",
+      "example_params": {
+        "entity_a": "Mai",
+        "entity_b": "Nam",
+        "val_a": 8,
+        "val_b": 6,
+        "unit": "cái thuyền"
+      },
+      "student_input": "a_hon_b:2,b_kem_a:2",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_05_FAIL_ADD",
+      "variant_id": "D11_05",
+      "mode_id": "SYM_COMPARE_PV20_HK1",
+      "example_params": {
+        "entity_a": "Mai",
+        "entity_b": "Nam",
+        "val_a": 8,
+        "val_b": 6,
+        "unit": "cái thuyền"
+      },
+      "student_input": "a_hon_b:14,b_kem_a:14",
+      "expected_grade": false,
+      "expected_hook": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D11_06_PASS",
+      "variant_id": "D11_06",
+      "mode_id": "COMPARE_MEAS_HEIGHT_PV1000_HK2",
+      "example_params": {
+        "larger_entity": "Bạn Mai",
+        "smaller_entity": "Em Mi",
+        "larger_val": 119,
+        "smaller_val": 98,
+        "unit": "cm"
+      },
+      "student_input": "119 - 98 = 21",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_06_FAIL_ADD",
+      "variant_id": "D11_06",
+      "mode_id": "COMPARE_MEAS_HEIGHT_PV1000_HK2",
+      "example_params": {
+        "larger_entity": "Bạn Mai",
+        "smaller_entity": "Em Mi",
+        "larger_val": 119,
+        "smaller_val": 98,
+        "unit": "cm"
+      },
+      "student_input": "119 + 98 = 217",
+      "expected_grade": false,
+      "expected_hook": "WORD_COMPARE_ADDED_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D11_07_PASS",
+      "variant_id": "D11_07",
+      "mode_id": "AGE_DIFF_AFTER_K_YEARS_HK1",
+      "example_params": {
+        "older_person": "Ông",
+        "younger_person": "Việt",
+        "older_age": 59,
+        "younger_age": 7,
+        "shift_years": 3
+      },
+      "student_input": "59 - 7 = 52",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_07_FAIL_SHIFT",
+      "variant_id": "D11_07",
+      "mode_id": "AGE_DIFF_AFTER_K_YEARS_HK1",
+      "example_params": {
+        "older_person": "Ông",
+        "younger_person": "Việt",
+        "older_age": 59,
+        "younger_age": 7,
+        "shift_years": 3
+      },
+      "student_input": "59 - 7 = 55",
+      "expected_grade": false,
+      "expected_hook": "WORD_AGE_DIFF_CHANGED_AFTER_K_YEARS"
+    },
+    {
+      "id": "TV_D11_08_PASS",
+      "variant_id": "D11_08",
+      "mode_id": "MORE_FORWARD_HK1",
+      "example_params": {
+        "smaller_entity": "số bạn nam",
+        "larger_entity": "số bạn nữ",
+        "known_smaller": 9,
+        "diff_val": 2,
+        "unit": "bạn"
+      },
+      "student_input": "9 + 2 = 11",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_08_FAIL_SUB",
+      "variant_id": "D11_08",
+      "mode_id": "MORE_FORWARD_HK1",
+      "example_params": {
+        "smaller_entity": "số bạn nam",
+        "larger_entity": "số bạn nữ",
+        "known_smaller": 9,
+        "diff_val": 2,
+        "unit": "bạn"
+      },
+      "student_input": "9 - 2 = 7",
+      "expected_grade": false,
+      "expected_hook": "WORD_CHOSE_SUB_INSTEAD_OF_ADD"
+    },
+    {
+      "id": "TV_D11_09_PASS",
+      "variant_id": "D11_09",
+      "mode_id": "LESS_FORWARD_PV1000_HK2",
+      "example_params": {
+        "larger_entity": "Vườn A",
+        "smaller_entity": "Vườn B",
+        "known_larger": 350,
+        "diff_val": 108,
+        "unit": "cây",
+        "unit_question": "cây"
+      },
+      "student_input": "350 - 108 = 242",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_09_FAIL_ADD",
+      "variant_id": "D11_09",
+      "mode_id": "LESS_FORWARD_PV1000_HK2",
+      "example_params": {
+        "larger_entity": "Vườn A",
+        "smaller_entity": "Vườn B",
+        "known_larger": 350,
+        "diff_val": 108,
+        "unit": "cây",
+        "unit_question": "cây"
+      },
+      "student_input": "350 + 108 = 458",
+      "expected_grade": false,
+      "expected_hook": "WORD_CHOSE_ADD_INSTEAD_OF_SUB"
+    },
+    {
+      "id": "TV_D11_10_PASS",
+      "variant_id": "D11_10",
+      "mode_id": "INVERTED_MORE_CUE_SUB_HK2",
+      "example_params": {
+        "known_entity_label": "Tấm vải xanh",
+        "target_entity_label": "Tấm vải đỏ",
+        "known_val": 34,
+        "diff_val": 13,
+        "unit": "dm"
+      },
+      "student_input": "ket_qua:21,phep_tinh:tru,vai_lon:doi_tuong_1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_10_FAIL_ROTE_ADD",
+      "variant_id": "D11_10",
+      "mode_id": "INVERTED_MORE_CUE_SUB_HK2",
+      "example_params": {
+        "known_entity_label": "Tấm vải xanh",
+        "target_entity_label": "Tấm vải đỏ",
+        "known_val": 34,
+        "diff_val": 13,
+        "unit": "dm"
+      },
+      "student_input": "ket_qua:47,phep_tinh:cong,vai_lon:doi_tuong_2",
+      "expected_grade": false,
+      "expected_hook": "WORD_INVERTED_MORE_CUE_ADDED_TRAP"
+    },
+    {
+      "id": "TV_D11_11_PASS",
+      "variant_id": "D11_11",
+      "mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+      "example_params": {
+        "unit_value": 2,
+        "group_count": 5,
+        "group_noun": "chai",
+        "item_unit": "l"
+      },
+      "student_input": "2 × 5 = 10",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_11_FAIL_SWAPPED",
+      "variant_id": "D11_11",
+      "mode_id": "MUL_2_5_SWAPPED_TEXT_HK2",
+      "example_params": {
+        "unit_value": 2,
+        "group_count": 5,
+        "group_noun": "chai",
+        "item_unit": "l"
+      },
+      "student_input": "5 × 2 = 10",
+      "expected_grade": false,
+      "expected_hook": "WORD_MUL_FACTOR_ORDER_SWAPPED"
+    },
+    {
+      "id": "TV_D11_12_PASS",
+      "variant_id": "D11_12",
+      "mode_id": "DIV_PARTITIVE_BY_5_HK2",
+      "example_params": {
+        "dividend": 15,
+        "divisor": 5,
+        "item_unit": "hộp bánh",
+        "group_noun": "tổ"
+      },
+      "student_input": "15 : 5 = 3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_12_FAIL_SUB",
+      "variant_id": "D11_12",
+      "mode_id": "DIV_PARTITIVE_BY_5_HK2",
+      "example_params": {
+        "dividend": 15,
+        "divisor": 5,
+        "item_unit": "hộp bánh",
+        "group_noun": "tổ"
+      },
+      "student_input": "15 - 5 = 10",
+      "expected_grade": false,
+      "expected_hook": "WORD_DIV_USED_SUB_INSTEAD_OF_DIV"
+    },
+    {
+      "id": "TV_D11_13_PASS",
+      "variant_id": "D11_13",
+      "mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+      "example_params": {
+        "dividend": 20,
+        "divisor": 5,
+        "item_unit_label": "bông hoa",
+        "group_unit_label": "bó hoa"
+      },
+      "student_input": "don_vi:don_vi_nhom,so_nhom:4",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_13_FAIL_UNIT",
+      "variant_id": "D11_13",
+      "mode_id": "DIV_QUOTITIVE_BY_5_HK2",
+      "example_params": {
+        "dividend": 20,
+        "divisor": 5,
+        "item_unit_label": "bông hoa",
+        "group_unit_label": "bó hoa"
+      },
+      "student_input": "don_vi:don_vi_le,so_nhom:4",
+      "expected_grade": false,
+      "expected_hook": "WORD_DIV_WRONG_UNIT_ITEM_VS_GROUP"
+    },
+    {
+      "id": "TV_D11_14_PASS",
+      "variant_id": "D11_14",
+      "mode_id": "TRIAL_ANIMAL_LEGS_HK2",
+      "example_params": {
+        "total_legs": 8
+      },
+      "student_input": "so_ga:2,so_tho:1",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_14_FAIL_ZERO",
+      "variant_id": "D11_14",
+      "mode_id": "TRIAL_ANIMAL_LEGS_HK2",
+      "example_params": {
+        "total_legs": 8
+      },
+      "student_input": "so_ga:0,so_tho:2",
+      "expected_grade": false,
+      "expected_hook": "WORD_TRIAL_LEGS_ZERO_ANIMAL_INVALID"
+    },
+    {
+      "id": "TV_D11_15_PASS",
+      "variant_id": "D11_15",
+      "mode_id": "SUMMARY_LESS_SUB_HK1",
+      "example_params": {
+        "a": 95,
+        "b": 51,
+        "unit": "cm"
+      },
+      "student_input": "ket_qua:44,phep_tinh:tru",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_15_FAIL_ADD",
+      "variant_id": "D11_15",
+      "mode_id": "SUMMARY_LESS_SUB_HK1",
+      "example_params": {
+        "a": 95,
+        "b": 51,
+        "unit": "cm"
+      },
+      "student_input": "ket_qua:146,phep_tinh:cong",
+      "expected_grade": false,
+      "expected_hook": "WORD_SUMMARY_MISREAD_TARGET"
+    },
+    {
+      "id": "TV_D11_16_PASS",
+      "variant_id": "D11_16",
+      "mode_id": "MAP_2SEG_SUM_HK2",
+      "example_params": {
+        "city_a": "Hà Nội",
+        "city_b": "Vinh",
+        "city_c": "Đà Nẵng",
+        "seg_1": 308,
+        "seg_2": 463,
+        "extra_1": 858,
+        "extra_2": 174
+      },
+      "student_input": "chang_1:308,chang_2:463,ket_qua:771",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_16_FAIL_EXTRA",
+      "variant_id": "D11_16",
+      "mode_id": "MAP_2SEG_SUM_HK2",
+      "example_params": {
+        "city_a": "Hà Nội",
+        "city_b": "Vinh",
+        "city_c": "Đà Nẵng",
+        "seg_1": 308,
+        "seg_2": 463,
+        "extra_1": 858,
+        "extra_2": 174
+      },
+      "student_input": "chang_1:308,chang_2:174,ket_qua:482",
+      "expected_grade": false,
+      "expected_hook": "WORD_MAP_USED_DISTRACTOR_DATA"
+    },
+    {
+      "id": "TV_D11_17_PASS",
+      "variant_id": "D11_17",
+      "mode_id": "CONVERT_M_TO_DM_SUB_HK2",
+      "example_params": {
+        "large_val": 1,
+        "small_val": 3
+      },
+      "student_input": "buoc_doi:10,ket_qua:7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_17_FAIL_RAW",
+      "variant_id": "D11_17",
+      "mode_id": "CONVERT_M_TO_DM_SUB_HK2",
+      "example_params": {
+        "large_val": 1,
+        "small_val": 3
+      },
+      "student_input": "buoc_doi:1,ket_qua:2",
+      "expected_grade": false,
+      "expected_hook": "WORD_CONVERT_SUBTRACTED_MIXED_UNITS_RAW"
+    },
+    {
+      "id": "TV_D11_18_PASS",
+      "variant_id": "D11_18",
+      "mode_id": "TWO_ACT_SUB_THEN_ADD_HK1",
+      "example_params": {
+        "start_val": 38,
+        "step1_val": 4,
+        "step2_val": 7,
+        "unit": "hành khách"
+      },
+      "student_input": "dau_1:tru,dau_2:cong,ket_qua:41",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_18_FAIL_SIGN2",
+      "variant_id": "D11_18",
+      "mode_id": "TWO_ACT_SUB_THEN_ADD_HK1",
+      "example_params": {
+        "start_val": 38,
+        "step1_val": 4,
+        "step2_val": 7,
+        "unit": "hành khách"
+      },
+      "student_input": "dau_1:tru,dau_2:tru,ket_qua:27",
+      "expected_grade": false,
+      "expected_hook": "WORD_2ACTION_WRONG_SECOND_SIGN"
+    },
+    {
+      "id": "TV_D11_19_PASS",
+      "variant_id": "D11_19",
+      "mode_id": "BUILD_ADD_PROBLEM_HK1",
+      "example_params": {
+        "a": 18,
+        "b": 4,
+        "unit": "thùng nước mắm",
+        "correct_opt_id": "DE_A",
+        "wrong_action_opt_id": "DE_B",
+        "wrong_unit_opt_id": "DE_C"
+      },
+      "student_input": "chon_de:DE_A,dap_so:22",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_19_FAIL_ACTION",
+      "variant_id": "D11_19",
+      "mode_id": "BUILD_ADD_PROBLEM_HK1",
+      "example_params": {
+        "a": 18,
+        "b": 4,
+        "unit": "thùng nước mắm",
+        "correct_opt_id": "DE_A",
+        "wrong_action_opt_id": "DE_B",
+        "wrong_unit_opt_id": "DE_C"
+      },
+      "student_input": "chon_de:DE_B,dap_so:14",
+      "expected_grade": false,
+      "expected_hook": "WORD_CREATED_PROBLEM_MISMATCH_SUMMARY"
+    },
+    {
+      "id": "TV_D11_19_FAIL_UNIT",
+      "variant_id": "D11_19",
+      "mode_id": "BUILD_ADD_PROBLEM_HK1",
+      "example_params": {
+        "a": 18,
+        "b": 4,
+        "unit": "thùng nước mắm",
+        "correct_opt_id": "DE_A",
+        "wrong_action_opt_id": "DE_B",
+        "wrong_unit_opt_id": "DE_C"
+      },
+      "student_input": "chon_de:DE_C,dap_so:22",
+      "expected_grade": false,
+      "expected_hook": "WORD_CREATED_PROBLEM_WRONG_UNIT"
+    },
+    {
+      "id": "TV_D11_20_PASS",
+      "variant_id": "D11_20",
+      "mode_id": "FILL_SUMM_MORE_HK1",
+      "example_params": {
+        "entity_1": "Con bê",
+        "entity_2": "Con nghé",
+        "val_1": 47,
+        "diff_val": 18,
+        "unit": "kg"
+      },
+      "student_input": "ket_qua:65,phep_tinh:cong,tt_so_1:47,tt_so_2:18",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_20_FAIL_SWAP",
+      "variant_id": "D11_20",
+      "mode_id": "FILL_SUMM_MORE_HK1",
+      "example_params": {
+        "entity_1": "Con bê",
+        "entity_2": "Con nghé",
+        "val_1": 47,
+        "diff_val": 18,
+        "unit": "kg"
+      },
+      "student_input": "ket_qua:65,phep_tinh:cong,tt_so_1:18,tt_so_2:47",
+      "expected_grade": false,
+      "expected_hook": "WORD_SUMMARY_SWAPPED_SLOTS"
+    },
+    {
+      "id": "TV_D11_21_PASS",
+      "variant_id": "D11_21",
+      "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+      "example_params": {
+        "v_a": 392,
+        "v_b": 358,
+        "v_c": 402,
+        "v_d": 380
+      },
+      "student_input": "cau_a:794,cau_b:34",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D11_21_FAIL_ADD_DIFF",
+      "variant_id": "D11_21",
+      "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+      "example_params": {
+        "v_a": 392,
+        "v_b": 358,
+        "v_c": 402,
+        "v_d": 380
+      },
+      "student_input": "cau_a:794,cau_b:750",
+      "expected_grade": false,
+      "expected_hook": "WORD_TABLE_ADDED_INSTEAD_OF_DIFF"
+    },
+    {
+      "id": "TV_D11_21_FAIL_PAIR",
+      "variant_id": "D11_21",
+      "mode_id": "TABLE_SUM_AND_DIFF_KG_HK2",
+      "example_params": {
+        "v_a": 392,
+        "v_b": 358,
+        "v_c": 402,
+        "v_d": 380
+      },
+      "student_input": "cau_a:772,cau_b:34",
+      "expected_grade": false,
+      "expected_hook": "WORD_TABLE_WRONG_PAIR_USED"
+    }
+  ]
+}

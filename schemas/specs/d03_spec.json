@@ -1,0 +1,3567 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D03",
+    "name": "Đặt tính rồi tính cộng/trừ (PV 100 & PV 1 000)",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b05",
+      "toan_b19",
+      "toan_b20",
+      "toan_b21",
+      "toan_b22",
+      "toan_b23",
+      "toan_b24",
+      "toan_b33",
+      "toan_b36",
+      "toan_b59",
+      "toan_b60",
+      "toan_b61",
+      "toan_b62",
+      "toan_b63",
+      "toan_b69",
+      "toan_b70",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "cm",
+        "m",
+        "km",
+        "kg",
+        "l"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Tách sang D04: tính nhẩm qua 10 PV 20, cộng/trừ nhẩm tròn chục và tròn trăm, tách số/bù tròn chục, biểu thức 2 dấu hàng ngang và chuỗi mũi tên nhiều bước",
+        "Tách sang D05: điền chữ số khuyết dấu hỏi bên trong phép tính đặt dọc (missing_digit) và bảng tìm Số hạng/Tổng, Số bị trừ/Số trừ/Hiệu",
+        "Tách sang D06 và D07: trắc nghiệm tổng hợp đa mạch (D06) và nối ghép/tô màu phép tính hàng ngang với kết quả (D07)",
+        "Tách sang D11 và D12: bài toán có lời văn (D11), bài toán chuyển que tính, đổi thẻ chữ số tạo phép tính và mê cung phép tính (D12)"
+      ],
+      "extra_forbidden_regex": [
+        "đặt\\s+tính\\s+(?:rồi\\s+tính\\s+)?phép\\s+(?:nhân|chia)",
+        "chia\\s+đặt\\s+tính|đặt\\s+tính\\s+chia\\s+dọc",
+        "nhớ\\s+2\\s+lượt|nhớ\\s+hai\\s+lượt|nhớ\\s+liên\\s+tiếp\\s+2\\s+hàng",
+        "(?<!năm\\s)\\b(?:1\\s?(?:00[1-9]|0[1-9]\\d|[1-9]\\d\\d)|[2-9]\\s?\\d{3})\\b"
+      ]
+    }
+  },
+  "widget_catalog": [
+    {
+      "template_id": "VERTICAL_AUDIT_BOARD",
+      "covers_variants": [
+        "D03_17",
+        "D03_18",
+        "D03_19"
+      ],
+      "interaction_type": "hybrid_slot_and_choice",
+      "uses_shared_keypad": true
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "D03_01",
+      "name": "Đặt tính cộng không nhớ PV 100 (2D+2D, 2D+1D và đảo 1D+2D)",
+      "level": "LV1",
+      "pedagogy_goal": "Rèn kỹ năng đặt tính thẳng cột đơn vị với đơn vị, chục với chục và cộng từ phải sang trái không nhớ trong phạm vi 100",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng không nhớ sau:",
+      "example_mode_id": "ADD_2D_1D_NO_CARRY",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính kết quả của 2 phép cộng: 52 + 37 và 35 + 4.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 52,
+            "bottom": 37,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          },
+          {
+            "slotId": "p2",
+            "top": 35,
+            "bottom": 4,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:89,p2:39",
+        "solution_prompt_template": "Viết các chữ số cùng hàng thẳng cột rồi cộng từ phải sang trái: 52 + 37 = 89 và 35 + 4 = 39."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_2D_2D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 11,
+                "max": 88
+              },
+              "b1": {
+                "min": 11,
+                "max": 88
+              },
+              "a2": {
+                "min": 10,
+                "max": 89
+              },
+              "b2": {
+                "min": 10,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_2D_1D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 11,
+                "max": 88
+              },
+              "b1": {
+                "min": 11,
+                "max": 88
+              },
+              "a2": {
+                "min": 10,
+                "max": 98
+              },
+              "b2": {
+                "min": 1,
+                "max": 8
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_1D_2D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 1,
+                "max": 8
+              },
+              "b1": {
+                "min": 10,
+                "max": 98
+              },
+              "a2": {
+                "min": 10,
+                "max": 89
+              },
+              "b2": {
+                "min": 10,
+                "max": 89
+              }
+            },
+            "prompt_template": "Chú ý đặt chữ số hàng đơn vị thẳng cột rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) <= 9",
+          "(params.a2 % 10) + (params.b2 % 10) <= 9",
+          "params.a1 + params.b1 <= 99 && params.a2 + params.b2 <= 99"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_NO_CARRY_VALIDATOR",
+          "steps": [
+            "Sinh hai cặp số hạng phù hợp tiểu dạng sao cho tổng hàng đơn vị mỗi cặp <= 9",
+            "Kiểm tra tổng hàng chục mỗi cặp <= 9 để kết quả <= 99 và không phát sinh nhớ",
+            "Tính p1 = a1 + b1 và p2 = a2 + b2 theo thứ tự khóa p1, p2",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_count_p1 === 0 && carry_count_p2 === 0 && p1 <= 99 && p2 <= 99"
+        },
+        "distractor_rules": [
+          "Lỗi đặt lệch số 1 chữ số sang hàng chục (a2 + b2 * 10)",
+          "Lỗi cộng nhầm thành trừ ở một phép tính"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MISALIGN_1D_TO_TENS",
+          "mode_id": "ADD_2D_1D_NO_CARRY",
+          "rule_js": "Number(student.map.p2) === params.a2 + params.b2 * 10",
+          "feedback_vi": "Số có 1 chữ số phải đặt thẳng cột hàng đơn vị, không đặt dưới hàng chục nhé."
+        },
+        {
+          "code": "MISALIGN_TOP_1D_TO_TENS",
+          "mode_id": "ADD_1D_2D_NO_CARRY",
+          "rule_js": "Number(student.map.p1) === params.a1 * 10 + params.b1",
+          "feedback_vi": "Số hạng thứ nhất chỉ có 1 chữ số nên em phải viết thẳng hàng đơn vị của số bên dưới."
+        },
+        {
+          "code": "USED_SUB_INSTEAD_OF_ADD",
+          "rule_js": "Number(student.map.p1) === Math.abs(params.a1 - params.b1) || Number(student.map.p2) === Math.abs(params.a2 - params.b2)",
+          "feedback_vi": "Chú ý dấu cộng (+) em nhé, hãy cộng từng hàng từ phải sang trái."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_02",
+      "name": "Đặt tính trừ không nhớ PV 100 (2D−2D, 2D−1D và hiệu 1 chữ số)",
+      "level": "LV1",
+      "pedagogy_goal": "Rèn kỹ năng đặt tính trừ không nhớ thẳng cột, xử lý ca đuôi 0 và ca hàng chục triệt tiêu còn hiệu 1 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ không nhớ sau:",
+      "example_mode_id": "SUB_2D_1D_NO_BORROW",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính hiệu: 79 - 55 và 68 - 6.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 79,
+            "bottom": 55,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          },
+          {
+            "slotId": "p2",
+            "top": 68,
+            "bottom": 6,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:24,p2:62",
+        "solution_prompt_template": "Đặt thẳng hàng đơn vị với đơn vị, chục với chục rồi trừ từ phải sang trái: 79 - 55 = 24 và 68 - 6 = 62."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_2D_2D_NO_BORROW",
+            "params": {
+              "a1": {
+                "min": 21,
+                "max": 99
+              },
+              "b1": {
+                "min": 10,
+                "max": 88
+              },
+              "a2": {
+                "min": 21,
+                "max": 99
+              },
+              "b2": {
+                "min": 10,
+                "max": 88
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_2D_1D_NO_BORROW",
+            "params": {
+              "a1": {
+                "min": 21,
+                "max": 99
+              },
+              "b1": {
+                "min": 11,
+                "max": 88
+              },
+              "a2": {
+                "min": 11,
+                "max": 99
+              },
+              "b2": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_2D_ONE_DIGIT_RES",
+            "params": {
+              "a1": {
+                "min": 12,
+                "max": 99
+              },
+              "b1": {
+                "min": 11,
+                "max": 98
+              },
+              "a2": {
+                "min": 20,
+                "max": 99
+              },
+              "b2": {
+                "min": 10,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý khi hàng chục trừ hết): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) >= (params.b1 % 10) && params.a1 >= params.b1",
+          "(params.a2 % 10) >= (params.b2 % 10) && params.a2 >= params.b2",
+          "mode !== 'SUB_2D_ONE_DIGIT_RES' || (Math.floor(params.a1 / 10) === Math.floor(params.b1 / 10) && params.a1 > params.b1)"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_NO_BORROW_VALIDATOR",
+          "steps": [
+            "Sinh hai cặp số trừ thỏa mãn chữ số đơn vị số bị trừ >= chữ số đơn vị số trừ",
+            "Với tiểu dạng hạ bậc, chọn cùng chữ số hàng chục để hiệu p1 thuộc 1..9 và không có số 0 đứng đầu",
+            "Tính hiệu p1, p2 không âm",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_count_p1 === 0 && borrow_count_p2 === 0 && p1 >= 0 && p2 >= 0"
+        },
+        "distractor_rules": [
+          "Đặt lệch số trừ 1 chữ số sang hàng chục (a2 - b2 * 10)",
+          "Viết thừa chữ số 0 ở đầu khi hàng chục trừ hết (06 thay vì 6)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MISALIGN_SUB_1D_TO_TENS",
+          "mode_id": "SUB_2D_1D_NO_BORROW",
+          "rule_js": "Number(student.map.p2) === params.a2 - params.b2 * 10",
+          "feedback_vi": "Số trừ có 1 chữ số phải đặt thẳng cột hàng đơn vị, không trừ vào hàng chục nhé."
+        },
+        {
+          "code": "LEADING_ZERO_IN_ONE_DIGIT_DIFF",
+          "mode_id": "SUB_2D_ONE_DIGIT_RES",
+          "rule_js": "String(student.map.p1) === '0' + String(params.a1 - params.b1)",
+          "feedback_vi": "Khi hàng chục trừ hết bằng 0, ta chỉ cần viết chữ số hàng đơn vị, không viết số 0 đứng đầu."
+        },
+        {
+          "code": "USED_ADD_INSTEAD_OF_SUB",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 || Number(student.map.p2) === params.a2 + params.b2",
+          "feedback_vi": "Chú ý dấu trừ (-) em nhé, đừng cộng nhầm hai số với nhau."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_03",
+      "name": "Đặt tính cộng không nhớ PV 1 000 (3D+3D, 3D+2D và 3D+1D)",
+      "level": "LV1",
+      "pedagogy_goal": "Thực hành đặt tính thẳng 3 cột trăm–chục–đơn vị và cộng không nhớ trong phạm vi 1 000 theo SGK KNTT Bài 59",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng không nhớ trong phạm vi 1 000:",
+      "example_mode_id": "ADD_3D_2D_NO_CARRY",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng ba hàng trăm, chục, đơn vị rồi tính: 247 + 351 và 526 + 32.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 247,
+            "bottom": 351,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          },
+          {
+            "slotId": "p2",
+            "top": 526,
+            "bottom": 32,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:598,p2:558",
+        "solution_prompt_template": "Cộng lần lượt từ phải sang trái theo từng hàng: 247 + 351 = 598 và 526 + 32 = 558."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_3D_3D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 100,
+                "max": 888
+              },
+              "b1": {
+                "min": 100,
+                "max": 888
+              },
+              "a2": {
+                "min": 100,
+                "max": 888
+              },
+              "b2": {
+                "min": 100,
+                "max": 888
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_3D_2D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 100,
+                "max": 888
+              },
+              "b1": {
+                "min": 100,
+                "max": 888
+              },
+              "a2": {
+                "min": 100,
+                "max": 988
+              },
+              "b2": {
+                "min": 10,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_3D_1D_NO_CARRY",
+            "params": {
+              "a1": {
+                "min": 100,
+                "max": 988
+              },
+              "b1": {
+                "min": 10,
+                "max": 89
+              },
+              "a2": {
+                "min": 100,
+                "max": 998
+              },
+              "b2": {
+                "min": 1,
+                "max": 8
+              }
+            },
+            "prompt_template": "Chú ý đặt thẳng cột hàng đơn vị rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) <= 9 && (Math.floor(params.a1 / 10) % 10) + (Math.floor(params.b1 / 10) % 10) <= 9 && Math.floor(params.a1 / 100) + Math.floor(params.b1 / 100) <= 9",
+          "(params.a2 % 10) + (params.b2 % 10) <= 9 && (Math.floor(params.a2 / 10) % 10) + (Math.floor(params.b2 / 10) % 10) <= 9 && Math.floor(params.a2 / 100) + Math.floor(params.b2 / 100) <= 9",
+          "params.a1 + params.b1 <= 999 && params.a2 + params.b2 <= 999"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_3D_NO_CARRY_VALIDATOR",
+          "steps": [
+            "Sinh hai cặp số trong phạm vi 1 000 sao cho tổng từng hàng đơn vị, chục, trăm đều <= 9",
+            "Đảm bảo phép cộng không nhớ và tổng <= 999",
+            "Xuất kết quả theo khóa sắp xếp p1, p2",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_ones === 0 && carry_tens === 0 && sum <= 999"
+        },
+        "distractor_rules": [
+          "Đặt lệch số 2 chữ số sang hàng trăm và chục (a2 + b2 * 10)",
+          "Đặt lệch số 1 chữ số sang hàng trăm (a2 + b2 * 100)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MISALIGN_2D_TO_HUNDREDS",
+          "mode_id": "ADD_3D_2D_NO_CARRY",
+          "rule_js": "Number(student.map.p2) === params.a2 + params.b2 * 10",
+          "feedback_vi": "Số có 2 chữ số chỉ gồm hàng chục và đơn vị, em nhớ đặt thẳng cột chục và đơn vị nhé."
+        },
+        {
+          "code": "MISALIGN_1D_TO_TENS_OR_HUNDREDS",
+          "mode_id": "ADD_3D_1D_NO_CARRY",
+          "rule_js": "Number(student.map.p2) === params.a2 + params.b2 * 10 || Number(student.map.p2) === params.a2 + params.b2 * 100",
+          "feedback_vi": "Số có 1 chữ số phải đặt thẳng cột hàng đơn vị ngoài cùng bên phải."
+        },
+        {
+          "code": "PHANTOM_CARRY_OR_OP_ERR_3D_ADD",
+          "mode_id": "ADD_3D_3D_NO_CARRY",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 + 10 || Number(student.map.p1) === params.a1 + params.b1 + 100 || Number(student.map.p1) === Math.abs(params.a1 - params.b1)",
+          "feedback_vi": "Phép cộng này không có nhớ, em hãy kiểm tra lại từng hàng từ phải sang trái và chú ý dấu cộng (+) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_04",
+      "name": "Đặt tính trừ không nhớ PV 1 000 (3D−3D, 3D−2D/1D và hạ bậc hàng trăm)",
+      "level": "LV1",
+      "pedagogy_goal": "Rèn kỹ năng đặt tính trừ 3 chữ số không nhớ, bao gồm số có chữ số 0 ở hàng chục/đơn vị và hiệu hạ còn 2 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ không nhớ trong phạm vi 1 000:",
+      "example_mode_id": "SUB_3D_DROP_HUNDRED",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính hai phép trừ: 543 - 403 và 758 - 727.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 543,
+            "bottom": 403,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          },
+          {
+            "slotId": "p2",
+            "top": 758,
+            "bottom": 727,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": false
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:140,p2:31",
+        "solution_prompt_template": "Trừ từ phải sang trái: 543 - 403 = 140; với 758 - 727, hàng trăm 7 - 7 = 0 nên viết gọn kết quả là 31."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_3D_3D_NO_BORROW",
+            "params": {
+              "a1": {
+                "min": 200,
+                "max": 999
+              },
+              "b1": {
+                "min": 100,
+                "max": 899
+              },
+              "a2": {
+                "min": 200,
+                "max": 999
+              },
+              "b2": {
+                "min": 100,
+                "max": 899
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_2D_1D_NO_BORROW",
+            "params": {
+              "a1": {
+                "min": 110,
+                "max": 999
+              },
+              "b1": {
+                "min": 10,
+                "max": 89
+              },
+              "a2": {
+                "min": 101,
+                "max": 999
+              },
+              "b2": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_DROP_HUNDRED",
+            "params": {
+              "a1": {
+                "min": 200,
+                "max": 999
+              },
+              "b1": {
+                "min": 100,
+                "max": 899
+              },
+              "a2": {
+                "min": 120,
+                "max": 999
+              },
+              "b2": {
+                "min": 110,
+                "max": 989
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý khi hàng trăm trừ hết): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) >= (params.b1 % 10) && (Math.floor(params.a1 / 10) % 10) >= (Math.floor(params.b1 / 10) % 10) && Math.floor(params.a1 / 100) >= Math.floor(params.b1 / 100)",
+          "(params.a2 % 10) >= (params.b2 % 10) && (Math.floor(params.a2 / 10) % 10) >= (Math.floor(params.b2 / 10) % 10) && Math.floor(params.a2 / 100) >= Math.floor(params.b2 / 100)",
+          "mode !== 'SUB_3D_DROP_HUNDRED' || (Math.floor(params.a2 / 100) === Math.floor(params.b2 / 100) && params.a2 - params.b2 >= 10 && params.a2 - params.b2 <= 99)"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_3D_NO_BORROW_VALIDATOR",
+          "steps": [
+            "Sinh từng hàng số bị trừ >= hàng tương ứng của số trừ để không mượn",
+            "Với tiểu dạng hạ bậc hàng trăm, chọn cùng chữ số hàng trăm sao cho hiệu còn 2 chữ số",
+            "Chuẩn hóa đáp án bỏ số 0 vô nghĩa đứng đầu",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_ones === 0 && borrow_tens === 0 && diff >= 0"
+        },
+        "distractor_rules": [
+          "Viết thừa số 0 ở hàng trăm khi trừ hết (031 thay vì 31)",
+          "Đặt lệch số trừ 2 chữ số sang hàng trăm và chục"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "LEADING_ZERO_IN_HUNDREDS",
+          "mode_id": "SUB_3D_DROP_HUNDRED",
+          "rule_js": "String(student.map.p2) === '0' + String(params.a2 - params.b2)",
+          "feedback_vi": "Hàng trăm trừ hết bằng 0 thì không viết số 0 ở đầu kết quả em nhé."
+        },
+        {
+          "code": "MISALIGN_SUB_2D_TO_HUNDREDS",
+          "mode_id": "SUB_3D_2D_1D_NO_BORROW",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 * 10",
+          "feedback_vi": "Số trừ có 2 chữ số phải đặt thẳng cột hàng chục và đơn vị, không đặt dưới hàng trăm."
+        },
+        {
+          "code": "PHANTOM_BORROW_OR_OP_ERR_3D_SUB",
+          "mode_id": "SUB_3D_3D_NO_BORROW",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 - 10 || Number(student.map.p1) === params.a1 - params.b1 - 100 || Number(student.map.p1) === params.a1 + params.b1",
+          "feedback_vi": "Phép trừ này không có nhớ, em hãy trừ thẳng từng hàng từ phải sang trái và chú ý dấu trừ (-) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_05",
+      "name": "Đặt tính cộng có nhớ PV 100: 2D + 1D và đảo 1D + 2D",
+      "level": "LV1",
+      "pedagogy_goal": "Thành thạo kỹ thuật cộng có nhớ 1 từ hàng đơn vị sang hàng chục với số có 1 chữ số (kể cả khi đặt số ngắn ở dòng trên)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng có nhớ sau:",
+      "example_mode_id": "ADD_1D_2D_CARRY",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 36 + 7 và 5 + 48.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 36,
+            "bottom": 7,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 5,
+            "bottom": 48,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:43,p2:53",
+        "solution_prompt_template": "6 + 7 = 13 viết 3 nhớ 1, 3 thêm 1 bằng 4 nên 36 + 7 = 43; tương tự 5 + 48 = 53."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_2D_1D_CARRY",
+            "params": {
+              "a1": {
+                "min": 12,
+                "max": 89
+              },
+              "b1": {
+                "min": 2,
+                "max": 9
+              },
+              "a2": {
+                "min": 12,
+                "max": 89
+              },
+              "b2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_1D_2D_CARRY",
+            "params": {
+              "a1": {
+                "min": 12,
+                "max": 89
+              },
+              "b1": {
+                "min": 2,
+                "max": 9
+              },
+              "a2": {
+                "min": 2,
+                "max": 9
+              },
+              "b2": {
+                "min": 12,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính (chú ý vị trí số có 1 chữ số): {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) >= 11 && params.a1 + params.b1 <= 99",
+          "(params.a2 % 10) + (params.b2 % 10) >= 11 && params.a2 + params.b2 <= 99"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_ADD_CARRY_PV100",
+          "steps": [
+            "Chọn số hạng có tổng hàng đơn vị từ 11 đến 18 để chắc chắn nhớ 1 và đơn vị tổng khác 0",
+            "Kiểm tra tổng cuối cùng <= 99",
+            "Lưu lỗi bẫy quên nhớ 1 (sum - 10) và ghi luôn 2 chữ số hàng đơn vị",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_p1 === 1 && carry_p2 === 1 && p1 <= 99 && p2 <= 99"
+        },
+        "distractor_rules": [
+          "Quên cộng thêm 1 chục đã nhớ (kết quả thiếu 10)",
+          "Đặt lệch số có 1 chữ số sang hàng chục"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_CARRY_ONE_TEN",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 - 10 || Number(student.map.p2) === params.a2 + params.b2 - 10",
+          "feedback_vi": "Tổng hàng đơn vị lớn hơn 10 nên em nhớ cộng thêm 1 vào hàng chục nhé."
+        },
+        {
+          "code": "WROTE_FULL_ONES_SUM",
+          "rule_js": "Number(student.map.p1) === Math.floor(params.a1 / 10) * 100 + (params.a1 % 10) + params.b1",
+          "feedback_vi": "Hàng đơn vị chỉ viết 1 chữ số hàng đơn vị rồi nhớ 1 sang hàng chục, không viết cả hai chữ số."
+        },
+        {
+          "code": "MISALIGN_TOP_1D_CARRY",
+          "mode_id": "ADD_1D_2D_CARRY",
+          "rule_js": "Number(student.map.p2) === params.a2 * 10 + params.b2",
+          "feedback_vi": "Số hạng có 1 chữ số ở dòng trên phải đặt thẳng cột hàng đơn vị bên phải nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_06",
+      "name": "Đặt tính cộng có nhớ PV 100: 2D + 2D (tổng dưới 100, đơn vị khác 0)",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành đặt tính cộng có nhớ hai số có hai chữ số, nhận diện lỗi quên nhớ 1 và cộng hai số giống nhau",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng có nhớ sau:",
+      "example_mode_id": "ADD_2D_2D_CARRY_STD",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính: 17 + 24 và 59 + 25.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 17,
+            "bottom": 24,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 59,
+            "bottom": 25,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:41,p2:84",
+        "solution_prompt_template": "Cộng từ phải sang trái và nhớ 1 sang hàng chục: 17 + 24 = 41; 59 + 25 = 84."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_2D_2D_CARRY_STD",
+            "params": {
+              "a1": {
+                "min": 12,
+                "max": 79
+              },
+              "b1": {
+                "min": 12,
+                "max": 79
+              },
+              "a2": {
+                "min": 12,
+                "max": 79
+              },
+              "b2": {
+                "min": 12,
+                "max": 79
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_2D_2D_DOUBLE_CARRY",
+            "params": {
+              "a1": {
+                "min": 16,
+                "max": 49
+              },
+              "a2": {
+                "min": 16,
+                "max": 49
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng số giống nhau: {a1} + {a1} và {a2} + {a2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.a1) + ',p2:' + (params.a2 + params.a2)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'ADD_2D_2D_CARRY_STD' || ((params.a1 % 10) + (params.b1 % 10) >= 11 && (params.a2 % 10) + (params.b2 % 10) >= 11 && params.a1 + params.b1 <= 99 && params.a2 + params.b2 <= 99)",
+          "mode !== 'ADD_2D_2D_DOUBLE_CARRY' || ((params.a1 % 10) >= 6 && (params.a2 % 10) >= 6 && params.a1 * 2 <= 99 && params.a2 * 2 <= 99)"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_ADD_2D_CARRY",
+          "steps": [
+            "Sinh hai phép cộng 2 chữ số có nhớ ở hàng đơn vị (tổng đơn vị 11..18)",
+            "Đảm bảo tổng hàng chục kèm nhớ 1 không vượt quá 9",
+            "Tính đáp án p1, p2 và gắn bẫy quên nhớ (-10) hoặc cộng nhớ 2 lần (+10)",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_p1 === 1 && carry_p2 === 1 && p1 % 10 !== 0 && p2 % 10 !== 0"
+        },
+        "distractor_rules": [
+          "Quên cộng 1 chục đã nhớ (thiếu 10)",
+          "Cộng nhớ quá 1 lần (thừa 10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_CARRY_2D_STD",
+          "mode_id": "ADD_2D_2D_CARRY_STD",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 - 10 || Number(student.map.p2) === params.a2 + params.b2 - 10",
+          "feedback_vi": "Em quên cộng thêm 1 chục đã nhớ từ hàng đơn vị sang hàng chục rồi."
+        },
+        {
+          "code": "DOUBLE_CARRY_2D_STD",
+          "mode_id": "ADD_2D_2D_CARRY_STD",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 + 10 || Number(student.map.p2) === params.a2 + params.b2 + 10",
+          "feedback_vi": "Hàng đơn vị chỉ nhớ 1 chục sang hàng chục thôi, em kiểm tra lại hàng chục nhé."
+        },
+        {
+          "code": "FORGOT_CARRY_DOUBLE",
+          "mode_id": "ADD_2D_2D_DOUBLE_CARRY",
+          "rule_js": "Number(student.map.p1) === params.a1 * 2 - 10 || Number(student.map.p2) === params.a2 * 2 - 10",
+          "feedback_vi": "Khi cộng hai số giống nhau có nhớ, em đừng quên thêm 1 vào hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_07",
+      "name": "Đặt tính cộng có nhớ PV 100 tạo tổng tròn chục (tối đa 1 lượt nhớ)",
+      "level": "LV2",
+      "pedagogy_goal": "Xử lý thành thạo trường hợp tổng hàng đơn vị đúng bằng 10 (viết 0 nhớ 1) tạo tổng tròn chục từ 20 đến 90 theo SGK KNTT Bài 19, 20, 21",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng có tổng là số tròn chục sau:",
+      "example_mode_id": "ADD_CARRY_ROUND_TEN_2D2D",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính: 42 + 48 và 23 + 67.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 42,
+            "bottom": 48,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 23,
+            "bottom": 67,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:90,p2:90",
+        "solution_prompt_template": "2 + 8 = 10 viết 0 nhớ 1, 4 + 4 + 1 = 9 nên 42 + 48 = 90; tương tự 23 + 67 = 90."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_CARRY_ROUND_TEN_2D1D",
+            "params": {
+              "a1": {
+                "min": 11,
+                "max": 89
+              },
+              "b1": {
+                "min": 1,
+                "max": 9
+              },
+              "a2": {
+                "min": 11,
+                "max": 89
+              },
+              "b2": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng có tổng tròn chục: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_CARRY_ROUND_TEN_2D2D",
+            "params": {
+              "a1": {
+                "min": 11,
+                "max": 79
+              },
+              "b1": {
+                "min": 11,
+                "max": 79
+              },
+              "a2": {
+                "min": 11,
+                "max": 79
+              },
+              "b2": {
+                "min": 11,
+                "max": 79
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng tạo số tròn chục: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_CARRY_ROUND_TEN_DOUBLE",
+            "params": {
+              "a1": [
+                15,
+                25,
+                35,
+                45
+              ],
+              "b1": [
+                15,
+                25,
+                35,
+                45
+              ],
+              "a2": [
+                15,
+                25,
+                35,
+                45
+              ],
+              "b2": [
+                15,
+                25,
+                35,
+                45
+              ]
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng số tận cùng 5 tạo tổng tròn chục: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) === 10 && (params.a2 % 10) + (params.b2 % 10) === 10",
+          "params.a1 + params.b1 <= 90 && params.a2 + params.b2 <= 90",
+          "mode !== 'ADD_CARRY_ROUND_TEN_DOUBLE' || (params.a1 === params.b1 && params.a2 === params.b2 && params.a1 !== params.a2)"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_ADD_ROUND_TEN",
+          "steps": [
+            "Chọn cặp chữ số đơn vị bù đủ 10 (1-9, 2-8, 3-7, 4-6, 5-5) và tổng hàng chục <= 8 để tổng cuối <= 90 (đúng 1 lượt nhớ)",
+            "Với tiểu dạng ADD_CARRY_ROUND_TEN_DOUBLE, chọn cặp giống nhau tận cùng 5 (15+15, 25+25, 35+35, 45+45) đúng SGK KNTT Bài 20 LT3",
+            "Tính đáp án p1, p2 và kiểm tra lỗi quên nhớ (-10)",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "p1 % 10 === 0 && p2 % 10 === 0 && p1 <= 90 && p2 <= 90 && carry_count === 1"
+        },
+        "distractor_rules": [
+          "Quên nhớ 1 sang hàng chục (42 + 48 thành 80)",
+          "Ghi nhầm 10 ở hàng đơn vị tạo thành 3 chữ số (810)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_CARRY_ROUND_TEN",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 - 10 || Number(student.map.p2) === params.a2 + params.b2 - 10",
+          "feedback_vi": "Tổng hàng đơn vị bằng 10 thì viết 0 và nhớ 1 sang hàng chục em nhé."
+        },
+        {
+          "code": "WROTE_TEN_AT_ONES",
+          "rule_js": "Number(student.map.p1) === (Math.floor(params.a1 / 10) + Math.floor(params.b1 / 10)) * 100 + 10",
+          "feedback_vi": "Không viết cả số 10 ở hàng đơn vị; em viết 0 rồi nhớ 1 cộng vào hàng chục."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_08",
+      "name": "Đặt tính cộng có nhớ cặp giao hoán kiểm chứng (a + b và b + a)",
+      "level": "LV2",
+      "pedagogy_goal": "Củng cố tính chất giao hoán của phép cộng thông qua đặt tính cặp phép tính đổi chỗ số hạng theo SGK KNTT Bài 20",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính cặp phép cộng đổi chỗ số hạng sau:",
+      "example_mode_id": "COMMUTATIVE_PAIR_2D2D",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính hai phép cộng: 65 + 28 và 28 + 65 rồi nhận xét kết quả.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 65,
+            "bottom": 28,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 28,
+            "bottom": 65,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:93,p2:93",
+        "solution_prompt_template": "Đặt tính theo cột dọc ta được 65 + 28 = 93 và 28 + 65 = 93. Khi đổi chỗ các số hạng trong một tổng thì tổng không thay đổi."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "COMMUTATIVE_PAIR_2D2D",
+            "params": {
+              "a": {
+                "min": 14,
+                "max": 79
+              },
+              "b": {
+                "min": 14,
+                "max": 79
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính cặp phép cộng: {a} + {b} và {b} + {a}.",
+            "answer_formula": "'p1:' + (params.a + params.b) + ',p2:' + (params.b + params.a)"
+          },
+          {
+            "mode_id": "COMMUTATIVE_PAIR_2D1D",
+            "params": {
+              "a": {
+                "min": 14,
+                "max": 89
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính cặp phép cộng: {a} + {b} và {b} + {a}.",
+            "answer_formula": "'p1:' + (params.a + params.b) + ',p2:' + (params.b + params.a)"
+          }
+        ],
+        "constraints": [
+          "params.a !== params.b && (params.a % 10) + (params.b % 10) >= 10 && params.a + params.b <= 99"
+        ],
+        "solver_spec": {
+          "type": "COMMUTATIVE_COLUMNAR_PAIR",
+          "steps": [
+            "Chọn cặp số hạng khác nhau (a, b) có nhớ ở hàng đơn vị và tổng <= 99",
+            "Sinh 2 phép đặt tính đối xứng p1 = a + b và p2 = b + a",
+            "Kiểm tra lỗi hai kết quả không bằng nhau (vi phạm tính giao hoán)",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "p1 === p2 && p1 <= 99"
+        },
+        "distractor_rules": [
+          "Tính lệch nhau giữa p1 và p2 do quên nhớ ở một phép",
+          "Đặt lệch cột khi b đứng ở dòng trên trong tiểu dạng 2D1D"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "COMMUTATIVE_MISMATCH",
+          "rule_js": "Number(student.map.p1) !== Number(student.map.p2)",
+          "feedback_vi": "Khi đổi chỗ hai số hạng thì tổng phải bằng nhau, em kiểm tra lại phép tính bị lệch nhé."
+        },
+        {
+          "code": "FORGOT_CARRY_BOTH",
+          "rule_js": "Number(student.map.p1) === params.a + params.b - 10 && Number(student.map.p2) === params.a + params.b - 10",
+          "feedback_vi": "Cả hai phép tính đều có nhớ 1 từ hàng đơn vị sang hàng chục, em nhớ cộng thêm 1 nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_09",
+      "name": "Đặt tính trừ có nhớ PV 100: 2D − 1D (số bị trừ khác tròn chục)",
+      "level": "LV1",
+      "pedagogy_goal": "Thành thạo kỹ thuật mượn 1 chục trừ ở hàng đơn vị rồi giảm 1 ở hàng chục khi trừ số 2 chữ số cho số 1 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ có nhớ sau:",
+      "example_mode_id": "SUB_2D_1D_BORROW_STD",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 42 - 8 và 64 - 8.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 42,
+            "bottom": 8,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 64,
+            "bottom": 8,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:34,p2:56",
+        "solution_prompt_template": "2 không trừ được 8, lấy 12 - 8 = 4 viết 4 nhớ 1; 4 - 1 = 3 nên 42 - 8 = 34. Tương tự 64 - 8 = 56."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_2D_1D_BORROW_STD",
+            "params": {
+              "a1": {
+                "min": 21,
+                "max": 98
+              },
+              "b1": {
+                "min": 2,
+                "max": 9
+              },
+              "a2": {
+                "min": 21,
+                "max": 98
+              },
+              "b2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_2D_1D_BORROW_TEENS",
+            "params": {
+              "a1": {
+                "min": 21,
+                "max": 98
+              },
+              "b1": {
+                "min": 2,
+                "max": 9
+              },
+              "a2": {
+                "min": 11,
+                "max": 18
+              },
+              "b2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) >= 1 && (params.a1 % 10) < params.b1",
+          "(params.a2 % 10) >= 1 && (params.a2 % 10) < params.b2"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_SUB_2D_1D_BORROW",
+          "steps": [
+            "Chọn chữ số đơn vị của số bị trừ khác 0 và nhỏ hơn số trừ để bắt buộc mượn 1 chục",
+            "Tính hiệu chuẩn và mô hình hóa hai lỗi kinh điển: quên giảm 1 chục (+10) và trừ ngược chữ số đơn vị",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_p1 === 1 && borrow_p2 === 1 && p1 >= 1 && p2 >= 1"
+        },
+        "distractor_rules": [
+          "Quên trừ đi 1 chục đã mượn (42 - 8 thành 44)",
+          "Trừ ngược hàng đơn vị lấy số lớn trừ số bé (42 - 8 thành 46)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_DECREMENT",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 + 10 || Number(student.map.p2) === params.a2 - params.b2 + 10",
+          "feedback_vi": "Em đã mượn 1 chục ở hàng chục nên nhớ giảm chữ số hàng chục đi 1 nhé."
+        },
+        {
+          "code": "REVERSED_ONES_SUBTRACTION",
+          "rule_js": "Number(student.map.p1) === Math.floor(params.a1 / 10) * 10 + (params.b1 - (params.a1 % 10)) || Number(student.map.p2) === Math.floor(params.a2 / 10) * 10 + (params.b2 - (params.a2 % 10))",
+          "feedback_vi": "Không lấy chữ số bên dưới trừ ngược lên trên; em phải mượn 1 chục thành mười mấy rồi mới trừ."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_10",
+      "name": "Đặt tính trừ có nhớ PV 100: 2D − 2D (thường và hiệu còn 1 chữ số)",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành đặt tính trừ có nhớ hai số có hai chữ số, xử lý đúng ca hàng chục trừ hết còn hiệu 1 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ có nhớ sau:",
+      "example_mode_id": "SUB_2D_2D_ONE_DIGIT_RES",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính: 72 - 19 và 41 - 32.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 72,
+            "bottom": 19,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 41,
+            "bottom": 32,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:53,p2:9",
+        "solution_prompt_template": "72 - 19 = 53; với 41 - 32: 11 - 2 = 9 viết 9 nhớ 1, 3 + 1 = 4, 4 - 4 = 0 nên kết quả là 9."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_2D_2D_BORROW_STD",
+            "params": {
+              "a1": {
+                "min": 31,
+                "max": 98
+              },
+              "b1": {
+                "min": 12,
+                "max": 79
+              },
+              "a2": {
+                "min": 31,
+                "max": 98
+              },
+              "b2": {
+                "min": 12,
+                "max": 79
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_2D_2D_ONE_DIGIT_RES",
+            "params": {
+              "a1": {
+                "min": 31,
+                "max": 98
+              },
+              "b1": {
+                "min": 12,
+                "max": 79
+              },
+              "a2": {
+                "min": 21,
+                "max": 98
+              },
+              "b2": {
+                "min": 12,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý hiệu có 1 chữ số): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) >= 1 && (params.a1 % 10) < (params.b1 % 10) && Math.floor(params.a1 / 10) - 1 > Math.floor(params.b1 / 10)",
+          "(params.a2 % 10) >= 1 && (params.a2 % 10) < (params.b2 % 10)",
+          "mode !== 'SUB_2D_2D_ONE_DIGIT_RES' || (Math.floor(params.a2 / 10) - 1 === Math.floor(params.b2 / 10))"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_SUB_2D_2D_BORROW",
+          "steps": [
+            "Sinh hai cặp số có nhớ ở hàng đơn vị, chữ số đơn vị số bị trừ khác 0",
+            "Với tiểu dạng hiệu 1 chữ số, chọn hàng chục số bị trừ lớn hơn hàng chục số trừ đúng 1 đơn vị",
+            "Chuẩn hóa hiệu p2 thuộc 1..9 không có chữ số 0 đứng đầu",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_p1 === 1 && borrow_p2 === 1 && p1 >= 10 && p2 >= 1"
+        },
+        "distractor_rules": [
+          "Quên trả 1 vào hàng chục số trừ (41 - 32 thành 19)",
+          "Trừ ngược hàng đơn vị (72 - 19 thành 67)",
+          "Viết thừa chữ số 0 ở đầu (09 thay vì 9)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_RETURN_2D",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 + 10 || Number(student.map.p2) === params.a2 - params.b2 + 10",
+          "feedback_vi": "Sau khi mượn 1 chục để trừ hàng đơn vị, em nhớ trả 1 vào hàng chục số trừ nhé."
+        },
+        {
+          "code": "LEADING_ZERO_ONE_DIGIT_BORROW",
+          "mode_id": "SUB_2D_2D_ONE_DIGIT_RES",
+          "rule_js": "String(student.map.p2) === '0' + String(params.a2 - params.b2)",
+          "feedback_vi": "Hàng chục sau khi trả 1 đã trừ hết bằng 0 nên em chỉ viết chữ số hàng đơn vị thôi nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_11",
+      "name": "Đặt tính trừ có nhớ có số bị trừ là số tròn chục (PV 100, 1 lượt mượn)",
+      "level": "LV2",
+      "pedagogy_goal": "Đặc trị thao tác lấy 10 trừ chữ số đơn vị và nhớ 1 vào hàng chục khi số bị trừ là số tròn chục (20..90), kể cả ca hiệu còn 1 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ có số bị trừ là số tròn chục:",
+      "example_mode_id": "SUB_ROUND_TEN_2D",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính: 60 - 28 và 80 - 43.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 60,
+            "bottom": 28,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 80,
+            "bottom": 43,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:32,p2:37",
+        "solution_prompt_template": "0 không trừ được 8, lấy 10 - 8 = 2 viết 2 nhớ 1; 2 thêm 1 bằng 3, 6 - 3 = 3 nên 60 - 28 = 32; tương tự 80 - 43 = 37."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_ROUND_TEN_1D",
+            "params": {
+              "a1": [
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b1": {
+                "min": 1,
+                "max": 9
+              },
+              "a2": [
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b2": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_ROUND_TEN_2D",
+            "params": {
+              "a1": [
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b1": {
+                "min": 11,
+                "max": 79
+              },
+              "a2": [
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b2": {
+                "min": 11,
+                "max": 79
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép trừ số tròn chục: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_ROUND_TEN_ONE_DIGIT_RES",
+            "params": {
+              "a1": [
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b1": {
+                "min": 11,
+                "max": 89
+              },
+              "a2": [
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+              ],
+              "b2": {
+                "min": 11,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý số bị trừ tròn chục và hiệu có 1 chữ số): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "params.a1 % 10 === 0 && params.a1 <= 90 && params.b1 % 10 !== 0 && params.b1 < params.a1",
+          "params.a2 % 10 === 0 && params.a2 <= 90 && params.b2 % 10 !== 0 && params.b2 < params.a2",
+          "mode !== 'SUB_ROUND_TEN_ONE_DIGIT_RES' || (Math.floor(params.a1 / 10) - 1 === Math.floor(params.b1 / 10) && Math.floor(params.a2 / 10) - 1 === Math.floor(params.b2 / 10))"
+        ],
+        "solver_spec": {
+          "type": "COLUMNAR_SUB_ROUND_TEN",
+          "steps": [
+            "Chọn số bị trừ là số tròn chục trong 20..90 và số trừ có chữ số đơn vị thuộc 1..9 để giữ đúng 1 lượt mượn",
+            "Với tiểu dạng SUB_ROUND_TEN_ONE_DIGIT_RES, chọn hàng chục số bị trừ hơn hàng chục số trừ đúng 1 đơn vị để hiệu thuộc 1..9",
+            "Tính hiệu chuẩn và đăng ký lỗi bẫy: hạ thẳng chữ số đơn vị của số trừ, quên trả 1 chục (+10), viết thừa số 0 đứng đầu",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "a1 % 10 === 0 && a2 % 10 === 0 && a1 <= 90 && a2 <= 90 && borrow_count === 1"
+        },
+        "distractor_rules": [
+          "Quên trả 1 chục (60 - 28 thành 42)",
+          "Lấy 0 trừ u ra u (60 - 28 thành 48)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_FROM_ROUND_TEN",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 + 10 || Number(student.map.p2) === params.a2 - params.b2 + 10",
+          "feedback_vi": "Vì 0 không trừ được hàng đơn vị nên em đã mượn 1 chục, nhớ trả 1 vào hàng chục nhé."
+        },
+        {
+          "code": "DROPPED_SUBTRAHEND_ONES_FROM_ZERO",
+          "rule_js": "Number(student.map.p1) === (Math.floor(params.a1 / 10) - Math.floor(params.b1 / 10)) * 10 + (params.b1 % 10)",
+          "feedback_vi": "Ở hàng đơn vị phải lấy 10 trừ chữ số đơn vị của số trừ, không hạ nguyên chữ số bên dưới xuống nhé."
+        },
+        {
+          "code": "LEADING_ZERO_ROUND_TEN_SUB",
+          "mode_id": "SUB_ROUND_TEN_ONE_DIGIT_RES",
+          "rule_js": "String(student.map.p1) === '0' + String(params.a1 - params.b1) || String(student.map.p2) === '0' + String(params.a2 - params.b2)",
+          "feedback_vi": "Hàng chục sau khi trả 1 đã trừ hết bằng 0 nên em chỉ viết chữ số hàng đơn vị, không viết số 0 đứng đầu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_12",
+      "name": "Đặt tính liên hoàn Cộng–Trừ đối chứng thử lại (PV 100 và PV 1 000)",
+      "level": "LV2",
+      "pedagogy_goal": "Dùng quan hệ ngược giữa phép cộng và phép trừ để tự kiểm chứng kết quả sau khi đặt tính theo SGK KNTT Bài 33 và Bài 75",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính bộ phép cộng và phép trừ thử lại sau:",
+      "example_mode_id": "INVERSE_CHECK_PV100",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính rồi tính liên hoàn 3 phép tính: 28 + 35, 63 - 28 và 63 - 35.",
+        "layout": "vertical",
+        "columns": [
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 28,
+            "bottom": 35,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 63,
+            "bottom": 28,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p3",
+            "top": 63,
+            "bottom": 35,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:63,p2:35,p3:28",
+        "solution_prompt_template": "Ta có 28 + 35 = 63, do đó lấy tổng 63 trừ đi số hạng này sẽ được số hạng kia: 63 - 28 = 35 và 63 - 35 = 28."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "INVERSE_CHECK_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 14,
+                "max": 75
+              },
+              "b": {
+                "min": 14,
+                "max": 75
+              },
+              "sum": {
+                "min": 30,
+                "max": 99,
+                "derived": "a + b"
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính bộ ba đối chứng: {a} + {b}, {sum} - {a} và {sum} - {b}.",
+            "answer_formula": "'p1:' + (params.a + params.b) + ',p2:' + params.b + ',p3:' + params.a"
+          },
+          {
+            "mode_id": "INVERSE_CHECK_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "a": {
+                "min": 115,
+                "max": 750
+              },
+              "b": {
+                "min": 115,
+                "max": 750
+              },
+              "sum": {
+                "min": 240,
+                "max": 999,
+                "derived": "a + b"
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính bộ ba đối chứng trong phạm vi 1 000: {a} + {b}, {sum} - {a} và {sum} - {b}.",
+            "answer_formula": "'p1:' + (params.a + params.b) + ',p2:' + params.b + ',p3:' + params.a"
+          }
+        ],
+        "constraints": [
+          "params.a !== params.b && params.sum === params.a + params.b",
+          "mode !== 'INVERSE_CHECK_PV100' || ((params.a % 10) + (params.b % 10) >= 10 && params.sum <= 99)",
+          "mode !== 'INVERSE_CHECK_PV1000' || (Number((params.a % 10) + (params.b % 10) >= 10) + Number((Math.floor(params.a / 10) % 10) + (Math.floor(params.b / 10) % 10) + ((params.a % 10) + (params.b % 10) >= 10 ? 1 : 0) >= 10) === 1 && params.sum <= 999)"
+        ],
+        "solver_spec": {
+          "type": "INVERSE_TRIAD_COLUMNAR",
+          "steps": [
+            "Chọn bộ (a, b) có đúng 1 lượt nhớ để phép cộng và cả hai phép trừ ngược đều có đúng 1 lượt nhớ/mượn",
+            "Gán sum = a + b và xuất 3 phép đặt tính p1 = a + b, p2 = sum - a, p3 = sum - b",
+            "Kiểm tra tính nhất quán giữa kết quả phép cộng và hai phép trừ",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "p1 === params.sum && p2 === params.b && p3 === params.a"
+        },
+        "distractor_rules": [
+          "Tráo ngược kết quả p2 và p3",
+          "Lệch 10 ở một trong ba phép do quên nhớ/mượn"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "SWAPPED_INVERSE_SUB_RESULTS",
+          "rule_js": "Number(student.map.p2) === params.a && Number(student.map.p3) === params.b",
+          "feedback_vi": "Em bị đổi nhầm kết quả hai phép trừ: lấy tổng trừ số hạng thứ nhất phải ra số hạng thứ hai nhé."
+        },
+        {
+          "code": "INCONSISTENT_TRIAD_CARRY",
+          "rule_js": "Number(student.map.p1) === params.sum - 10 || Number(student.map.p1) === params.sum - 100 || Number(student.map.p2) === params.b + 10 || Number(student.map.p2) === params.b + 100 || Number(student.map.p3) === params.a + 10 || Number(student.map.p3) === params.a + 100",
+          "feedback_vi": "Ba phép tính cùng một họ số nên em có thể dùng phép trừ để kiểm tra lại lượt nhớ của phép cộng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_13",
+      "name": "Đặt tính cộng có nhớ PV 1 000: Nhớ 1 từ hàng đơn vị sang hàng chục",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành cộng có nhớ 1 lượt từ hàng đơn vị sang hàng chục trong PV 1 000 (3D+3D, 3D+2D/1D và đảo số ngắn lên trên)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng có nhớ ở hàng đơn vị sau:",
+      "example_mode_id": "ADD_3D_2D1D_CARRY_ONES",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 427 + 246 và 729 + 32.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 427,
+            "bottom": 246,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 729,
+            "bottom": 32,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:673,p2:761",
+        "solution_prompt_template": "Cộng từ phải sang trái và nhớ 1 từ cột đơn vị sang cột chục: 427 + 246 = 673; 729 + 32 = 761."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_3D_3D_CARRY_ONES",
+            "params": {
+              "a1": {
+                "min": 102,
+                "max": 879
+              },
+              "b1": {
+                "min": 102,
+                "max": 879
+              },
+              "a2": {
+                "min": 102,
+                "max": 879
+              },
+              "b2": {
+                "min": 102,
+                "max": 879
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_3D_2D1D_CARRY_ONES",
+            "params": {
+              "a1": {
+                "min": 102,
+                "max": 879
+              },
+              "b1": {
+                "min": 102,
+                "max": 879
+              },
+              "a2": {
+                "min": 102,
+                "max": 979
+              },
+              "b2": {
+                "min": 2,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_SHORT_TOP_CARRY_ONES",
+            "params": {
+              "a1": {
+                "min": 2,
+                "max": 89
+              },
+              "b1": {
+                "min": 102,
+                "max": 879
+              },
+              "a2": {
+                "min": 102,
+                "max": 879
+              },
+              "b2": {
+                "min": 2,
+                "max": 89
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột (chú ý đặt số ngắn đúng hàng) rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) >= 10 && (Math.floor(params.a1 / 10) % 10) + (Math.floor(params.b1 / 10) % 10) + 1 <= 9 && Math.floor(params.a1 / 100) + Math.floor(params.b1 / 100) <= 9",
+          "(params.a2 % 10) + (params.b2 % 10) >= 10 && (Math.floor(params.a2 / 10) % 10) + (Math.floor(params.b2 / 10) % 10) + 1 <= 9 && Math.floor(params.a2 / 100) + Math.floor(params.b2 / 100) <= 9"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_CARRY_ONES_PV1000",
+          "steps": [
+            "Ràng buộc tổng hàng đơn vị >= 10 để tạo đúng 1 lượt nhớ sang hàng chục",
+            "Ràng buộc tổng hàng chục cộng nhớ 1 <= 9 để tuyệt đối không nhớ tiếp sang hàng trăm (chuẩn Toán 2)",
+            "Kiểm tra tổng cuối <= 999 và xuất đáp án p1, p2",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_ones === 1 && carry_tens === 0 && sum <= 999"
+        },
+        "distractor_rules": [
+          "Quên cộng nhớ 1 vào hàng chục (thiếu 10)",
+          "Nhớ nhầm 1 sang hàng trăm (thừa 90)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_CARRY_TO_TENS_PV1000",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 - 10 || Number(student.map.p2) === params.a2 + params.b2 - 10",
+          "feedback_vi": "Tổng cột đơn vị từ 10 trở lên nên em nhớ cộng thêm 1 vào cột hàng chục nhé."
+        },
+        {
+          "code": "CARRIED_TO_HUNDREDS_BY_MISTAKE",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 + 90 || Number(student.map.p2) === params.a2 + params.b2 + 90",
+          "feedback_vi": "Lượt nhớ từ cột đơn vị phải cộng vào cột chục liền kề, không nhảy sang cột trăm nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_14",
+      "name": "Đặt tính cộng có nhớ PV 1 000: Nhớ 1 từ hàng chục sang hàng trăm",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành cộng có nhớ 1 lượt từ hàng chục sang hàng trăm trong PV 1 000 theo SGK KNTT Bài 60 LT1",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép cộng có nhớ ở hàng chục sau:",
+      "example_mode_id": "ADD_3D_3D_CARRY_TENS",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 381 + 342 và 457 + 452.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 381,
+            "bottom": 342,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 457,
+            "bottom": 452,
+            "op": "+",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:723,p2:909",
+        "solution_prompt_template": "Cột đơn vị không nhớ; cột chục nhớ 1 sang cột trăm: 381 + 342 = 723 và 457 + 452 = 909."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "ADD_3D_3D_CARRY_TENS",
+            "params": {
+              "a1": {
+                "min": 120,
+                "max": 798
+              },
+              "b1": {
+                "min": 120,
+                "max": 798
+              },
+              "a2": {
+                "min": 120,
+                "max": 798
+              },
+              "b2": {
+                "min": 120,
+                "max": 798
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép cộng: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          },
+          {
+            "mode_id": "ADD_3D_2D_CARRY_TENS",
+            "params": {
+              "a1": {
+                "min": 120,
+                "max": 898
+              },
+              "b1": {
+                "min": 20,
+                "max": 98
+              },
+              "a2": {
+                "min": 120,
+                "max": 898
+              },
+              "b2": {
+                "min": 20,
+                "max": 98
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi tính: {a1} + {b1} và {a2} + {b2}.",
+            "answer_formula": "'p1:' + (params.a1 + params.b1) + ',p2:' + (params.a2 + params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) + (params.b1 % 10) <= 9 && (Math.floor(params.a1 / 10) % 10) + (Math.floor(params.b1 / 10) % 10) >= 10 && Math.floor(params.a1 / 100) + Math.floor(params.b1 / 100) + 1 <= 9",
+          "(params.a2 % 10) + (params.b2 % 10) <= 9 && (Math.floor(params.a2 / 10) % 10) + (Math.floor(params.b2 / 10) % 10) >= 10 && Math.floor(params.a2 / 100) + Math.floor(params.b2 / 100) + 1 <= 9"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_CARRY_TENS_PV1000",
+          "steps": [
+            "Ràng buộc tổng hàng đơn vị <= 9 (không nhớ ở cột đơn vị)",
+            "Ràng buộc tổng hàng chục >= 10 và tổng hàng trăm cộng 1 <= 9 để giữ đúng 1 lượt nhớ và tổng <= 999",
+            "Xuất đáp án p1, p2 và đăng ký lỗi quên nhớ sang hàng trăm (-100)",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "carry_ones === 0 && carry_tens === 1 && sum <= 999"
+        },
+        "distractor_rules": [
+          "Quên cộng 1 nhớ vào hàng trăm (381 + 342 thành 623)",
+          "Tự ý cộng nhớ 1 vào cột chục dù cột đơn vị không nhớ (thừa 10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_CARRY_TO_HUNDREDS",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 - 100 || Number(student.map.p2) === params.a2 + params.b2 - 100",
+          "feedback_vi": "Tổng cột hàng chục từ 10 trở lên nên em nhớ cộng thêm 1 vào cột hàng trăm nhé."
+        },
+        {
+          "code": "PHANTOM_CARRY_AT_ONES",
+          "rule_js": "Number(student.map.p1) === params.a1 + params.b1 + 10 || Number(student.map.p2) === params.a2 + params.b2 + 10",
+          "feedback_vi": "Cột hàng đơn vị không có nhớ nên em không cộng thêm 1 vào cột hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_15",
+      "name": "Đặt tính trừ có nhớ PV 1 000: Mượn 1 từ hàng chục sang hàng đơn vị",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành trừ có nhớ 1 lượt ở cột đơn vị trong PV 1 000 (gồm ca hiệu có số 0 hàng chục và ca hàng trăm trừ hết)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ có nhớ ở hàng đơn vị sau:",
+      "example_mode_id": "SUB_3D_BORROW_ONES_DROP_HUND",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 485 - 128 và 651 - 635.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 485,
+            "bottom": 128,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 651,
+            "bottom": 635,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:357,p2:16",
+        "solution_prompt_template": "Mượn 1 chục để trừ hàng đơn vị rồi trả 1 vào hàng chục số trừ: 485 - 128 = 357; với 651 - 635 hàng trăm 6 - 6 = 0 nên kết quả là 16."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_3D_3D_BORROW_ONES",
+            "params": {
+              "a1": {
+                "min": 220,
+                "max": 998
+              },
+              "b1": {
+                "min": 101,
+                "max": 889
+              },
+              "a2": {
+                "min": 220,
+                "max": 998
+              },
+              "b2": {
+                "min": 101,
+                "max": 889
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_2D1D_BORROW_ONES",
+            "params": {
+              "a1": {
+                "min": 120,
+                "max": 998
+              },
+              "b1": {
+                "min": 11,
+                "max": 89
+              },
+              "a2": {
+                "min": 120,
+                "max": 998
+              },
+              "b2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_BORROW_ONES_DROP_HUND",
+            "params": {
+              "a1": {
+                "min": 220,
+                "max": 998
+              },
+              "b1": {
+                "min": 101,
+                "max": 889
+              },
+              "a2": {
+                "min": 120,
+                "max": 998
+              },
+              "b2": {
+                "min": 101,
+                "max": 989
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý khi hàng trăm trừ hết): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) < (params.b1 % 10) && (Math.floor(params.a1 / 10) % 10) - 1 >= (Math.floor(params.b1 / 10) % 10) && Math.floor(params.a1 / 100) >= Math.floor(params.b1 / 100)",
+          "(params.a2 % 10) < (params.b2 % 10) && (Math.floor(params.a2 / 10) % 10) - 1 >= (Math.floor(params.b2 / 10) % 10) && Math.floor(params.a2 / 100) >= Math.floor(params.b2 / 100)",
+          "mode !== 'SUB_3D_BORROW_ONES_DROP_HUND' || (Math.floor(params.a2 / 100) === Math.floor(params.b2 / 100) && params.a2 - params.b2 >= 10 && params.a2 - params.b2 <= 99)"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_BORROW_ONES_PV1000",
+          "steps": [
+            "Ràng buộc đơn vị số bị trừ < đơn vị số trừ để mượn 1 chục",
+            "Ràng buộc (chục số bị trừ - 1) >= chục số trừ để tuyệt đối không mượn tiếp ở hàng trăm (tối đa 1 lượt nhớ)",
+            "Chuẩn hóa đáp án bỏ chữ số 0 đứng đầu nếu hàng trăm trừ hết",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_ones === 1 && borrow_tens === 0 && diff >= 1"
+        },
+        "distractor_rules": [
+          "Quên trả 1 vào cột hàng chục (+10)",
+          "Viết thừa chữ số 0 ở đầu kết quả 2 chữ số (016)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_TENS_PV1000",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 + 10 || Number(student.map.p2) === params.a2 - params.b2 + 10",
+          "feedback_vi": "Em đã mượn 1 chục để trừ hàng đơn vị nên nhớ trả 1 vào hàng chục số trừ nhé."
+        },
+        {
+          "code": "LEADING_ZERO_DROP_HUNDRED_BORROW",
+          "mode_id": "SUB_3D_BORROW_ONES_DROP_HUND",
+          "rule_js": "String(student.map.p2) === '0' + String(params.a2 - params.b2)",
+          "feedback_vi": "Hàng trăm trừ hết bằng 0 thì ta không viết số 0 ở đầu kết quả nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_16",
+      "name": "Đặt tính trừ có nhớ PV 1 000: Mượn 1 từ hàng trăm sang hàng chục",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành trừ có nhớ 1 lượt ở cột chục trong PV 1 000, gồm số bị trừ có 0 chục (209 - 145) và hiệu hạ còn 2 chữ số (161 - 90)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đặt tính rồi tính các phép trừ có nhớ ở hàng chục sau:",
+      "example_mode_id": "SUB_3D_BORROW_TENS_DROP_HUND",
+      "public_payload_example": {
+        "prompt": "Em hãy đặt tính thẳng cột rồi tính: 382 - 190 và 161 - 90.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "top": 382,
+            "bottom": 190,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "top": 161,
+            "bottom": 90,
+            "op": "-",
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:192,p2:71",
+        "solution_prompt_template": "Trừ hàng đơn vị không nhớ; ở hàng chục mượn 1 trăm rồi trả 1 vào hàng trăm: 382 - 190 = 192 và 161 - 90 = 71."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SUB_3D_3D_BORROW_TENS",
+            "params": {
+              "a1": {
+                "min": 200,
+                "max": 989
+              },
+              "b1": {
+                "min": 110,
+                "max": 899
+              },
+              "a2": {
+                "min": 200,
+                "max": 989
+              },
+              "b2": {
+                "min": 110,
+                "max": 899
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính hai phép trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_2D_BORROW_TENS",
+            "params": {
+              "a1": {
+                "min": 200,
+                "max": 989
+              },
+              "b1": {
+                "min": 110,
+                "max": 899
+              },
+              "a2": {
+                "min": 200,
+                "max": 989
+              },
+              "b2": {
+                "min": 10,
+                "max": 99
+              }
+            },
+            "prompt_template": "Đặt tính thẳng cột rồi trừ: {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          },
+          {
+            "mode_id": "SUB_3D_BORROW_TENS_DROP_HUND",
+            "params": {
+              "a1": {
+                "min": 200,
+                "max": 989
+              },
+              "b1": {
+                "min": 110,
+                "max": 899
+              },
+              "a2": {
+                "min": 100,
+                "max": 989
+              },
+              "b2": {
+                "min": 10,
+                "max": 899
+              }
+            },
+            "prompt_template": "Đặt tính rồi tính (chú ý mượn 1 trăm khi hàng trăm trừ hết): {a1} - {b1} và {a2} - {b2}.",
+            "answer_formula": "'p1:' + (params.a1 - params.b1) + ',p2:' + (params.a2 - params.b2)"
+          }
+        ],
+        "constraints": [
+          "(params.a1 % 10) >= (params.b1 % 10) && (Math.floor(params.a1 / 10) % 10) < (Math.floor(params.b1 / 10) % 10) && Math.floor(params.a1 / 100) - 1 >= Math.floor(params.b1 / 100)",
+          "(params.a2 % 10) >= (params.b2 % 10) && (Math.floor(params.a2 / 10) % 10) < (Math.floor(params.b2 / 10) % 10) && Math.floor(params.a2 / 100) - 1 >= Math.floor(params.b2 / 100)",
+          "mode !== 'SUB_3D_BORROW_TENS_DROP_HUND' || (Math.floor(params.a2 / 100) - 1 === Math.floor(params.b2 / 100))"
+        ],
+        "solver_spec": {
+          "type": "SINGLE_BORROW_TENS_PV1000",
+          "steps": [
+            "Ràng buộc đơn vị số bị trừ >= đơn vị số trừ (không mượn ở cột đơn vị)",
+            "Ràng buộc chục số bị trừ < chục số trừ và (trăm số bị trừ - 1) >= trăm số trừ để giữ đúng 1 lượt mượn",
+            "Với tiểu dạng hạ bậc hàng trăm, đảm bảo hiệu p2 thuộc 10..99 không ghi số 0 đứng đầu",
+            "Sinh độc lập từng phép tính p1 và p2 theo điều kiện từng cột (constructive per-column generation) để đạt tỷ lệ chấp nhận 100%"
+          ],
+          "invariant": "borrow_ones === 0 && borrow_tens === 1 && diff >= 10"
+        },
+        "distractor_rules": [
+          "Quên trả 1 vào hàng trăm (382 - 190 thành 292; 161 - 90 thành 171)",
+          "Trừ ngược hàng chục (382 - 190 thành 212)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_HUNDREDS_PV1000",
+          "rule_js": "Number(student.map.p1) === params.a1 - params.b1 + 100 || Number(student.map.p2) === params.a2 - params.b2 + 100",
+          "feedback_vi": "Ở hàng chục đã mượn 1 trăm nên em nhớ trả 1 vào hàng trăm số trừ nhé."
+        },
+        {
+          "code": "REVERSED_TENS_SUBTRACTION",
+          "rule_js": "Number(student.map.p1) === (Math.floor(params.a1 / 100) - Math.floor(params.b1 / 100)) * 100 + ((Math.floor(params.b1 / 10) % 10) - (Math.floor(params.a1 / 10) % 10)) * 10 + ((params.a1 % 10) - (params.b1 % 10))",
+          "feedback_vi": "Không lấy chữ số chục bên dưới trừ ngược lên trên; em hãy mượn 1 trăm để trừ cột chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_17",
+      "name": "Chọn cách đặt tính thẳng cột đúng (chống đặt lệch hàng)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt chính xác cách đặt tính thẳng cột hàng đơn vị đối với phép tính không đồng số chữ số theo KNTT Bài 69, Bài 70 và CTST",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VERTICAL_AUDIT_BOARD"
+      },
+      "prompt_template": "Quan sát 3 cách đặt tính dưới đây và chọn cách đặt tính đúng:",
+      "example_mode_id": "ALIGN_PV1000",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VERTICAL_AUDIT_BOARD",
+        "variantId": "D03_17",
+        "prompt": "Phép tính 435 + 58 được đặt tính theo 3 cách A, B, C. Em hãy chạm chọn thẻ đặt tính thẳng cột đúng nhất.",
+        "data": {
+          "mode": "PICK_ALIGNED_SETUP",
+          "expressionText": "435 + 58",
+          "cards": [
+            {
+              "id": "A",
+              "top": "435",
+              "bottom": "58",
+              "op": "+",
+              "bottomAlignOffset": 1
+            },
+            {
+              "id": "B",
+              "top": "435",
+              "bottom": "58",
+              "op": "+",
+              "bottomAlignOffset": 0
+            },
+            {
+              "id": "C",
+              "top": "435",
+              "bottom": "58",
+              "op": "+",
+              "bottomAlignOffset": -1
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Số 58 gồm 5 chục và 8 đơn vị nên phải đặt 8 thẳng cột với 5 (hàng đơn vị) và 5 thẳng cột với 3 (hàng chục). Chọn cách đặt tính B."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "ALIGN_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "a": {
+                "min": 21,
+                "max": 89
+              },
+              "b": {
+                "min": 2,
+                "max": 9
+              },
+              "op": [
+                "+",
+                "-"
+              ],
+              "correct_card_id": [
+                "A",
+                "B",
+                "C"
+              ],
+              "left_shift_card_id": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "prompt_template": "Chọn thẻ đặt tính thẳng cột đúng cho phép tính {a} {op} {b}.",
+            "answer_formula": "params.correct_card_id"
+          },
+          {
+            "mode_id": "ALIGN_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "a": {
+                "min": 120,
+                "max": 890
+              },
+              "b": {
+                "min": 12,
+                "max": 89
+              },
+              "op": [
+                "+",
+                "-"
+              ],
+              "correct_card_id": [
+                "A",
+                "B",
+                "C"
+              ],
+              "left_shift_card_id": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "prompt_template": "Chọn thẻ đặt tính thẳng cột đúng cho phép tính {a} {op} {b}.",
+            "answer_formula": "params.correct_card_id"
+          }
+        ],
+        "constraints": [
+          "params.correct_card_id !== params.left_shift_card_id"
+        ],
+        "solver_spec": {
+          "type": "ALIGNMENT_SETUP_GENERATOR",
+          "steps": [
+            "Sinh cặp toán hạng có số chữ số khác nhau (2D với 1D ở HK1; 3D với 2D/1D ở HK2)",
+            "Tạo đúng 1 thẻ có bottomAlignOffset = 0 (thẳng cột đơn vị) và 2 thẻ lệch cột (lệch trái sang hàng chục/trăm hoặc lệch phải)",
+            "Xáo trộn vị trí 3 thẻ A, B, C bằng Fisher-Yates và ghi nhận correct_card_id cùng left_shift_card_id"
+          ],
+          "invariant": "unique_aligned_card === true && cards.length === 3"
+        },
+        "distractor_rules": [
+          "Thẻ đặt lệch sang trái căn lề đầu dòng (lỗi phổ biến nhất của học sinh lớp 2)",
+          "Thẻ đặt lệch thừa sang phải vượt cột đơn vị"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PICKED_LEFT_ALIGNED_TRAP",
+          "rule_js": "String(student.value) === String(params.left_shift_card_id)",
+          "feedback_vi": "Thẻ đó bị đặt lệch sang trái rồi! Em nhớ đặt tính phải căn thẳng từ hàng đơn vị bên phải sang nhé."
+        },
+        {
+          "code": "PICKED_OTHER_MISALIGNED_CARD",
+          "rule_js": "String(student.value) !== String(params.correct_card_id) && String(student.value) !== String(params.left_shift_card_id)",
+          "feedback_vi": "Các chữ số cùng hàng chưa thẳng cột với nhau, em kiểm tra lại cột hàng đơn vị nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_18",
+      "name": "Xét Đúng/Sai (Đ, S) chuỗi phép tính đặt dọc (bắt lỗi lệch cột và quên nhớ)",
+      "level": "LV2",
+      "pedagogy_goal": "Kiểm tra đồng thời cả cách đặt tính thẳng cột lẫn kết quả tính toán cho 4 phép tính đặt dọc theo SGK KNTT Bài 69 và Bài 70",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VERTICAL_AUDIT_BOARD"
+      },
+      "prompt_template": "Kiểm tra cách đặt tính và kết quả của từng phép tính sau, chọn Đ (Đúng) hoặc S (Sai):",
+      "example_mode_id": "AUDIT_TF_PV100",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VERTICAL_AUDIT_BOARD",
+        "variantId": "D03_18",
+        "prompt": "Em hãy soi kỹ cả vị trí đặt cột lẫn kết quả của 4 phép tính đặt dọc dưới đây rồi chọn Đ hoặc S cho mỗi ô.",
+        "data": {
+          "mode": "AUDIT_TF_GRID",
+          "choices": [
+            "Đ",
+            "S"
+          ],
+          "rows": [
+            {
+              "slotId": "r1",
+              "top": "56",
+              "bottom": "7",
+              "op": "+",
+              "shownResult": "63",
+              "bottomAlignOffset": 1
+            },
+            {
+              "slotId": "r2",
+              "top": "75",
+              "bottom": "6",
+              "op": "-",
+              "shownResult": "69",
+              "bottomAlignOffset": 0
+            },
+            {
+              "slotId": "r3",
+              "top": "47",
+              "bottom": "35",
+              "op": "+",
+              "shownResult": "72",
+              "bottomAlignOffset": 0
+            },
+            {
+              "slotId": "r4",
+              "top": "63",
+              "bottom": "28",
+              "op": "-",
+              "shownResult": "35",
+              "bottomAlignOffset": 0
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "r1:S,r2:Đ,r3:S,r4:Đ",
+        "solution_prompt_template": "r1 Sai vì số 7 đặt lệch sang hàng chục; r2 Đúng (75 - 6 = 69); r3 Sai vì quên nhớ 1 (47 + 35 = 82); r4 Đúng (63 - 28 = 35)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "AUDIT_TF_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "misalign_slot": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "carry_bug_slot": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "r1_ans": {
+                "derived": "(misalign_slot === 'r1' || carry_bug_slot === 'r1') ? 'S' : 'Đ'"
+              },
+              "r2_ans": {
+                "derived": "(misalign_slot === 'r2' || carry_bug_slot === 'r2') ? 'S' : 'Đ'"
+              },
+              "r3_ans": {
+                "derived": "(misalign_slot === 'r3' || carry_bug_slot === 'r3') ? 'S' : 'Đ'"
+              },
+              "r4_ans": {
+                "derived": "(misalign_slot === 'r4' || carry_bug_slot === 'r4') ? 'S' : 'Đ'"
+              }
+            },
+            "prompt_template": "Kiểm tra cách đặt tính và kết quả của 4 phép tính đặt dọc trong phạm vi 100 rồi chọn Đ hoặc S cho mỗi ô.",
+            "answer_formula": "'r1:' + params.r1_ans + ',r2:' + params.r2_ans + ',r3:' + params.r3_ans + ',r4:' + params.r4_ans"
+          },
+          {
+            "mode_id": "AUDIT_TF_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "misalign_slot": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "carry_bug_slot": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "r1_ans": {
+                "derived": "(misalign_slot === 'r1' || carry_bug_slot === 'r1') ? 'S' : 'Đ'"
+              },
+              "r2_ans": {
+                "derived": "(misalign_slot === 'r2' || carry_bug_slot === 'r2') ? 'S' : 'Đ'"
+              },
+              "r3_ans": {
+                "derived": "(misalign_slot === 'r3' || carry_bug_slot === 'r3') ? 'S' : 'Đ'"
+              },
+              "r4_ans": {
+                "derived": "(misalign_slot === 'r4' || carry_bug_slot === 'r4') ? 'S' : 'Đ'"
+              }
+            },
+            "prompt_template": "Kiểm tra cách đặt tính và kết quả của 4 phép tính đặt dọc trong phạm vi 1 000 rồi chọn Đ hoặc S cho mỗi ô.",
+            "answer_formula": "'r1:' + params.r1_ans + ',r2:' + params.r2_ans + ',r3:' + params.r3_ans + ',r4:' + params.r4_ans"
+          }
+        ],
+        "constraints": [
+          "params.misalign_slot !== params.carry_bug_slot",
+          "params.r1_ans === ((params.misalign_slot === 'r1' || params.carry_bug_slot === 'r1') ? 'S' : 'Đ')",
+          "params.r2_ans === ((params.misalign_slot === 'r2' || params.carry_bug_slot === 'r2') ? 'S' : 'Đ')",
+          "params.r3_ans === ((params.misalign_slot === 'r3' || params.carry_bug_slot === 'r3') ? 'S' : 'Đ')",
+          "params.r4_ans === ((params.misalign_slot === 'r4' || params.carry_bug_slot === 'r4') ? 'S' : 'Đ')"
+        ],
+        "solver_spec": {
+          "type": "VERTICAL_AUDIT_TF_BUILDER",
+          "steps": [
+            "Sinh 4 phép tính cộng/trừ có nhớ hợp chuẩn học kỳ (tối đa 1 lượt nhớ ở PV 1 000)",
+            "Cài đúng 1 câu sai do đặt lệch cột (bottomAlignOffset !== 0 dù kết quả hiển thị có thể đúng để rèn tính cẩn thận) và 1 câu sai do quên nhớ/mượn",
+            "Giữ 2 câu còn lại đúng hoàn toàn và xáo trộn vị trí 4 dòng r1..r4"
+          ],
+          "invariant": "true_rows_count === 2 && false_rows_count === 2"
+        },
+        "distractor_rules": [
+          "Chỉ kiểm tra kết quả số mà bỏ qua lỗi đặt tính lệch cột",
+          "Không phát hiện lỗi quên cộng nhớ 1 hoặc quên trừ mượn 1"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MISSED_MISALIGNMENT_TRAP",
+          "rule_js": "String(student.map[params.misalign_slot]) === 'Đ'",
+          "feedback_vi": "Dù kết quả bên dưới nhìn có vẻ đúng nhưng phép tính đặt lệch cột thì vẫn là Sai (S) em nhé."
+        },
+        {
+          "code": "MISSED_CARRY_BUG_TRAP",
+          "rule_js": "String(student.map[params.carry_bug_slot]) === 'Đ'",
+          "feedback_vi": "Hãy kiểm tra kỹ lượt nhớ ở hàng chục và hàng trăm; có một phép tính đã quên nhớ đấy."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_19",
+      "name": "Tìm phép tính cột dọc sai, chẩn đoán lỗi và sửa lại kết quả đúng",
+      "level": "LV3",
+      "pedagogy_goal": "Phát hiện duy nhất 1 phép tính làm sai trong nhóm 3 phép tính đặt dọc và tự sửa lại đáp số đúng theo SGK KNTT Bài 62, Bài 63 và CTST",
+      "renderer_routing": {
+        "strategy": "NEW_D1_WIDGET",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VERTICAL_AUDIT_BOARD"
+      },
+      "prompt_template": "Tìm phép tính bị làm sai trong 3 phép tính dưới đây rồi điền lại kết quả đúng:",
+      "example_mode_id": "FIX_VERTICAL_PV1000",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VERTICAL_AUDIT_BOARD",
+        "variantId": "D03_19",
+        "prompt": "Rô-bốt đã đặt tính 3 phép trừ A, B, C nhưng làm sai 1 phép. Em hãy chọn chữ cái của phép tính sai và viết kết quả đúng vào ô sửa lỗi.",
+        "data": {
+          "mode": "SPOT_AND_FIX",
+          "cards": [
+            {
+              "id": "A",
+              "top": "762",
+              "bottom": "70",
+              "op": "-",
+              "shownResult": "692",
+              "bottomAlignOffset": 0
+            },
+            {
+              "id": "B",
+              "top": "529",
+              "bottom": "130",
+              "op": "-",
+              "shownResult": "499",
+              "bottomAlignOffset": 0
+            },
+            {
+              "id": "C",
+              "top": "430",
+              "bottom": "50",
+              "op": "-",
+              "shownResult": "380",
+              "bottomAlignOffset": 0
+            }
+          ],
+          "blanks": [
+            {
+              "id": "fix_id",
+              "label": "Phép tính sai (A, B hoặc C)"
+            },
+            {
+              "id": "fix_val",
+              "label": "Kết quả đúng sau khi sửa"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "fix_id:B,fix_val:399",
+        "solution_prompt_template": "Phép tính A (762 - 70 = 692) và C (430 - 50 = 380) đúng. Phép tính B sai vì quên trả 1 vào hàng trăm: sửa lại 529 - 130 = 399."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "FIX_VERTICAL_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "wrong_id": [
+                "A",
+                "B",
+                "C"
+              ],
+              "wrong_a": {
+                "min": 21,
+                "max": 89
+              },
+              "wrong_b": {
+                "min": 6,
+                "max": 78
+              },
+              "wrong_op": [
+                "+",
+                "-"
+              ],
+              "bug_shown_val": {
+                "min": 10,
+                "max": 99
+              }
+            },
+            "prompt_template": "Trong 3 phép tính đặt dọc A, B, C (phạm vi 100) có duy nhất 1 phép làm sai. Em hãy chọn chữ cái của phép tính sai và viết lại kết quả đúng.",
+            "answer_formula": "'fix_id:' + params.wrong_id + ',fix_val:' + (params.wrong_op === '+' ? (params.wrong_a + params.wrong_b) : (params.wrong_a - params.wrong_b))"
+          },
+          {
+            "mode_id": "FIX_VERTICAL_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "wrong_id": [
+                "A",
+                "B",
+                "C"
+              ],
+              "wrong_a": {
+                "min": 150,
+                "max": 890
+              },
+              "wrong_b": {
+                "min": 40,
+                "max": 690
+              },
+              "wrong_op": [
+                "+",
+                "-"
+              ],
+              "bug_shown_val": {
+                "min": 100,
+                "max": 999
+              }
+            },
+            "prompt_template": "Trong 3 phép tính đặt dọc A, B, C (phạm vi 1 000) có duy nhất 1 phép làm sai. Em hãy chọn chữ cái của phép tính sai và viết lại kết quả đúng.",
+            "answer_formula": "'fix_id:' + params.wrong_id + ',fix_val:' + (params.wrong_op === '+' ? (params.wrong_a + params.wrong_b) : (params.wrong_a - params.wrong_b))"
+          }
+        ],
+        "constraints": [
+          "mode !== 'FIX_VERTICAL_PV100' || (params.wrong_op === '+' ? (params.wrong_a + params.wrong_b <= 99 && params.bug_shown_val <= 99 && params.bug_shown_val !== params.wrong_a + params.wrong_b) : (params.wrong_a > params.wrong_b && params.bug_shown_val !== params.wrong_a - params.wrong_b))",
+          "mode !== 'FIX_VERTICAL_PV1000' || (params.wrong_op === '+' ? (params.wrong_a + params.wrong_b <= 999 && params.bug_shown_val !== params.wrong_a + params.wrong_b && Number((params.wrong_a % 10) + (params.wrong_b % 10) >= 10) + Number((Math.floor(params.wrong_a / 10) % 10) + (Math.floor(params.wrong_b / 10) % 10) + ((params.wrong_a % 10) + (params.wrong_b % 10) >= 10 ? 1 : 0) >= 10) <= 1) : (params.wrong_a > params.wrong_b && params.bug_shown_val !== params.wrong_a - params.wrong_b && Number((params.wrong_a % 10) < (params.wrong_b % 10)) + Number(((Math.floor(params.wrong_a / 10) % 10) - ((params.wrong_a % 10) < (params.wrong_b % 10) ? 1 : 0)) < (Math.floor(params.wrong_b / 10) % 10)) <= 1))"
+        ],
+        "solver_spec": {
+          "type": "SPOT_AND_FIX_COLUMNAR_VALIDATOR",
+          "steps": [
+            "Sinh 2 phép đặt tính cột dọc đúng hoàn toàn (tối đa 1 lượt nhớ ở PV 1 000)",
+            "Sinh 1 phép đặt tính sai có chủ đích (quên cộng nhớ 1 chục/trăm hoặc quên trả mượn 1 chục/trăm) với bug_shown_val !== exact_result",
+            "Xáo trộn 3 thẻ A, B, C và kiểm chứng duy nhất 1 thẻ sai"
+          ],
+          "invariant": "wrong_card_count === 1 && bug_shown_val !== exact_result"
+        },
+        "distractor_rules": [
+          "Chọn nhầm thẻ đúng làm thẻ sai",
+          "Chọn đúng thẻ sai nhưng chép lại nguyên kết quả sai bug_shown_val"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PICKED_CORRECT_CARD_AS_WRONG",
+          "rule_js": "String(student.map.fix_id).toUpperCase() !== String(params.wrong_id).toUpperCase()",
+          "feedback_vi": "Phép tính em chọn thực ra đã làm đúng rồi, hãy tính nháp cẩn thận lại hai phép còn lại nhé."
+        },
+        {
+          "code": "COPIED_WRONG_RESULT_UNCHANGED",
+          "rule_js": "String(student.map.fix_id).toUpperCase() === String(params.wrong_id).toUpperCase() && Number(student.map.fix_val) === params.bug_shown_val",
+          "feedback_vi": "Em tìm đúng phép tính sai rồi nhưng đang ghi lại kết quả cũ; hãy cộng hoặc trừ có nhớ lại để sửa nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D03_20",
+      "name": "Đặt tính tổng/hiệu hai số trích xuất từ cặp cực trị hoặc đối tượng gắn nhãn",
+      "level": "LV3",
+      "pedagogy_goal": "Kết hợp đọc chọn đúng 2 số theo yêu cầu (lớn nhất/bé nhất hoặc 2 đối tượng/hình khối gắn nhãn) rồi thực hiện đặt tính cột dọc theo SGK KNTT Bài 06, 61, 63, 70, 75",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D2",
+        "question_type": "vertical"
+      },
+      "prompt_template": "Đọc thông tin, xác định đúng hai số cần dùng rồi đặt tính tìm kết quả:",
+      "example_mode_id": "VERTICAL_OBJECTS_PV1000",
+      "public_payload_example": {
+        "prompt": "Biết khối lập phương ghi số 523, khối hộp chữ nhật ghi số 572, khối cầu ghi số 365 và khối trụ ghi số 416. Em hãy chọn đúng cặp số, đặt tính rồi tính: a) Tổng của hai số trên khối lập phương và khối cầu; b) Hiệu của hai số trên khối hộp chữ nhật và khối trụ.",
+        "layout": "vertical",
+        "columns": [
+          "hundreds",
+          "tens",
+          "ones"
+        ],
+        "operandMode": "STUDENT_EXTRACT_FROM_CONTEXT",
+        "contextCards": [
+          {
+            "label": "Khối lập phương",
+            "num": 523
+          },
+          {
+            "label": "Khối hộp chữ nhật",
+            "num": 572
+          },
+          {
+            "label": "Khối cầu",
+            "num": 365
+          },
+          {
+            "label": "Khối trụ",
+            "num": 416
+          }
+        ],
+        "items": [
+          {
+            "slotId": "p1",
+            "itemLabel": "a) Tổng khối lập phương và khối cầu",
+            "op": "+",
+            "requireOperandPick": true,
+            "requireAlignment": true,
+            "allowCarryNote": true
+          },
+          {
+            "slotId": "p2",
+            "itemLabel": "b) Hiệu khối hộp chữ nhật và khối trụ",
+            "op": "-",
+            "requireOperandPick": true,
+            "requireAlignment": true,
+            "allowCarryNote": true
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "SLOT_MAP",
+        "answer_example": "p1:888,p2:156",
+        "solution_prompt_template": "Tổng số trên khối lập phương và khối cầu là 523 + 365 = 888; hiệu số trên khối hộp chữ nhật và khối trụ là 572 - 416 = 156."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "VERTICAL_EXTREMES_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "max_val": {
+                "min": 55,
+                "max": 98
+              },
+              "min_val": {
+                "min": 12,
+                "max": 44
+              },
+              "mid_a": {
+                "min": 25,
+                "max": 75
+              },
+              "mid_b": {
+                "min": 25,
+                "max": 75
+              }
+            },
+            "prompt_template": "Cho bốn số {mid_a}, {max_val}, {min_val}, {mid_b}. Em hãy tìm số lớn nhất và số bé nhất rồi đặt tính: a) Tổng hai số đó; b) Hiệu hai số đó.",
+            "answer_formula": "'p1:' + (params.max_val + params.min_val) + ',p2:' + (params.max_val - params.min_val)"
+          },
+          {
+            "mode_id": "VERTICAL_OBJECTS_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "cube": {
+                "min": 200,
+                "max": 650
+              },
+              "sphere": {
+                "min": 150,
+                "max": 450
+              },
+              "prism": {
+                "min": 450,
+                "max": 950
+              },
+              "cylinder": {
+                "min": 120,
+                "max": 540
+              }
+            },
+            "prompt_template": "Khối lập phương ghi {cube}, khối hộp chữ nhật ghi {prism}, khối cầu ghi {sphere}, khối trụ ghi {cylinder}. Chọn đúng số rồi đặt tính: a) Tổng khối lập phương và khối cầu; b) Hiệu khối hộp chữ nhật và khối trụ.",
+            "answer_formula": "'p1:' + (params.cube + params.sphere) + ',p2:' + (params.prism - params.cylinder)"
+          }
+        ],
+        "constraints": [
+          "mode !== 'VERTICAL_EXTREMES_PV100' || (params.min_val < params.mid_a && params.mid_a < params.max_val && params.min_val < params.mid_b && params.mid_b < params.max_val && params.mid_a !== params.mid_b && params.max_val + params.min_val <= 99 && params.mid_a + params.mid_b !== params.max_val + params.min_val && Math.abs(params.mid_a - params.mid_b) !== params.max_val - params.min_val)",
+          "mode !== 'VERTICAL_OBJECTS_PV1000' || (params.cube + params.sphere <= 999 && params.prism > params.cylinder && Number((params.cube % 10) + (params.sphere % 10) >= 10) + Number((Math.floor(params.cube / 10) % 10) + (Math.floor(params.sphere / 10) % 10) + ((params.cube % 10) + (params.sphere % 10) >= 10 ? 1 : 0) >= 10) <= 1 && Number((params.prism % 10) < (params.cylinder % 10)) + Number(((Math.floor(params.prism / 10) % 10) - ((params.prism % 10) < (params.cylinder % 10) ? 1 : 0)) < (Math.floor(params.cylinder / 10) % 10)) <= 1)"
+        ],
+        "solver_spec": {
+          "type": "EXTRACT_AND_COLUMNAR_SOLVER",
+          "steps": [
+            "Sinh bộ 4 số phân biệt rõ cực trị hoặc gắn nhãn 4 hình khối đã học ở Toán 2",
+            "Kiểm tra cặp phép tính trích xuất thỏa mãn phạm vi học kỳ và tối đa 1 lượt nhớ ở PV 1 000",
+            "Tính p1 (tổng) và p2 (hiệu), đối chiếu lỗi tráo phép tính hoặc quên nhớ"
+          ],
+          "invariant": "distinct_four_numbers === true && max_regroup <= 1"
+        },
+        "distractor_rules": [
+          "Tính sai phép cộng/trừ do nhầm lẫn tên hình khối",
+          "Quên trả 1 lượt mượn khi tính hiệu"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FORGOT_BORROW_OBJECT_DIFF",
+          "mode_id": "VERTICAL_OBJECTS_PV1000",
+          "rule_js": "Number(student.map.p2) === params.prism - params.cylinder + 10 || Number(student.map.p2) === params.prism - params.cylinder + 100",
+          "feedback_vi": "Khi đặt tính hiệu hai số trên khối hộp chữ nhật và khối trụ, em nhớ trả 1 đã mượn nhé."
+        },
+        {
+          "code": "USED_WRONG_EXTREME_PAIR",
+          "mode_id": "VERTICAL_EXTREMES_PV100",
+          "rule_js": "Number(student.map.p1) === params.mid_a + params.mid_b || Number(student.map.p2) === Math.abs(params.mid_a - params.mid_b)",
+          "feedback_vi": "Em hãy so sánh cả 4 số để chọn đúng số lớn nhất và số bé nhất trước khi đặt tính nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "+",
+      "read_as": "cộng"
+    },
+    {
+      "symbol": "-",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "–",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "=",
+      "read_as": "bằng"
+    },
+    {
+      "symbol": "Đ",
+      "read_as": "đúng"
+    },
+    {
+      "symbol": "S",
+      "read_as": "sai"
+    },
+    {
+      "symbol": "cm",
+      "read_as": "xăng-ti-mét"
+    },
+    {
+      "symbol": "m",
+      "read_as": "mét"
+    },
+    {
+      "symbol": "km",
+      "read_as": "ki-lô-mét"
+    },
+    {
+      "symbol": "kg",
+      "read_as": "ki-lô-gam"
+    },
+    {
+      "symbol": "l",
+      "read_as": "lít"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D03_01_PASS",
+      "variant_id": "D03_01",
+      "mode_id": "ADD_2D_1D_NO_CARRY",
+      "example_params": {
+        "a1": 52,
+        "b1": 37,
+        "a2": 35,
+        "b2": 4
+      },
+      "student_input": "p1:89,p2:39",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_01_FAIL_MISALIGN",
+      "variant_id": "D03_01",
+      "mode_id": "ADD_2D_1D_NO_CARRY",
+      "example_params": {
+        "a1": 52,
+        "b1": 37,
+        "a2": 35,
+        "b2": 4
+      },
+      "student_input": "p1:89,p2:75",
+      "expected_grade": false,
+      "expected_hook": "MISALIGN_1D_TO_TENS"
+    },
+    {
+      "id": "TV_D03_02_PASS",
+      "variant_id": "D03_02",
+      "mode_id": "SUB_2D_1D_NO_BORROW",
+      "example_params": {
+        "a1": 79,
+        "b1": 55,
+        "a2": 68,
+        "b2": 6
+      },
+      "student_input": "p1:24,p2:62",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_02_FAIL_MISALIGN",
+      "variant_id": "D03_02",
+      "mode_id": "SUB_2D_1D_NO_BORROW",
+      "example_params": {
+        "a1": 79,
+        "b1": 55,
+        "a2": 68,
+        "b2": 6
+      },
+      "student_input": "p1:24,p2:8",
+      "expected_grade": false,
+      "expected_hook": "MISALIGN_SUB_1D_TO_TENS"
+    },
+    {
+      "id": "TV_D03_03_PASS",
+      "variant_id": "D03_03",
+      "mode_id": "ADD_3D_2D_NO_CARRY",
+      "example_params": {
+        "a1": 247,
+        "b1": 351,
+        "a2": 526,
+        "b2": 32
+      },
+      "student_input": "p1:598,p2:558",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_03_FAIL_MISALIGN",
+      "variant_id": "D03_03",
+      "mode_id": "ADD_3D_2D_NO_CARRY",
+      "example_params": {
+        "a1": 247,
+        "b1": 351,
+        "a2": 526,
+        "b2": 32
+      },
+      "student_input": "p1:598,p2:846",
+      "expected_grade": false,
+      "expected_hook": "MISALIGN_2D_TO_HUNDREDS"
+    },
+    {
+      "id": "TV_D03_04_PASS",
+      "variant_id": "D03_04",
+      "mode_id": "SUB_3D_DROP_HUNDRED",
+      "example_params": {
+        "a1": 543,
+        "b1": 403,
+        "a2": 758,
+        "b2": 727
+      },
+      "student_input": "p1:140,p2:31",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_04_FAIL_LEADZERO",
+      "variant_id": "D03_04",
+      "mode_id": "SUB_3D_DROP_HUNDRED",
+      "example_params": {
+        "a1": 543,
+        "b1": 403,
+        "a2": 758,
+        "b2": 727
+      },
+      "student_input": "p1:140,p2:031",
+      "expected_grade": false,
+      "expected_hook": "LEADING_ZERO_IN_HUNDREDS"
+    },
+    {
+      "id": "TV_D03_05_PASS",
+      "variant_id": "D03_05",
+      "mode_id": "ADD_1D_2D_CARRY",
+      "example_params": {
+        "a1": 36,
+        "b1": 7,
+        "a2": 5,
+        "b2": 48
+      },
+      "student_input": "p1:43,p2:53",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_05_FAIL_CARRY",
+      "variant_id": "D03_05",
+      "mode_id": "ADD_1D_2D_CARRY",
+      "example_params": {
+        "a1": 36,
+        "b1": 7,
+        "a2": 5,
+        "b2": 48
+      },
+      "student_input": "p1:33,p2:53",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_CARRY_ONE_TEN"
+    },
+    {
+      "id": "TV_D03_06_PASS",
+      "variant_id": "D03_06",
+      "mode_id": "ADD_2D_2D_CARRY_STD",
+      "example_params": {
+        "a1": 17,
+        "b1": 24,
+        "a2": 59,
+        "b2": 25
+      },
+      "student_input": "p1:41,p2:84",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_06_FAIL_CARRY",
+      "variant_id": "D03_06",
+      "mode_id": "ADD_2D_2D_CARRY_STD",
+      "example_params": {
+        "a1": 17,
+        "b1": 24,
+        "a2": 59,
+        "b2": 25
+      },
+      "student_input": "p1:31,p2:84",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_CARRY_2D_STD"
+    },
+    {
+      "id": "TV_D03_07_PASS",
+      "variant_id": "D03_07",
+      "mode_id": "ADD_CARRY_ROUND_TEN_2D2D",
+      "example_params": {
+        "a1": 42,
+        "b1": 48,
+        "a2": 23,
+        "b2": 67
+      },
+      "student_input": "p1:90,p2:90",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_07_FAIL_CARRY",
+      "variant_id": "D03_07",
+      "mode_id": "ADD_CARRY_ROUND_TEN_2D2D",
+      "example_params": {
+        "a1": 42,
+        "b1": 48,
+        "a2": 23,
+        "b2": 67
+      },
+      "student_input": "p1:80,p2:90",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_CARRY_ROUND_TEN"
+    },
+    {
+      "id": "TV_D03_08_PASS",
+      "variant_id": "D03_08",
+      "mode_id": "COMMUTATIVE_PAIR_2D2D",
+      "example_params": {
+        "a": 65,
+        "b": 28
+      },
+      "student_input": "p1:93,p2:93",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_08_FAIL_MISMATCH",
+      "variant_id": "D03_08",
+      "mode_id": "COMMUTATIVE_PAIR_2D2D",
+      "example_params": {
+        "a": 65,
+        "b": 28
+      },
+      "student_input": "p1:93,p2:83",
+      "expected_grade": false,
+      "expected_hook": "COMMUTATIVE_MISMATCH"
+    },
+    {
+      "id": "TV_D03_09_PASS",
+      "variant_id": "D03_09",
+      "mode_id": "SUB_2D_1D_BORROW_STD",
+      "example_params": {
+        "a1": 42,
+        "b1": 8,
+        "a2": 64,
+        "b2": 8
+      },
+      "student_input": "p1:34,p2:56",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_09_FAIL_REVERSED",
+      "variant_id": "D03_09",
+      "mode_id": "SUB_2D_1D_BORROW_STD",
+      "example_params": {
+        "a1": 42,
+        "b1": 8,
+        "a2": 64,
+        "b2": 8
+      },
+      "student_input": "p1:46,p2:56",
+      "expected_grade": false,
+      "expected_hook": "REVERSED_ONES_SUBTRACTION"
+    },
+    {
+      "id": "TV_D03_10_PASS",
+      "variant_id": "D03_10",
+      "mode_id": "SUB_2D_2D_ONE_DIGIT_RES",
+      "example_params": {
+        "a1": 72,
+        "b1": 19,
+        "a2": 41,
+        "b2": 32
+      },
+      "student_input": "p1:53,p2:9",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_10_FAIL_BORROW",
+      "variant_id": "D03_10",
+      "mode_id": "SUB_2D_2D_ONE_DIGIT_RES",
+      "example_params": {
+        "a1": 72,
+        "b1": 19,
+        "a2": 41,
+        "b2": 32
+      },
+      "student_input": "p1:53,p2:19",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_BORROW_RETURN_2D"
+    },
+    {
+      "id": "TV_D03_11_PASS",
+      "variant_id": "D03_11",
+      "mode_id": "SUB_ROUND_TEN_2D",
+      "example_params": {
+        "a1": 60,
+        "b1": 28,
+        "a2": 80,
+        "b2": 43
+      },
+      "student_input": "p1:32,p2:37",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_11_FAIL_ZERO_DROP",
+      "variant_id": "D03_11",
+      "mode_id": "SUB_ROUND_TEN_2D",
+      "example_params": {
+        "a1": 60,
+        "b1": 28,
+        "a2": 80,
+        "b2": 43
+      },
+      "student_input": "p1:48,p2:37",
+      "expected_grade": false,
+      "expected_hook": "DROPPED_SUBTRAHEND_ONES_FROM_ZERO"
+    },
+    {
+      "id": "TV_D03_12_PASS",
+      "variant_id": "D03_12",
+      "mode_id": "INVERSE_CHECK_PV100",
+      "example_params": {
+        "a": 28,
+        "b": 35,
+        "sum": 63
+      },
+      "student_input": "p1:63,p2:35,p3:28",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_12_FAIL_SWAPPED",
+      "variant_id": "D03_12",
+      "mode_id": "INVERSE_CHECK_PV100",
+      "example_params": {
+        "a": 28,
+        "b": 35,
+        "sum": 63
+      },
+      "student_input": "p1:63,p2:28,p3:35",
+      "expected_grade": false,
+      "expected_hook": "SWAPPED_INVERSE_SUB_RESULTS"
+    },
+    {
+      "id": "TV_D03_13_PASS",
+      "variant_id": "D03_13",
+      "mode_id": "ADD_3D_2D1D_CARRY_ONES",
+      "example_params": {
+        "a1": 427,
+        "b1": 246,
+        "a2": 729,
+        "b2": 32
+      },
+      "student_input": "p1:673,p2:761",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_13_FAIL_CARRY",
+      "variant_id": "D03_13",
+      "mode_id": "ADD_3D_2D1D_CARRY_ONES",
+      "example_params": {
+        "a1": 427,
+        "b1": 246,
+        "a2": 729,
+        "b2": 32
+      },
+      "student_input": "p1:663,p2:761",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_CARRY_TO_TENS_PV1000"
+    },
+    {
+      "id": "TV_D03_14_PASS",
+      "variant_id": "D03_14",
+      "mode_id": "ADD_3D_3D_CARRY_TENS",
+      "example_params": {
+        "a1": 381,
+        "b1": 342,
+        "a2": 457,
+        "b2": 452
+      },
+      "student_input": "p1:723,p2:909",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_14_FAIL_CARRY",
+      "variant_id": "D03_14",
+      "mode_id": "ADD_3D_3D_CARRY_TENS",
+      "example_params": {
+        "a1": 381,
+        "b1": 342,
+        "a2": 457,
+        "b2": 452
+      },
+      "student_input": "p1:623,p2:909",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_CARRY_TO_HUNDREDS"
+    },
+    {
+      "id": "TV_D03_15_PASS",
+      "variant_id": "D03_15",
+      "mode_id": "SUB_3D_BORROW_ONES_DROP_HUND",
+      "example_params": {
+        "a1": 485,
+        "b1": 128,
+        "a2": 651,
+        "b2": 635
+      },
+      "student_input": "p1:357,p2:16",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_15_FAIL_BORROW",
+      "variant_id": "D03_15",
+      "mode_id": "SUB_3D_BORROW_ONES_DROP_HUND",
+      "example_params": {
+        "a1": 485,
+        "b1": 128,
+        "a2": 651,
+        "b2": 635
+      },
+      "student_input": "p1:367,p2:16",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_BORROW_TENS_PV1000"
+    },
+    {
+      "id": "TV_D03_16_PASS",
+      "variant_id": "D03_16",
+      "mode_id": "SUB_3D_BORROW_TENS_DROP_HUND",
+      "example_params": {
+        "a1": 382,
+        "b1": 190,
+        "a2": 161,
+        "b2": 90
+      },
+      "student_input": "p1:192,p2:71",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_16_FAIL_BORROW",
+      "variant_id": "D03_16",
+      "mode_id": "SUB_3D_BORROW_TENS_DROP_HUND",
+      "example_params": {
+        "a1": 382,
+        "b1": 190,
+        "a2": 161,
+        "b2": 90
+      },
+      "student_input": "p1:292,p2:71",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_BORROW_HUNDREDS_PV1000"
+    },
+    {
+      "id": "TV_D03_17_PASS",
+      "variant_id": "D03_17",
+      "mode_id": "ALIGN_PV1000",
+      "example_params": {
+        "a": 435,
+        "b": 58,
+        "op": "+",
+        "correct_card_id": "B",
+        "left_shift_card_id": "A"
+      },
+      "student_input": "B",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_17_FAIL_LEFTSHIFT",
+      "variant_id": "D03_17",
+      "mode_id": "ALIGN_PV1000",
+      "example_params": {
+        "a": 435,
+        "b": 58,
+        "op": "+",
+        "correct_card_id": "B",
+        "left_shift_card_id": "A"
+      },
+      "student_input": "A",
+      "expected_grade": false,
+      "expected_hook": "PICKED_LEFT_ALIGNED_TRAP"
+    },
+    {
+      "id": "TV_D03_18_PASS",
+      "variant_id": "D03_18",
+      "mode_id": "AUDIT_TF_PV100",
+      "example_params": {
+        "misalign_slot": "r1",
+        "carry_bug_slot": "r3",
+        "r1_ans": "S",
+        "r2_ans": "Đ",
+        "r3_ans": "S",
+        "r4_ans": "Đ"
+      },
+      "student_input": "r1:S,r2:Đ,r3:S,r4:Đ",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_18_FAIL_MISALIGN",
+      "variant_id": "D03_18",
+      "mode_id": "AUDIT_TF_PV100",
+      "example_params": {
+        "misalign_slot": "r1",
+        "carry_bug_slot": "r3",
+        "r1_ans": "S",
+        "r2_ans": "Đ",
+        "r3_ans": "S",
+        "r4_ans": "Đ"
+      },
+      "student_input": "r1:Đ,r2:Đ,r3:S,r4:Đ",
+      "expected_grade": false,
+      "expected_hook": "MISSED_MISALIGNMENT_TRAP"
+    },
+    {
+      "id": "TV_D03_19_PASS",
+      "variant_id": "D03_19",
+      "mode_id": "FIX_VERTICAL_PV1000",
+      "example_params": {
+        "wrong_id": "B",
+        "wrong_a": 529,
+        "wrong_b": 130,
+        "wrong_op": "-",
+        "bug_shown_val": 499
+      },
+      "student_input": "fix_id:B,fix_val:399",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_19_FAIL_UNCHANGED",
+      "variant_id": "D03_19",
+      "mode_id": "FIX_VERTICAL_PV1000",
+      "example_params": {
+        "wrong_id": "B",
+        "wrong_a": 529,
+        "wrong_b": 130,
+        "wrong_op": "-",
+        "bug_shown_val": 499
+      },
+      "student_input": "fix_id:B,fix_val:499",
+      "expected_grade": false,
+      "expected_hook": "COPIED_WRONG_RESULT_UNCHANGED"
+    },
+    {
+      "id": "TV_D03_20_PASS",
+      "variant_id": "D03_20",
+      "mode_id": "VERTICAL_OBJECTS_PV1000",
+      "example_params": {
+        "cube": 523,
+        "sphere": 365,
+        "prism": 572,
+        "cylinder": 416
+      },
+      "student_input": "p1:888,p2:156",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D03_20_FAIL_BORROW",
+      "variant_id": "D03_20",
+      "mode_id": "VERTICAL_OBJECTS_PV1000",
+      "example_params": {
+        "cube": 523,
+        "sphere": 365,
+        "prism": 572,
+        "cylinder": 416
+      },
+      "student_input": "p1:888,p2:166",
+      "expected_grade": false,
+      "expected_hook": "FORGOT_BORROW_OBJECT_DIFF"
+    }
+  ]
+}

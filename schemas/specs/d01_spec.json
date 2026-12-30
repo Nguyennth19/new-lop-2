@@ -1,0 +1,3855 @@
+{
+  "schema_version": "KL_SPEC_V2.1",
+  "meta": {
+    "group_id": "D01",
+    "name": "Đọc, viết, cấu tạo số & Ước lượng (PV 100 & PV 1 000)",
+    "semesters": [
+      "HK1",
+      "HK2"
+    ],
+    "lessons": [
+      "toan_b01",
+      "toan_b03",
+      "toan_b06",
+      "toan_b48",
+      "toan_b49",
+      "toan_b50",
+      "toan_b51",
+      "toan_b52",
+      "toan_b53",
+      "toan_b54",
+      "toan_b68",
+      "toan_b75"
+    ],
+    "value_range": {
+      "min": 0,
+      "max": 1000,
+      "units": [
+        "viên bi",
+        "quả",
+        "chiếc bánh",
+        "cái bút chì",
+        "viên kẹo",
+        "đồng vàng",
+        "ngôi sao",
+        "hạt dẻ",
+        "đôi giày"
+      ]
+    },
+    "extends_guardrails": "schemas/specs/global_grade2_guardrails.json",
+    "local_guardrails": {
+      "non_overlap_boundaries": [
+        "Không trùng tia số, số liền trước/liền sau, so sánh và sắp xếp hai hay nhiều số nguyên của nhóm D02 (D01_13 chỉ giữ so sánh giữa số và tổng khai triển).",
+        "Không trùng đặt tính rồi tính của nhóm D03 và tính nhẩm cộng/trừ số tròn trăm, tròn chục thuần túy của nhóm D04.",
+        "Không trùng chuỗi xét mệnh đề Đúng/Sai độc lập của nhóm D06 và tô màu phân loại thuần theo ngưỡng so sánh của nhóm D07.",
+        "Không trùng ước lượng độ dài bằng thước đo hoặc nhận diện/đếm mệnh giá tiền Việt Nam của nhóm D09.",
+        "Không trùng mê cung phép tính hoặc bài toán tổ hợp tổng quát của nhóm D12 (D01_10 chỉ giữ mê cung theo chỉ dẫn cấu tạo số).",
+        "Loại khỏi ngân hàng bài tập chuẩn các hoạt động trải nghiệm Khung năng lực số (TT02_2025_NLS)."
+      ],
+      "extra_forbidden_regex": [
+        "làm\\s+tròn\\s+(?:lên|xuống|đến\\s+hàng)",
+        "(?:chục|trăm)\\s+nghìn|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín)\\s+nghìn|\\btriệu\\b",
+        "(?<!năm\\s)\\b(?:1\\s?(?:00[1-9]|0[1-9]\\d|[1-9]\\d\\d)|[2-9]\\s?\\d{3}|[1-9]\\d{4,})\\b",
+        "\\+\\s*0(?:\\s*$|[.,;?!])|\\+\\s*0\\s*\\+",
+        "\\bmười\\s+(?:mốt|tư)\\b|\\blinh\\s+lăm\\b|\\bmươi\\s+(?:một|năm)\\b|\\bmười\\s+trăm\\b"
+      ]
+    }
+  },
+  "widget_catalog": [],
+  "variants": [
+    {
+      "variant_id": "D01_01",
+      "name": "Nối ghép hai chiều Đọc số <-> Viết số & Mô tả cấu tạo (PV 100 & PV 1 000)",
+      "level": "LV1",
+      "pedagogy_goal": "Đọc và viết thành thạo số trong phạm vi 100 và 1 000, phân biệt rõ số khuyết hàng chục và số tròn chục",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D3",
+        "question_type": "matching"
+      },
+      "prompt_template": "Nối mỗi cách đọc số với con số tương ứng:",
+      "example_mode_id": "WORDS_NUM_PV1000",
+      "public_payload_example": {
+        "prompt": "Tìm bến đậu cho tàu: nối mỗi thẻ ghi cách đọc số với số tương ứng:",
+        "mappingMode": "ONE_TO_ONE",
+        "leftItems": [
+          {
+            "id": "T1",
+            "label": "ba trăm bảy mươi mốt"
+          },
+          {
+            "id": "T2",
+            "label": "hai trăm linh sáu"
+          },
+          {
+            "id": "T3",
+            "label": "sáu trăm năm mươi lăm"
+          },
+          {
+            "id": "T4",
+            "label": "hai trăm sáu mươi"
+          }
+        ],
+        "rightItems": [
+          {
+            "id": "B1",
+            "label": "655"
+          },
+          {
+            "id": "B2",
+            "label": "371"
+          },
+          {
+            "id": "B3",
+            "label": "260"
+          },
+          {
+            "id": "B4",
+            "label": "206"
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "T1:B2,T2:B4,T3:B1,T4:B3",
+        "solution_prompt_template": "Ba trăm bảy mươi mốt là 371; hai trăm linh sáu là 206; sáu trăm năm mươi lăm là 655; hai trăm sáu mươi là 260."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "WORDS_NUM_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "pair_count": {
+                "min": 3,
+                "max": 4
+              },
+              "max_val": 100,
+              "tens_swap_left_id": "T1",
+              "tens_swap_trap_right_id": "B2"
+            },
+            "prompt_template": "Nối {pair_count} cách đọc số với số tương ứng trong phạm vi {max_val}:",
+            "answer_formula": "solution.pair_map_str"
+          },
+          {
+            "mode_id": "WORDS_NUM_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "pair_count": {
+                "min": 3,
+                "max": 5
+              },
+              "max_val": 1000,
+              "zero_tens_left_id": "T2",
+              "zero_ones_left_id": "T4",
+              "zero_tens_right_id": "B4",
+              "zero_ones_right_id": "B3"
+            },
+            "prompt_template": "Tìm bến đậu cho tàu: nối {pair_count} cách đọc số với số tương ứng trong phạm vi {max_val}:",
+            "answer_formula": "solution.pair_map_str"
+          },
+          {
+            "mode_id": "DESC_NUM_MATCH",
+            "params": {
+              "pair_count": {
+                "min": 3,
+                "max": 4
+              },
+              "max_val": 1000,
+              "zero_tens_left_id": "T2",
+              "zero_ones_right_id": "B3"
+            },
+            "prompt_template": "Nối {pair_count} mô tả cấu tạo hàng với con số tương ứng trong phạm vi {max_val}:",
+            "answer_formula": "solution.pair_map_str",
+            "semester_lock": "HK2"
+          }
+        ],
+        "constraints": [
+          "params.pair_count >= 3 && params.pair_count <= 5"
+        ],
+        "solver_spec": {
+          "type": "BIJECTIVE_MATCH_GENERATOR",
+          "steps": [
+            "Sinh tập số đôi một khác nhau trong phạm vi học kỳ, cài ít nhất một cặp đối lập khuyết chục và tròn chục (VD 206 và 260) ở PV 1 000",
+            "Chuyển từng số sang chuỗi đọc chuẩn KNTT (mốt, tư, lăm, linh, mười, mươi) hoặc mô tả cấu tạo hàng",
+            "Xáo trộn cột phải bằng Fisher-Yates và tạo chuỗi ánh xạ khóa sắp theo thứ tự bảng chữ cái"
+          ],
+          "invariant": "left.length === right.length && bijection_is_unique === true && all_left_and_right_values_unique === true && vi_spelling_follows_kntt_canonical === true"
+        },
+        "distractor_rules": [
+          "Cài cặp số đối lập khuyết hàng chục và khuyết hàng đơn vị (VD 206 và 260) trong cùng bảng nối",
+          "Cài các số có chữ số đặc biệt 1, 4, 5 ở hàng đơn vị để kiểm tra chính tả đọc số"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "CONFUSE_MUOI_AND_LINH_WRITE",
+          "mode_id": "WORDS_NUM_PV1000",
+          "rule_js": "student.map[params.zero_tens_left_id] === params.zero_ones_right_id",
+          "feedback_vi": "Tiếng 'linh' báo hiệu chữ số hàng chục bằng 0, còn 'mươi' là chữ số hàng chục khác 0 nhé."
+        },
+        {
+          "code": "SWAP_ROUND_TEN_TO_ZERO_TENS",
+          "mode_id": "WORDS_NUM_PV1000",
+          "rule_js": "student.map[params.zero_ones_left_id] === params.zero_tens_right_id",
+          "feedback_vi": "Số tròn chục có chữ số 0 đứng ở hàng đơn vị, không phải ở hàng chục nhé."
+        },
+        {
+          "code": "SWAP_TENS_ONES_PV100",
+          "mode_id": "WORDS_NUM_PV100",
+          "rule_js": "student.map[params.tens_swap_left_id] === params.tens_swap_trap_right_id",
+          "feedback_vi": "Em đọc kỹ chữ số hàng chục đứng trước và chữ số hàng đơn vị đứng sau nhé."
+        },
+        {
+          "code": "DESC_SWAP_ZERO_PLACE_MATCH",
+          "mode_id": "DESC_NUM_MATCH",
+          "rule_js": "student.map[params.zero_tens_left_id] === params.zero_ones_right_id",
+          "feedback_vi": "Đọc kỹ hàng chục và hàng đơn vị trong mô tả: '0 chục' thì chữ số 0 đứng ở giữa, '0 đơn vị' thì chữ số 0 đứng ở cuối nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_02",
+      "name": "Xử lý quy tắc đọc đặc biệt & bẫy chính tả số học (mốt, tư, lăm, linh, mười/mươi)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt chính xác các quy tắc đọc đặc biệt của tiếng Việt với chữ số 1, 4, 5 và 0 ở hàng chục",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ quy tắc đọc số và chọn đáp án đúng:",
+      "example_mode_id": "MCQ_FIND_TOKEN_RULE",
+      "public_payload_example": {
+        "prompt": "Số nào dưới đây khi đọc có tiếng \"lăm\"?",
+        "options": [
+          {
+            "id": "A",
+            "label": "305",
+            "val": 305
+          },
+          {
+            "id": "B",
+            "label": "415",
+            "val": 415
+          },
+          {
+            "id": "C",
+            "label": "505",
+            "val": 505
+          },
+          {
+            "id": "D",
+            "label": "520",
+            "val": 520
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "415 đọc là bốn trăm mười lăm (có tiếng lăm); còn 305 (ba trăm linh năm), 505 (năm trăm linh năm) và 520 (năm trăm hai mươi) đều không có tiếng lăm."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "MCQ_FIND_TOKEN_RULE",
+            "semester_lock": "HK2",
+            "params": {
+              "focus_token": [
+                "lăm",
+                "mốt",
+                "linh",
+                "tư"
+              ],
+              "target_num": {
+                "min": 101,
+                "max": 999
+              },
+              "trap_zero_tens_1": {
+                "min": 101,
+                "max": 909
+              },
+              "trap_zero_tens_2": {
+                "min": 101,
+                "max": 909
+              },
+              "trap_round_ten": {
+                "min": 110,
+                "max": 990
+              }
+            },
+            "prompt_template": "Số nào dưới đây khi đọc có tiếng \"{focus_token}\"?",
+            "answer_formula": "params.target_num"
+          },
+          {
+            "mode_id": "MCQ_SPECIAL_SPELLING",
+            "semester_lock": "HK2",
+            "params": {
+              "target_num": {
+                "min": 101,
+                "max": 999
+              },
+              "correct_code": "CANONICAL",
+              "trap_wrong_token_code": "WRONG_TOKEN"
+            },
+            "prompt_template": "Cách đọc đúng của số {target_num} là:",
+            "answer_formula": "params.correct_code"
+          }
+        ],
+        "constraints": [
+          "mode !== 'MCQ_FIND_TOKEN_RULE' || (((params.focus_token === 'lăm' && params.target_num % 10 === 5 && Math.floor((params.target_num % 100) / 10) >= 1) || (params.focus_token === 'mốt' && params.target_num % 10 === 1 && Math.floor((params.target_num % 100) / 10) >= 2) || (params.focus_token === 'linh' && Math.floor((params.target_num % 100) / 10) === 0 && params.target_num % 10 >= 1) || (params.focus_token === 'tư' && params.target_num % 10 === 4 && Math.floor((params.target_num % 100) / 10) >= 2)) && params.target_num !== params.trap_zero_tens_1 && params.target_num !== params.trap_zero_tens_2 && params.target_num !== params.trap_round_ten && params.trap_zero_tens_1 !== params.trap_zero_tens_2)",
+          "mode !== 'MCQ_SPECIAL_SPELLING' || (params.target_num >= 101 && params.target_num <= 999)"
+        ],
+        "solver_spec": {
+          "type": "VI_ORTHOGRAPHY_CHECKER",
+          "steps": [
+            "Chọn quy tắc trọng tâm trong tập {mốt, tư, lăm, linh} và sinh 1 số thỏa mãn duy nhất theo chuẩn đọc KNTT",
+            "Sinh 3 phương án nhiễu có hình thức gần giống (VD số có chữ số 5 sau hàng chục 0 như 305, 505 khi hỏi tiếng lăm)",
+            "Kiểm tra không đặt 'tư' và 'bốn' làm hai phương án đối nghịch nhau rồi xáo trộn Fisher-Yates"
+          ],
+          "invariant": "options.length === 4 && matching_count === 1 && unique_option_matching_focus_token === true && no_tu_vs_bon_conflict_in_mcq === true"
+        },
+        "distractor_rules": [
+          "Khi hỏi tiếng 'lăm', cài các số khuyết chục tận cùng 5 (305, 505) và số tròn chục có chữ số 5 ở hàng trăm (520)",
+          "Khi hỏi tiếng 'mốt', cài các số có hàng chục 1 hoặc 0 tận cùng 1 (111, 201, 101)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "VI_SPELL_LAM_AFTER_LINH",
+          "mode_id": "MCQ_FIND_TOKEN_RULE",
+          "rule_js": "Number(student.selected_value) === params.trap_zero_tens_1 || Number(student.selected_value) === params.trap_zero_tens_2",
+          "distractor_formula": "params.trap_zero_tens_1",
+          "feedback_vi": "Sau tiếng 'linh' (khi hàng chục là 0), chữ số 5 ở hàng đơn vị đọc là 'năm', chỉ đọc 'lăm' khi hàng chục từ 1 trở lên nhé."
+        },
+        {
+          "code": "VI_SPELL_ROUND_TEN_CONFUSION",
+          "mode_id": "MCQ_FIND_TOKEN_RULE",
+          "rule_js": "Number(student.selected_value) === params.trap_round_ten",
+          "distractor_formula": "params.trap_round_ten",
+          "feedback_vi": "Chữ số ở hàng trăm hoặc hàng chục không đọc theo quy tắc đặc biệt của chữ số hàng đơn vị em nhé."
+        },
+        {
+          "code": "VI_SPELL_WRONG_SPECIAL_TOKEN",
+          "mode_id": "MCQ_SPECIAL_SPELLING",
+          "rule_js": "String(student.selected_value) === params.trap_wrong_token_code",
+          "feedback_vi": "Em kiểm tra lại quy tắc đọc đặc biệt: hàng chục bằng 0 đọc 'linh', hàng chục là 1 đọc 'mười', đơn vị 1 đọc 'mốt' chỉ khi chục từ 2 trở lên."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_03",
+      "name": "Đọc/viết & dựng mô hình thập phân 2 chiều (ô vuông, thanh chục, tấm trăm, khối nghìn)",
+      "level": "LV1",
+      "pedagogy_goal": "Liên kết hai chiều giữa mô hình khối lập phương thập phân và cách viết số đến 1 000, kể cả trường hợp khuyết thanh chục",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BASE_TEN_CANVAS"
+      },
+      "prompt_template": "Quan sát mô hình khối lập phương và thực hiện yêu cầu:",
+      "example_mode_id": "MODEL_TO_NUMBER",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BASE_TEN_CANVAS",
+        "variantId": "D01_03",
+        "prompt": "Hình vẽ có 3 tấm trăm, 0 thanh chục và 5 ô vuông rời. Em hãy viết số thích hợp:",
+        "data": {
+          "mode": "MODEL_TO_NUMBER",
+          "visualTheme": "BASE10_BLOCKS",
+          "thousands": 0,
+          "hundreds": 3,
+          "tens": 0,
+          "ones": 5,
+          "maxLimit": 1000,
+          "blanks": [
+            {
+              "id": "num",
+              "label": "Số biểu diễn"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "305",
+        "solution_prompt_template": "3 tấm trăm là 3 trăm, không có thanh chục là 0 chục, 5 ô vuông rời là 5 đơn vị, viết là 305."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "MODEL_TO_NUMBER",
+            "params": {
+              "thousands": {
+                "min": 0,
+                "max": 1
+              },
+              "hundreds": {
+                "min": 0,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              },
+              "model_caption_vi": {
+                "derived": "thousands === 1 ? '1 khối nghìn' : (hundreds + ' tấm trăm, ' + tens + ' thanh chục và ' + ones + ' ô vuông rời')"
+              }
+            },
+            "prompt_template": "Hình vẽ có {model_caption_vi}. Em hãy viết số thích hợp:",
+            "answer_formula": "params.thousands * 1000 + params.hundreds * 100 + params.tens * 10 + params.ones"
+          },
+          {
+            "mode_id": "NUMBER_TO_MODEL",
+            "params": {
+              "target_num": {
+                "min": 100,
+                "max": 1000,
+                "derived": "hundreds * 100 + tens * 10 + ones"
+              },
+              "hundreds": {
+                "min": 0,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              }
+            },
+            "prompt_template": "Chọn các tấm trăm, thanh chục và ô vuông rời để biểu diễn số {target_num}:",
+            "answer_formula": "params.target_num"
+          }
+        ],
+        "constraints": [
+          "mode === 'MODEL_TO_NUMBER' ? (params.thousands === 1 ? (params.hundreds === 0 && params.tens === 0 && params.ones === 0) : params.hundreds >= 1) : (params.hundreds >= 1 && params.tens !== params.ones && params.target_num === params.hundreds * 100 + params.tens * 10 + params.ones)"
+        ],
+        "solver_spec": {
+          "type": "BASE_TEN_MODEL_MAPPER",
+          "steps": [
+            "Với MODEL_TO_NUMBER: ghép số từ khối nghìn, tấm trăm, thanh chục và ô vuông rời; khóa tổng trong phạm vi 100..1000",
+            "Với NUMBER_TO_MODEL: chọn hundreds >= 1, tens !== ones và dẫn xuất target_num = hundreds * 100 + tens * 10 + ones"
+          ],
+          "invariant": "solution.answer >= 100 && solution.answer <= 1000"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DROP_ZERO_ON_COMPOSE",
+          "mode_id": "MODEL_TO_NUMBER",
+          "rule_js": "params.tens === 0 && params.ones > 0 && Number(student.value) === params.hundreds * 10 + params.ones",
+          "feedback_vi": "Không có thanh chục nào tức là hàng chục bằng 0, em nhớ viết chữ số 0 ở giữa để giữ đúng vị trí hàng trăm nhé."
+        },
+        {
+          "code": "ZERO_COLLAPSE_SHIFT_TENS",
+          "mode_id": "MODEL_TO_NUMBER",
+          "rule_js": "params.tens === 0 && params.ones > 0 && Number(student.value) === params.hundreds * 100 + params.ones * 10",
+          "feedback_vi": "Các ô vuông rời thuộc hàng đơn vị, không phải hàng chục em nhé."
+        },
+        {
+          "code": "COUNT_BLOCKS_LITERALLY",
+          "mode_id": "MODEL_TO_NUMBER",
+          "rule_js": "Number(student.value) === params.thousands + params.hundreds + params.tens + params.ones",
+          "feedback_vi": "Mỗi tấm trăm có giá trị 100, mỗi thanh chục là 10, không cộng gộp số lượng hình lại như nhau nhé."
+        },
+        {
+          "code": "MODEL_BUILD_SWAPPED_TENS_ONES",
+          "mode_id": "NUMBER_TO_MODEL",
+          "rule_js": "Number(student.value) === params.hundreds * 100 + params.ones * 10 + params.tens",
+          "feedback_vi": "Em bị đổi ngược số thanh chục và số ô vuông rời rồi. Kiểm tra lại hàng chục và hàng đơn vị của số cần biểu diễn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_04",
+      "name": "Quy đổi quan hệ giữa các hàng (đơn vị–chục–trăm–nghìn) & đếm theo lô 10–50–100",
+      "level": "LV2",
+      "pedagogy_goal": "Hiểu quan hệ thập phân giữa đơn vị, chục, trăm, nghìn và tính nhanh tổng số đồ vật đóng theo thùng 100, hộp 10",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "",
+        "question_type": "mental"
+      },
+      "prompt_template": "Tính nhanh và điền số thích hợp vào ô trống:",
+      "example_mode_id": "COUNT_BY_PACK_10_100",
+      "public_payload_example": {
+        "prompt": "Rô-bốt xếp 100 cái bút chì vào mỗi thùng và 10 cái vào mỗi hộp nhỏ. Có 7 thùng và 4 hộp nhỏ thì có tất cả bao nhiêu cái bút chì?",
+        "unit": "cái bút chì"
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "740",
+        "solution_prompt_template": "7 thùng là 700 cái bút chì, 4 hộp nhỏ là 40 cái bút chì. Tất cả có 700 + 40 = 740 cái bút chì."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "COUNT_BY_PACK_10_100",
+            "params": {
+              "count_100": {
+                "min": 1,
+                "max": 9
+              },
+              "count_10": {
+                "min": 0,
+                "max": 9
+              },
+              "loose": {
+                "min": 0,
+                "max": 9
+              },
+              "pack_desc_vi": {
+                "derived": "count_100 + ' thùng' + (count_10 > 0 ? (loose > 0 ? ', ' + count_10 + ' hộp nhỏ và ' + loose + ' cái lẻ' : ' và ' + count_10 + ' hộp nhỏ') : (loose > 0 ? ' và ' + loose + ' cái lẻ' : ''))"
+              }
+            },
+            "prompt_template": "Mỗi thùng có 100 cái bút chì, mỗi hộp nhỏ có 10 cái. Có {pack_desc_vi} thì có tất cả bao nhiêu cái bút chì?",
+            "answer_formula": "params.count_100 * 100 + params.count_10 * 10 + params.loose"
+          },
+          {
+            "mode_id": "UNIT_EQUIVALENCE",
+            "params": {
+              "lhs_label": [
+                "1 trăm",
+                "10 trăm",
+                "1 nghìn",
+                "1 nghìn"
+              ],
+              "rhs_label": [
+                "chục",
+                "nghìn",
+                "trăm",
+                "chục"
+              ],
+              "expected_ratio": [
+                10,
+                1,
+                10,
+                100
+              ]
+            },
+            "prompt_template": "Điền số thích hợp: {lhs_label} bằng mấy {rhs_label}?",
+            "answer_formula": "params.expected_ratio"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COUNT_BY_PACK_10_100' || (params.count_100 >= 1 && params.count_100 <= 9 && params.count_100 * 100 + params.count_10 * 10 + params.loose <= 1000)",
+          "mode !== 'UNIT_EQUIVALENCE' || ((params.lhs_label === '1 trăm' && params.rhs_label === 'chục' && params.expected_ratio === 10) || (params.lhs_label === '10 trăm' && params.rhs_label === 'nghìn' && params.expected_ratio === 1) || (params.lhs_label === '1 nghìn' && params.rhs_label === 'trăm' && params.expected_ratio === 10) || (params.lhs_label === '1 nghìn' && params.rhs_label === 'chục' && params.expected_ratio === 100))"
+        ],
+        "solver_spec": {
+          "type": "PACK_10_100_AND_DECIMAL_RATIO",
+          "steps": [
+            "Với COUNT_BY_PACK_10_100: ghép tổng số lượng từ thùng trăm, hộp chục và số cái lẻ; lược bỏ cụm có số lượng bằng 0 khi hiển thị câu hỏi",
+            "Với UNIT_EQUIVALENCE: khóa đúng cặp quy đổi thập phân lớp 2 (1 trăm = 10 chục, 10 trăm = 1 nghìn, 1 nghìn = 10 trăm = 100 chục)"
+          ],
+          "invariant": "solution.answer >= 1 && solution.answer <= 1000"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DROP_TRAILING_ZERO_ROUND_TEN",
+          "mode_id": "COUNT_BY_PACK_10_100",
+          "rule_js": "params.loose === 0 && Number(student.value) === params.count_100 * 10 + params.count_10",
+          "feedback_vi": "Mỗi thùng chứa 100 cái (hàng trăm) và mỗi hộp chứa 10 cái (hàng chục), không có cái lẻ nên hàng đơn vị phải ghi chữ số 0 nhé."
+        },
+        {
+          "code": "ADD_CONTAINERS_LITERALLY",
+          "mode_id": "COUNT_BY_PACK_10_100",
+          "rule_js": "Number(student.value) === params.count_100 + params.count_10 + params.loose",
+          "feedback_vi": "Em cần quy đổi mỗi thùng thành 100 và mỗi hộp nhỏ thành 10 trước khi cộng lại nhé."
+        },
+        {
+          "code": "OFF_BY_POWER_OF_TEN",
+          "mode_id": "UNIT_EQUIVALENCE",
+          "rule_js": "Number(student.value) === params.expected_ratio * 10 || Number(student.value) === params.expected_ratio / 10",
+          "feedback_vi": "Ghi nhớ quy tắc thập phân: 10 đơn vị = 1 chục, 10 chục = 1 trăm, 10 trăm = 1 nghìn (1 nghìn = 100 chục)."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_05",
+      "name": "Khai thác cấu trúc Bảng các số từ 1 đến 100 (mảnh cắt chữ thập/chữ L & quy luật hàng/cột)",
+      "level": "LV2",
+      "pedagogy_goal": "Vận dụng quy luật ngang ±1 và dọc ±10 trong Bảng các số từ 1 đến 100 để điền các mảnh bìa khuyết ô",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "HUNDRED_CHART_GRID"
+      },
+      "prompt_template": "Điền các số thích hợp vào các ô trống trên mảnh bìa cắt từ Bảng các số từ 1 đến 100:",
+      "example_mode_id": "CROSS_PIECE",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "HUNDRED_CHART_GRID",
+        "variantId": "D01_05",
+        "prompt": "Biết ô ở giữa mảnh cắt chữ thập ghi số 45. Em hãy điền 4 số ở ô trên, dưới, trái, phải:",
+        "data": {
+          "mode": "CROSS_PIECE",
+          "rangeStart": 1,
+          "rangeEnd": 100,
+          "cols": 10,
+          "showHintButtons": true,
+          "cells": [
+            {
+              "rowOffset": 0,
+              "colOffset": 0,
+              "value": 45,
+              "editable": false
+            },
+            {
+              "id": "top",
+              "rowOffset": -1,
+              "colOffset": 0,
+              "editable": true
+            },
+            {
+              "id": "bottom",
+              "rowOffset": 1,
+              "colOffset": 0,
+              "editable": true
+            },
+            {
+              "id": "left",
+              "rowOffset": 0,
+              "colOffset": -1,
+              "editable": true
+            },
+            {
+              "id": "right",
+              "rowOffset": 0,
+              "colOffset": 1,
+              "editable": true
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "bottom:55,left:44,right:46,top:35",
+        "solution_prompt_template": "Trong bảng 1 đến 100: cùng hàng trái giảm 1 (44), phải tăng 1 (46); cùng cột trên giảm 10 (35), dưới tăng 10 (55)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "CROSS_PIECE",
+            "params": {
+              "center": {
+                "min": 12,
+                "max": 89
+              }
+            },
+            "prompt_template": "Biết ô ở giữa mảnh cắt chữ thập từ Bảng các số từ 1 đến 100 ghi số {center}. Điền 4 ô trên, dưới, trái, phải:",
+            "answer_formula": "'bottom:' + (params.center + 10) + ',left:' + (params.center - 1) + ',right:' + (params.center + 1) + ',top:' + (params.center - 10)"
+          },
+          {
+            "mode_id": "L_SHAPE_PIECE",
+            "params": {
+              "anchor": {
+                "min": 11,
+                "max": 88
+              }
+            },
+            "prompt_template": "Biết ô góc trên bên trái của mảnh cắt chữ L từ Bảng các số từ 1 đến 100 ghi số {anchor}. Điền ô bên dưới và ô góc dưới bên phải:",
+            "answer_formula": "'below:' + (params.anchor + 10) + ',below_right:' + (params.anchor + 11)"
+          }
+        ],
+        "constraints": [
+          "mode === 'CROSS_PIECE' ? (params.center % 10 !== 0 && params.center % 10 !== 1) : (params.anchor % 10 !== 0)"
+        ],
+        "solver_spec": {
+          "type": "HUNDRED_CHART_OFFSET",
+          "steps": [
+            "Chọn ô tâm (hoặc ô neo) không nằm ở biên vi phạm mảnh cắt trong lưới 10 hàng × 10 cột",
+            "Tính giá trị từng ô theo công thức value(dr, dc) = anchor + dr * 10 + dc",
+            "Kiểm tra toàn bộ ô nằm trong đoạn [1, 100] và cùng hàng không nhảy sang hàng kế tiếp"
+          ],
+          "invariant": "all_cells_in_1_to_100 === true && same_row_preserved === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "TABLE_100_VERTICAL_STEP_1",
+          "mode_id": "CROSS_PIECE",
+          "rule_js": "Number(student.map.bottom) === params.center + 1 || Number(student.map.top) === params.center - 1",
+          "feedback_vi": "Trong bảng 1 đến 100, hai ô liền nhau theo cột dọc hơn kém nhau 10 đơn vị (trên giảm 10, dưới tăng 10), không phải 1 đơn vị nhé."
+        },
+        {
+          "code": "TABLE_100_HORIZONTAL_STEP_10",
+          "mode_id": "CROSS_PIECE",
+          "rule_js": "Number(student.map.right) === params.center + 10 || Number(student.map.left) === params.center - 10",
+          "feedback_vi": "Hai ô liền nhau theo hàng ngang chỉ hơn kém nhau 1 đơn vị (trái giảm 1, phải tăng 1) thôi nhé."
+        },
+        {
+          "code": "TABLE_100_L_SHAPE_STEP_ERROR",
+          "mode_id": "L_SHAPE_PIECE",
+          "rule_js": "Number(student.map.below) === params.anchor + 1",
+          "feedback_vi": "Ô nằm ngay phía dưới cùng cột phải cộng thêm 10 đơn vị em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_24",
+      "name": "Đọc/viết số từ biểu diễn ký hiệu quy ước (sao = trăm, vuông = chục, tròn = đơn vị)",
+      "level": "LV2",
+      "pedagogy_goal": "Giải mã cấu tạo số 3 chữ số từ nhóm ký hiệu hình học quy ước, giữ đúng chữ số 0 ở hàng khuyết",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "BASE_TEN_CANVAS"
+      },
+      "prompt_template": "Dựa vào quy ước giá trị mỗi hình vẽ để viết số tương ứng:",
+      "example_mode_id": "SYMBOL_ZERO_ONES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "BASE_TEN_CANVAS",
+        "variantId": "D01_24",
+        "prompt": "Quy ước: mỗi ngôi sao là 1 trăm, mỗi hình vuông là 1 chục, mỗi hình tròn là 1 đơn vị. Hãy viết số biểu diễn nhóm gồm 4 ngôi sao và 2 hình vuông:",
+        "data": {
+          "mode": "MODEL_TO_NUMBER",
+          "visualTheme": "SYMBOL_KEY",
+          "legend": [
+            {
+              "icon": "star",
+              "label": "1 trăm"
+            },
+            {
+              "icon": "square",
+              "label": "1 chục"
+            },
+            {
+              "icon": "circle",
+              "label": "1 đơn vị"
+            }
+          ],
+          "thousands": 0,
+          "hundreds": 4,
+          "tens": 2,
+          "ones": 0,
+          "blanks": [
+            {
+              "id": "num",
+              "label": "Số biểu diễn"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "420",
+        "solution_prompt_template": "4 ngôi sao là 4 trăm, 2 hình vuông là 2 chục và 0 hình tròn là 0 đơn vị, viết là 420."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "SYMBOL_ZERO_ONES",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": 0
+            },
+            "prompt_template": "Quy ước: ngôi sao = 1 trăm, hình vuông = 1 chục, hình tròn = 1 đơn vị. Viết số gồm {hundreds} ngôi sao, {tens} hình vuông và {ones} hình tròn:",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones"
+          },
+          {
+            "mode_id": "SYMBOL_ZERO_TENS",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": 0,
+              "ones": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Quy ước: ngôi sao = 1 trăm, hình vuông = 1 chục, hình tròn = 1 đơn vị. Viết số gồm {hundreds} ngôi sao, {tens} hình vuông và {ones} hình tròn:",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones"
+          },
+          {
+            "mode_id": "SYMBOL_FULL_3D",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              }
+            },
+            "prompt_template": "Quy ước: ngôi sao = 1 trăm, hình vuông = 1 chục, hình tròn = 1 đơn vị. Viết số gồm {hundreds} ngôi sao, {tens} hình vuông và {ones} hình tròn:",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones"
+          }
+        ],
+        "constraints": [
+          "params.hundreds >= 1 && params.hundreds <= 9",
+          "mode !== 'SYMBOL_FULL_3D' || (params.tens !== params.ones)"
+        ],
+        "solver_spec": {
+          "type": "SYMBOL_PLACE_VALUE_COMPOSER",
+          "steps": [
+            "Ánh xạ số lượng ngôi sao (trăm), hình vuông (chục), hình tròn (đơn vị) thành số có ba chữ số",
+            "Đảm bảo kết quả nằm trong đoạn 101..999"
+          ],
+          "invariant": "solution.answer >= 101 && solution.answer <= 999"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DROP_TRAILING_ZERO_SYMBOL",
+          "mode_id": "SYMBOL_ZERO_ONES",
+          "rule_js": "Number(student.value) === params.hundreds * 10 + params.tens",
+          "feedback_vi": "Không có hình tròn nào nghĩa là hàng đơn vị bằng 0, em nhớ viết đủ 3 chữ số với số 0 ở cuối nhé."
+        },
+        {
+          "code": "DROP_ZERO_TENS_SYMBOL",
+          "mode_id": "SYMBOL_ZERO_TENS",
+          "rule_js": "Number(student.value) === params.hundreds * 10 + params.ones",
+          "feedback_vi": "Không có hình vuông nào nghĩa là hàng chục bằng 0, em phải viết chữ số 0 ở giữa hàng trăm và hàng đơn vị nhé."
+        },
+        {
+          "code": "COUNT_SYMBOLS_LITERALLY",
+          "rule_js": "Number(student.value) === params.hundreds + params.tens + params.ones",
+          "feedback_vi": "Mỗi loại hình đại diện cho một hàng (trăm, chục, đơn vị) chứ không đếm gộp tổng số hình em nhé."
+        },
+        {
+          "code": "SWAPPED_TENS_ONES_SYMBOL_3D",
+          "mode_id": "SYMBOL_FULL_3D",
+          "rule_js": "Number(student.value) === params.hundreds * 100 + params.ones * 10 + params.tens",
+          "feedback_vi": "Hình vuông chỉ hàng chục (đứng giữa), còn hình tròn chỉ hàng đơn vị (đứng cuối) em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_06",
+      "name": "Hoàn thành bảng cấu tạo số đa cột (Trăm | Chục | Đơn vị | Viết số | Đọc số)",
+      "level": "LV2",
+      "pedagogy_goal": "Tổng hợp kỹ năng phân tích hàng, viết số và ghép cách đọc chuẩn trong bảng cấu tạo số nhiều cột",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PLACE_VALUE_BOARD"
+      },
+      "prompt_template": "Hoàn thành các ô trống trong bảng cấu tạo số dưới đây:",
+      "example_mode_id": "BOARD_PV1000",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PLACE_VALUE_BOARD",
+        "variantId": "D01_06",
+        "prompt": "Điền chữ số, viết số và ghép cách đọc thích hợp vào các ô trống trong bảng:",
+        "data": {
+          "mode": "BOARD_PV1000",
+          "columns": [
+            "HUNDREDS",
+            "TENS",
+            "ONES",
+            "NUMBER",
+            "WORDS_VI"
+          ],
+          "wordChips": [
+            "tám",
+            "trăm",
+            "linh",
+            "ba",
+            "mười",
+            "mươi",
+            "sáu"
+          ],
+          "rows": [
+            {
+              "rowId": "r0",
+              "HUNDREDS": {
+                "value": 5,
+                "editable": false
+              },
+              "TENS": {
+                "value": 6,
+                "editable": false
+              },
+              "ONES": {
+                "value": 0,
+                "editable": false
+              },
+              "NUMBER": {
+                "id": "r0_num",
+                "editable": true
+              },
+              "WORDS_VI": {
+                "value": "năm trăm sáu mươi",
+                "editable": false
+              }
+            },
+            {
+              "rowId": "r1",
+              "HUNDREDS": {
+                "id": "r1_h",
+                "editable": true
+              },
+              "TENS": {
+                "id": "r1_t",
+                "editable": true
+              },
+              "ONES": {
+                "id": "r1_o",
+                "editable": true
+              },
+              "NUMBER": {
+                "value": 803,
+                "editable": false
+              },
+              "WORDS_VI": {
+                "id": "r1_w",
+                "editable": true,
+                "inputMode": "word_chips"
+              }
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "r0_num:560,r1_h:8,r1_o:3,r1_t:0,r1_w:tám trăm linh ba",
+        "solution_prompt_template": "Hàng 1 gồm 5 trăm, 6 chục, 0 đơn vị viết là 560. Hàng 2 số 803 gồm 8 trăm, 0 chục, 3 đơn vị, đọc là tám trăm linh ba."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "BOARD_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "r0_t": {
+                "min": 1,
+                "max": 9
+              },
+              "r0_o": {
+                "min": 0,
+                "max": 9
+              },
+              "r1_t": {
+                "min": 1,
+                "max": 9
+              },
+              "r1_o": {
+                "min": 1,
+                "max": 9
+              },
+              "r1_num": {
+                "min": 11,
+                "max": 99,
+                "derived": "r1_t * 10 + r1_o"
+              }
+            },
+            "prompt_template": "Hoàn thành các ô trống trong bảng cấu tạo số hai chữ số (dòng 1 gồm {r0_t} chục, {r0_o} đơn vị; dòng 2 cho số {r1_num}):",
+            "answer_formula": "'r0_num:' + (params.r0_t * 10 + params.r0_o) + ',r1_o:' + params.r1_o + ',r1_t:' + params.r1_t"
+          },
+          {
+            "mode_id": "BOARD_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "r0_h": {
+                "min": 1,
+                "max": 9
+              },
+              "r0_t": {
+                "min": 1,
+                "max": 9
+              },
+              "r0_o": 0,
+              "r1_h": {
+                "min": 1,
+                "max": 9
+              },
+              "r1_t": 0,
+              "r1_o": {
+                "min": 1,
+                "max": 9
+              },
+              "r1_num": {
+                "min": 101,
+                "max": 909,
+                "derived": "r1_h * 100 + r1_t * 10 + r1_o"
+              }
+            },
+            "prompt_template": "Hoàn thành các ô trống trong bảng cấu tạo số ba chữ số (dòng 1 gồm {r0_h} trăm, {r0_t} chục, {r0_o} đơn vị; dòng 2 cho số {r1_num}):",
+            "answer_formula": "'r0_num:' + (params.r0_h * 100 + params.r0_t * 10 + params.r0_o) + ',r1_h:' + params.r1_h + ',r1_o:' + params.r1_o + ',r1_t:' + params.r1_t + ',r1_w:' + solution.r1_words_vi"
+          }
+        ],
+        "constraints": [
+          "params.r1_t !== params.r1_o",
+          "mode === 'BOARD_PV100' ? params.r1_num === params.r1_t * 10 + params.r1_o : params.r1_num === params.r1_h * 100 + params.r1_t * 10 + params.r1_o"
+        ],
+        "solver_spec": {
+          "type": "PLACE_VALUE_BOARD_KNTT_SPELLER",
+          "steps": [
+            "Với BOARD_PV100: ghép r0_num = r0_t * 10 + r0_o, kiểm tra r1_t !== r1_o và xuất ROW_MAP theo thứ tự khóa r0_num, r1_o, r1_t",
+            "Với BOARD_PV1000: ghép r0_num = r0_h * 100 + r0_t * 10 + r0_o và sinh cách đọc chuẩn tiếng Việt KNTT (solution.r1_words_vi) cho số r1_num (áp dụng quy tắc linh, mốt, lăm, mười/mươi, tư)",
+            "Xuất ROW_MAP đã sắp xếp theo bảng chữ cái r0_num, r1_h, r1_o, r1_t, r1_w"
+          ],
+          "invariant": "params.r1_t !== params.r1_o && vi_spelling_follows_kntt_canonical === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DROP_TRAILING_ZERO_IN_BOARD",
+          "mode_id": "BOARD_PV1000",
+          "rule_js": "Number(student.map.r0_num) === params.r0_h * 10 + params.r0_t",
+          "feedback_vi": "Cột đơn vị bằng 0 nhưng khi viết số 3 chữ số vẫn phải ghi chữ số 0 ở tận cùng nhé."
+        },
+        {
+          "code": "TENS_ONES_SWAPPED_IN_BOARD",
+          "mode_id": "BOARD_PV1000",
+          "rule_js": "Number(student.map.r1_t) === params.r1_o && Number(student.map.r1_o) === params.r1_t",
+          "feedback_vi": "Em bị đổi chỗ cột Chục và cột Đơn vị rồi. Từ trái sang phải là Trăm -> Chục -> Đơn vị nhé."
+        },
+        {
+          "code": "TENS_ONES_SWAPPED_PV100",
+          "mode_id": "BOARD_PV100",
+          "rule_js": "Number(student.map.r1_t) === params.r1_o && Number(student.map.r1_o) === params.r1_t",
+          "feedback_vi": "Chữ số bên trái là hàng chục, chữ số bên phải là hàng đơn vị em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_07",
+      "name": "Xác định giá trị chữ số theo vị trí hàng & nhận diện số theo mô tả cấu tạo",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt rõ tên chữ số và giá trị theo vị trí hàng (hàng trăm, hàng chục, hàng đơn vị)",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Xác định đúng giá trị theo vị trí hàng và chọn đáp án:",
+      "example_mode_id": "DIGIT_PLACE_VALUE",
+      "public_payload_example": {
+        "prompt": "Trong số 249, chữ số 4 có giá trị là bao nhiêu?",
+        "options": [
+          {
+            "id": "A",
+            "label": "4",
+            "val": 4
+          },
+          {
+            "id": "B",
+            "label": "40",
+            "val": 40
+          },
+          {
+            "id": "C",
+            "label": "400",
+            "val": 400
+          },
+          {
+            "id": "D",
+            "label": "24",
+            "val": 24
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Số 249 gồm 2 trăm, 4 chục và 9 đơn vị nên chữ số 4 ở hàng chục có giá trị là 40."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DIGIT_PLACE_VALUE",
+            "semester_lock": "HK2",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "target_digit": {
+                "min": 1,
+                "max": 9
+              },
+              "place_multiplier": [
+                10,
+                100
+              ],
+              "wrong_multiplier": [
+                100,
+                10
+              ],
+              "target_num": {
+                "min": 123,
+                "max": 987,
+                "derived": "hundreds * 100 + tens * 10 + ones"
+              }
+            },
+            "prompt_template": "Trong số {target_num}, chữ số {target_digit} có giá trị là bao nhiêu?",
+            "answer_formula": "params.target_digit * params.place_multiplier"
+          },
+          {
+            "mode_id": "IDENTIFY_BY_STRUCTURE",
+            "semester_lock": "HK2",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              }
+            },
+            "prompt_template": "Số nào dưới đây gồm {hundreds} trăm, {tens} chục và {ones} đơn vị?",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones"
+          }
+        ],
+        "constraints": [
+          "params.hundreds !== params.tens && params.tens !== params.ones && params.hundreds !== params.ones",
+          "mode !== 'DIGIT_PLACE_VALUE' || (params.target_num === params.hundreds * 100 + params.tens * 10 + params.ones && params.wrong_multiplier !== params.place_multiplier && (params.place_multiplier === 10 ? params.target_digit === params.tens : params.target_digit === params.hundreds))"
+        ],
+        "distractor_rules": [
+          "Đưa giá trị mặt của chữ số (VD 4) và sai bậc hàng (VD 400) làm phương án nhiễu"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "FACE_VALUE_INSTEAD_OF_PLACE",
+          "mode_id": "DIGIT_PLACE_VALUE",
+          "rule_js": "Number(student.selected_value) === params.target_digit",
+          "distractor_formula": "params.target_digit",
+          "feedback_vi": "Em mới nêu tên chữ số thôi. Hãy xem chữ số đó đứng ở hàng chục (× 10) hay hàng trăm (× 100) để tìm đúng giá trị nhé."
+        },
+        {
+          "code": "WRONG_PLACE_POWER",
+          "mode_id": "DIGIT_PLACE_VALUE",
+          "rule_js": "Number(student.selected_value) === params.target_digit * params.wrong_multiplier",
+          "distractor_formula": "params.target_digit * params.wrong_multiplier",
+          "feedback_vi": "Em nhầm vị trí giữa hàng chục và hàng trăm rồi. Từ trái sang phải là: trăm – chục – đơn vị nhé."
+        },
+        {
+          "code": "SWAPPED_TENS_ONES_IDENTIFY",
+          "mode_id": "IDENTIFY_BY_STRUCTURE",
+          "rule_js": "Number(student.selected_value) === params.hundreds * 100 + params.ones * 10 + params.tens",
+          "distractor_formula": "params.hundreds * 100 + params.ones * 10 + params.tens",
+          "feedback_vi": "Em nhớ đặt chữ số hàng chục ở giữa và chữ số hàng đơn vị ở ngoài cùng bên phải nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_08",
+      "name": "Nhận diện & phân loại số đặc biệt theo cấu tạo (tròn trăm, tròn chục không tròn trăm, khuyết chục)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân biệt số tròn trăm, số tròn chục không phải tròn trăm và số khuyết hàng chục theo quy ước phân loại tường minh",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D6",
+        "question_type": "drag_sort"
+      },
+      "prompt_template": "Kéo thả mỗi số vào đúng nhóm phân loại theo quy ước:",
+      "example_mode_id": "ROUND_HUNDRED_VS_TEN",
+      "public_payload_example": {
+        "prompt": "Xếp các số 200, 340, 500, 670, 810 vào hai nhóm (quy ước: ưu tiên xếp số tròn trăm vào nhóm riêng trước, các số còn lại có tận cùng 0 vào nhóm số tròn chục không phải tròn trăm):",
+        "buckets": [
+          {
+            "id": "ROUND_HUNDRED",
+            "label": "Số tròn trăm"
+          },
+          {
+            "id": "ROUND_TEN_ONLY",
+            "label": "Số tròn chục (không phải tròn trăm)"
+          }
+        ],
+        "items": [
+          {
+            "id": "n1",
+            "label": "200"
+          },
+          {
+            "id": "n2",
+            "label": "340"
+          },
+          {
+            "id": "n3",
+            "label": "500"
+          },
+          {
+            "id": "n4",
+            "label": "670"
+          },
+          {
+            "id": "n5",
+            "label": "810"
+          }
+        ],
+        "mode": "CATEGORY_BUCKETS"
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "n1:ROUND_HUNDRED,n2:ROUND_TEN_ONLY,n3:ROUND_HUNDRED,n4:ROUND_TEN_ONLY,n5:ROUND_TEN_ONLY",
+        "solution_prompt_template": "200 và 500 có hai chữ số 0 ở cuối nên là số tròn trăm; 340, 670 và 810 chỉ có một chữ số 0 ở hàng đơn vị nên thuộc nhóm số tròn chục không phải tròn trăm."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "ROUND_HUNDRED_VS_TEN",
+            "params": {
+              "item_count": 5,
+              "hundred_item_1": "n1",
+              "hundred_item_2": "n3",
+              "ten_only_item_1": "n2"
+            },
+            "prompt_template": "Phân loại {item_count} số vào hai nhóm (quy ước ưu tiên xếp số tròn trăm vào nhóm riêng trước):",
+            "answer_formula": "solution.bucket_map_str"
+          },
+          {
+            "mode_id": "ZERO_TENS_VS_ZERO_ONES",
+            "params": {
+              "item_count": 4,
+              "zero_tens_item": "n1",
+              "zero_ones_item": "n2"
+            },
+            "prompt_template": "Phân loại {item_count} số thành nhóm có chữ số hàng chục bằng 0 và nhóm có chữ số hàng đơn vị bằng 0:",
+            "answer_formula": "solution.bucket_map_str"
+          }
+        ],
+        "constraints": [
+          "params.item_count >= 4 && params.item_count <= 6"
+        ],
+        "solver_spec": {
+          "type": "SPECIAL_NUMBER_BUCKET_CLASSIFIER",
+          "steps": [
+            "Với ROUND_HUNDRED_VS_TEN: sinh item_count số (tối thiểu 2 số tròn trăm và 2 số tròn chục không tròn trăm), áp dụng quy ước ưu tiên xếp số tròn trăm vào ROUND_HUNDRED trước rồi các số tròn chục còn lại vào ROUND_TEN_ONLY",
+            "Với ZERO_TENS_VS_ZERO_ONES: sinh item_count số (tối thiểu 2 số hàng chục bằng 0 và 2 số hàng đơn vị bằng 0, không sinh số tròn trăm) để phân nhóm không nhập nhằng",
+            "Xuất bản đồ đáp án ROW_MAP đã sắp xếp vào solution.bucket_map_str"
+          ],
+          "invariant": "every_bucket_has_at_least_two_items === true && explicit_round_class_convention_in_prompt === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ROUND_CLASS_OVERLAP_CONFUSION",
+          "mode_id": "ROUND_HUNDRED_VS_TEN",
+          "rule_js": "student.map[params.hundred_item_1] === 'ROUND_TEN_ONLY' || student.map[params.hundred_item_2] === 'ROUND_TEN_ONLY'",
+          "feedback_vi": "Số có hai chữ số 0 ở tận cùng phải ưu tiên xếp vào nhóm số tròn trăm trước theo đúng quy ước đề bài nhé."
+        },
+        {
+          "code": "MISCLASSIFIED_TEN_AS_HUNDRED",
+          "mode_id": "ROUND_HUNDRED_VS_TEN",
+          "rule_js": "student.map[params.ten_only_item_1] === 'ROUND_HUNDRED'",
+          "feedback_vi": "Số tròn trăm phải có cả hàng chục và hàng đơn vị đều bằng 0 em nhé."
+        },
+        {
+          "code": "ZERO_POSITION_SWAPPED",
+          "mode_id": "ZERO_TENS_VS_ZERO_ONES",
+          "rule_js": "student.map[params.zero_tens_item] === 'ZERO_ONES' || student.map[params.zero_ones_item] === 'ZERO_TENS'",
+          "feedback_vi": "Quan sát vị trí chữ số 0: ở giữa là hàng chục bằng 0, ở ngoài cùng bên phải là hàng đơn vị bằng 0."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_09",
+      "name": "Quy đổi bài toán thực tế theo cấu trúc đóng gói thập phân (100 – 10 – 1)",
+      "level": "LV3",
+      "pedagogy_goal": "Vận dụng cấu tạo số ba chữ số để đóng gói đồ vật theo các bó 100, túi 10 và vật lẻ theo hai chiều",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "PACKAGING_SCENE"
+      },
+      "prompt_template": "Quan sát tình huống đóng gói theo nhóm 100 và 10 rồi điền số thích hợp:",
+      "example_mode_id": "TOTAL_TO_PACKAGES",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "PACKAGING_SCENE",
+        "variantId": "D01_09",
+        "prompt": "Rô-bốt cất 317 đồng vàng vào các hòm (mỗi hòm 100 đồng) và túi (mỗi túi 10 đồng). Cần mấy hòm, mấy túi và mấy đồng vàng lẻ bên ngoài?",
+        "data": {
+          "mode": "TOTAL_TO_PACKAGES",
+          "totalValue": 317,
+          "unit100Label": "hòm (100 đồng)",
+          "unit10Label": "túi (10 đồng)",
+          "unit1Label": "đồng vàng lẻ",
+          "blanks": [
+            {
+              "id": "c100",
+              "label": "Số hòm"
+            },
+            {
+              "id": "c10",
+              "label": "Số túi"
+            },
+            {
+              "id": "c1",
+              "label": "Số đồng vàng lẻ"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "c1:7,c10:1,c100:3",
+        "solution_prompt_template": "Số 317 gồm 3 trăm, 1 chục và 7 đơn vị nên cần 3 hòm (100 đồng), 1 túi (10 đồng) và 7 đồng vàng lẻ bên ngoài."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "TOTAL_TO_PACKAGES",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              },
+              "total_value": {
+                "min": 100,
+                "max": 999,
+                "derived": "hundreds * 100 + tens * 10 + ones"
+              }
+            },
+            "prompt_template": "Rô-bốt cất {total_value} đồng vàng vào các hòm (mỗi hòm 100 đồng) và túi (mỗi túi 10 đồng). Tìm số hòm, số túi và số đồng vàng lẻ bên ngoài:",
+            "answer_formula": "'c1:' + params.ones + ',c10:' + params.tens + ',c100:' + params.hundreds"
+          },
+          {
+            "mode_id": "PACKAGES_TO_TOTAL",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 0,
+                "max": 9
+              },
+              "ones": {
+                "min": 0,
+                "max": 9
+              }
+            },
+            "prompt_template": "Sóc nhặt được {hundreds} giỏ (mỗi giỏ 100 hạt dẻ), {tens} túi (mỗi túi 10 hạt dẻ) và {ones} hạt dẻ lẻ. Hỏi Sóc có tất cả bao nhiêu hạt dẻ?",
+            "answer_formula": "'total:' + (params.hundreds * 100 + params.tens * 10 + params.ones)"
+          }
+        ],
+        "constraints": [
+          "params.hundreds >= 1 && params.hundreds <= 9",
+          "params.tens !== params.ones",
+          "mode !== 'TOTAL_TO_PACKAGES' || params.total_value === params.hundreds * 100 + params.tens * 10 + params.ones"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "PACKAGING_SWAPPED_TENS_ONES",
+          "mode_id": "TOTAL_TO_PACKAGES",
+          "rule_js": "Number(student.map.c10) === params.ones && Number(student.map.c1) === params.tens",
+          "feedback_vi": "Số túi (10 đồng) là chữ số hàng chục, còn số đồng vàng lẻ bên ngoài là chữ số hàng đơn vị nhé."
+        },
+        {
+          "code": "PACKAGING_SWAPPED_HUNDREDS_TENS",
+          "mode_id": "TOTAL_TO_PACKAGES",
+          "rule_js": "Number(student.map.c100) === params.tens && Number(student.map.c10) === params.hundreds",
+          "feedback_vi": "Mỗi hòm đựng 100 đồng ứng với hàng trăm, còn mỗi túi 10 đồng ứng với hàng chục em nhé."
+        },
+        {
+          "code": "PACKAGING_COUNT_SUM_LITERALLY",
+          "mode_id": "PACKAGES_TO_TOTAL",
+          "rule_js": "Number(student.map.total) === params.hundreds + params.tens + params.ones",
+          "feedback_vi": "1 giỏ có 100 hạt dẻ và 1 túi có 10 hạt dẻ chứ không phải mỗi thứ 1 hạt đâu nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_10",
+      "name": "Mê cung truy tìm đường đi theo chuỗi chỉ dẫn cấu tạo số",
+      "level": "LV3",
+      "pedagogy_goal": "Tổng hợp đọc cấu tạo số, nhận diện số tròn trăm và số khuyết hàng qua nhiều chặng ra quyết định liên tiếp",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "CLUE_MAZE_STEPPER"
+      },
+      "prompt_template": "Tìm đường đi đúng bằng cách chọn số phù hợp với chỉ dẫn ở mỗi chặng:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "CLUE_MAZE_STEPPER",
+        "variantId": "D01_10",
+        "prompt": "Giúp chú chuột đến miếng pho mát bằng cách lần lượt chọn đúng ô số ở từng chặng:",
+        "data": {
+          "startLabel": "Chú chuột",
+          "goalLabel": "Miếng pho mát",
+          "stages": [
+            {
+              "stageId": "S1",
+              "clue": "Số gồm 5 trăm, 4 chục và 0 đơn vị",
+              "choices": [
+                {
+                  "id": "540",
+                  "label": "540"
+                },
+                {
+                  "id": "504",
+                  "label": "504"
+                }
+              ]
+            },
+            {
+              "stageId": "S2",
+              "clue": "Số tròn trăm",
+              "choices": [
+                {
+                  "id": "700",
+                  "label": "700"
+                },
+                {
+                  "id": "710",
+                  "label": "710"
+                }
+              ]
+            },
+            {
+              "stageId": "S3",
+              "clue": "Số gồm 8 trăm, 0 chục và 9 đơn vị",
+              "choices": [
+                {
+                  "id": "809",
+                  "label": "809"
+                },
+                {
+                  "id": "890",
+                  "label": "890"
+                }
+              ]
+            }
+          ],
+          "mode": "STAGE_LIST"
+        }
+      },
+      "grading_spec": {
+        "primitive": "ORDERED_SEQ",
+        "answer_example": "540,700,809",
+        "solution_prompt_template": "Chặng 1 chọn 540 (5 trăm, 4 chục, 0 đơn vị); chặng 2 chọn 700 (số tròn trăm); chặng 3 chọn 809 (8 trăm, 0 chục, 9 đơn vị)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "params": {
+          "s1_ans": {
+            "min": 110,
+            "max": 990
+          },
+          "s1_trap": {
+            "min": 101,
+            "max": 909
+          },
+          "s2_ans": [
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900
+          ],
+          "s2_trap": {
+            "min": 110,
+            "max": 990
+          },
+          "s3_ans": {
+            "min": 101,
+            "max": 909
+          },
+          "s3_trap": {
+            "min": 110,
+            "max": 990
+          }
+        },
+        "constraints": [
+          "params.s1_ans !== params.s1_trap",
+          "params.s2_ans % 100 === 0 && params.s2_trap % 100 !== 0",
+          "params.s3_ans !== params.s3_trap"
+        ],
+        "solver_spec": {
+          "type": "UNIQUE_STAGE_PATH_VERIFIER",
+          "steps": [
+            "Ở mỗi tầng sinh đúng 1 chỉ dẫn cấu tạo số và 1 nghiệm đúng duy nhất cùng 1 phương án nhiễu đổi vị trí chữ số 0",
+            "Kiểm tra tại mỗi tầng chỉ có đúng 1 giá trị trong choices[] thỏa mãn chỉ dẫn",
+            "Xáo trộn vị trí hiển thị các choices trong từng tầng và ghép dãy nghiệm theo đúng thứ tự S1 -> S2 -> S3"
+          ],
+          "invariant": "unique_valid_path_count === 1 && stages.length >= 3"
+        },
+        "distractor_rules": [
+          "Đảo vị trí chữ số 0 giữa hàng chục và hàng đơn vị ở chặng 1 và chặng 3 (540 vs 504; 809 vs 890)",
+          "Dùng số tròn chục không tròn trăm làm nhiễu cho chỉ dẫn số tròn trăm ở chặng 2 (700 vs 710)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "MAZE_SWAPPED_TENS_ONES",
+          "rule_js": "Number(student.seq[0]) === params.s1_trap || Number(student.seq[2]) === params.s3_trap",
+          "feedback_vi": "Kiểm tra kỹ vị trí chữ số 0: có 0 đơn vị thì chữ số 0 đứng ở cuối, còn có 0 chục thì chữ số 0 đứng ở giữa nhé."
+        },
+        {
+          "code": "MAZE_CONFUSED_ROUND_HUNDRED",
+          "rule_js": "Number(student.seq[1]) === params.s2_trap",
+          "feedback_vi": "Số tròn trăm phải có hai chữ số 0 ở tận cùng, không phải số tròn chục có hàng chục khác 0 nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_11",
+      "name": "Viết số thành tổng khai triển các hàng (đủ hàng & khuyết hàng, lược bỏ hàng 0)",
+      "level": "LV2",
+      "pedagogy_goal": "Phân tích số 2–3 chữ số thành tổng giá trị các hàng theo chuẩn SGK KNTT và lược bỏ hàng có chữ số 0",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "EXPANDED_BUILDER"
+      },
+      "prompt_template": "Viết mỗi số sau thành tổng các hàng rút gọn:",
+      "example_mode_id": "EXPAND_PV1000",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "EXPANDED_BUILDER",
+        "variantId": "D01_11",
+        "prompt": "Viết các số 139, 360 và 607 thành tổng các trăm, chục, đơn vị (lược bỏ hàng có chữ số 0):",
+        "data": {
+          "mode": "EXPAND_SLOTS",
+          "items": [
+            {
+              "id": "a",
+              "number": 139,
+              "slotCount": 3
+            },
+            {
+              "id": "b",
+              "number": 360,
+              "slotCount": 2
+            },
+            {
+              "id": "c",
+              "number": 607,
+              "slotCount": 2
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "a:100+30+9,b:300+60,c:600+7",
+        "solution_prompt_template": "139 = 100 + 30 + 9; 360 = 300 + 60 (lược bỏ 0 đơn vị); 607 = 600 + 7 (lược bỏ 0 chục)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EXPAND_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "a_t": {
+                "min": 1,
+                "max": 9
+              },
+              "a_o": {
+                "min": 1,
+                "max": 9
+              },
+              "b_t": {
+                "min": 1,
+                "max": 9
+              },
+              "b_o": {
+                "min": 1,
+                "max": 9
+              },
+              "a_num": {
+                "min": 11,
+                "max": 99,
+                "derived": "a_t * 10 + a_o"
+              },
+              "b_num": {
+                "min": 11,
+                "max": 99,
+                "derived": "b_t * 10 + b_o"
+              }
+            },
+            "prompt_template": "Viết các số {a_num} và {b_num} thành tổng các chục và đơn vị:",
+            "answer_formula": "'a:' + (params.a_t * 10) + '+' + params.a_o + ',b:' + (params.b_t * 10) + '+' + params.b_o"
+          },
+          {
+            "mode_id": "EXPAND_PV1000",
+            "semester_lock": "HK2",
+            "params": {
+              "a_h": {
+                "min": 1,
+                "max": 9
+              },
+              "a_t": {
+                "min": 1,
+                "max": 9
+              },
+              "a_o": {
+                "min": 1,
+                "max": 9
+              },
+              "b_h": {
+                "min": 1,
+                "max": 9
+              },
+              "b_t": {
+                "min": 1,
+                "max": 9
+              },
+              "c_h": {
+                "min": 1,
+                "max": 9
+              },
+              "c_o": {
+                "min": 1,
+                "max": 9
+              },
+              "a_num": {
+                "min": 111,
+                "max": 999,
+                "derived": "a_h * 100 + a_t * 10 + a_o"
+              },
+              "b_num": {
+                "min": 110,
+                "max": 990,
+                "derived": "b_h * 100 + b_t * 10"
+              },
+              "c_num": {
+                "min": 101,
+                "max": 909,
+                "derived": "c_h * 100 + c_o"
+              }
+            },
+            "prompt_template": "Viết các số {a_num}, {b_num} và {c_num} thành tổng các trăm, chục, đơn vị (lược bỏ hàng có chữ số 0):",
+            "answer_formula": "'a:' + (params.a_h * 100) + '+' + (params.a_t * 10) + '+' + params.a_o + ',b:' + (params.b_h * 100) + '+' + (params.b_t * 10) + ',c:' + (params.c_h * 100) + '+' + params.c_o"
+          }
+        ],
+        "constraints": [
+          "mode === 'EXPAND_PV100' ? (params.a_num === params.a_t * 10 + params.a_o && params.b_num === params.b_t * 10 + params.b_o && params.a_num !== params.b_num) : (params.a_num === params.a_h * 100 + params.a_t * 10 + params.a_o && params.b_num === params.b_h * 100 + params.b_t * 10 && params.c_num === params.c_h * 100 + params.c_o)"
+        ],
+        "solver_spec": {
+          "type": "EXPANDED_FORM_BUILDER",
+          "steps": [
+            "Khai triển mỗi số thành tổng các hàng trăm, chục, đơn vị có chữ số khác 0",
+            "Lược bỏ hoàn toàn mọi số hạng bằng 0 và không sinh số tròn trăm đứng một mình ở dạng tổng"
+          ],
+          "invariant": "no_redundant_zero_term_in_answer === true && no_pure_round_hundred_alone === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "REDUNDANT_PLUS_ZERO_EXPAND",
+          "mode_id": "EXPAND_PV1000",
+          "rule_js": "/\\+\\s*0(?:\\D|$)/.test(String(student.map.b || '')) || /\\+\\s*0(?:\\D|$)/.test(String(student.map.c || ''))",
+          "feedback_vi": "Khi viết số khuyết hàng thành tổng, em lược bỏ hẳn số hạng bằng 0 theo đúng mẫu SGK nhé."
+        },
+        {
+          "code": "FACE_VALUE_IN_EXPAND",
+          "mode_id": "EXPAND_PV1000",
+          "rule_js": "String(student.map.c || '').replace(/\\s+/g, '') === String(params.c_h) + '+' + String(params.c_o) || String(student.map.c || '').replace(/\\s+/g, '') === String(params.c_h * 10) + '+' + String(params.c_o)",
+          "feedback_vi": "Chữ số ở hàng trăm có giá trị tính bằng trăm (như 6 trăm = 600), không phải 6 hay 60 nhé."
+        },
+        {
+          "code": "FACE_VALUE_IN_EXPAND_PV100",
+          "mode_id": "EXPAND_PV100",
+          "rule_js": "String(student.map.a || '').replace(/\\s+/g, '') === String(params.a_t) + '+' + String(params.a_o)",
+          "feedback_vi": "Chữ số ở hàng chục có giá trị bằng số chục (như 8 chục = 80), em nhớ viết đủ số 0 ở hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_12",
+      "name": "Gộp tổng khai triển thành số (đặc trị bẫy khuyết chục / khuyết đơn vị)",
+      "level": "LV2",
+      "pedagogy_goal": "Ghép nhanh tổng khai triển thành số ba chữ số và tránh lỗi rơi chữ số 0 hoặc đẩy hàng đơn vị lên hàng chục",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "EXPANDED_BUILDER"
+      },
+      "prompt_template": "Ghép tổng các hàng thành số thích hợp:",
+      "example_mode_id": "COMPOSE_ZERO_TENS_TRAP",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "EXPANDED_BUILDER",
+        "variantId": "D01_12",
+        "prompt": "Tính nhẩm và viết số ứng với tổng sau: 400 + 8 = ?",
+        "data": {
+          "mode": "COMPOSE_SUM",
+          "terms": [
+            400,
+            8
+          ],
+          "blanks": [
+            {
+              "id": "num",
+              "label": "Số tạo thành"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "408",
+        "solution_prompt_template": "400 là 4 trăm, không có số chục là 0 chục, thêm 8 đơn vị nên 400 + 8 = 408."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "hundreds_val": {
+                "min": 100,
+                "max": 900,
+                "derived": "hundreds * 100"
+              }
+            },
+            "prompt_template": "Tính nhẩm và viết số ứng với tổng sau: {hundreds_val} + {ones} = ?",
+            "answer_formula": "params.hundreds * 100 + params.ones"
+          },
+          {
+            "mode_id": "COMPOSE_FULL",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "tens": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "hundreds_val": {
+                "min": 100,
+                "max": 900,
+                "derived": "hundreds * 100"
+              },
+              "tens_val": {
+                "min": 10,
+                "max": 90,
+                "derived": "tens * 10"
+              }
+            },
+            "prompt_template": "Tính nhẩm và viết số ứng với tổng sau: {hundreds_val} + {tens_val} + {ones} = ?",
+            "answer_formula": "params.hundreds * 100 + params.tens * 10 + params.ones"
+          }
+        ],
+        "constraints": [
+          "params.hundreds >= 1 && params.hundreds <= 9 && params.hundreds_val === params.hundreds * 100",
+          "mode !== 'COMPOSE_FULL' || (params.tens_val === params.tens * 10 && params.tens !== params.ones)"
+        ],
+        "solver_spec": {
+          "type": "EXPANDED_SUM_COMPOSER",
+          "steps": [
+            "Gộp tổng khai triển các hàng trăm, chục (nếu có) và đơn vị thành số có ba chữ số",
+            "Đảm bảo hàng chục khuyết được giữ chỗ bằng chữ số 0"
+          ],
+          "invariant": "solution.answer >= 101 && solution.answer <= 999"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "DROP_ZERO_ON_COMPOSE",
+          "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+          "rule_js": "Number(student.value) === params.hundreds * 10 + params.ones",
+          "feedback_vi": "Tổng có hàng trăm và hàng đơn vị nhưng không có hàng chục, em nhớ viết chữ số 0 ở hàng chục để đủ 3 chữ số nhé."
+        },
+        {
+          "code": "ZERO_COLLAPSE_SHIFT_TENS",
+          "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+          "rule_js": "Number(student.value) === params.hundreds * 100 + params.ones * 10",
+          "feedback_vi": "Số hạng thứ hai là chữ số hàng đơn vị (chỉ có 1 chữ số), không phải hàng chục em nhé."
+        },
+        {
+          "code": "COMPOSE_SWAPPED_TENS_ONES",
+          "mode_id": "COMPOSE_FULL",
+          "rule_js": "Number(student.value) === params.hundreds * 100 + params.ones * 10 + params.tens",
+          "feedback_vi": "Em đặt đúng vị trí chữ số hàng chục ở giữa và chữ số hàng đơn vị ở cuối nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_13",
+      "name": "Tìm thành phần hàng bị khuyết trong tổng khai triển & So sánh tổng khai triển với số",
+      "level": "LV3",
+      "pedagogy_goal": "Điền đúng giá trị hàng bị khuyết và gộp tổng khai triển trước khi so sánh với số có ba chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "EXPANDED_BUILDER"
+      },
+      "prompt_template": "Hoàn thành hoặc so sánh biểu thức khai triển theo cấu tạo số:",
+      "example_mode_id": "COMPARE_SUM_VS_NUM",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "EXPANDED_BUILDER",
+        "variantId": "D01_13",
+        "prompt": "Chọn dấu >, < hoặc = thích hợp điền vào chỗ chấm: 600 + 7 ... 670",
+        "data": {
+          "mode": "COMPARE_SUM",
+          "leftExpr": "600 + 7",
+          "rightExpr": "670",
+          "choices": [
+            "<",
+            ">",
+            "="
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "<",
+        "solution_prompt_template": "Ta có 600 + 7 = 607. Vì 607 < 670 nên điền dấu <."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "COMPARE_SUM_VS_NUM",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "rhs_tens": {
+                "min": 0,
+                "max": 9
+              },
+              "hundreds_val": {
+                "min": 100,
+                "max": 900,
+                "derived": "hundreds * 100"
+              },
+              "rhs_num": {
+                "min": 100,
+                "max": 999,
+                "derived": "hundreds * 100 + rhs_tens * 10 + rhs_ones"
+              },
+              "rhs_ones": {
+                "min": 0,
+                "max": 9
+              }
+            },
+            "prompt_template": "Điền dấu >, < hoặc = thích hợp vào chỗ chấm: {hundreds_val} + {ones} ... {rhs_num}",
+            "answer_formula": "(params.hundreds * 100 + params.ones) < params.rhs_num ? '<' : ((params.hundreds * 100 + params.ones) > params.rhs_num ? '>' : '=')"
+          },
+          {
+            "mode_id": "FILL_MISSING_TERM",
+            "params": {
+              "hundreds": {
+                "min": 1,
+                "max": 9
+              },
+              "missing_digit": {
+                "min": 1,
+                "max": 9
+              },
+              "ones": {
+                "min": 1,
+                "max": 9
+              },
+              "target_num": {
+                "min": 111,
+                "max": 999,
+                "derived": "hundreds * 100 + missing_digit * 10 + ones"
+              },
+              "hundreds_val": {
+                "min": 100,
+                "max": 900,
+                "derived": "hundreds * 100"
+              }
+            },
+            "prompt_template": "Điền số thích hợp vào ô trống: {target_num} = {hundreds_val} + ? + {ones}",
+            "answer_formula": "params.missing_digit * 10"
+          }
+        ],
+        "constraints": [
+          "params.hundreds_val === params.hundreds * 100",
+          "mode === 'COMPARE_SUM_VS_NUM' ? (params.rhs_num === params.hundreds * 100 + params.rhs_tens * 10 + params.rhs_ones && ((params.rhs_tens === params.ones && params.rhs_ones === 0) || (params.rhs_tens === 0 && params.rhs_ones === params.ones) || (params.rhs_tens === 0 && params.rhs_ones < params.ones))) : (params.missing_digit >= 1 && params.missing_digit <= 9 && params.target_num === params.hundreds * 100 + params.missing_digit * 10 + params.ones)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "ZERO_COLLAPSE_COMPARE_EQUAL",
+          "mode_id": "COMPARE_SUM_VS_NUM",
+          "rule_js": "(params.hundreds * 100 + params.ones) !== params.rhs_num && String(student.value) === '='",
+          "feedback_vi": "Hãy gộp tổng thành số có ba chữ số trước khi so sánh; nhớ giữ đúng chữ số 0 ở hàng chục để không nhầm sang số tròn chục nhé."
+        },
+        {
+          "code": "ZERO_COLLAPSE_COMPARE_GT",
+          "mode_id": "COMPARE_SUM_VS_NUM",
+          "rule_js": "(params.hundreds * 100 + params.ones) < params.rhs_num && String(student.value) === '>'",
+          "feedback_vi": "Số có 0 chục luôn bé hơn số cùng hàng trăm mà có chữ số hàng chục khác 0 nhé."
+        },
+        {
+          "code": "FILL_DIGIT_NOT_PLACE_VALUE",
+          "mode_id": "FILL_MISSING_TERM",
+          "rule_js": "Number(student.value) === params.missing_digit",
+          "feedback_vi": "Trong tổng khai triển, em cần điền giá trị của hàng chục (chữ số hàng chục nhân với 10), không phải điền một chữ số đơn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_14",
+      "name": "Phân tích sự thay đổi giá trị của số khi tăng/giảm hoặc đổi chỗ chữ số theo hàng",
+      "level": "LV3",
+      "pedagogy_goal": "Hiểu ảnh hưởng của việc thay đổi chữ số ở từng hàng lên giá trị tổng thể của số có 2–3 chữ số",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Phân tích sự thay đổi của các chữ số theo hàng và chọn đáp án đúng:",
+      "example_mode_id": "DELTA_MODIFY_PLACES",
+      "public_payload_example": {
+        "prompt": "Cho số 342. Nếu tăng chữ số hàng trăm thêm 2 và giảm chữ số hàng chục đi 1 thì số mới hơn số ban đầu bao nhiêu đơn vị?",
+        "options": [
+          {
+            "id": "A",
+            "label": "190",
+            "val": 190
+          },
+          {
+            "id": "B",
+            "label": "210",
+            "val": 210
+          },
+          {
+            "id": "C",
+            "label": "19",
+            "val": 19
+          },
+          {
+            "id": "D",
+            "label": "1",
+            "val": 1
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Tăng hàng trăm thêm 2 là tăng 200, giảm hàng chục đi 1 là giảm 10. Vậy số mới hơn số ban đầu: 200 - 10 = 190 đơn vị (532 - 342 = 190)."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "DELTA_MODIFY_PLACES",
+            "semester_lock": "HK2",
+            "params": {
+              "base_num": {
+                "min": 120,
+                "max": 699
+              },
+              "dh": {
+                "min": 1,
+                "max": 3
+              },
+              "dt": {
+                "min": 1,
+                "max": 3
+              }
+            },
+            "prompt_template": "Cho số {base_num}. Nếu tăng chữ số hàng trăm thêm {dh} và giảm chữ số hàng chục đi {dt} thì số mới hơn số ban đầu bao nhiêu đơn vị?",
+            "answer_formula": "params.dh * 100 - params.dt * 10"
+          },
+          {
+            "mode_id": "DELTA_SWAP_2D",
+            "semester_lock": "HK1",
+            "params": {
+              "tens": {
+                "min": 1,
+                "max": 7
+              },
+              "ones": {
+                "min": 2,
+                "max": 9
+              },
+              "base_num": {
+                "min": 12,
+                "max": 79,
+                "derived": "tens * 10 + ones"
+              }
+            },
+            "prompt_template": "Cho số {base_num}. Nếu đổi chỗ hai chữ số của số đó thì số mới hơn số ban đầu bao nhiêu đơn vị?",
+            "answer_formula": "(params.ones * 10 + params.tens) - (params.tens * 10 + params.ones)"
+          }
+        ],
+        "constraints": [
+          "mode === 'DELTA_MODIFY_PLACES' ? (Math.floor(params.base_num / 100) + params.dh <= 9 && Math.floor((params.base_num % 100) / 10) - params.dt >= 0 && params.dh * 100 - params.dt * 10 > 0) : (params.ones > params.tens && params.base_num === params.tens * 10 + params.ones)"
+        ],
+        "distractor_rules": [
+          "Cộng thay vì trừ phần thay đổi hàng chục (dh*100 + dt*10)",
+          "Quên giá trị hàng (dh - dt hoặc dh*10 - dt)"
+        ],
+        "solver_spec": {
+          "type": "PLACE_VALUE_DELTA_CALCULATOR",
+          "steps": [
+            "Tính độ thay đổi giá trị khi tăng/giảm chữ số từng hàng hoặc đổi chỗ hai chữ số",
+            "Đảm bảo hiệu giữa số mới và số ban đầu dương và không vượt quá 900"
+          ],
+          "invariant": "solution.answer > 0 && solution.answer <= 900"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ADDED_INSTEAD_OF_SUBTRACTED_TENS",
+          "mode_id": "DELTA_MODIFY_PLACES",
+          "rule_js": "Number(student.selected_value) === params.dh * 100 + params.dt * 10",
+          "distractor_formula": "params.dh * 100 + params.dt * 10",
+          "feedback_vi": "Chữ số hàng chục bị GIẢM đi nên em phải trừ đi phần chục, không cộng thêm nhé."
+        },
+        {
+          "code": "IGNORED_PLACE_VALUE_DELTA",
+          "mode_id": "DELTA_MODIFY_PLACES",
+          "rule_js": "Number(student.selected_value) === params.dh - params.dt || Number(student.selected_value) === params.dh * 10 - params.dt",
+          "distractor_formula": "params.dh * 10 - params.dt",
+          "feedback_vi": "Tăng ở hàng trăm thì phải nhân 100 và giảm ở hàng chục thì phải nhân 10 trước khi tính độ lệch nhé."
+        },
+        {
+          "code": "SWAP_2D_WRONG_DIFF",
+          "mode_id": "DELTA_SWAP_2D",
+          "rule_js": "Number(student.selected_value) === Math.abs(params.ones - params.tens)",
+          "distractor_formula": "Math.abs(params.ones - params.tens)",
+          "feedback_vi": "Em hãy viết rõ số ban đầu và số mới sau khi đổi chỗ hai chữ số rồi tính hiệu của chúng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_15",
+      "name": "Lập tất cả các số có 2 chữ số khác nhau từ 3 thẻ chữ số (không có 0 và có thẻ 0)",
+      "level": "LV2",
+      "pedagogy_goal": "Liệt kê có hệ thống các số có hai chữ số khác nhau từ tập thẻ và nắm chắc quy tắc chữ số 0 không đứng ở hàng chục",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "DIGIT_CARD_TRAY"
+      },
+      "prompt_template": "Ghép hai thẻ số khác nhau để lập tất cả các số có hai chữ số:",
+      "example_mode_id": "CARDS_2D_WITH_ZERO",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "DIGIT_CARD_TRAY",
+        "variantId": "D01_15",
+        "prompt": "Từ ba thẻ số 3, 0, 5, hãy ghép hai thẻ để lập tất cả các số có hai chữ số khác nhau:",
+        "data": {
+          "cards": [
+            3,
+            0,
+            5
+          ],
+          "targetLength": 2,
+          "allowRepeat": false,
+          "forbidLeadingZero": true,
+          "mode": "LIST_NUMBERS"
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "30,35,50,53",
+        "solution_prompt_template": "Chọn hàng chục khác 0 (3 hoặc 5), ghép với hai thẻ còn lại ta lập được 4 số: 30, 35, 50, 53."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "sub_modes": [
+          {
+            "mode_id": "CARDS_2D_WITH_ZERO",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 8
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, 0, {d2}, ghép hai thẻ để lập tất cả các số có hai chữ số khác nhau:",
+            "answer_formula": "solution.formed_csv"
+          },
+          {
+            "mode_id": "CARDS_2D_NO_ZERO",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 7
+              },
+              "d2": {
+                "min": 2,
+                "max": 8
+              },
+              "d3": {
+                "min": 3,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, {d2}, {d3}, ghép hai thẻ để lập tất cả các số có hai chữ số khác nhau:",
+            "answer_formula": "solution.formed_csv"
+          }
+        ],
+        "constraints": [
+          "params.d1 !== params.d2",
+          "mode !== 'CARDS_2D_NO_ZERO' || (params.d1 !== params.d3 && params.d2 !== params.d3)"
+        ],
+        "solver_spec": {
+          "type": "DISTINCT_CARD_PERMUTATION_2D",
+          "steps": [
+            "Duyệt từng thẻ khác 0 làm chữ số hàng chục",
+            "Với mỗi chữ số hàng chục, duyệt các thẻ còn lại khác vị trí làm chữ số hàng đơn vị",
+            "Sắp xếp tăng dần tập nghiệm và lưu solution.expected_count (4 nếu có thẻ 0, 6 nếu không có thẻ 0)"
+          ],
+          "invariant": "all_formed_between_10_and_99 === true && unique_cards_per_number === true && no_leading_zero_in_formed_numbers === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ZERO_LEADING_CARD_FORM",
+          "mode_id": "CARDS_2D_WITH_ZERO",
+          "rule_js": "student.set.some(function(s){ return s.indexOf('0') === 0 || Number(s) < 10; })",
+          "feedback_vi": "Chữ số 0 không thể đứng ở hàng chục của số có hai chữ số nhé."
+        },
+        {
+          "code": "DUPLICATE_CARD_REUSED",
+          "rule_js": "student.set.some(function(s){ return s.length === 2 && s.charAt(0) === s.charAt(1); })",
+          "feedback_vi": "Mỗi tấm thẻ chỉ dùng một lần trong mỗi số nên hai chữ số của mỗi số phải khác nhau nhé."
+        },
+        {
+          "code": "MISSING_FORMED_NUMBERS",
+          "rule_js": "student.set.length < solution.expected_count",
+          "feedback_vi": "Em còn lập thiếu số rồi. Hãy cố định lần lượt từng chữ số hàng chục khác 0 rồi ghép với các thẻ còn lại nhé."
+        },
+        {
+          "code": "DUPLICATE_CARD_NO_ZERO_2D",
+          "mode_id": "CARDS_2D_NO_ZERO",
+          "rule_js": "student.set.some(function(s){ return s.length === 2 && s.charAt(0) === s.charAt(1); })",
+          "feedback_vi": "Mỗi tấm thẻ chỉ được dùng một lần trong mỗi số, nên không lặp lại hai chữ số giống nhau nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_16",
+      "name": "Lập tất cả các số có 3 chữ số khác nhau từ 3 thẻ chữ số (không có 0 và có thẻ 0)",
+      "level": "LV2",
+      "pedagogy_goal": "Liệt kê đầy đủ các số có ba chữ số khác nhau từ 3 thẻ chữ số và chặn lỗi đặt chữ số 0 ở hàng trăm",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "DIGIT_CARD_TRAY"
+      },
+      "prompt_template": "Ghép cả ba thẻ số để lập tất cả các số có ba chữ số khác nhau:",
+      "example_mode_id": "CARDS_3D_WITH_ZERO",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "DIGIT_CARD_TRAY",
+        "variantId": "D01_16",
+        "prompt": "Từ ba thẻ số 4, 0, 5, hãy ghép cả ba thẻ để lập tất cả các số có ba chữ số khác nhau:",
+        "data": {
+          "cards": [
+            4,
+            0,
+            5
+          ],
+          "targetLength": 3,
+          "allowRepeat": false,
+          "forbidLeadingZero": true,
+          "mode": "LIST_NUMBERS"
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "405,450,504,540",
+        "solution_prompt_template": "Hàng trăm chọn 4 được 405, 450; hàng trăm chọn 5 được 504, 540. Lập được tất cả 4 số có ba chữ số."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "CARDS_3D_WITH_ZERO",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 8
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, 0, {d2}, lập tất cả các số có ba chữ số khác nhau:",
+            "answer_formula": "solution.formed_csv"
+          },
+          {
+            "mode_id": "CARDS_3D_NO_ZERO",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 7
+              },
+              "d2": {
+                "min": 2,
+                "max": 8
+              },
+              "d3": {
+                "min": 3,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, {d2}, {d3}, lập tất cả các số có ba chữ số khác nhau:",
+            "answer_formula": "solution.formed_csv"
+          }
+        ],
+        "constraints": [
+          "params.d1 !== params.d2",
+          "mode !== 'CARDS_3D_NO_ZERO' || (params.d1 !== params.d3 && params.d2 !== params.d3)"
+        ],
+        "solver_spec": {
+          "type": "DISTINCT_CARD_PERMUTATION_3D",
+          "steps": [
+            "Chọn từng thẻ khác 0 làm chữ số hàng trăm",
+            "Hoán vị 2 thẻ còn lại cho vị trí hàng chục và hàng đơn vị",
+            "Kiểm tra tập nghiệm có đúng 4 số (nếu có thẻ 0) hoặc 6 số (nếu không có thẻ 0)"
+          ],
+          "invariant": "all_formed_between_100_and_999 === true && no_leading_zero_in_formed_numbers === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "ZERO_LEADING_CARD_3D",
+          "mode_id": "CARDS_3D_WITH_ZERO",
+          "rule_js": "student.set.some(function(s){ return s.indexOf('0') === 0 || Number(s) < 100; })",
+          "feedback_vi": "Chữ số 0 không được đặt ở hàng trăm của số có ba chữ số em nhé."
+        },
+        {
+          "code": "MISSING_FORMED_3D",
+          "rule_js": "student.set.length < solution.expected_count",
+          "feedback_vi": "Em còn sót số rồi. Với mỗi chữ số hàng trăm khác 0, hãy đổi chỗ hai thẻ còn lại để có đủ 2 số nhé."
+        },
+        {
+          "code": "DUPLICATE_CARD_NO_ZERO_3D",
+          "mode_id": "CARDS_3D_NO_ZERO",
+          "rule_js": "student.set.some(function(s){ return s.length === 3 && (s.charAt(0) === s.charAt(1) || s.charAt(1) === s.charAt(2) || s.charAt(0) === s.charAt(2)); })",
+          "feedback_vi": "Cả ba chữ số trong mỗi số phải đôi một khác nhau vì mỗi thẻ chỉ dùng một lần nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_17",
+      "name": "Lập số từ thẻ chữ số kết hợp tìm cực trị hoặc tính tổng/hiệu max ± min",
+      "level": "LV3",
+      "pedagogy_goal": "Lập tập số hợp lệ từ thẻ chữ số rồi xác định số lớn nhất, số bé nhất và thực hiện phép tính liên kết",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "DIGIT_CARD_TRAY"
+      },
+      "prompt_template": "Từ các thẻ số đã cho, tìm số lớn nhất, số bé nhất và trả lời yêu cầu:",
+      "example_mode_id": "CARDS_2D_DIFF_MAX_MIN",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "DIGIT_CARD_TRAY",
+        "variantId": "D01_17",
+        "prompt": "Từ ba thẻ số 3, 0, 5, ghép hai thẻ để lập các số có hai chữ số khác nhau. Điền số lớn nhất, số bé nhất và hiệu của hai số đó:",
+        "data": {
+          "cards": [
+            3,
+            0,
+            5
+          ],
+          "targetLength": 2,
+          "allowRepeat": false,
+          "forbidLeadingZero": true,
+          "followUpSlots": [
+            {
+              "id": "max_num",
+              "label": "Số lớn nhất"
+            },
+            {
+              "id": "min_num",
+              "label": "Số bé nhất"
+            },
+            {
+              "id": "diff",
+              "label": "Hiệu của số lớn nhất và số bé nhất"
+            }
+          ],
+          "mode": "LIST_NUMBERS"
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "diff:23,max_num:53,min_num:30",
+        "solution_prompt_template": "Các số hai chữ số lập được là 30, 35, 50, 53. Số lớn nhất là 53, số bé nhất là 30, hiệu là 53 - 30 = 23."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "CARDS_2D_DIFF_MAX_MIN",
+            "semester_lock": "HK1",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 7
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, 0, {d2}, lập các số có hai chữ số khác nhau rồi tìm số lớn nhất, số bé nhất và hiệu của chúng:",
+            "answer_formula": "'diff:' + (solution.max_num - solution.min_num) + ',max_num:' + solution.max_num + ',min_num:' + solution.min_num"
+          },
+          {
+            "mode_id": "CARDS_3D_FIND_EXTREMES",
+            "semester_lock": "HK2",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 8
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, 0, {d2}, lập các số có ba chữ số khác nhau rồi tìm số lớn nhất và số bé nhất:",
+            "answer_formula": "'max_num:' + solution.max_num + ',min_num:' + solution.min_num"
+          }
+        ],
+        "constraints": [
+          "params.d1 < params.d2"
+        ],
+        "solver_spec": {
+          "type": "CARD_EXTREMES_COMPUTE",
+          "steps": [
+            "Sinh toàn bộ các số hợp lệ không có chữ số 0 ở hàng cao nhất",
+            "Xác định solution.max_num và solution.min_num trên tập số hợp lệ",
+            "Với chế độ HK1, tính thêm hiệu max_num - min_num và kiểm tra không có số âm"
+          ],
+          "invariant": "solution.min_num >= 10 && solution.max_num > solution.min_num"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "LEADING_ZERO_IN_MIN_2D",
+          "mode_id": "CARDS_2D_DIFF_MAX_MIN",
+          "rule_js": "Number(student.map.min_num) === Math.min(params.d1, params.d2) || Number(student.map.diff) === solution.max_num - Math.min(params.d1, params.d2)",
+          "feedback_vi": "Số bé nhất có hai chữ số phải có chữ số hàng chục khác 0 rồi mới lấy số lớn nhất trừ số bé nhất nhé."
+        },
+        {
+          "code": "LEADING_ZERO_IN_MIN_3D",
+          "mode_id": "CARDS_3D_FIND_EXTREMES",
+          "rule_js": "Number(student.map.min_num) < 100",
+          "feedback_vi": "Số bé nhất có ba chữ số phải chọn chữ số nhỏ nhất khác 0 ở hàng trăm, sau đó mới đặt chữ số 0 ở hàng chục nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_18",
+      "name": "Đếm số lượng các số thỏa mãn điều kiện cấu tạo chữ số",
+      "level": "LV3",
+      "pedagogy_goal": "Đếm có hệ thống số lượng các số thỏa mãn điều kiện chữ số và tránh đếm trùng số có hai chữ số giống nhau",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đếm cẩn thận theo từng hàng rồi chọn đáp án đúng:",
+      "example_mode_id": "COUNT_CONTAINS_DIGIT",
+      "public_payload_example": {
+        "prompt": "Trong các số từ 1 đến 100, có tất cả bao nhiêu số có chứa chữ số 5?",
+        "options": [
+          {
+            "id": "A",
+            "label": "18 số",
+            "val": 18
+          },
+          {
+            "id": "B",
+            "label": "19 số",
+            "val": 19
+          },
+          {
+            "id": "C",
+            "label": "20 số",
+            "val": 20
+          },
+          {
+            "id": "D",
+            "label": "10 số",
+            "val": 10
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "B",
+        "solution_prompt_template": "Có 10 số có hàng đơn vị là 5 (5, 15, ..., 95) và thêm 9 số có hàng chục là 5 chưa đếm (50 đến 59 bỏ 55). Tất cả có 10 + 9 = 19 số."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "COUNT_CONTAINS_DIGIT",
+            "semester_lock": "HK1",
+            "params": {
+              "target_digit": {
+                "min": 2,
+                "max": 9
+              },
+              "ones_place_count": 10
+            },
+            "prompt_template": "Trong các số từ 1 đến 100, có tất cả bao nhiêu số có chứa chữ số {target_digit}?",
+            "answer_formula": "params.ones_place_count + 9"
+          },
+          {
+            "mode_id": "COUNT_REPEATED_DIGITS",
+            "params": {
+              "digit_len": [
+                2,
+                3
+              ],
+              "count_ans": 9
+            },
+            "prompt_template": "Có tất cả bao nhiêu số có {digit_len} chữ số giống nhau?",
+            "answer_formula": "params.count_ans",
+            "semester_lock": "HK2"
+          }
+        ],
+        "constraints": [
+          "mode !== 'COUNT_CONTAINS_DIGIT' || (params.target_digit >= 2 && params.target_digit <= 9 && params.ones_place_count === 10)",
+          "mode !== 'COUNT_REPEATED_DIGITS' || ((params.digit_len === 2 || params.digit_len === 3) && params.count_ans === 9)"
+        ],
+        "solver_spec": {
+          "type": "DOMAIN_PREDICATE_COUNTER",
+          "steps": [
+            "Duyệt toàn bộ số nguyên x trong miền khảo sát (1..100 hoặc 100..999)",
+            "Đếm mỗi số x thỏa điều kiện đúng 1 lần (không đếm đúp các số như 55)",
+            "Sinh phương án nhiễu gồm đếm đúp (+1), đếm thiếu (-1) và chỉ đếm hàng đơn vị"
+          ],
+          "invariant": "options.length === 4 && unique_correct_option === true && solution.answer >= 9 && solution.answer <= 20 && distinct_number_count_not_digit_occurrences === true"
+        },
+        "distractor_rules": [
+          "Cài phương án đếm trùng số có hai chữ số giống nhau (answer + 1 = 20)",
+          "Cài phương án chỉ đếm một hàng (ones_place_count = 10)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "DOUBLE_COUNTED_REPEATED_DIGIT",
+          "mode_id": "COUNT_CONTAINS_DIGIT",
+          "rule_js": "Number(student.selected_value) === solution.answer + 1",
+          "distractor_formula": "params.ones_place_count + 10",
+          "feedback_vi": "Đề bài hỏi có bao nhiêu SỐ, nên số có hai chữ số giống nhau (như 55) chỉ được đếm một lần thôi nhé."
+        },
+        {
+          "code": "COUNTED_ONES_PLACE_ONLY",
+          "mode_id": "COUNT_CONTAINS_DIGIT",
+          "rule_js": "Number(student.selected_value) === params.ones_place_count",
+          "distractor_formula": "params.ones_place_count",
+          "feedback_vi": "Em mới đếm các số ở hàng đơn vị thôi, còn thiếu các số có chữ số đó ở hàng chục nữa nhé."
+        },
+        {
+          "code": "INCLUDED_ZERO_REPEATED",
+          "mode_id": "COUNT_REPEATED_DIGITS",
+          "rule_js": "Number(student.selected_value) === params.count_ans + 1",
+          "distractor_formula": "params.count_ans + 1",
+          "feedback_vi": "Chữ số 0 không đứng đầu số có hai hoặc ba chữ số nên chỉ tính từ chữ số 1 đến 9 (có 9 số) nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_19",
+      "name": "Tìm số cực trị & số thỏa mãn quan hệ tổng/hiệu giữa các chữ số",
+      "level": "LV3",
+      "pedagogy_goal": "Tìm số lớn nhất hoặc bé nhất thỏa mãn điều kiện tổng các chữ số hoặc các chữ số đôi một khác nhau",
+      "renderer_routing": {
+        "strategy": "REUSE_LEGACY",
+        "renderer_id": "D4",
+        "question_type": "choice"
+      },
+      "prompt_template": "Đọc kỹ điều kiện về các chữ số và chọn số đúng:",
+      "example_mode_id": "EXTREME_BY_DIGIT_SUM",
+      "public_payload_example": {
+        "prompt": "Tìm số lớn nhất có hai chữ số mà tổng hai chữ số của nó bằng 9:",
+        "options": [
+          {
+            "id": "A",
+            "label": "90",
+            "val": 90
+          },
+          {
+            "id": "B",
+            "label": "81",
+            "val": 81
+          },
+          {
+            "id": "C",
+            "label": "99",
+            "val": 99
+          },
+          {
+            "id": "D",
+            "label": "72",
+            "val": 72
+          }
+        ]
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "A",
+        "solution_prompt_template": "Để số lớn nhất, chọn chữ số hàng chục lớn nhất có thể là 9, khi đó hàng đơn vị là 9 - 9 = 0. Vậy số cần tìm là 90."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EXTREME_BY_DIGIT_SUM",
+            "semester_lock": "HK1",
+            "params": {
+              "digit_sum": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Tìm số lớn nhất có hai chữ số mà tổng hai chữ số của nó bằng {digit_sum}:",
+            "answer_formula": "params.digit_sum * 10"
+          },
+          {
+            "mode_id": "EXTREME_DISTINCT_DIGITS",
+            "semester_lock": "HK2",
+            "params": {
+              "target_type": [
+                "lớn nhất",
+                "bé nhất"
+              ],
+              "expected_val": [
+                987,
+                102
+              ],
+              "same_digit_trap": [
+                999,
+                100
+              ]
+            },
+            "prompt_template": "Tìm số {target_type} có ba chữ số khác nhau:",
+            "answer_formula": "params.expected_val"
+          }
+        ],
+        "constraints": [
+          "mode === 'EXTREME_BY_DIGIT_SUM' ? (params.digit_sum >= 2 && params.digit_sum <= 9) : ((params.target_type === 'lớn nhất' && params.expected_val === 987 && params.same_digit_trap === 999) || (params.target_type === 'bé nhất' && params.expected_val === 102 && params.same_digit_trap === 100))"
+        ],
+        "solver_spec": {
+          "type": "DIGIT_RELATION_SEARCH",
+          "steps": [
+            "Duyệt toàn bộ miền 2 chữ số (10..99) hoặc 3 chữ số (100..999)",
+            "Lọc các số thỏa mãn điều kiện tổng chữ số hoặc các chữ số đôi một khác nhau",
+            "Lấy giá trị cực đại hoặc cực tiểu và đối chiếu để bảo đảm nghiệm duy nhất"
+          ],
+          "invariant": "filtered_set.length >= 1 && unique_extreme === true"
+        },
+        "distractor_rules": [
+          "Cài số bỏ quên chữ số 0 ở hàng đơn vị (VD 81 thay vì 90)",
+          "Cài số có chữ số giống nhau (VD 99 hoặc 999)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "OMITTED_ZERO_ONES_EXTREME",
+          "mode_id": "EXTREME_BY_DIGIT_SUM",
+          "rule_js": "Number(student.selected_value) === (params.digit_sum - 1) * 10 + 1",
+          "distractor_formula": "(params.digit_sum - 1) * 10 + 1",
+          "feedback_vi": "Chữ số hàng đơn vị có thể bằng 0 em nhé! Đặt toàn bộ tổng vào hàng chục để được số tròn chục sẽ tạo ra số lớn nhất."
+        },
+        {
+          "code": "CONFUSED_SAME_DIGITS",
+          "mode_id": "EXTREME_BY_DIGIT_SUM",
+          "rule_js": "Number(student.selected_value) === params.digit_sum * 10 + params.digit_sum",
+          "distractor_formula": "params.digit_sum * 10 + params.digit_sum",
+          "feedback_vi": "Em hãy cộng lại hai chữ số của số vừa chọn xem có đúng bằng tổng đề bài yêu cầu không nhé."
+        },
+        {
+          "code": "FORGOT_DISTINCT_CONDITION",
+          "mode_id": "EXTREME_DISTINCT_DIGITS",
+          "rule_js": "Number(student.selected_value) === params.same_digit_trap",
+          "distractor_formula": "params.same_digit_trap",
+          "feedback_vi": "Đề bài yêu cầu ba chữ số KHÁC NHAU, không được lặp lại chữ số em nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_25",
+      "name": "Lập số từ tập thẻ chữ số theo điều kiện ràng buộc hàng hoặc vượt ngưỡng",
+      "level": "LV3",
+      "pedagogy_goal": "Kết hợp thao tác ghép thẻ chữ số với ràng buộc lọc riêng số tròn chục hoặc lọc các số lớn hơn một ngưỡng cho trước",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "DIGIT_CARD_TRAY"
+      },
+      "prompt_template": "Ghép ba thẻ số để lập các số có ba chữ số thỏa mãn điều kiện:",
+      "example_mode_id": "FORM_ROUND_TENS_ONLY",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "DIGIT_CARD_TRAY",
+        "variantId": "D01_25",
+        "prompt": "Từ ba thẻ số 5, 9, 0, hãy ghép cả ba thẻ để lập tất cả các số tròn chục có ba chữ số khác nhau:",
+        "data": {
+          "cards": [
+            5,
+            9,
+            0
+          ],
+          "targetLength": 3,
+          "allowRepeat": false,
+          "forbidLeadingZero": true,
+          "filterRule": "ROUND_TENS_ONLY",
+          "mode": "LIST_NUMBERS"
+        }
+      },
+      "grading_spec": {
+        "primitive": "UNORDERED_SET",
+        "answer_example": "590,950",
+        "solution_prompt_template": "Để là số tròn chục có ba chữ số, chữ số 0 phải ở hàng đơn vị. Đổi chỗ 5 và 9 ở hàng trăm và hàng chục ta được hai số: 590 và 950."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "sub_modes": [
+          {
+            "mode_id": "FORM_ROUND_TENS_ONLY",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 8
+              },
+              "d2": {
+                "min": 2,
+                "max": 9
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, {d2}, 0, ghép cả ba thẻ để lập tất cả các số tròn chục có ba chữ số khác nhau:",
+            "answer_formula": "solution.filtered_csv"
+          },
+          {
+            "mode_id": "FORM_ABOVE_THRESHOLD",
+            "params": {
+              "d1": {
+                "min": 1,
+                "max": 5
+              },
+              "d2": {
+                "min": 3,
+                "max": 7
+              },
+              "d3": {
+                "min": 5,
+                "max": 9
+              },
+              "threshold": {
+                "min": 200,
+                "max": 700
+              }
+            },
+            "prompt_template": "Từ ba thẻ số {d1}, {d2}, {d3}, lập tất cả các số có ba chữ số khác nhau lớn hơn {threshold}:",
+            "answer_formula": "solution.filtered_csv"
+          }
+        ],
+        "constraints": [
+          "params.d1 !== params.d2",
+          "mode !== 'FORM_ABOVE_THRESHOLD' || (params.d1 !== params.d3 && params.d2 !== params.d3 && (Math.max(params.d1, params.d2, params.d3) * 100 + (params.d1 + params.d2 + params.d3 - Math.max(params.d1, params.d2, params.d3) - Math.min(params.d1, params.d2, params.d3)) * 10 + Math.min(params.d1, params.d2, params.d3)) > params.threshold && (Math.min(params.d1, params.d2, params.d3) * 100 + (params.d1 + params.d2 + params.d3 - Math.max(params.d1, params.d2, params.d3) - Math.min(params.d1, params.d2, params.d3)) * 10 + Math.max(params.d1, params.d2, params.d3)) <= params.threshold)"
+        ],
+        "solver_spec": {
+          "type": "CONSTRAINED_CARD_FILTER",
+          "steps": [
+            "Liệt kê toàn bộ hoán vị 3 thẻ tạo số có 3 chữ số (hàng trăm khác 0)",
+            "Với FORM_ROUND_TENS_ONLY, giữ lại các số chia hết cho 10 (chữ số 0 ở hàng đơn vị, luôn cho đúng 2 số)",
+            "Với FORM_ABOVE_THRESHOLD, giữ lại các số lớn hơn hẳn params.threshold và kiểm tra tập kết quả có từ 1 đến 4 số"
+          ],
+          "invariant": "solution.filtered_count >= 1 && no_leading_zero === true && filtered_set_non_empty === true"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "INCLUDED_NON_ROUND_TENS",
+          "mode_id": "FORM_ROUND_TENS_ONLY",
+          "rule_js": "student.set.some(function(s){ return Number(s) % 10 !== 0; })",
+          "feedback_vi": "Số tròn chục phải có chữ số 0 đứng ở hàng đơn vị (cuối cùng), nên các số có chữ số 0 ở giữa không phải số tròn chục nhé."
+        },
+        {
+          "code": "INCLUDED_BELOW_OR_EQUAL_THRESHOLD",
+          "mode_id": "FORM_ABOVE_THRESHOLD",
+          "rule_js": "student.set.some(function(s){ return Number(s) <= params.threshold; })",
+          "feedback_vi": "Em hãy so sánh từng số vừa lập với mốc đề bài để chỉ giữ lại các số lớn hơn nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_20",
+      "name": "Ước lượng trực quan theo nhóm đều (10 vật/nhóm; mở rộng > 100 HK2 & 5 đôi CTST)",
+      "level": "LV1",
+      "pedagogy_goal": "Hình thành cảm nhận ước lượng nhanh số lượng theo từng hàng hoặc cụm đều (10 vật hoặc 5 đôi) mà không dùng quy tắc làm tròn lớp trên",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VISUAL_CLUSTER_EST"
+      },
+      "prompt_template": "Quan sát các nhóm đồ vật xếp đều nhau và ước lượng tổng số lượng:",
+      "example_mode_id": "EST_GROUP_10_PV100",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VISUAL_CLUSTER_EST",
+        "variantId": "D01_20",
+        "prompt": "Các chiếc máy bay xếp thành 5 hàng, mỗi hàng có khoảng 10 chiếc. Em ước lượng có khoảng bao nhiêu chiếc máy bay?",
+        "data": {
+          "mode": "COUNT_TENS",
+          "objectLabel": "chiếc máy bay",
+          "groupLayout": "ROWS",
+          "numGroups": 5,
+          "referenceUnit": 10,
+          "rowDensity": [
+            10,
+            9,
+            11,
+            10,
+            10
+          ],
+          "blanks": [
+            {
+              "id": "est",
+              "label": "Khoảng ... chiếc máy bay"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "50",
+        "solution_prompt_template": "Đếm theo nhóm 1 chục qua 5 hàng: 1 chục, 2 chục, 3 chục, 4 chục, 5 chục, tức khoảng 50 chiếc máy bay."
+      },
+      "generator_rules": {
+        "sub_modes": [
+          {
+            "mode_id": "EST_GROUP_10_PV100",
+            "semester_lock": "HK1",
+            "params": {
+              "num_groups": {
+                "min": 2,
+                "max": 8
+              },
+              "group_unit": 10
+            },
+            "prompt_template": "Các chiếc máy bay xếp thành {num_groups} hàng, mỗi hàng có khoảng {group_unit} chiếc. Em ước lượng có khoảng bao nhiêu chiếc máy bay?",
+            "answer_formula": "params.num_groups * params.group_unit"
+          },
+          {
+            "mode_id": "EST_GROUP_10_OVER_100_HK2",
+            "semester_lock": "HK2",
+            "params": {
+              "num_groups": {
+                "min": 11,
+                "max": 15
+              },
+              "group_unit": 10
+            },
+            "prompt_template": "Các quả dâu xếp thành {num_groups} cụm, mỗi cụm có khoảng {group_unit} quả. Em ước lượng có khoảng bao nhiêu quả dâu?",
+            "answer_formula": "params.num_groups * params.group_unit"
+          },
+          {
+            "mode_id": "EST_GROUP_5_PAIRS",
+            "semester_lock": "HK1",
+            "params": {
+              "num_groups": {
+                "min": 4,
+                "max": 8
+              },
+              "group_unit": 5
+            },
+            "prompt_template": "Các đôi giày xếp thành {num_groups} hàng, mỗi hàng có khoảng {group_unit} đôi. Em ước lượng có khoảng bao nhiêu đôi giày?",
+            "answer_formula": "params.num_groups * params.group_unit"
+          }
+        ],
+        "constraints": [
+          "params.num_groups * params.group_unit <= 150"
+        ],
+        "solver_spec": {
+          "type": "VISUAL_CLUSTER_ESTIMATOR",
+          "steps": [
+            "Hiển thị num_groups nhóm trực quan, mỗi nhóm gồm khoảng group_unit vật (5 hoặc 10)",
+            "Ước lượng tổng số vật theo phép đếm nhóm trực quan, không dùng quy tắc làm tròn lớp trên"
+          ],
+          "invariant": "estimation_uses_visual_groups_not_rounding === true && solution.answer <= 150"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "EST_CONFUSED_GROUPS_WITH_TOTAL",
+          "rule_js": "Number(student.value) === params.num_groups",
+          "feedback_vi": "Đó mới là số hàng (số nhóm) thôi. Mỗi nhóm có khoảng 1 chục (hoặc 5 đôi), em đếm cộng thêm theo từng nhóm nhé."
+        },
+        {
+          "code": "EST_OFF_BY_ONE_GROUP",
+          "rule_js": "Math.abs(Number(student.value) - params.num_groups * params.group_unit) === params.group_unit",
+          "feedback_vi": "Em đếm lại cẩn thận số hàng (số nhóm) trong hình để ước lượng đúng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_21",
+      "name": "Quy trình kép Ước lượng theo chục rồi Đếm kiểm chứng chính xác",
+      "level": "LV2",
+      "pedagogy_goal": "Thực hành trọn vẹn quy trình 2 bước: ước lượng theo số chục gần đúng rồi chạm đánh số đếm kiểm chứng chính xác",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VISUAL_CLUSTER_EST"
+      },
+      "prompt_template": "Thực hiện lần lượt hai bước: ước lượng theo chục rồi đếm chính xác:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VISUAL_CLUSTER_EST",
+        "variantId": "D01_21",
+        "prompt": "Quan sát 3 nhóm ngôi sao (2 nhóm đã khoanh tròn mỗi nhóm 1 chục và nhóm thứ 3 còn gần 1 chục). Điền số chục em ước lượng và số ngôi sao đếm được:",
+        "data": {
+          "mode": "ESTIMATE_AND_COUNT",
+          "objectLabel": "ngôi sao",
+          "groupLayout": "CIRCLED_SAMPLES",
+          "circledGroups": 2,
+          "groupUnit": 10,
+          "visualPreset": "cluster_stars_a",
+          "tapToNumber": true,
+          "blanks": [
+            {
+              "id": "tens",
+              "label": "Em ước lượng (khoảng ... chục)"
+            },
+            {
+              "id": "exact",
+              "label": "Em đếm được (... ngôi sao)"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "ROW_MAP",
+        "answer_example": "exact:28,tens:2|3",
+        "solution_prompt_template": "Có 2 nhóm đã khoanh 1 chục và nhóm còn lại gần đủ 1 chục nên ước lượng khoảng 2 chục hoặc 3 chục; đếm từng ngôi sao được chính xác 28 ngôi sao."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "params": {
+          "estimated_tens_lo": {
+            "min": 2,
+            "max": 6
+          },
+          "estimated_tens_hi": {
+            "min": 3,
+            "max": 7
+          },
+          "max_count_slip": 3
+        },
+        "constraints": [
+          "params.estimated_tens_hi === params.estimated_tens_lo + 1"
+        ],
+        "solver_spec": {
+          "type": "ESTIMATE_TOLERANCE_AND_EXACT",
+          "steps": [
+            "Sinh bố cục gồm k nhóm chuẩn 10 vật và 1 cụm dư lệch quanh mốc chục",
+            "Xác định khoảng số chục ước lượng chấp nhận (k hoặc k+1) bằng toán tử '|' trong ROW_MAP",
+            "Yêu cầu ô exact khớp tuyệt đối với tổng số vật thực tế vẽ trên canvas"
+          ],
+          "invariant": "exact_count_must_match_rendered_items === true && solution.exact_total >= params.estimated_tens_lo * 10 && solution.exact_total <= params.estimated_tens_hi * 10 + 3"
+        }
+      },
+      "error_hooks": [
+        {
+          "code": "EST_SWAPPED_TENS_AND_EXACT",
+          "rule_js": "Number(student.map.tens) === solution.exact_total || Number(student.map.exact) === params.estimated_tens_hi",
+          "feedback_vi": "Ô ước lượng chỉ điền số CHỤC (như 2 hoặc 3), còn ô đếm mới điền tổng số ngôi sao đếm được nhé."
+        },
+        {
+          "code": "EST_EXACT_OFF_BY_SMALL",
+          "rule_js": "Number(student.map.exact) !== solution.exact_total && Math.abs(Number(student.map.exact) - solution.exact_total) <= params.max_count_slip",
+          "feedback_vi": "Số đếm kiểm chứng bị lệch một chút rồi. Em hãy chạm đánh số lần lượt 1, 2, 3... lên từng hình để không đếm sót hay đếm trùng nhé."
+        },
+        {
+          "code": "EST_TENS_OUT_OF_RANGE",
+          "rule_js": "Number(student.map.tens) < params.estimated_tens_lo || Number(student.map.tens) > params.estimated_tens_hi",
+          "feedback_vi": "Hãy đếm theo các nhóm 1 chục đã khoanh để ước lượng số chục gần đúng nhất nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_22",
+      "name": "Ước lượng gián tiếp dựa trên vật chuẩn tỷ lệ (tầng/lọ mẫu 10 vật)",
+      "level": "LV2",
+      "pedagogy_goal": "Dùng một vật chuẩn chứa khoảng 10 đồ vật để ước lượng nhanh số lượng trong vật chứa cao gấp nhiều tầng",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VISUAL_CLUSTER_EST"
+      },
+      "prompt_template": "Dựa vào lọ mẫu để ước lượng số lượng ở lọ còn lại:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VISUAL_CLUSTER_EST",
+        "variantId": "D01_22",
+        "prompt": "Biết lọ thứ nhất có 1 tầng chứa khoảng 10 viên kẹo. Em hãy ước lượng lọ thứ hai đầy 5 tầng kẹo có khoảng bao nhiêu viên kẹo?",
+        "data": {
+          "mode": "SCALED_LAYER",
+          "objectLabel": "viên kẹo",
+          "containerTheme": "CANDY_JARS",
+          "referenceLayers": 1,
+          "referenceCaption": "Khoảng 10 viên kẹo",
+          "targetLayers": 5,
+          "blanks": [
+            {
+              "id": "est",
+              "label": "Khoảng ... viên kẹo"
+            }
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "50",
+        "solution_prompt_template": "Mỗi tầng có khoảng 10 viên kẹo, lọ thứ hai có 5 tầng nên ước lượng có khoảng 50 viên kẹo."
+      },
+      "generator_rules": {
+        "semester_lock": "HK2",
+        "params": {
+          "reference_unit": 10,
+          "target_layers": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "answer_formula": "params.target_layers * params.reference_unit",
+        "constraints": [
+          "params.target_layers * params.reference_unit <= 100"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "EST_ANSWERED_LAYERS_NOT_ITEMS",
+          "rule_js": "Number(student.value) === params.target_layers",
+          "feedback_vi": "Đó là số tầng kẹo. Mỗi tầng có khoảng 10 viên kẹo nên em cần đếm thêm 10 cho mỗi tầng nhé."
+        },
+        {
+          "code": "EST_WRONG_LAYER_MULTIPLIER",
+          "rule_js": "Number(student.value) === (params.target_layers - 1) * params.reference_unit || Number(student.value) === (params.target_layers + 1) * params.reference_unit",
+          "feedback_vi": "Em đếm lại đúng số tầng ở lọ thứ hai rồi đếm nhẩm 10, 20, 30... theo từng tầng nhé."
+        }
+      ]
+    },
+    {
+      "variant_id": "D01_23",
+      "name": "Bài toán ngược ước lượng (Chọn số thực tế khả dĩ nhất khớp mốc tròn chục)",
+      "level": "LV3",
+      "pedagogy_goal": "Xác định số thực tế gần nhất với mốc ước lượng tròn chục trong ngữ cảnh không gây mơ hồ biên làm tròn",
+      "renderer_routing": {
+        "strategy": "REUSE_D1",
+        "renderer_id": "D1",
+        "question_type": "pictograph",
+        "template_id": "VISUAL_CLUSTER_EST"
+      },
+      "prompt_template": "Chọn số thực tế phù hợp nhất với kết quả ước lượng:",
+      "public_payload_example": {
+        "schema": "D1_MULTI_V1",
+        "templateId": "VISUAL_CLUSTER_EST",
+        "variantId": "D01_23",
+        "prompt": "Nam ước lượng trong hộp có khoảng 80 viên bi. Số viên bi thực tế trong hộp hợp lý nhất có thể là số nào dưới đây?",
+        "data": {
+          "mode": "REVERSE_CHOICE",
+          "objectLabel": "viên bi",
+          "targetEstimate": 80,
+          "choices": [
+            62,
+            81,
+            95,
+            48
+          ]
+        }
+      },
+      "grading_spec": {
+        "primitive": "EXACT_VALUE",
+        "answer_example": "81",
+        "solution_prompt_template": "Trong bốn số 62, 81, 95, 48, số 81 ở gần mốc ước lượng 80 nhất (chỉ lệch 1 viên bi)."
+      },
+      "generator_rules": {
+        "semester_lock": "HK1",
+        "params": {
+          "target_tens": [
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90
+          ],
+          "delta": [
+            -3,
+            -2,
+            -1,
+            1,
+            2,
+            3
+          ],
+          "min_distractor_gap": 11
+        },
+        "answer_formula": "params.target_tens + params.delta",
+        "constraints": [
+          "Math.abs(params.delta) >= 1 && Math.abs(params.delta) <= 3",
+          "params.target_tens + params.delta >= 17 && params.target_tens + params.delta <= 93"
+        ],
+        "solver_spec": {
+          "type": "REVERSE_ESTIMATION_GAP_GUARD",
+          "steps": [
+            "Chọn mốc tròn chục target_tens trong [20, 90] và sinh nghiệm đúng lệch tối đa ±3 đơn vị",
+            "Sinh 3 phương án nhiễu trong [10, 99] sao cho mọi nhiễu đều cách target_tens từ 11 đơn vị trở lên",
+            "Đảm bảo không đặt 2 phương án gần mốc để tránh tranh cãi quy tắc làm tròn lớp trên"
+          ],
+          "invariant": "unique_closest_option_by_large_margin === true && all_distractors_distance_ge_min_gap === true && solution.answer >= 17 && solution.answer <= 93"
+        },
+        "distractor_rules": [
+          "Mọi phương án nhiễu cách mốc tròn chục ít nhất 11 đơn vị (VD 62, 95, 48 cho mốc 80)"
+        ]
+      },
+      "error_hooks": [
+        {
+          "code": "EST_REVERSE_FAR_OPTION",
+          "rule_js": "Math.abs(Number(student.value) - params.target_tens) >= params.min_distractor_gap",
+          "feedback_vi": "Số vừa chọn còn cách khá xa mốc ước lượng. Em hãy chọn số ở gần mốc tròn chục nhất nhé."
+        }
+      ]
+    }
+  ],
+  "tts_rules": [
+    {
+      "symbol": "+",
+      "read_as": "cộng"
+    },
+    {
+      "symbol": "-",
+      "read_as": "trừ"
+    },
+    {
+      "symbol": "=",
+      "read_as": "bằng"
+    },
+    {
+      "symbol": "<",
+      "read_as": "bé hơn"
+    },
+    {
+      "symbol": ">",
+      "read_as": "lớn hơn"
+    },
+    {
+      "symbol": "?",
+      "read_as": "ô trống"
+    },
+    {
+      "symbol": "1 000",
+      "read_as": "một nghìn"
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "TV_D01_01_PASS",
+      "variant_id": "D01_01",
+      "mode_id": "WORDS_NUM_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 1000,
+        "zero_tens_left_id": "T2",
+        "zero_ones_left_id": "T4",
+        "zero_tens_right_id": "B4",
+        "zero_ones_right_id": "B3"
+      },
+      "student_input": "T1:B2,T2:B4,T3:B1,T4:B3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_01_FAIL_LINH_MUOI",
+      "variant_id": "D01_01",
+      "mode_id": "WORDS_NUM_PV1000",
+      "example_params": {
+        "pair_count": 4,
+        "max_val": 1000,
+        "zero_tens_left_id": "T2",
+        "zero_ones_left_id": "T4",
+        "zero_tens_right_id": "B4",
+        "zero_ones_right_id": "B3"
+      },
+      "student_input": "T1:B2,T2:B3,T3:B1,T4:B4",
+      "expected_grade": false,
+      "expected_hook": "CONFUSE_MUOI_AND_LINH_WRITE"
+    },
+    {
+      "id": "TV_D01_02_PASS",
+      "variant_id": "D01_02",
+      "mode_id": "MCQ_FIND_TOKEN_RULE",
+      "example_params": {
+        "focus_token": "lăm",
+        "target_num": 415,
+        "trap_zero_tens_1": 305,
+        "trap_zero_tens_2": 505,
+        "trap_round_ten": 520
+      },
+      "student_input": "B",
+      "selected_value": 415,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_02_FAIL_LINH_LAM",
+      "variant_id": "D01_02",
+      "mode_id": "MCQ_FIND_TOKEN_RULE",
+      "example_params": {
+        "focus_token": "lăm",
+        "target_num": 415,
+        "trap_zero_tens_1": 305,
+        "trap_zero_tens_2": 505,
+        "trap_round_ten": 520
+      },
+      "student_input": "A",
+      "selected_value": 305,
+      "expected_grade": false,
+      "expected_hook": "VI_SPELL_LAM_AFTER_LINH"
+    },
+    {
+      "id": "TV_D01_03_PASS",
+      "variant_id": "D01_03",
+      "mode_id": "MODEL_TO_NUMBER",
+      "example_params": {
+        "thousands": 0,
+        "hundreds": 3,
+        "tens": 0,
+        "ones": 5,
+        "model_caption_vi": "3 tấm trăm, 0 thanh chục và 5 ô vuông rời"
+      },
+      "student_input": "305",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_03_FAIL_DROP_ZERO",
+      "variant_id": "D01_03",
+      "mode_id": "MODEL_TO_NUMBER",
+      "example_params": {
+        "thousands": 0,
+        "hundreds": 3,
+        "tens": 0,
+        "ones": 5,
+        "model_caption_vi": "3 tấm trăm, 0 thanh chục và 5 ô vuông rời"
+      },
+      "student_input": "35",
+      "expected_grade": false,
+      "expected_hook": "DROP_ZERO_ON_COMPOSE"
+    },
+    {
+      "id": "TV_D01_04_PASS",
+      "variant_id": "D01_04",
+      "mode_id": "COUNT_BY_PACK_10_100",
+      "example_params": {
+        "count_100": 7,
+        "count_10": 4,
+        "loose": 0,
+        "pack_desc_vi": "7 thùng và 4 hộp nhỏ"
+      },
+      "student_input": "740",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_04_FAIL_DROP_ZERO",
+      "variant_id": "D01_04",
+      "mode_id": "COUNT_BY_PACK_10_100",
+      "example_params": {
+        "count_100": 7,
+        "count_10": 4,
+        "loose": 0,
+        "pack_desc_vi": "7 thùng và 4 hộp nhỏ"
+      },
+      "student_input": "74",
+      "expected_grade": false,
+      "expected_hook": "DROP_TRAILING_ZERO_ROUND_TEN"
+    },
+    {
+      "id": "TV_D01_05_PASS",
+      "variant_id": "D01_05",
+      "mode_id": "CROSS_PIECE",
+      "example_params": {
+        "center": 45
+      },
+      "student_input": "bottom:55,left:44,right:46,top:35",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_05_FAIL_VERT_STEP_1",
+      "variant_id": "D01_05",
+      "mode_id": "CROSS_PIECE",
+      "example_params": {
+        "center": 45
+      },
+      "student_input": "bottom:46,left:44,right:46,top:44",
+      "expected_grade": false,
+      "expected_hook": "TABLE_100_VERTICAL_STEP_1"
+    },
+    {
+      "id": "TV_D01_24_PASS",
+      "variant_id": "D01_24",
+      "mode_id": "SYMBOL_ZERO_ONES",
+      "example_params": {
+        "hundreds": 4,
+        "tens": 2,
+        "ones": 0
+      },
+      "student_input": "420",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_24_FAIL_DROP_ZERO",
+      "variant_id": "D01_24",
+      "mode_id": "SYMBOL_ZERO_ONES",
+      "example_params": {
+        "hundreds": 4,
+        "tens": 2,
+        "ones": 0
+      },
+      "student_input": "42",
+      "expected_grade": false,
+      "expected_hook": "DROP_TRAILING_ZERO_SYMBOL"
+    },
+    {
+      "id": "TV_D01_06_PASS",
+      "variant_id": "D01_06",
+      "mode_id": "BOARD_PV1000",
+      "example_params": {
+        "r0_h": 5,
+        "r0_t": 6,
+        "r0_o": 0,
+        "r1_h": 8,
+        "r1_t": 0,
+        "r1_o": 3,
+        "r1_num": 803
+      },
+      "student_input": "r0_num:560,r1_h:8,r1_o:3,r1_t:0,r1_w:tám trăm linh ba",
+      "expected_grade": true,
+      "example_solution": {
+        "r1_words_vi": "tám trăm linh ba"
+      }
+    },
+    {
+      "id": "TV_D01_06_FAIL_SWAP",
+      "variant_id": "D01_06",
+      "mode_id": "BOARD_PV1000",
+      "example_params": {
+        "r0_h": 5,
+        "r0_t": 6,
+        "r0_o": 0,
+        "r1_h": 8,
+        "r1_t": 0,
+        "r1_o": 3,
+        "r1_num": 803
+      },
+      "student_input": "r0_num:560,r1_h:8,r1_o:0,r1_t:3,r1_w:tám trăm linh ba",
+      "expected_grade": false,
+      "expected_hook": "TENS_ONES_SWAPPED_IN_BOARD",
+      "example_solution": {
+        "r1_words_vi": "tám trăm linh ba"
+      }
+    },
+    {
+      "id": "TV_D01_07_PASS",
+      "variant_id": "D01_07",
+      "mode_id": "DIGIT_PLACE_VALUE",
+      "example_params": {
+        "hundreds": 2,
+        "tens": 4,
+        "ones": 9,
+        "target_digit": 4,
+        "place_multiplier": 10,
+        "wrong_multiplier": 100,
+        "target_num": 249
+      },
+      "student_input": "B",
+      "selected_value": 40,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_07_FAIL_FACE_VAL",
+      "variant_id": "D01_07",
+      "mode_id": "DIGIT_PLACE_VALUE",
+      "example_params": {
+        "hundreds": 2,
+        "tens": 4,
+        "ones": 9,
+        "target_digit": 4,
+        "place_multiplier": 10,
+        "wrong_multiplier": 100,
+        "target_num": 249
+      },
+      "student_input": "A",
+      "selected_value": 4,
+      "expected_grade": false,
+      "expected_hook": "FACE_VALUE_INSTEAD_OF_PLACE"
+    },
+    {
+      "id": "TV_D01_08_PASS",
+      "variant_id": "D01_08",
+      "mode_id": "ROUND_HUNDRED_VS_TEN",
+      "example_params": {
+        "item_count": 5,
+        "hundred_item_1": "n1",
+        "hundred_item_2": "n3",
+        "ten_only_item_1": "n2"
+      },
+      "student_input": "n1:ROUND_HUNDRED,n2:ROUND_TEN_ONLY,n3:ROUND_HUNDRED,n4:ROUND_TEN_ONLY,n5:ROUND_TEN_ONLY",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_08_FAIL_OVERLAP",
+      "variant_id": "D01_08",
+      "mode_id": "ROUND_HUNDRED_VS_TEN",
+      "example_params": {
+        "item_count": 5,
+        "hundred_item_1": "n1",
+        "hundred_item_2": "n3",
+        "ten_only_item_1": "n2"
+      },
+      "student_input": "n1:ROUND_TEN_ONLY,n2:ROUND_TEN_ONLY,n3:ROUND_HUNDRED,n4:ROUND_TEN_ONLY,n5:ROUND_TEN_ONLY",
+      "expected_grade": false,
+      "expected_hook": "ROUND_CLASS_OVERLAP_CONFUSION"
+    },
+    {
+      "id": "TV_D01_09_PASS",
+      "variant_id": "D01_09",
+      "mode_id": "TOTAL_TO_PACKAGES",
+      "example_params": {
+        "hundreds": 3,
+        "tens": 1,
+        "ones": 7,
+        "total_value": 317
+      },
+      "student_input": "c1:7,c10:1,c100:3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_09_FAIL_SWAP",
+      "variant_id": "D01_09",
+      "mode_id": "TOTAL_TO_PACKAGES",
+      "example_params": {
+        "hundreds": 3,
+        "tens": 1,
+        "ones": 7,
+        "total_value": 317
+      },
+      "student_input": "c1:1,c10:7,c100:3",
+      "expected_grade": false,
+      "expected_hook": "PACKAGING_SWAPPED_TENS_ONES"
+    },
+    {
+      "id": "TV_D01_10_PASS",
+      "variant_id": "D01_10",
+      "example_params": {
+        "s1_ans": 540,
+        "s1_trap": 504,
+        "s2_ans": 700,
+        "s2_trap": 710,
+        "s3_ans": 809,
+        "s3_trap": 890
+      },
+      "student_input": "540,700,809",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_10_FAIL_SWAP",
+      "variant_id": "D01_10",
+      "example_params": {
+        "s1_ans": 540,
+        "s1_trap": 504,
+        "s2_ans": 700,
+        "s2_trap": 710,
+        "s3_ans": 809,
+        "s3_trap": 890
+      },
+      "student_input": "504,700,809",
+      "expected_grade": false,
+      "expected_hook": "MAZE_SWAPPED_TENS_ONES"
+    },
+    {
+      "id": "TV_D01_11_PASS",
+      "variant_id": "D01_11",
+      "mode_id": "EXPAND_PV1000",
+      "example_params": {
+        "a_h": 1,
+        "a_t": 3,
+        "a_o": 9,
+        "b_h": 3,
+        "b_t": 6,
+        "c_h": 6,
+        "c_o": 7,
+        "a_num": 139,
+        "b_num": 360,
+        "c_num": 607
+      },
+      "student_input": "a:100+30+9,b:300+60,c:600+7",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_11_FAIL_PLUS_ZERO",
+      "variant_id": "D01_11",
+      "mode_id": "EXPAND_PV1000",
+      "example_params": {
+        "a_h": 1,
+        "a_t": 3,
+        "a_o": 9,
+        "b_h": 3,
+        "b_t": 6,
+        "c_h": 6,
+        "c_o": 7,
+        "a_num": 139,
+        "b_num": 360,
+        "c_num": 607
+      },
+      "student_input": "a:100+30+9,b:300+60+0,c:600+7",
+      "expected_grade": false,
+      "expected_hook": "REDUNDANT_PLUS_ZERO_EXPAND"
+    },
+    {
+      "id": "TV_D01_12_PASS",
+      "variant_id": "D01_12",
+      "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+      "example_params": {
+        "hundreds": 4,
+        "ones": 8,
+        "hundreds_val": 400
+      },
+      "student_input": "408",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_12_FAIL_DROP_ZERO",
+      "variant_id": "D01_12",
+      "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+      "example_params": {
+        "hundreds": 4,
+        "ones": 8,
+        "hundreds_val": 400
+      },
+      "student_input": "48",
+      "expected_grade": false,
+      "expected_hook": "DROP_ZERO_ON_COMPOSE"
+    },
+    {
+      "id": "TV_D01_12_FAIL_SHIFT_TENS",
+      "variant_id": "D01_12",
+      "mode_id": "COMPOSE_ZERO_TENS_TRAP",
+      "example_params": {
+        "hundreds": 4,
+        "ones": 8,
+        "hundreds_val": 400
+      },
+      "student_input": "480",
+      "expected_grade": false,
+      "expected_hook": "ZERO_COLLAPSE_SHIFT_TENS"
+    },
+    {
+      "id": "TV_D01_13_PASS",
+      "variant_id": "D01_13",
+      "mode_id": "COMPARE_SUM_VS_NUM",
+      "example_params": {
+        "hundreds": 6,
+        "ones": 7,
+        "rhs_tens": 7,
+        "hundreds_val": 600,
+        "rhs_num": 670,
+        "rhs_ones": 0
+      },
+      "student_input": "<",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_13_FAIL_EQUAL",
+      "variant_id": "D01_13",
+      "mode_id": "COMPARE_SUM_VS_NUM",
+      "example_params": {
+        "hundreds": 6,
+        "ones": 7,
+        "rhs_tens": 7,
+        "hundreds_val": 600,
+        "rhs_num": 670,
+        "rhs_ones": 0
+      },
+      "student_input": "=",
+      "expected_grade": false,
+      "expected_hook": "ZERO_COLLAPSE_COMPARE_EQUAL"
+    },
+    {
+      "id": "TV_D01_14_PASS",
+      "variant_id": "D01_14",
+      "mode_id": "DELTA_MODIFY_PLACES",
+      "example_params": {
+        "base_num": 342,
+        "dh": 2,
+        "dt": 1
+      },
+      "student_input": "A",
+      "selected_value": 190,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_14_FAIL_ADD_TENS",
+      "variant_id": "D01_14",
+      "mode_id": "DELTA_MODIFY_PLACES",
+      "example_params": {
+        "base_num": 342,
+        "dh": 2,
+        "dt": 1
+      },
+      "student_input": "B",
+      "selected_value": 210,
+      "expected_grade": false,
+      "expected_hook": "ADDED_INSTEAD_OF_SUBTRACTED_TENS"
+    },
+    {
+      "id": "TV_D01_15_PASS",
+      "variant_id": "D01_15",
+      "mode_id": "CARDS_2D_WITH_ZERO",
+      "example_params": {
+        "d1": 3,
+        "d2": 5
+      },
+      "example_solution": {
+        "expected_count": 4,
+        "formed_csv": "30,35,50,53"
+      },
+      "student_input": "53,30,50,35",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_15_FAIL_ZERO_LEAD",
+      "variant_id": "D01_15",
+      "mode_id": "CARDS_2D_WITH_ZERO",
+      "example_params": {
+        "d1": 3,
+        "d2": 5
+      },
+      "example_solution": {
+        "expected_count": 4,
+        "formed_csv": "30,35,50,53"
+      },
+      "student_input": "03,05,30,35,50,53",
+      "expected_grade": false,
+      "expected_hook": "ZERO_LEADING_CARD_FORM"
+    },
+    {
+      "id": "TV_D01_16_PASS",
+      "variant_id": "D01_16",
+      "mode_id": "CARDS_3D_WITH_ZERO",
+      "example_params": {
+        "d1": 4,
+        "d2": 5
+      },
+      "example_solution": {
+        "expected_count": 4,
+        "formed_csv": "405,450,504,540"
+      },
+      "student_input": "540,405,504,450",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_16_FAIL_ZERO_LEAD",
+      "variant_id": "D01_16",
+      "mode_id": "CARDS_3D_WITH_ZERO",
+      "example_params": {
+        "d1": 4,
+        "d2": 5
+      },
+      "example_solution": {
+        "expected_count": 4,
+        "formed_csv": "405,450,504,540"
+      },
+      "student_input": "045,405,450,504,540",
+      "expected_grade": false,
+      "expected_hook": "ZERO_LEADING_CARD_3D"
+    },
+    {
+      "id": "TV_D01_17_PASS",
+      "variant_id": "D01_17",
+      "mode_id": "CARDS_2D_DIFF_MAX_MIN",
+      "example_params": {
+        "d1": 3,
+        "d2": 5
+      },
+      "example_solution": {
+        "max_num": 53,
+        "min_num": 30
+      },
+      "student_input": "diff:23,max_num:53,min_num:30",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_17_FAIL_ZERO_MIN",
+      "variant_id": "D01_17",
+      "mode_id": "CARDS_2D_DIFF_MAX_MIN",
+      "example_params": {
+        "d1": 3,
+        "d2": 5
+      },
+      "example_solution": {
+        "max_num": 53,
+        "min_num": 30
+      },
+      "student_input": "diff:50,max_num:53,min_num:3",
+      "expected_grade": false,
+      "expected_hook": "LEADING_ZERO_IN_MIN_2D"
+    },
+    {
+      "id": "TV_D01_18_PASS",
+      "variant_id": "D01_18",
+      "mode_id": "COUNT_CONTAINS_DIGIT",
+      "example_params": {
+        "target_digit": 5,
+        "ones_place_count": 10
+      },
+      "example_solution": {
+        "answer": 19
+      },
+      "student_input": "B",
+      "selected_value": 19,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_18_FAIL_DOUBLE_55",
+      "variant_id": "D01_18",
+      "mode_id": "COUNT_CONTAINS_DIGIT",
+      "example_params": {
+        "target_digit": 5,
+        "ones_place_count": 10
+      },
+      "example_solution": {
+        "answer": 19
+      },
+      "student_input": "C",
+      "selected_value": 20,
+      "expected_grade": false,
+      "expected_hook": "DOUBLE_COUNTED_REPEATED_DIGIT"
+    },
+    {
+      "id": "TV_D01_19_PASS",
+      "variant_id": "D01_19",
+      "mode_id": "EXTREME_BY_DIGIT_SUM",
+      "example_params": {
+        "digit_sum": 9
+      },
+      "student_input": "A",
+      "selected_value": 90,
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_19_FAIL_OMIT_ZERO",
+      "variant_id": "D01_19",
+      "mode_id": "EXTREME_BY_DIGIT_SUM",
+      "example_params": {
+        "digit_sum": 9
+      },
+      "student_input": "B",
+      "selected_value": 81,
+      "expected_grade": false,
+      "expected_hook": "OMITTED_ZERO_ONES_EXTREME"
+    },
+    {
+      "id": "TV_D01_25_PASS",
+      "variant_id": "D01_25",
+      "mode_id": "FORM_ROUND_TENS_ONLY",
+      "example_params": {
+        "d1": 5,
+        "d2": 9
+      },
+      "student_input": "950,590",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_25_FAIL_NON_ROUND",
+      "variant_id": "D01_25",
+      "mode_id": "FORM_ROUND_TENS_ONLY",
+      "example_params": {
+        "d1": 5,
+        "d2": 9
+      },
+      "student_input": "509,590,905,950",
+      "expected_grade": false,
+      "expected_hook": "INCLUDED_NON_ROUND_TENS"
+    },
+    {
+      "id": "TV_D01_20_PASS",
+      "variant_id": "D01_20",
+      "mode_id": "EST_GROUP_10_PV100",
+      "example_params": {
+        "num_groups": 5,
+        "group_unit": 10
+      },
+      "student_input": "50",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_20_FAIL_GROUPS",
+      "variant_id": "D01_20",
+      "mode_id": "EST_GROUP_10_PV100",
+      "example_params": {
+        "num_groups": 5,
+        "group_unit": 10
+      },
+      "student_input": "5",
+      "expected_grade": false,
+      "expected_hook": "EST_CONFUSED_GROUPS_WITH_TOTAL"
+    },
+    {
+      "id": "TV_D01_21_PASS",
+      "variant_id": "D01_21",
+      "example_params": {
+        "estimated_tens_lo": 2,
+        "estimated_tens_hi": 3,
+        "max_count_slip": 3
+      },
+      "example_solution": {
+        "exact_total": 28
+      },
+      "student_input": "exact:28,tens:3",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_21_FAIL_COUNT_SLIP",
+      "variant_id": "D01_21",
+      "example_params": {
+        "estimated_tens_lo": 2,
+        "estimated_tens_hi": 3,
+        "max_count_slip": 3
+      },
+      "example_solution": {
+        "exact_total": 28
+      },
+      "student_input": "exact:27,tens:3",
+      "expected_grade": false,
+      "expected_hook": "EST_EXACT_OFF_BY_SMALL"
+    },
+    {
+      "id": "TV_D01_22_PASS",
+      "variant_id": "D01_22",
+      "example_params": {
+        "reference_unit": 10,
+        "target_layers": 5
+      },
+      "student_input": "50",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_22_FAIL_LAYERS",
+      "variant_id": "D01_22",
+      "example_params": {
+        "reference_unit": 10,
+        "target_layers": 5
+      },
+      "student_input": "5",
+      "expected_grade": false,
+      "expected_hook": "EST_ANSWERED_LAYERS_NOT_ITEMS"
+    },
+    {
+      "id": "TV_D01_23_PASS",
+      "variant_id": "D01_23",
+      "example_params": {
+        "target_tens": 80,
+        "delta": 1,
+        "min_distractor_gap": 11
+      },
+      "student_input": "81",
+      "expected_grade": true
+    },
+    {
+      "id": "TV_D01_23_FAIL_FAR",
+      "variant_id": "D01_23",
+      "example_params": {
+        "target_tens": 80,
+        "delta": 1,
+        "min_distractor_gap": 11
+      },
+      "student_input": "62",
+      "expected_grade": false,
+      "expected_hook": "EST_REVERSE_FAR_OPTION"
+    }
+  ]
+}
