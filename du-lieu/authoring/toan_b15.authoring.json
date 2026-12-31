@@ -523,11 +523,50 @@
       }
     },
     {
+      "question_id": "toan_b15_lv2_d4_02",
+      "level": "LV2",
+      "section_id": "toan_b15_lv2_sec4",
+      "archetype": "multiple_choice",
+      "order": 15,
+      "label": "",
+      "theme": "pink",
+      "prompt": "Quả dưa hấu nặng khoảng 3 ...? Chọn đơn vị đo phù hợp:",
+      "tts": "Quả dưa hấu nặng khoảng 3 ...? Chọn đơn vị đo phù hợp:",
+      "solution_prompt": "Khối lượng của quả dưa hấu được đo bằng đơn vị ki-lô-gam nên chọn 3 kg.",
+      "metadata_json": {
+        "spec_source": "D09:D09_06",
+        "spec_mode": "HK1_CM_KG_L_CHOICE",
+        "spec_semester": "HK1",
+        "spec_schema": "KL_SPEC_V2.1",
+        "spec_params": {
+          "object_label": "Quả dưa hấu nặng",
+          "measure_num": 3,
+          "expected_unit": "kg"
+        }
+      },
+      "choice_prompt": "Chọn đáp án đúng:",
+      "options": [
+        {
+          "id": "A",
+          "text": "3 cm"
+        },
+        {
+          "id": "B",
+          "text": "3 kg"
+        },
+        {
+          "id": "C",
+          "text": "3 l"
+        }
+      ],
+      "answer": "B"
+    },
+    {
       "question_id": "toan_b15_lv2_w1_01",
       "level": "LV2",
       "section_id": "toan_b15_lv2_sec5",
       "archetype": "word_problem",
-      "order": 15,
+      "order": 16,
       "label": "Bài 1",
       "theme": "yellow",
       "prompt": "Giỏ táo đỏ nặng **6 kg**, giỏ táo xanh nặng **5 kg**.\nHỏi cả hai giỏ táo nặng ==tất cả== bao nhiêu ki-lô-gam?",
@@ -546,7 +585,7 @@
       "level": "LV2",
       "section_id": "toan_b15_lv2_sec5",
       "archetype": "word_problem",
-      "order": 16,
+      "order": 17,
       "label": "Bài 2",
       "theme": "orange",
       "prompt": "Thùng cà rốt nặng **15 kg**, đã bán đi **7 kg**.\nHỏi trong thùng ==còn lại== bao nhiêu ki-lô-gam cà rốt?",
@@ -566,7 +605,7 @@
       "section_id": "toan_b15_lv3_sec1",
       "archetype": "pictograph_count",
       "mode": "ASSESSMENT",
-      "order": 17,
+      "order": 18,
       "label": "",
       "theme": "yellow",
       "prompt": "Mỗi quả táo ứng với **1 kg**. Quan sát biểu đồ tranh và trả lời câu hỏi:",
@@ -612,7 +651,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec2",
       "archetype": "weight_scale",
-      "order": 18,
+      "order": 19,
       "label": "",
       "theme": "blue",
       "prompt": "Đĩa trái đang có **14 kg**, đĩa phải đang có **9 kg**. Hãy điều chỉnh để hai đĩa cân bằng ở mức **15 kg** mỗi bên.",
@@ -637,7 +676,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec3",
       "archetype": "comparison_sign",
-      "order": 19,
+      "order": 20,
       "label": "",
       "theme": "purple",
       "prompt": "Tính giá trị hai vế rồi chọn dấu so sánh thích hợp:",
@@ -685,7 +724,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec4",
       "archetype": "multiple_choice",
-      "order": 20,
+      "order": 21,
       "label": "",
       "theme": "pink",
       "prompt": "Đĩa trái đặt **5 kg**, đĩa phải đặt **túi cam** và cân nghiêng xuống **bên phải**. Túi cam có thể nặng:",
@@ -722,7 +761,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec4",
       "archetype": "multiple_choice",
-      "order": 21,
+      "order": 22,
       "label": "",
       "theme": "pink",
       "prompt": "Túi lê nặng **6 kg**, túi nho ==nhẹ hơn== túi lê **2 kg**. Hỏi cả hai túi nặng ==tất cả==:",
@@ -751,7 +790,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec5",
       "archetype": "word_problem",
-      "order": 22,
+      "order": 23,
       "label": "Bài 1",
       "theme": "yellow",
       "prompt": "Buổi sáng cô bán được **18 kg** cam, buổi chiều cô bán được ==nhiều hơn== buổi sáng **6 kg** cam.\nHỏi buổi chiều cô bán được bao nhiêu ki-lô-gam cam?",
@@ -770,7 +809,7 @@
       "level": "LV3",
       "section_id": "toan_b15_lv3_sec5",
       "archetype": "word_problem",
-      "order": 23,
+      "order": 24,
       "label": "Bài 2",
       "theme": "orange",
       "prompt": "Giỏ xoài nặng **25 kg**, giỏ dâu tây ==nhẹ hơn== giỏ xoài **8 kg**.\nHỏi giỏ dâu tây nặng bao nhiêu ki-lô-gam?",

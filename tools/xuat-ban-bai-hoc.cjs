@@ -70,7 +70,7 @@ function findForbiddenUiCopy(text) {
   return hits;
 }
 
-function loadCoreApi(htmlFilename, globalName) {
+function loadCoreApi(htmlFilename, globalName, requiredFn = 'compile') {
   const full = path.join(CODE_ROOT, htmlFilename);
   if (!fs.existsSync(full)) {
     throw new Error('Không tìm thấy file Core kiểm định: ' + full);
@@ -83,7 +83,7 @@ function loadCoreApi(htmlFilename, globalName) {
   sandbox.window = sandbox;
   vm.runInNewContext(src, sandbox, { filename: htmlFilename });
   const api = sandbox[globalName];
-  if (!api || typeof api.compile !== 'function') {
+  if (!api || typeof api[requiredFn] !== 'function') {
     throw new Error('Không nạp được hàm compile() từ ' + htmlFilename);
   }
   return api;
@@ -284,7 +284,7 @@ function scanLeakedKeys(obj, trail = '') {
 }
 
 function validateCompiledGate4(rows, policies) {
-  const D1Core = loadCoreApi('65_D1_Type1.html', 'G74Type1C2');
+  const D1Core = loadCoreApi('65_D1_Type1.html', 'G74Type1C2', 'validPublic');
   const D3Core = loadCoreApi('66_D3_Core.html', 'KLMatchingV11');
   const D4Core = loadCoreApi('68_D4_Core.html', 'KLChoiceV11');
   const D5Core = loadCoreApi('53_Geometry_Core.html', 'KLGeometryTangramV11');
