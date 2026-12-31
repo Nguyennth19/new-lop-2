@@ -531,6 +531,97 @@ function bridgeG74State_(rendererId,st){
  }
  return out;
 }
+/* kl-pr2b-adapters-v1 */
+function klFnvHash_(str){
+ let h=2166136261>>>0;const s=String(str||'');
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+ return h>>>0;
+}
+function klShuffleCopy_(arr,seedStr,forceMove){
+ const items=Array.isArray(arr)?arr.slice():[];
+ if(items.length<2)return items;
+ let h=klFnvHash_(seedStr);
+ const origIds=items.map(x=>x&&typeof x==='object'?x.id:x);
+ for(let i=items.length-1;i>0;i--){
+  h=(Math.imul(h,1664525)+1013904223)>>>0;
+  const j=h%(i+1);const t=items[i];items[i]=items[j];items[j]=t;
+ }
+ if(forceMove&&items.every((x,i)=>(x&&typeof x==='object'?x.id:x)===origIds[i])){
+  items.push(items.shift());
+ }
+ return items;
+}
+function klIsBinaryTrueFalse_(options){
+ if(!Array.isArray(options)||options.length!==2)return false;
+ const txt=o=>String((o&&o.content&&o.content.text)||(o&&(o.text||o.label))||'').trim().toLowerCase();
+ const a=txt(options[0]),b=txt(options[1]);
+ return (a==='đúng'&&b==='sai')||(a==='sai'&&b==='đúng');
+}
+function prepareRuntimePlan_(rendererId,plan,envelope){
+ if(!plan||typeof plan!=='object')return plan;
+ const qSeed=String((envelope&&envelope.questionId)||plan.questionId||plan.exerciseId||plan.variantId||rendererId||'KL');
+ if(rendererId==='D3'&&Array.isArray(plan.rightItems)&&plan.rightItems.length>=2){
+  return Object.assign({},plan,{rightItems:klShuffleCopy_(plan.rightItems,qSeed,true)});
+ }
+ if(rendererId==='D4'&&Array.isArray(plan.options)&&plan.options.length>=2&&!klIsBinaryTrueFalse_(plan.options)){
+  return Object.assign({},plan,{options:klShuffleCopy_(plan.options,'D4|'+qSeed,false)});
+ }
+ if(rendererId==='D1'&&plan.schema==='D1_MULTI_V1'&&plan.templateId==='TF_STATEMENT_MATRIX'&&plan.data&&plan.data.shuffleStatements===true&&Array.isArray(plan.data.statements)&&plan.data.statements.length>=2){
+  const nextData=Object.assign({},plan.data,{statements:klShuffleCopy_(plan.data.statements,'TF|'+qSeed,false)});
+  return Object.assign({},plan,{data:nextData});
+ }
+ return plan;
+}
+const KL_POOL_HIST_PREFIX_='kl_pool_hist_v1_';
+function klSafeParseMeta_(raw){
+ if(!raw)return null;if(typeof raw==='object')return raw;
+ try{return JSON.parse(raw);}catch(_){return null;}
+}
+function klLoadPoolHist_(lessonId){
+ try{const raw=root.localStorage&&root.localStorage.getItem(KL_POOL_HIST_PREFIX_+lessonId);return raw?JSON.parse(raw):{};}catch(_){return {};}
+}
+function klSavePoolHist_(lessonId,hist){
+ try{if(root.localStorage)root.localStorage.setItem(KL_POOL_HIST_PREFIX_+lessonId,JSON.stringify(hist));}catch(_){}
+}
+const KLPoolSession=Object.freeze({
+ isPoolLesson(questions){
+  if(!Array.isArray(questions)||!questions.length)return false;
+  for(const q of questions){
+   const m=klSafeParseMeta_(q&&(q.metadata_json||q.metadata));
+   if(m&&m.pool_schema==='KL_POOL_V1'&&m.slot_id)return true;
+  }
+  return false;
+ },
+ selectForLesson(lessonId,rawQuestions,options){
+  const opts=options||{};
+  if(!this.isPoolLesson(rawQuestions))return Array.isArray(rawQuestions)?rawQuestions.slice():[];
+  const buckets={},orderList=[];
+  rawQuestions.forEach((q,i)=>{
+   const m=klSafeParseMeta_(q&&(q.metadata_json||q.metadata))||{};
+   const sid=m.slot_id||('legacy_'+i);
+   if(!buckets[sid]){buckets[sid]={slotId:sid,slotOrder:typeof m.slot_order==='number'?m.slot_order:(i+1),items:[]};orderList.push(buckets[sid]);}
+   buckets[sid].items.push({question:q,poolIndex:typeof m.pool_index==='number'?m.pool_index:0});
+  });
+  orderList.sort((a,b)=>a.slotOrder-b.slotOrder);
+  const hist=klLoadPoolHist_(lessonId);
+  let h=klFnvHash_(opts.sessionSeed||(String(lessonId)+'|'+Date.now()));
+  const selected=[];
+  orderList.forEach((b,idx)=>{
+   let seen=Array.isArray(hist[b.slotId])?hist[b.slotId].slice():[];
+   let pool=b.items.filter(it=>seen.indexOf(it.poolIndex)===-1);
+   if(!pool.length){seen=[];pool=b.items;}
+   h=(Math.imul(h,1664525)+1013904223)>>>0;
+   const chosen=pool[h%pool.length];
+   seen.push(chosen.poolIndex);hist[b.slotId]=seen;
+   selected.push(Object.assign({},chosen.question,{order:idx+1,label:chosen.question.label||('Câu '+(idx+1))}));
+  });
+  if(opts.persistHistory!==false)klSavePoolHist_(lessonId,hist);
+  return selected;
+ },
+ resetHistory(lessonId){
+  try{if(root.localStorage)root.localStorage.removeItem(KL_POOL_HIST_PREFIX_+lessonId);}catch(_){}
+ }
+});
 function mountEnvelope(host,envelope){
  if(!host?.ownerDocument)return {ok:false,reason:'MISSING_HOST'};
  destroy(host);
@@ -548,7 +639,8 @@ function mountEnvelope(host,envelope){
  }
  if(r.kind==='DIRECT'){
   if(!r.core.validPublic(r.publicPlan))return {ok:false,reason:'INVALID_D1_PUBLIC'};
-  const view=r.core.mount(host,r.publicPlan,{
+  const _d1Plan=prepareRuntimePlan_(r.rendererId,r.publicPlan,envelope);
+  const view=r.core.mount(host,_d1Plan,{
    resolveAsset(id,ctx){if(!id)return null;const req=typeof id==='object'?id:{assetId:id};return chooseAsset(Object.assign({visualIntent:'DECORATIVE'},ctx&&typeof ctx==='object'?ctx:{},req));},
    onChange(st){
     const bridged=bridgeG74State_(r.rendererId,st);
@@ -567,7 +659,7 @@ function mountEnvelope(host,envelope){
   }
   return view||{ok:false,reason:'VIEW_FAILED'};
  }
- const _planInput=(r.rendererId==='D3'&&Array.isArray(r.publicPlan?.rightItems)&&r.publicPlan.rightItems.length>=2)?(()=>{const items=r.publicPlan.rightItems.slice();const seedStr=String(envelope.questionId||r.publicPlan.exerciseId||'D3');let h=2166136261>>>0;for(let i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}const orig=items.map(x=>x?.id);for(let i=items.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);const t=items[i];items[i]=items[j];items[j]=t;}if(items.every((x,i)=>x?.id===orig[i])){items.push(items.shift());}return Object.assign({},r.publicPlan,{rightItems:items});})():r.publicPlan;
+ const _planInput=prepareRuntimePlan_(r.rendererId,r.publicPlan,envelope);
  const p=r.core.compile(_planInput);
  if(!p?.ok)return p||{ok:false,reason:'COMPILE_FAILED'};
  const result=r.view.mount(host,p.plan||p,{
@@ -662,9 +754,10 @@ function mountLesson(data,screen,level){
 }
 root.BE_HOC_VISUAL_ORCHESTRATOR=Object.freeze({
  schemaVersion:'BE-HOC-VISUAL-ORCHESTRATOR-V1',allRendererIds:ALL,registry:REGISTRY,
- resolve,chooseAsset,mount:mountEnvelope,mountEnvelope,mountLesson,planQuestion,getUserInput,destroy,cleanup,safePublic,
+ resolve,chooseAsset,mount:mountEnvelope,mountEnvelope,mountLesson,planQuestion,getUserInput,destroy,cleanup,safePublic,prepareRuntimePlan:prepareRuntimePlan_,poolSession:KLPoolSession,
  semanticPlan:(intent)=>root.BE_HOC_VISUAL_SEMANTIC?.plan(intent)||{ok:false,reason:'SEMANTIC_ROUTER_MISSING'},
  coverage:(data)=>root.BE_HOC_VISUAL_SEMANTIC?.coverage(data)||{ok:false,reason:'SEMANTIC_ROUTER_MISSING'},
  release:'SOURCE_TEST_ONLY',studentWrites:false,autoGrade:false
 });
+ if(!root.KLPoolSession)root.KLPoolSession=KLPoolSession;
 })(window);
