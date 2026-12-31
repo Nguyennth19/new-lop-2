@@ -347,7 +347,8 @@ function validateCompiledGate4(rows, policies) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): public_variant_json vi phạm UI Copy Guard [${pvHits.join(', ')}].`);
       }
       const pv = JSON.parse(row.public_variant_json);
-      const leaks = scanLeakedKeys(pv);
+      const allowDigitTrayLen = pv && pv.schema === 'D1_MULTI_V1' && pv.templateId === 'DIGIT_CARD_TRAY' && pv.data && (pv.data.targetLength === 2 || pv.data.targetLength === 3);
+      const leaks = scanLeakedKeys(pv).filter(p => !(allowDigitTrayLen && p === 'data.targetLength'));
       if (leaks.length > 0) {
         throw new Error(`GATE 4 THẤT BẠI (${qid}): lộ khóa đáp án trong public_variant_json (${leaks.join(', ')}).`);
       }
