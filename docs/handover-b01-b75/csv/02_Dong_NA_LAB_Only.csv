@@ -1,0 +1,5 @@
+Ma_Loi_Cu_LAB,Mo_Ta_Loi_Trong_Bao_Cao_T11,Ket_Qua_Kiem_Chung_BeHoc_b284a74,Trang_Thai,Bang_Chung_Ma_Nguon
+LAB-01,packTrusted / ULTLAB_PACKS / QA_GRANTS khóa cứng gói A/B ở client,0 khớp trên toàn bộ mã nguồn be-hoc@b284a74,CLOSED_NA_LAB_ONLY,grep packTrusted|ULTLAB_PACKS|QA_GRANTS|lab-runtime = 0 tệp
+LAB-02,D9 resolveAsset() ép cứng visualIntent = 'DECORATIVE',"Không tồn tại trên be-hoc; 83_Visual_Orchestrator.html và KhoBaiHoc.gs truyền đủ visualIntent, countUnit, exactQuantity",CLOSED_NA_LAB_ONLY,83_Visual_Orchestrator.html L421-432; KhoBaiHoc.gs L132-177
+LAB-03,"D10 wordHost() lộ 5 nhãn kỹ thuật n1:, op:, n2:, sum:, answer:",Không tồn tại trên be-hoc; 81_D10_Adapter.html dùng trực tiếp [data-ml-field] của 19_KhongGianHocToan.html,CLOSED_NA_LAB_ONLY,"81_D10_Adapter.html L16, L72; 19_KhongGianHocToan.html L125-132"
+LAB-04,Kho ảnh phụ thuộc trực tiếp raw.githubusercontent.com,"10 tệp tài nguyên ảnh đã dùng cdn.jsdelivr.net@sha; raw.githubusercontent.com chỉ còn ở đồng bộ JSON (DongBoGitHub.gs, KhoBaiHoc.gs) và fallback",CLOSED_NA_LAB_ONLY,"34_, 42_, 59_, 21_, 83_ dùng cdn.jsdelivr.net"

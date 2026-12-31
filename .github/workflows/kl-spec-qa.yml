@@ -6,6 +6,7 @@ on:
     paths:
       - 'schemas/specs/**'
       - 'tools/validate_kl_spec_v2_1.py'
+      - 'tools/audit_lessons_b01_b75.py'
       - '.github/workflows/kl-spec-qa.yml'
   workflow_dispatch:
 
@@ -45,3 +46,14 @@ jobs:
             schemas/specs/d10_spec.json \
             schemas/specs/d11_spec.json \
             schemas/specs/d12_spec.json
+      - name: Run B01-B75 Manifest Auditor (Self-Test + Strict)
+        run: |
+          python3 tools/audit_lessons_b01_b75.py \
+            --progression-profiles schemas/specs/kntt_g2_progression_profiles.json \
+            --self-test
+          python3 tools/audit_lessons_b01_b75.py \
+            --specs-dir schemas/specs \
+            --guardrails schemas/specs/global_grade2_guardrails.json \
+            --manifest schemas/specs/lessons_b01_b75_manifest.json \
+            --out-dir /tmp/audit_lessons_out \
+            --strict

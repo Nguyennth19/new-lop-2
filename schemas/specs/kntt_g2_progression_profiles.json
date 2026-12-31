@@ -1,0 +1,3192 @@
+{
+  "profile_version": "KL_KNTT_G2_PROGRESSION_V1.1",
+  "spec_compat": "KL_SPEC_V2.1",
+  "manifest_schema_compat": "KL_LESSON_MANIFEST_V1.0",
+  "guardrails_ref": "schemas/specs/global_grade2_guardrails.json",
+  "curriculum": "KNTT",
+  "extensions": [
+    "CTST",
+    "CD"
+  ],
+  "grade": 2,
+  "total_lessons": 75,
+  "topics": [
+    {
+      "topic_id": "CD01_ON_TAP_BO_SUNG",
+      "title": "Chủ đề 1: Ôn tập và bổ sung",
+      "semester": "HK1",
+      "lesson_range": [
+        1,
+        6
+      ]
+    },
+    {
+      "topic_id": "CD02_CONG_TRU_PV20",
+      "title": "Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20",
+      "semester": "HK1",
+      "lesson_range": [
+        7,
+        14
+      ]
+    },
+    {
+      "topic_id": "CD03_KHOI_LUONG_DUNG_TICH",
+      "title": "Chủ đề 3: Làm quen với khối lượng, dung tích",
+      "semester": "HK1",
+      "lesson_range": [
+        15,
+        18
+      ]
+    },
+    {
+      "topic_id": "CD04_CONG_TRU_CO_NHO_PV100",
+      "title": "Chủ đề 4: Phép cộng, phép trừ (có nhớ) trong phạm vi 100",
+      "semester": "HK1",
+      "lesson_range": [
+        19,
+        24
+      ]
+    },
+    {
+      "topic_id": "CD05_HINH_PHANG",
+      "title": "Chủ đề 5: Làm quen với hình phẳng",
+      "semester": "HK1",
+      "lesson_range": [
+        25,
+        28
+      ]
+    },
+    {
+      "topic_id": "CD06_NGAY_GIO_THANG",
+      "title": "Chủ đề 6: Ngày – giờ, giờ – phút, ngày – tháng",
+      "semester": "HK1",
+      "lesson_range": [
+        29,
+        32
+      ]
+    },
+    {
+      "topic_id": "CD07_ON_TAP_HK1",
+      "title": "Chủ đề 7: Ôn tập học kì 1",
+      "semester": "HK1",
+      "lesson_range": [
+        33,
+        36
+      ]
+    },
+    {
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "title": "Chủ đề 8: Phép nhân, phép chia",
+      "semester": "HK2",
+      "lesson_range": [
+        37,
+        45
+      ]
+    },
+    {
+      "topic_id": "CD09_HINH_KHOI",
+      "title": "Chủ đề 9: Làm quen với hình khối",
+      "semester": "HK2",
+      "lesson_range": [
+        46,
+        47
+      ]
+    },
+    {
+      "topic_id": "CD10_SO_PV1000",
+      "title": "Chủ đề 10: Các số trong phạm vi 1 000",
+      "semester": "HK2",
+      "lesson_range": [
+        48,
+        54
+      ]
+    },
+    {
+      "topic_id": "CD11_DO_DAI_TIEN_VN",
+      "title": "Chủ đề 11: Độ dài và đơn vị đo độ dài. Tiền Việt Nam",
+      "semester": "HK2",
+      "lesson_range": [
+        55,
+        58
+      ]
+    },
+    {
+      "topic_id": "CD12_CONG_TRU_PV1000",
+      "title": "Chủ đề 12: Phép cộng, phép trừ trong phạm vi 1 000",
+      "semester": "HK2",
+      "lesson_range": [
+        59,
+        63
+      ]
+    },
+    {
+      "topic_id": "CD13_THONG_KE_XAC_SUAT",
+      "title": "Chủ đề 13: Làm quen với yếu tố thống kê, xác suất",
+      "semester": "HK2",
+      "lesson_range": [
+        64,
+        67
+      ]
+    },
+    {
+      "topic_id": "CD14_ON_TAP_CUOI_NAM",
+      "title": "Chủ đề 14: Ôn tập cuối năm",
+      "semester": "HK2",
+      "lesson_range": [
+        68,
+        75
+      ]
+    }
+  ],
+  "lesson_type_overrides": {
+    "EXPERIENCE_ACTIVITY": [
+      17,
+      27,
+      31,
+      57,
+      67
+    ],
+    "PRACTICE": [
+      6,
+      10,
+      18,
+      21,
+      24,
+      28,
+      32,
+      45,
+      47,
+      58,
+      63
+    ],
+    "REVIEW_TOPIC": [
+      33,
+      34,
+      35,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "MIDTERM_EXAM": [
+      14,
+      54
+    ],
+    "FINAL_EXAM": [
+      36,
+      75
+    ]
+  },
+  "milestones": [
+    {
+      "profile_id": "M01_ON_TAP_PV100_KHONG_NHO",
+      "lesson_range": [
+        1,
+        6
+      ],
+      "topic_id": "CD01_ON_TAP_BO_SUNG",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "NONE",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "blocked_keywords": [
+          "có nhớ",
+          "qua 10",
+          "ki-lô-gam",
+          "kg",
+          "lít",
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M02_CONG_QUA_10_PV20",
+      "lesson_range": [
+        7,
+        10
+      ],
+      "topic_id": "CD02_CONG_TRU_PV20",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 20,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "blocked_keywords": [
+          "trừ có nhớ",
+          "trừ qua 10",
+          "mượn",
+          "kg",
+          "lít",
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M03_TRU_QUA_10_PV20_GK1",
+      "lesson_range": [
+        11,
+        14
+      ],
+      "topic_id": "CD02_CONG_TRU_PV20",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 20,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "blocked_keywords": [
+          "kg",
+          "lít",
+          "phút",
+          "tháng"
+        ],
+        "note": "B14 (GK1) có thể chèn thêm review_slots PV 100 không nhớ từ B01-B06."
+      }
+    },
+    {
+      "profile_id": "M04A_KHOI_LUONG_KG",
+      "lesson_range": [
+        15,
+        15
+      ],
+      "topic_id": "CD03_KHOI_LUONG_DUNG_TICH",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "max_regrouping_number": 20,
+        "blocked_keywords": [
+          "lít",
+          "ca 1 l",
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M04B_DUNG_TICH_LIT",
+      "lesson_range": [
+        16,
+        18
+      ],
+      "topic_id": "CD03_KHOI_LUONG_DUNG_TICH",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "max_regrouping_number": 20,
+        "blocked_keywords": [
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M05_CONG_CO_NHO_PV100",
+      "lesson_range": [
+        19,
+        21
+      ],
+      "topic_id": "CD04_CONG_TRU_CO_NHO_PV100",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "blocked_keywords": [
+          "trừ có nhớ",
+          "mượn chục",
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M06_TRU_CO_NHO_PV100",
+      "lesson_range": [
+        22,
+        24
+      ],
+      "topic_id": "CD04_CONG_TRU_CO_NHO_PV100",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D08",
+          "D10"
+        ],
+        "blocked_keywords": [
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M07_HINH_PHANG_HK1",
+      "lesson_range": [
+        25,
+        28
+      ],
+      "topic_id": "CD05_HINH_PHANG",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "blocked_keywords": [
+          "khối trụ",
+          "khối cầu",
+          "phút",
+          "tháng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M08A_NGAY_GIO_PHUT",
+      "lesson_range": [
+        29,
+        29
+      ],
+      "topic_id": "CD06_NGAY_GIO_THANG",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "blocked_keywords": [
+          "tờ lịch",
+          "tháng có",
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M08B_NGAY_THANG_LICH_LTC",
+      "lesson_range": [
+        30,
+        32
+      ],
+      "topic_id": "CD06_NGAY_GIO_THANG",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "blocked_keywords": [
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M09_ON_TAP_CUOI_HK1",
+      "lesson_range": [
+        33,
+        36
+      ],
+      "topic_id": "CD07_ON_TAP_HK1",
+      "semester": "HK1",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "blocked_keywords": [
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M10_KHAI_NIEM_PHEP_NHAN",
+      "lesson_range": [
+        37,
+        38
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "phép chia",
+          "bảng chia",
+          "thương",
+          "số bị chia",
+          "dm",
+          "km",
+          "đồng",
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M11_BANG_NHAN_2",
+      "lesson_range": [
+        39,
+        39
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "bảng nhân 5",
+          "5 ×",
+          "phép chia",
+          "bảng chia",
+          "dm",
+          "km",
+          "đồng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M12_BANG_NHAN_5",
+      "lesson_range": [
+        40,
+        40
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "phép chia",
+          "bảng chia",
+          "số bị chia",
+          "thương",
+          "dm",
+          "km",
+          "đồng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M13_KHAI_NIEM_PHEP_CHIA",
+      "lesson_range": [
+        41,
+        42
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "dm",
+          "km",
+          "đồng",
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M14_BANG_CHIA_2",
+      "lesson_range": [
+        43,
+        43
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "allow_div_table_5": false,
+        "blocked_keywords": [
+          "chia 5",
+          ": 5",
+          "bảng chia 5",
+          "dm",
+          "km",
+          "đồng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M15_BANG_CHIA_5_LTC",
+      "lesson_range": [
+        44,
+        45
+      ],
+      "topic_id": "CD08_PHEP_NHAN_CHIA",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "dm",
+          "km",
+          "đồng",
+          "khối trụ",
+          "khối cầu"
+        ]
+      }
+    },
+    {
+      "profile_id": "M16_KHOI_TRU_KHOI_CAU",
+      "lesson_range": [
+        46,
+        47
+      ],
+      "topic_id": "CD09_HINH_KHOI",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 100,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": false,
+        "blocked_keywords": [
+          "dm",
+          "km",
+          "đồng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M17_SO_TRON_TRAM_CHUC_PV1000",
+      "lesson_range": [
+        48,
+        50
+      ],
+      "topic_id": "CD10_SO_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": false,
+        "blocked_keywords": [
+          "dm",
+          "km",
+          "đồng",
+          "đặt tính PV 1 000"
+        ]
+      }
+    },
+    {
+      "profile_id": "M18_SO_3_CHU_SO_GK2",
+      "lesson_range": [
+        51,
+        54
+      ],
+      "topic_id": "CD10_SO_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": false,
+        "blocked_keywords": [
+          "dm",
+          "km",
+          "đồng"
+        ]
+      }
+    },
+    {
+      "profile_id": "M19_DO_DAI_DM_M_KM",
+      "lesson_range": [
+        55,
+        55
+      ],
+      "topic_id": "CD11_DO_DAI_TIEN_VN",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": false,
+        "blocked_keywords": [
+          "đồng",
+          "tờ tiền",
+          "tiền Việt Nam"
+        ]
+      }
+    },
+    {
+      "profile_id": "M20_TIEN_VN_DO_DAI_LTC",
+      "lesson_range": [
+        56,
+        58
+      ],
+      "topic_id": "CD11_DO_DAI_TIEN_VN",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": false,
+        "blocked_keywords": []
+      }
+    },
+    {
+      "profile_id": "M21_CONG_KHONG_NHO_PV1000",
+      "lesson_range": [
+        59,
+        59
+      ],
+      "topic_id": "CD12_CONG_TRU_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "NONE",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": [
+          "có nhớ",
+          "mượn",
+          "trừ PV 1 000",
+          "phép trừ trong phạm vi 1 000"
+        ]
+      }
+    },
+    {
+      "profile_id": "M22_CONG_CO_NHO_1LUOT_PV1000",
+      "lesson_range": [
+        60,
+        60
+      ],
+      "topic_id": "CD12_CONG_TRU_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": [
+          "trừ có nhớ",
+          "mượn",
+          "trừ PV 1 000"
+        ]
+      }
+    },
+    {
+      "profile_id": "M23A_TRU_KHONG_NHO_PV1000",
+      "lesson_range": [
+        61,
+        61
+      ],
+      "topic_id": "CD12_CONG_TRU_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": [
+          "trừ có nhớ",
+          "mượn"
+        ],
+        "note": "B61 mở trừ không nhớ PV 1 000 và giữ quyền ôn tập cộng có nhớ B60 (CARRY_1); vẫn khóa trừ có nhớ."
+      }
+    },
+    {
+      "profile_id": "M23B_TRU_CO_NHO_1LUOT_PV1000_LTC",
+      "lesson_range": [
+        62,
+        63
+      ],
+      "topic_id": "CD12_CONG_TRU_PV1000",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [
+          "D10"
+        ],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": []
+      }
+    },
+    {
+      "profile_id": "M24A_KIEM_DEM_BIEU_DO_TRANH",
+      "lesson_range": [
+        64,
+        65
+      ],
+      "topic_id": "CD13_THONG_KE_XAC_SUAT",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": [
+          "chắc chắn",
+          "có thể",
+          "không thể",
+          "xác suất"
+        ]
+      }
+    },
+    {
+      "profile_id": "M24B_XAC_SUAT_THUC_HANH",
+      "lesson_range": [
+        66,
+        67
+      ],
+      "topic_id": "CD13_THONG_KE_XAC_SUAT",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": []
+      }
+    },
+    {
+      "profile_id": "M25_ON_TAP_CUOI_NAM_CK2",
+      "lesson_range": [
+        68,
+        75
+      ],
+      "topic_id": "CD14_ON_TAP_CUOI_NAM",
+      "semester": "HK2",
+      "intra_semester_lock": {
+        "max_number": 1000,
+        "allowed_operations": [
+          "+",
+          "-",
+          "×",
+          ":"
+        ],
+        "allow_regrouping": "CARRY_OR_BORROW_1",
+        "allowed_tables": [
+          2,
+          5
+        ],
+        "allowed_units": [
+          "cm",
+          "dm",
+          "m",
+          "km",
+          "kg",
+          "l",
+          "giờ",
+          "phút",
+          "ngày",
+          "tuần",
+          "tháng",
+          "năm",
+          "đồng"
+        ],
+        "max_steps": 2,
+        "forbidden_sub_modes": []
+      },
+      "draft_filters": {
+        "blocked_groups": [],
+        "allow_pv1000": true,
+        "allow_pv1000_arithmetic": true,
+        "blocked_keywords": []
+      }
+    }
+  ],
+  "lesson_titles": {
+    "toan_b01": "Bài 1: Ôn tập các số đến 100",
+    "toan_b02": "Bài 2: Tia số. Số liền trước, số liền sau",
+    "toan_b03": "Bài 3: Các thành phần của phép cộng, phép trừ",
+    "toan_b04": "Bài 4: Hơn, kém nhau bao nhiêu",
+    "toan_b05": "Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100",
+    "toan_b06": "Bài 6: Luyện tập chung",
+    "toan_b07": "Bài 7: Phép cộng (qua 10) trong phạm vi 20",
+    "toan_b08": "Bài 8: Bảng cộng (qua 10)",
+    "toan_b09": "Bài 9: Bài toán về thêm, bớt một số đơn vị",
+    "toan_b10": "Bài 10: Luyện tập chung",
+    "toan_b11": "Bài 11: Phép trừ (qua 10) trong phạm vi 20",
+    "toan_b12": "Bài 12: Bảng trừ (qua 10)",
+    "toan_b13": "Bài 13: Bài toán về nhiều hơn, ít hơn một số đơn vị",
+    "toan_b14": "Bài 14: Luyện tập chung",
+    "toan_b15": "Bài 15: Ki-lô-gam",
+    "toan_b16": "Bài 16: Lít",
+    "toan_b17": "Bài 17: Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít",
+    "toan_b18": "Bài 18: Luyện tập chung",
+    "toan_b19": "Bài 19: Phép cộng (có nhớ) số có hai chữ số với số có một chữ số",
+    "toan_b20": "Bài 20: Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số",
+    "toan_b21": "Bài 21: Luyện tập chung",
+    "toan_b22": "Bài 22: Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số",
+    "toan_b23": "Bài 23: Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số",
+    "toan_b24": "Bài 24: Luyện tập chung",
+    "toan_b25": "Bài 25: Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng",
+    "toan_b26": "Bài 26: Đường gấp khúc. Hình tứ giác",
+    "toan_b27": "Bài 27: Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng",
+    "toan_b28": "Bài 28: Luyện tập chung",
+    "toan_b29": "Bài 29: Ngày – giờ, giờ – phút",
+    "toan_b30": "Bài 30: Ngày – tháng",
+    "toan_b31": "Bài 31: Thực hành và trải nghiệm xem đồng hồ, xem lịch",
+    "toan_b32": "Bài 32: Luyện tập chung",
+    "toan_b33": "Bài 33: Ôn tập phép cộng, phép trừ trong phạm vi 20, 100",
+    "toan_b34": "Bài 34: Ôn tập hình phẳng",
+    "toan_b35": "Bài 35: Ôn tập đo lường",
+    "toan_b36": "Bài 36: Ôn tập chung",
+    "toan_b37": "Bài 37: Phép nhân",
+    "toan_b38": "Bài 38: Thừa số, tích",
+    "toan_b39": "Bài 39: Bảng nhân 2",
+    "toan_b40": "Bài 40: Bảng nhân 5",
+    "toan_b41": "Bài 41: Phép chia",
+    "toan_b42": "Bài 42: Số bị chia, số chia, thương",
+    "toan_b43": "Bài 43: Bảng chia 2",
+    "toan_b44": "Bài 44: Bảng chia 5",
+    "toan_b45": "Bài 45: Luyện tập chung",
+    "toan_b46": "Bài 46: Khối trụ, khối cầu",
+    "toan_b47": "Bài 47: Luyện tập chung",
+    "toan_b48": "Bài 48: Đơn vị, chục, trăm, nghìn",
+    "toan_b49": "Bài 49: Các số tròn trăm, tròn chục",
+    "toan_b50": "Bài 50: So sánh các số tròn trăm, tròn chục",
+    "toan_b51": "Bài 51: Số có ba chữ số",
+    "toan_b52": "Bài 52: Viết số thành tổng các trăm, chục, đơn vị",
+    "toan_b53": "Bài 53: So sánh các số có ba chữ số",
+    "toan_b54": "Bài 54: Luyện tập chung",
+    "toan_b55": "Bài 55: Đề-xi-mét. Mét. Ki-lô-mét",
+    "toan_b56": "Bài 56: Giới thiệu tiền Việt Nam",
+    "toan_b57": "Bài 57: Thực hành và trải nghiệm đo độ dài",
+    "toan_b58": "Bài 58: Luyện tập chung",
+    "toan_b59": "Bài 59: Phép cộng (không nhớ) trong phạm vi 1 000",
+    "toan_b60": "Bài 60: Phép cộng (có nhớ) trong phạm vi 1 000",
+    "toan_b61": "Bài 61: Phép trừ (không nhớ) trong phạm vi 1 000",
+    "toan_b62": "Bài 62: Phép trừ (có nhớ) trong phạm vi 1 000",
+    "toan_b63": "Bài 63: Luyện tập chung",
+    "toan_b64": "Bài 64: Thu thập, phân loại, kiểm đếm số liệu",
+    "toan_b65": "Bài 65: Biểu đồ tranh",
+    "toan_b66": "Bài 66: Chắc chắn, có thể, không thể",
+    "toan_b67": "Bài 67: Thực hành và trải nghiệm thu thập, phân loại, kiểm đếm số liệu",
+    "toan_b68": "Bài 68: Ôn tập các số trong phạm vi 1 000",
+    "toan_b69": "Bài 69: Ôn tập phép cộng, phép trừ trong phạm vi 100",
+    "toan_b70": "Bài 70: Ôn tập phép cộng, phép trừ trong phạm vi 1 000",
+    "toan_b71": "Bài 71: Ôn tập phép nhân, phép chia",
+    "toan_b72": "Bài 72: Ôn tập hình học",
+    "toan_b73": "Bài 73: Ôn tập đo lường",
+    "toan_b74": "Bài 74: Ôn tập kiểm đếm số liệu và lựa chọn khả năng",
+    "toan_b75": "Bài 75: Ôn tập chung"
+  },
+  "lesson_pedagogy": {
+    "toan_b01": {
+      "learning_objectives": [
+        "Đọc, viết, đếm và phân tích cấu tạo chục, đơn vị của các số đến 100.",
+        "So sánh, sắp xếp các số trong phạm vi 100 và ước lượng theo nhóm chục."
+      ],
+      "prerequisite_lessons": [],
+      "knowledge_card": {
+        "summary_vi": "Mỗi số có hai chữ số gồm hàng chục đứng trước và hàng đơn vị đứng sau. Khi ước lượng, ta gom đồ vật theo từng nhóm khoảng 10 vật rồi đếm theo chục.",
+        "key_rule_vi": "Đọc số hàng chục trước, hàng đơn vị sau; so sánh số có hai chữ số từ hàng chục trước rồi đến hàng đơn vị.",
+        "worked_example": {
+          "prompt": "Viết số gồm 6 chục và 5 đơn vị, rồi viết số đó thành tổng của chục và đơn vị.",
+          "steps": [
+            "Số gồm 6 chục và 5 đơn vị viết là 65 (đọc là sáu mươi lăm).",
+            "Tách 65 thành tổng: 65 = 60 + 5."
+          ],
+          "answer": "65; 65 = 60 + 5"
+        }
+      }
+    },
+    "toan_b02": {
+      "learning_objectives": [
+        "Nhận biết tia số, đọc và điền số thích hợp vào các vạch trên tia số.",
+        "Tìm số liền trước, số liền sau của một số trong phạm vi 100."
+      ],
+      "prerequisite_lessons": [
+        "toan_b01"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Trên tia số, số 0 đứng ở vạch đầu tiên; đi sang phải mỗi vạch tăng thêm 1 đơn vị nên số bên phải luôn lớn hơn số bên trái.",
+        "key_rule_vi": "Muốn tìm số liền trước của một số (khác 0), ta bớt đi 1; muốn tìm số liền sau, ta thêm vào 1.",
+        "worked_example": {
+          "prompt": "Tìm số liền trước và số liền sau của số 49.",
+          "steps": [
+            "Số liền trước của 49 là 49 - 1 = 48.",
+            "Số liền sau của 49 là 49 + 1 = 50."
+          ],
+          "answer": "Số liền trước: 48; số liền sau: 50"
+        }
+      }
+    },
+    "toan_b03": {
+      "learning_objectives": [
+        "Nhận biết đúng tên gọi các thành phần của phép cộng: số hạng, tổng.",
+        "Nhận biết đúng tên gọi các thành phần của phép trừ: số bị trừ, số trừ, hiệu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b01"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Trong phép cộng 24 + 13 = 37, hai số 24 và 13 là số hạng, 37 (và cả biểu thức 24 + 13) gọi là tổng. Trong phép trừ 68 - 25 = 43, 68 là số bị trừ, 25 là số trừ, 43 (và 68 - 25) gọi là hiệu.",
+        "key_rule_vi": "Cộng thì có Số hạng + Số hạng = Tổng; Trừ thì có Số bị trừ - Số trừ = Hiệu.",
+        "worked_example": {
+          "prompt": "Tìm tổng của hai số hạng 32 và 45; tìm hiệu biết số bị trừ là 78 và số trừ là 23.",
+          "steps": [
+            "Tổng của 32 và 45 là 32 + 45 = 77.",
+            "Hiệu của 78 và 23 là 78 - 23 = 55."
+          ],
+          "answer": "Tổng là 77; hiệu là 55"
+        }
+      }
+    },
+    "toan_b04": {
+      "learning_objectives": [
+        "Nhận biết câu hỏi so sánh hai nhóm đối tượng hơn hoặc kém nhau bao nhiêu đơn vị.",
+        "Giải bài toán tìm phần hơn, phần kém bằng phép trừ."
+      ],
+      "prerequisite_lessons": [
+        "toan_b03"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi ghép đôi một – một hai nhóm đồ vật, phần thừa ra chính là số đơn vị nhóm nhiều hơn nhóm ít, đồng thời là số đơn vị nhóm ít kém nhóm nhiều.",
+        "key_rule_vi": "Muốn biết số lớn hơn số bé (hoặc số bé kém số lớn) bao nhiêu đơn vị, ta lấy số lớn trừ đi số bé.",
+        "worked_example": {
+          "prompt": "Băng giấy đỏ dài 18 cm, băng giấy xanh dài 12 cm. Hỏi băng giấy đỏ dài hơn băng giấy xanh bao nhiêu xăng-ti-mét?",
+          "steps": [
+            "Lấy độ dài băng giấy đỏ trừ đi độ dài băng giấy xanh: 18 - 12 = 6 (cm).",
+            "Ghi đáp số kèm đúng đơn vị cm."
+          ],
+          "answer": "6 cm"
+        }
+      }
+    },
+    "toan_b05": {
+      "learning_objectives": [
+        "Tính nhẩm và đặt tính rồi tính thành thạo phép cộng, phép trừ không nhớ trong phạm vi 100.",
+        "Tính giá trị biểu thức có hai dấu phép tính cộng, trừ theo thứ tự từ trái sang phải."
+      ],
+      "prerequisite_lessons": [
+        "toan_b03"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi đặt tính cộng hoặc trừ trong phạm vi 100, viết hàng đơn vị thẳng cột hàng đơn vị, hàng chục thẳng cột hàng chục rồi tính từ phải sang trái.",
+        "key_rule_vi": "Đặt tính thẳng cột theo hàng; tính từ phải sang trái; với dãy hai dấu cộng, trừ thì tính lần lượt từ trái sang phải.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 52 + 37 và 68 - 24.",
+          "steps": [
+            "52 + 37: hàng đơn vị 2 + 7 = 9, hàng chục 5 + 3 = 8, kết quả 89.",
+            "68 - 24: hàng đơn vị 8 - 4 = 4, hàng chục 6 - 2 = 4, kết quả 44."
+          ],
+          "answer": "89 và 44"
+        }
+      }
+    },
+    "toan_b06": {
+      "learning_objectives": [
+        "Củng cố đọc, viết, so sánh số, tia số, tên gọi thành phần phép tính và cộng trừ không nhớ phạm vi 100.",
+        "Vận dụng lập số từ thẻ chữ số và giải bài toán hơn, kém nhau bao nhiêu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b01",
+        "toan_b02",
+        "toan_b04",
+        "toan_b05"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Tổng hợp toàn bộ kiến thức Chủ đề 1 trong phạm vi 100 không nhớ: cấu tạo số, tia số, số liền trước/sau, thành phần phép tính và phép trừ tìm phần hơn kém.",
+        "key_rule_vi": "Kiểm tra kỹ yêu cầu đề bài: không đặt chữ số 0 ở hàng chục khi lập số có hai chữ số; cộng trừ thẳng cột.",
+        "worked_example": {
+          "prompt": "Từ ba thẻ số 3, 0, 5, tìm hiệu giữa số lớn nhất và số bé nhất có hai chữ số khác nhau lập được.",
+          "steps": [
+            "Các số có hai chữ số khác nhau lập được là 30, 35, 50, 53.",
+            "Số lớn nhất là 53, số bé nhất là 30.",
+            "Hiệu là 53 - 30 = 23."
+          ],
+          "answer": "23"
+        }
+      }
+    },
+    "toan_b07": {
+      "learning_objectives": [
+        "Biết cách cộng qua 10 trong phạm vi 20 bằng phương pháp đếm tiếp và tách số cho đủ 10.",
+        "Vận dụng tính nhẩm các phép cộng dạng 9 + a, 8 + a, 7 + a, 6 + a."
+      ],
+      "prerequisite_lessons": [
+        "toan_b05"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Để tính nhẩm phép cộng qua 10 trong phạm vi 20, ta tách số hạng thứ hai thành hai phần sao cho phần đầu ghép với số hạng thứ nhất đủ 10, rồi lấy 10 cộng phần còn lại.",
+        "key_rule_vi": "Tách số sau để gộp cho đủ 10, rồi lấy 10 cộng với phần còn lại.",
+        "worked_example": {
+          "prompt": "Tính nhẩm 8 + 5 bằng cách tách số.",
+          "steps": [
+            "Tách 5 thành 2 và 3 (vì 8 cần thêm 2 để tròn 10).",
+            "Gộp 8 + 2 = 10, sau đó tính 10 + 3 = 13."
+          ],
+          "answer": "13"
+        }
+      }
+    },
+    "toan_b08": {
+      "learning_objectives": [
+        "Hình thành, ghi nhớ và tính nhẩm nhanh toàn bộ Bảng cộng qua 10 trong phạm vi 20.",
+        "Nhận ra quy luật hàng và cột trong bảng cộng để tìm kết quả hoặc số còn thiếu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b07"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng cộng qua 10 gồm các phép cộng có tổng từ 11 đến 18. Khi đổi chỗ hai số hạng trong một phép cộng thì tổng không thay đổi (ví dụ 9 + 4 = 4 + 9 = 13).",
+        "key_rule_vi": "Ghi nhớ nhóm phép cộng có cùng tổng và dùng tính chất đổi chỗ số hạng để nhẩm nhanh.",
+        "worked_example": {
+          "prompt": "Tính nhẩm các phép cộng: 7 + 6 và 6 + 7.",
+          "steps": [
+            "Tính 7 + 6: tách 6 = 3 + 3, ta có 7 + 3 = 10, 10 + 3 = 13.",
+            "Đổi chỗ hai số hạng nên 6 + 7 cũng bằng 13."
+          ],
+          "answer": "13 và 13"
+        }
+      }
+    },
+    "toan_b09": {
+      "learning_objectives": [
+        "Nhận biết bài toán có lời văn dạng thêm một số đơn vị và bớt một số đơn vị.",
+        "Viết đúng câu lời giải, phép tính (cộng hoặc trừ) và đáp số một bước tính."
+      ],
+      "prerequisite_lessons": [
+        "toan_b08"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài toán về thêm một số đơn vị hỏi số lượng sau khi có thêm nên dùng phép cộng; bài toán về bớt một số đơn vị hỏi số lượng còn lại sau khi cho đi hoặc bay đi nên dùng phép trừ.",
+        "key_rule_vi": "Đọc kỹ hành động trong đề: thêm vào thì làm phép cộng (+), bớt đi thì làm phép trừ (-).",
+        "worked_example": {
+          "prompt": "Trên cành có 8 con chim, sau đó có thêm 5 con chim bay tới. Hỏi trên cành có tất cả bao nhiêu con chim?",
+          "steps": [
+            "Lời giải: Trên cành có tất cả số con chim là:",
+            "Phép tính: 8 + 5 = 13 (con chim)."
+          ],
+          "answer": "13 con chim"
+        }
+      }
+    },
+    "toan_b10": {
+      "learning_objectives": [
+        "Thành thạo tính nhẩm bảng cộng qua 10 và tính biểu thức hai dấu cộng.",
+        "Vận dụng giải bài toán thêm, bớt một số đơn vị và đếm số khối lập phương đơn giản."
+      ],
+      "prerequisite_lessons": [
+        "toan_b08",
+        "toan_b09"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Củng cố bảng cộng qua 10 kết hợp tính nhẩm biểu thức hai dấu và giải toán lời văn một bước. Với biểu thức 3 số hạng, có thể ghép hai số có tổng bằng 10 trước hoặc tính từ trái sang phải.",
+        "key_rule_vi": "Tính từ trái sang phải, ưu tiên nhận ra cặp cộng tròn 10 để kiểm tra lại kết quả.",
+        "worked_example": {
+          "prompt": "Tính giá trị biểu thức: 7 + 4 + 5.",
+          "steps": [
+            "Tính bước 1: 7 + 4 = 11.",
+            "Tính bước 2: 11 + 5 = 16."
+          ],
+          "answer": "16"
+        }
+      }
+    },
+    "toan_b11": {
+      "learning_objectives": [
+        "Biết cách trừ qua 10 trong phạm vi 20 bằng phương pháp đếm lùi hoặc tách số bị trừ (10 + đơn vị).",
+        "Tính nhẩm đúng các phép trừ dạng 11 - a đến 18 - a."
+      ],
+      "prerequisite_lessons": [
+        "toan_b08"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Để tính nhẩm phép trừ qua 10 (ví dụ 13 - 5), ta tách số bị trừ thành 10 và phần đơn vị, lấy 10 trừ đi số trừ trước rồi cộng với phần đơn vị (hoặc trừ hai lần cho về 10 rồi trừ tiếp).",
+        "key_rule_vi": "Cách tách nhanh: 10 trừ đi số trừ, được bao nhiêu cộng thêm chữ số hàng đơn vị của số bị trừ.",
+        "worked_example": {
+          "prompt": "Tính nhẩm: 13 - 5.",
+          "steps": [
+            "Tách 13 thành 10 và 3.",
+            "Lấy 10 - 5 = 5, sau đó lấy 5 + 3 = 8."
+          ],
+          "answer": "8"
+        }
+      }
+    },
+    "toan_b12": {
+      "learning_objectives": [
+        "Hình thành, ghi nhớ và tính nhẩm thành thạo toàn bộ Bảng trừ qua 10 trong phạm vi 20.",
+        "Vận dụng mối liên hệ giữa phép cộng và phép trừ qua 10 để kiểm tra nhanh kết quả."
+      ],
+      "prerequisite_lessons": [
+        "toan_b11"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng trừ qua 10 tổng hợp mọi phép trừ có số bị trừ từ 11 đến 18 và hiệu từ 2 đến 9. Có thể kiểm tra phép trừ bằng cách cộng ngược: nếu 8 + 7 = 15 thì 15 - 7 = 8.",
+        "key_rule_vi": "Muốn thử lại phép trừ qua 10, lấy hiệu cộng với số trừ; nếu đúng bằng số bị trừ là chính xác.",
+        "worked_example": {
+          "prompt": "Tính nhẩm 15 - 8 và thử lại bằng phép cộng.",
+          "steps": [
+            "Tách 15 = 10 + 5; 10 - 8 = 2; 2 + 5 = 7.",
+            "Thử lại: 7 + 8 = 15 (đúng)."
+          ],
+          "answer": "7"
+        }
+      }
+    },
+    "toan_b13": {
+      "learning_objectives": [
+        "Phân biệt rõ bài toán tìm số lớn (nhiều hơn một số đơn vị) và bài toán tìm số bé (ít hơn một số đơn vị).",
+        "Giải đúng bài toán lời văn một bước và tránh chọn nhầm phép tính theo từ khóa ngược."
+      ],
+      "prerequisite_lessons": [
+        "toan_b09",
+        "toan_b12"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi đề cho biết số bé và phần nhiều hơn để tìm số lớn, ta làm phép cộng. Khi đề cho biết số lớn và phần ít hơn để tìm số bé, ta làm phép trừ.",
+        "key_rule_vi": "Xác định xem đối tượng cần tìm là số lớn hay số bé: tìm số lớn thì cộng (+), tìm số bé thì trừ (-).",
+        "worked_example": {
+          "prompt": "Lan hái được 14 bông hoa, Mai hái được ít hơn Lan 6 bông hoa. Hỏi Mai hái được bao nhiêu bông hoa?",
+          "steps": [
+            "Mai hái ít hơn Lan nên số hoa của Mai là số bé, ta dùng phép trừ.",
+            "Phép tính: 14 - 6 = 8 (bông hoa)."
+          ],
+          "answer": "8 bông hoa"
+        }
+      }
+    },
+    "toan_b14": {
+      "learning_objectives": [
+        "Tổng hợp thành thạo cộng, trừ qua 10 trong phạm vi 20 và biểu thức hai dấu trái sang phải.",
+        "Giải thành thạo các dạng bài toán lời văn một bước (thêm, bớt, nhiều hơn, ít hơn) chuẩn bị mốc Giữa học kì 1."
+      ],
+      "prerequisite_lessons": [
+        "toan_b10",
+        "toan_b12",
+        "toan_b13"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 2 giúp kết nối bảng cộng, bảng trừ qua 10, biểu thức hai dấu hỗn hợp và bài toán có lời văn một bước.",
+        "key_rule_vi": "Biểu thức chỉ có dấu cộng và trừ luôn tính lần lượt từ trái sang phải; đọc kỹ đề lời văn để chọn đúng phép tính.",
+        "worked_example": {
+          "prompt": "Tính giá trị biểu thức: 13 - 6 + 8.",
+          "steps": [
+            "Bước 1 (từ trái sang phải): 13 - 6 = 7.",
+            "Bước 2: 7 + 8 = 15."
+          ],
+          "answer": "15"
+        }
+      }
+    },
+    "toan_b15": {
+      "learning_objectives": [
+        "Nhận biết đơn vị đo khối lượng ki-lô-gam (viết tắt là kg) và đọc số đo trên cân đĩa, cân đồng hồ.",
+        "Thực hiện phép cộng, trừ các số đo có cùng đơn vị kg và so sánh nặng hơn, nhẹ hơn."
+      ],
+      "prerequisite_lessons": [
+        "toan_b14"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Ki-lô-gam là đơn vị dùng để đo khối lượng (độ nặng nhẹ của vật), viết tắt là kg. Khi cân đĩa thăng bằng, tổng khối lượng hai đĩa bằng nhau.",
+        "key_rule_vi": "Khi cộng hoặc trừ các số đo cùng đơn vị kg, ta tính phần số trước rồi viết kèm đơn vị kg ở kết quả.",
+        "worked_example": {
+          "prompt": "Trên đĩa cân bên trái có 1 quả dưa hấu và quả cân 1 kg; đĩa cân bên phải có quả cân 5 kg thì cân thăng bằng. Hỏi quả dưa hấu nặng bao nhiêu ki-lô-gam?",
+          "steps": [
+            "Hai đĩa cân thăng bằng nên khối lượng quả dưa hấu cộng 1 kg bằng 5 kg.",
+            "Quả dưa hấu nặng: 5 - 1 = 4 (kg)."
+          ],
+          "answer": "4 kg"
+        }
+      }
+    },
+    "toan_b16": {
+      "learning_objectives": [
+        "Nhận biết đơn vị đo dung tích lít (viết tắt là l) và ước lượng sức chứa của chai, can, xô.",
+        "Thực hiện phép tính cộng, trừ các số đo theo đơn vị lít và giải bài toán lời văn liên quan."
+      ],
+      "prerequisite_lessons": [
+        "toan_b15"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Lít là đơn vị dùng để đo dung tích (lượng chất lỏng chứa trong vật), viết tắt là l. Khi rót đầy từ ca 1 l sang bình, số ca rót được chính là số lít của bình.",
+        "key_rule_vi": "Cộng hoặc trừ các số đo cùng đơn vị l giống như cộng trừ số tự nhiên, nhớ giữ nguyên đơn vị l ở kết quả.",
+        "worked_example": {
+          "prompt": "Can thứ nhất đựng 12 l nước, can thứ hai đựng ít hơn can thứ nhất 4 l nước. Hỏi can thứ hai đựng bao nhiêu lít nước?",
+          "steps": [
+            "Can thứ hai đựng ít hơn can thứ nhất nên dùng phép trừ.",
+            "Phép tính: 12 - 4 = 8 (l)."
+          ],
+          "answer": "8 l"
+        }
+      }
+    },
+    "toan_b17": {
+      "learning_objectives": [
+        "Thực hành cân đồ vật thực tế bằng cân đĩa, cân đồng hồ và đong nước bằng ca 1 l.",
+        "Vận dụng ước lượng và so sánh khối lượng (kg), dung tích (l) trong đời sống hằng ngày."
+      ],
+      "prerequisite_lessons": [
+        "toan_b15",
+        "toan_b16"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài thực hành trải nghiệm giúp học sinh cảm nhận trực tiếp độ nặng của vật 1 kg, sức chứa của ca 1 l và biết cách dùng hai vật mẫu để đong hoặc cân đồ vật xung quanh.",
+        "key_rule_vi": "Dùng đơn vị kg cho độ nặng của vật rắn (gạo, quả, cặp sách) và dùng đơn vị l cho chất lỏng (nước, sữa, dầu ăn).",
+        "worked_example": {
+          "prompt": "Có một can 5 l và một can 2 l. Làm thế nào để đong được đúng 3 l nước?",
+          "steps": [
+            "Đổ đầy nước vào can 5 l.",
+            "Rót từ can 5 l sang đầy can 2 l; lượng nước còn lại trong can 5 l là 5 - 2 = 3 (l)."
+          ],
+          "answer": "3 l"
+        }
+      }
+    },
+    "toan_b18": {
+      "learning_objectives": [
+        "Củng cố đọc cân, đọc ca lít, so sánh khối lượng/dung tích và tính toán kèm đơn vị kg, l.",
+        "Giải bài toán lời văn một bước gắn với đơn vị ki-lô-gam và lít."
+      ],
+      "prerequisite_lessons": [
+        "toan_b15",
+        "toan_b16",
+        "toan_b17"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Tổng hợp kỹ năng đo lường Chủ đề 3: đọc chính xác giá trị cân đĩa, cộng trừ chuỗi hai dấu kèm đơn vị kg hoặc l và giải toán có lời văn.",
+        "key_rule_vi": "Chỉ cộng hoặc trừ các số đo có cùng đơn vị (kg với kg, l với l) và luôn ghi đơn vị sau kết quả.",
+        "worked_example": {
+          "prompt": "Tính: 16 l - 7 l + 5 l.",
+          "steps": [
+            "Bước 1: 16 l - 7 l = 9 l.",
+            "Bước 2: 9 l + 5 l = 14 l."
+          ],
+          "answer": "14 l"
+        }
+      }
+    },
+    "toan_b19": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép cộng có nhớ số có hai chữ số với số có một chữ số (phạm vi 100).",
+        "Tránh lỗi đặt lệch cột hàng đơn vị và lỗi quên cộng nhớ 1 sang hàng chục."
+      ],
+      "prerequisite_lessons": [
+        "toan_b05",
+        "toan_b08"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi cộng số có hai chữ số với số có một chữ số, viết chữ số hàng đơn vị thẳng cột với nhau. Nếu tổng hàng đơn vị bằng hoặc lớn hơn 10, viết chữ số hàng đơn vị và nhớ 1 sang hàng chục.",
+        "key_rule_vi": "Đặt số có một chữ số thẳng cột hàng đơn vị; cộng từ phải sang trái và nhớ cộng thêm 1 vào hàng chục.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 47 + 8.",
+          "steps": [
+            "Đặt số 8 thẳng cột dưới chữ số 7.",
+            "Hàng đơn vị: 7 + 8 = 15, viết 5 nhớ 1.",
+            "Hàng chục: 4 thêm 1 bằng 5, viết 5. Kết quả là 55."
+          ],
+          "answer": "55"
+        }
+      }
+    },
+    "toan_b20": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép cộng có nhớ hai số có hai chữ số trong phạm vi 100.",
+        "Kiểm tra đúng sai phép đặt tính và vận dụng giải toán lời văn phạm vi 100."
+      ],
+      "prerequisite_lessons": [
+        "toan_b19"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Đặt tính thẳng cột hàng đơn vị và hàng chục. Cộng hàng đơn vị trước; khi có nhớ 1, cộng hai chữ số hàng chục rồi thêm 1 nhớ.",
+        "key_rule_vi": "Cộng đơn vị trước, có nhớ 1 thì cộng gộp vào tổng hai chữ số hàng chục (tổng kết quả không vượt quá 100).",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 36 + 28.",
+          "steps": [
+            "Hàng đơn vị: 6 + 8 = 14, viết 4 nhớ 1.",
+            "Hàng chục: 3 + 2 = 5, thêm 1 bằng 6, viết 6."
+          ],
+          "answer": "64"
+        }
+      }
+    },
+    "toan_b21": {
+      "learning_objectives": [
+        "Thành thạo đặt tính và tính nhẩm phép cộng có nhớ trong phạm vi 100 (cả dạng 2 chữ số + 1 chữ số và 2 chữ số + 2 chữ số).",
+        "Vận dụng tính biểu thức hai dấu và giải toán có lời văn một bước."
+      ],
+      "prerequisite_lessons": [
+        "toan_b19",
+        "toan_b20"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Củng cố toàn bộ kỹ thuật cộng có nhớ trong phạm vi 100, bao gồm các trường hợp đặc biệt tạo tổng tròn chục (như 42 + 48 = 90) và đảo số ngắn lên trên (5 + 48).",
+        "key_rule_vi": "Luôn đặt thẳng hàng đơn vị dù số ngắn viết trước hay sau; khi tổng đơn vị bằng 10 thì viết 0 nhớ 1.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 5 + 48 và 42 + 48.",
+          "steps": [
+            "5 + 48: 5 + 8 = 13 viết 3 nhớ 1; 4 thêm 1 bằng 5, được 53.",
+            "42 + 48: 2 + 8 = 10 viết 0 nhớ 1; 4 + 4 + 1 = 9, được 90."
+          ],
+          "answer": "53 và 90"
+        }
+      }
+    },
+    "toan_b22": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép trừ có nhớ số có hai chữ số cho số có một chữ số (kể cả số bị trừ tròn chục).",
+        "Tránh lỗi trừ ngược chữ số đơn vị và lỗi quên bớt 1 ở hàng chục sau khi mượn."
+      ],
+      "prerequisite_lessons": [
+        "toan_b12",
+        "toan_b19"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi chữ số hàng đơn vị của số bị trừ bé hơn số trừ, ta mượn 1 chục (tức 10 đơn vị) để trừ, sau đó phải bớt đi 1 ở hàng chục của số bị trừ.",
+        "key_rule_vi": "Không trừ được ở hàng đơn vị thì lấy 10 cộng chữ số đơn vị rồi trừ; nhớ trả 1 (bớt 1) ở hàng chục.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 60 - 7 và 42 - 8.",
+          "steps": [
+            "60 - 7: 0 không trừ được 7, lấy 10 - 7 = 3 viết 3 nhớ 1; 6 - 1 = 5 viết 5, được 53.",
+            "42 - 8: 2 không trừ được 8, lấy 12 - 8 = 4 viết 4 nhớ 1; 4 - 1 = 3 viết 3, được 34."
+          ],
+          "answer": "53 và 34"
+        }
+      }
+    },
+    "toan_b23": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép trừ có nhớ hai số có hai chữ số trong phạm vi 100.",
+        "Xử lý đúng trường hợp hiệu chỉ còn một chữ số (không viết chữ số 0 thừa ở đầu)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b22"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Đặt tính thẳng cột. Ở hàng đơn vị, nếu không trừ được thì lấy 1 chục gộp vào để trừ; ở hàng chục, cộng thêm 1 vào chữ số hàng chục của số trừ rồi trừ (hoặc bớt 1 ở số bị trừ trước).",
+        "key_rule_vi": "Trừ từ phải sang trái; khi có mượn ở hàng đơn vị phải trừ thêm 1 ở hàng chục; nếu hàng chục ra 0 thì không viết số 0 đứng đầu.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 72 - 19 và 41 - 32.",
+          "steps": [
+            "72 - 19: 12 - 9 = 3 viết 3 nhớ 1; 1 thêm 1 bằng 2, 7 - 2 = 5 viết 5, được 53.",
+            "41 - 32: 11 - 2 = 9 viết 9 nhớ 1; 3 thêm 1 bằng 4, 4 - 4 = 0, kết quả là 9."
+          ],
+          "answer": "53 và 9"
+        }
+      }
+    },
+    "toan_b24": {
+      "learning_objectives": [
+        "Thành thạo cả cộng có nhớ và trừ có nhớ trong phạm vi 100.",
+        "Phát hiện lỗi sai trong phép đặt tính và giải các bài toán lời văn một bước phạm vi 100."
+      ],
+      "prerequisite_lessons": [
+        "toan_b21",
+        "toan_b23"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 4 giúp kiểm soát trọn vẹn kỹ thuật đặt tính cộng, trừ có nhớ phạm vi 100 và tránh nhầm lẫn giữa nhớ cộng (+1) với mượn trừ (-1).",
+        "key_rule_vi": "Trước khi đặt tính phải nhìn kỹ dấu + hay dấu -; thử lại phép trừ bằng phép cộng ngược.",
+        "worked_example": {
+          "prompt": "Một cửa hàng có 64 kg gạo, đã bán đi 28 kg gạo. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?",
+          "steps": [
+            "Phép tính: 64 - 28.",
+            "Đặt tính: 14 - 8 = 6 viết 6 nhớ 1; 2 thêm 1 bằng 3, 6 - 3 = 3, kết quả 36 kg."
+          ],
+          "answer": "36 kg"
+        }
+      }
+    },
+    "toan_b25": {
+      "learning_objectives": [
+        "Nhận biết và gọi đúng tên điểm, đoạn thẳng, đường thẳng, đường cong.",
+        "Nhận biết ba điểm thẳng hàng bằng mắt thường và kiểm tra bằng mép thước thẳng."
+      ],
+      "prerequisite_lessons": [
+        "toan_b01"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Điểm thường ký hiệu bằng chữ cái in hoa (A, B, C). Đoạn thẳng nối hai điểm đầu mút và đo được độ dài; đường thẳng kéo dài thẳng tắp; đường cong uốn lượn. Ba điểm cùng nằm trên một đường thẳng gọi là ba điểm thẳng hàng.",
+        "key_rule_vi": "Đặt mép thước thẳng đi qua hai điểm; nếu điểm thứ ba cũng nằm sát mép thước thì ba điểm đó thẳng hàng.",
+        "worked_example": {
+          "prompt": "Đoạn thẳng AB có điểm M nằm giữa A và B. Kể tên các đoạn thẳng có trên hình và cho biết ba điểm nào thẳng hàng.",
+          "steps": [
+            "Ba điểm A, M, B cùng nằm trên một đường thẳng nên A, M, B thẳng hàng.",
+            "Có 3 đoạn thẳng: AM, MB và đoạn ghép AB."
+          ],
+          "answer": "A, M, B thẳng hàng; có 3 đoạn thẳng: AM, MB, AB"
+        }
+      }
+    },
+    "toan_b26": {
+      "learning_objectives": [
+        "Nhận biết đường gấp khúc và tính độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng thành phần.",
+        "Nhận biết hình tứ giác (hình có 4 cạnh thẳng khép kín ở mọi góc xoay)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b25"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau và không cùng nằm trên một đường thẳng. Hình tứ giác là hình phẳng khép kín có đúng 4 cạnh thẳng và 4 đỉnh.",
+        "key_rule_vi": "Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng của nó (cùng đơn vị đo).",
+        "worked_example": {
+          "prompt": "Tính độ dài đường gấp khúc ABCD biết AB = 5 cm, BC = 4 cm, CD = 6 cm.",
+          "steps": [
+            "Độ dài đường gấp khúc ABCD là tổng độ dài ba đoạn AB, BC, CD.",
+            "Phép tính: 5 + 4 + 6 = 15 (cm)."
+          ],
+          "answer": "15 cm"
+        }
+      }
+    },
+    "toan_b27": {
+      "learning_objectives": [
+        "Thực hành gấp, cắt, ghép, xếp các hình phẳng đã học (tam giác, vuông, chữ nhật, tứ giác).",
+        "Biết dùng thước kẻ có vạch chia xăng-ti-mét để vẽ đoạn thẳng có độ dài cho trước."
+      ],
+      "prerequisite_lessons": [
+        "toan_b25",
+        "toan_b26"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi vẽ đoạn thẳng dài a cm, ta đặt thước thẳng cố định, chấm điểm đầu trùng vạch 0, chấm điểm cuối trùng vạch số a rồi nối hai điểm dọc theo mép thước.",
+        "key_rule_vi": "Vẽ đoạn thẳng luôn bắt đầu chấm từ vạch số 0 trên thước kẻ và đặt tên hai đầu mút bằng chữ in hoa.",
+        "worked_example": {
+          "prompt": "Nêu các bước vẽ đoạn thẳng MN dài 6 cm bằng thước có vạch chia xăng-ti-mét.",
+          "steps": [
+            "Chấm điểm M trùng vạch 0 cm và điểm N trùng vạch 6 cm trên mép thước.",
+            "Dùng bút nối điểm M với điểm N dọc theo mép thước thẳng."
+          ],
+          "answer": "Đoạn thẳng MN dài 6 cm"
+        }
+      }
+    },
+    "toan_b28": {
+      "learning_objectives": [
+        "Củng cố đếm đoạn thẳng, tìm bộ ba điểm thẳng hàng, đếm hình tam giác và hình tứ giác ghép.",
+        "Vận dụng tính độ dài đường gấp khúc và so sánh độ dài các đoạn thẳng."
+      ],
+      "prerequisite_lessons": [
+        "toan_b25",
+        "toan_b26",
+        "toan_b27"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi đếm hình tổ hợp (đoạn thẳng, tam giác, tứ giác), cần đánh số từng mảnh nhỏ rồi đếm có hệ thống: hình gồm 1 mảnh, hình ghép 2 mảnh, hình ghép 3 mảnh để không bỏ sót.",
+        "key_rule_vi": "Đếm hình theo thứ tự mảnh đơn trước, rồi ghép đôi, ghép ba; không bỏ quên đoạn thẳng ghép qua điểm giữa.",
+        "worked_example": {
+          "prompt": "Một hình gồm 2 hình tam giác ghép liền kề nhau tạo thành 1 hình tứ giác lớn. Hỏi có tất cả bao nhiêu hình tam giác và bao nhiêu hình tứ giác?",
+          "steps": [
+            "Đếm mảnh đơn: có 2 hình tam giác (1) và (2).",
+            "Ghép hai mảnh (1 + 2): được 1 hình tứ giác lớn."
+          ],
+          "answer": "2 hình tam giác và 1 hình tứ giác"
+        }
+      }
+    },
+    "toan_b29": {
+      "learning_objectives": [
+        "Nhận biết một ngày có 24 giờ và cách đọc giờ buổi chiều, buổi tối theo hệ 24 giờ.",
+        "Xem đồng hồ chính xác khi kim phút chỉ số 12 (giờ đúng), số 3 (15 phút) và số 6 (30 phút)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b05"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Một ngày có 24 giờ, bắt đầu từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau. Kim ngắn chỉ giờ, kim dài chỉ phút: chỉ số 12 là giờ đúng, số 3 là 15 phút, số 6 là 30 phút (giờ rưỡi).",
+        "key_rule_vi": "Đổi giờ chiều/tối sang hệ 24 giờ bằng cách lấy giờ 12h cộng thêm 12 (ví dụ 2 giờ chiều là 14 giờ).",
+        "worked_example": {
+          "prompt": "Đồng hồ buổi chiều có kim ngắn chỉ qua số 4 một chút, kim dài chỉ số 6. Hỏi lúc đó là mấy giờ (theo cách đọc buổi chiều và hệ 24 giờ)?",
+          "steps": [
+            "Kim dài chỉ số 6 ứng với 30 phút, kim ngắn qua số 4 nên là 4 giờ 30 phút chiều.",
+            "Đổi sang hệ 24 giờ: 4 + 12 = 16, vậy là 16 giờ 30 phút."
+          ],
+          "answer": "4 giờ 30 phút chiều (hay 16 giờ 30 phút)"
+        }
+      }
+    },
+    "toan_b30": {
+      "learning_objectives": [
+        "Nhận biết số ngày trong từng tháng của năm (31 ngày, 30 ngày; riêng tháng 2 có 28 hoặc 29 ngày).",
+        "Biết xem tờ lịch tháng để xác định ngày, thứ trong tuần và các mốc ngày lễ quen thuộc."
+      ],
+      "prerequisite_lessons": [
+        "toan_b29"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Mỗi cột trên tờ lịch tháng ứng với một thứ trong tuần; đi xuống một hàng cùng cột là tăng thêm 7 ngày (đúng 1 tuần lễ). Các tháng có 31 ngày: 1, 3, 5, 7, 8, 10, 12; các tháng có 30 ngày: 4, 6, 9, 11.",
+        "key_rule_vi": "Cùng một thứ trong tuần thì hai ngày liền kề cách nhau đúng 7 ngày (cộng thêm 7 hoặc trừ đi 7).",
+        "worked_example": {
+          "prompt": "Nếu ngày 8 tháng 3 là thứ Tư thì thứ Tư tuần sau là ngày nào?",
+          "steps": [
+            "Một tuần lễ có 7 ngày nên lấy ngày hiện tại cộng thêm 7.",
+            "Phép tính: 8 + 7 = 15. Vậy là ngày 15 tháng 3."
+          ],
+          "answer": "Ngày 15 tháng 3"
+        }
+      }
+    },
+    "toan_b31": {
+      "learning_objectives": [
+        "Thực hành quay kim đồng hồ đúng mốc 00, 15, 30 phút và đối chiếu với thời gian biểu sinh hoạt hằng ngày.",
+        "Thực hành tra cứu lịch tháng để xác định ngày, thứ cho các sự kiện thực tế."
+      ],
+      "prerequisite_lessons": [
+        "toan_b29",
+        "toan_b30"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài thực hành kết nối đồng hồ kim, đồng hồ điện tử và tờ lịch tháng vào nếp sinh hoạt hằng ngày (giờ đi học, ăn trưa, vui chơi, đi ngủ).",
+        "key_rule_vi": "Luôn xem buổi (sáng, trưa, chiều, tối) khi nối đồng hồ với hoạt động và kiểm tra đúng vị trí hai kim.",
+        "worked_example": {
+          "prompt": "Nam bắt đầu đọc sách lúc 19 giờ và đọc đến 19 giờ 30 phút. Khi kết thúc, kim dài đồng hồ chỉ vào số mấy?",
+          "steps": [
+            "19 giờ 30 phút là 7 giờ 30 phút tối.",
+            "Mốc 30 phút ứng với kim dài chỉ thẳng vào số 6."
+          ],
+          "answer": "Số 6"
+        }
+      }
+    },
+    "toan_b32": {
+      "learning_objectives": [
+        "Củng cố toàn bộ kỹ năng xem đồng hồ (hệ 12 giờ, 24 giờ, mốc 00/15/30 phút) và xem lịch tháng.",
+        "Vận dụng giải các câu hỏi thực tế về thứ, ngày và thời điểm sớm hơn, muộn hơn."
+      ],
+      "prerequisite_lessons": [
+        "toan_b29",
+        "toan_b30",
+        "toan_b31"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Tổng hợp kiến thức Chủ đề 6 giúp học sinh chuyển đổi nhanh giữa giờ chiều/tối và hệ 24 giờ, đọc đúng lịch tháng kể cả khi chuyển sang tháng tiếp theo.",
+        "key_rule_vi": "Khi bước qua ngày cuối cùng của tháng (30 hoặc 31), ngày tiếp theo quay về ngày 1 của tháng kế tiếp.",
+        "worked_example": {
+          "prompt": "Tháng 4 có 30 ngày. Nếu ngày 29 tháng 4 là thứ Bảy thì ngày 1 tháng 5 là thứ mấy?",
+          "steps": [
+            "Ngày 29 tháng 4 là thứ Bảy nên ngày 30 tháng 4 là Chủ nhật.",
+            "Ngày tiếp sau ngày 30 tháng 4 là ngày 1 tháng 5, tức là thứ Hai."
+          ],
+          "answer": "Thứ Hai"
+        }
+      }
+    },
+    "toan_b33": {
+      "learning_objectives": [
+        "Ôn tập tổng hợp tính nhẩm qua 10 phạm vi 20 và đặt tính cộng, trừ có nhớ phạm vi 100.",
+        "Củng cố giải toán lời văn một bước và tìm số còn thiếu trên sơ đồ, bảng thành phần."
+      ],
+      "prerequisite_lessons": [
+        "toan_b14",
+        "toan_b24"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Hệ thống lại toàn bộ mạch số học Học kì 1: cộng trừ qua 10, cộng trừ có nhớ phạm vi 100, biểu thức hai dấu và quan hệ giữa ba phép tính cộng – trừ liên hoàn.",
+        "key_rule_vi": "Từ một phép cộng a + b = c luôn viết được hai phép trừ đối chứng c - a = b và c - b = a.",
+        "worked_example": {
+          "prompt": "Tính rồi viết hai phép trừ tương ứng từ phép cộng: 28 + 35.",
+          "steps": [
+            "Đặt tính: 28 + 35 = 63.",
+            "Hai phép trừ tương ứng là 63 - 28 = 35 và 63 - 35 = 28."
+          ],
+          "answer": "63; 63 - 28 = 35 và 63 - 35 = 28"
+        }
+      }
+    },
+    "toan_b34": {
+      "learning_objectives": [
+        "Ôn tập nhận diện điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng và hình tứ giác.",
+        "Củng cố đo, vẽ đoạn thẳng theo đơn vị cm và tính độ dài đường gấp khúc."
+      ],
+      "prerequisite_lessons": [
+        "toan_b28"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Hệ thống lại mạch Hình học Học kì 1: đo và vẽ đoạn thẳng, đếm hình có hệ thống (đơn và ghép), tìm bộ ba điểm thẳng hàng và tính tổng các đoạn thẳng của đường gấp khúc.",
+        "key_rule_vi": "Muốn tìm độ dài một đoạn thành phần khi biết tổng hai đoạn thẳng hàng, ta lấy đoạn lớn trừ đi đoạn đã biết.",
+        "worked_example": {
+          "prompt": "Trên đoạn thẳng MP dài 14 cm có điểm N nằm giữa M và P biết MN = 6 cm. Tính độ dài đoạn thẳng NP.",
+          "steps": [
+            "Ba điểm M, N, P thẳng hàng nên MP = MN + NP.",
+            "Độ dài đoạn NP là 14 - 6 = 8 (cm)."
+          ],
+          "answer": "8 cm"
+        }
+      }
+    },
+    "toan_b35": {
+      "learning_objectives": [
+        "Ôn tập toàn bộ các đơn vị đo Học kì 1: xăng-ti-mét (cm), ki-lô-gam (kg), lít (l), giờ, phút, ngày, tháng.",
+        "Vận dụng tính toán kèm đơn vị và đọc đồng hồ, cân đĩa, ca lít, tờ lịch."
+      ],
+      "prerequisite_lessons": [
+        "toan_b18",
+        "toan_b32"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Kết nối toàn bộ đại lượng đo lường Học kì 1: chỉ dùng 8 đơn vị chuẩn HK1 (cm, kg, l, giờ, phút, ngày, tuần, tháng), tính toán đồng nhất đơn vị và giải bài toán thực tế.",
+        "key_rule_vi": "Kiểm tra kỹ đơn vị đo trong câu hỏi để không nhầm giữa kg, l và cm khi viết đáp số.",
+        "worked_example": {
+          "prompt": "Một can có 20 l nước mắm, đã rót ra 8 l. Hỏi trong can còn lại bao nhiêu lít nước mắm?",
+          "steps": [
+            "Rót ra tức là bớt đi nên dùng phép trừ.",
+            "Phép tính: 20 - 8 = 12 (l)."
+          ],
+          "answer": "12 l"
+        }
+      }
+    },
+    "toan_b36": {
+      "learning_objectives": [
+        "Tổng hợp toàn diện kiến thức Số học, Hình học, Đo lường và Giải toán lời văn Học kì 1.",
+        "Rèn luyện kỹ năng làm bài kiểm tra cuối Học kì 1 chính xác và rà soát lỗi thường gặp."
+      ],
+      "prerequisite_lessons": [
+        "toan_b33",
+        "toan_b34",
+        "toan_b35"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài ôn tập chung kết thúc Học kì 1: hội tụ cấu tạo số đến 100, tia số, cộng trừ có nhớ phạm vi 100, hình phẳng, đường gấp khúc, đồng hồ, lịch, kg và l.",
+        "key_rule_vi": "Đọc kỹ từng yêu cầu, đặt tính thẳng cột, kiểm tra lại phép cộng/trừ có nhớ và không quên đơn vị ở đáp số.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 91 - 85 và 46 + 37.",
+          "steps": [
+            "91 - 85: 11 - 5 = 6 viết 6 nhớ 1; 8 thêm 1 bằng 9, 9 - 9 = 0, được 6.",
+            "46 + 37: 6 + 7 = 13 viết 3 nhớ 1; 4 + 3 + 1 = 8, được 83."
+          ],
+          "answer": "6 và 83"
+        }
+      }
+    },
+    "toan_b37": {
+      "learning_objectives": [
+        "Nhận biết ý nghĩa phép nhân là tổng của các số hạng bằng nhau.",
+        "Chuyển đổi đúng giữa tổng các số hạng bằng nhau và phép nhân tương ứng."
+      ],
+      "prerequisite_lessons": [
+        "toan_b36"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi cộng nhiều số hạng giống hệt nhau (ví dụ 2 + 2 + 2 + 2 + 2), ta viết gọn thành phép nhân 2 × 5 (đọc là hai nhân năm), nghĩa là 2 được lấy 5 lần.",
+        "key_rule_vi": "Giá trị mỗi nhóm đứng trước dấu ×, số lần lấy (số nhóm) đứng sau dấu ×.",
+        "worked_example": {
+          "prompt": "Viết tổng 4 + 4 + 4 thành phép nhân rồi tính kết quả.",
+          "steps": [
+            "Số 4 được lấy 3 lần nên viết thành phép nhân 4 × 3.",
+            "Tính tổng: 4 + 4 + 4 = 12, vậy 4 × 3 = 12."
+          ],
+          "answer": "4 × 3 = 12"
+        }
+      }
+    },
+    "toan_b38": {
+      "learning_objectives": [
+        "Nhận biết tên gọi các thành phần của phép nhân: thừa số, tích.",
+        "Biết viết một tích thành tổng các số hạng bằng nhau để tìm kết quả."
+      ],
+      "prerequisite_lessons": [
+        "toan_b37"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Trong phép nhân 3 × 4 = 12, số 3 và số 4 đều gọi là thừa số, số 12 (và cả biểu thức 3 × 4) gọi là tích.",
+        "key_rule_vi": "Thừa số × Thừa số = Tích; muốn tìm tích khi chưa thuộc bảng, ta viết thành tổng các số hạng bằng nhau.",
+        "worked_example": {
+          "prompt": "Nêu tên gọi từng thành phần trong phép nhân 5 × 3 = 15.",
+          "steps": [
+            "5 là thừa số, 3 là thừa số.",
+            "15 là tích (và 5 × 3 cũng gọi là tích)."
+          ],
+          "answer": "Thừa số: 5 và 3; Tích: 15"
+        }
+      }
+    },
+    "toan_b39": {
+      "learning_objectives": [
+        "Lập, ghi nhớ và tính nhẩm thành thạo Bảng nhân 2 (từ 2 × 1 đến 2 × 10).",
+        "Vận dụng bảng nhân 2 vào đếm thêm 2 và giải bài toán lời văn một bước."
+      ],
+      "prerequisite_lessons": [
+        "toan_b38"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng nhân 2 gồm 10 phép tính từ 2 × 1 = 2 đến 2 × 10 = 20. Mỗi tích liên tiếp trong bảng nhân 2 hơn kém nhau đúng 2 đơn vị (đếm thêm 2).",
+        "key_rule_vi": "Mỗi khi tăng thừa số thứ hai thêm 1, tích trong bảng nhân 2 tăng thêm 2; lưu ý không nhầm dấu × với dấu +.",
+        "worked_example": {
+          "prompt": "Mỗi đôi đũa có 2 chiếc đũa. Hỏi 7 đôi đũa có tất cả bao nhiêu chiếc đũa?",
+          "steps": [
+            "Mỗi đôi có 2 chiếc, lấy 7 lần nên viết phép nhân 2 × 7.",
+            "Theo bảng nhân 2: 2 × 7 = 14 (chiếc đũa)."
+          ],
+          "answer": "14 chiếc đũa"
+        }
+      }
+    },
+    "toan_b40": {
+      "learning_objectives": [
+        "Lập, ghi nhớ và tính nhẩm thành thạo Bảng nhân 5 (từ 5 × 1 đến 5 × 10).",
+        "Vận dụng bảng nhân 5 vào tính nhẩm kèm đơn vị và giải toán lời văn một bước."
+      ],
+      "prerequisite_lessons": [
+        "toan_b39"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng nhân 5 gồm 10 phép tính từ 5 × 1 = 5 đến 5 × 10 = 50. Các tích liên tiếp tăng thêm 5 đơn vị và luôn có chữ số tận cùng là 5 hoặc 0.",
+        "key_rule_vi": "Tích trong bảng nhân 5 luôn tận cùng bằng 5 (khi nhân số lẻ) hoặc 0 (khi nhân số chẵn).",
+        "worked_example": {
+          "prompt": "Mỗi hộp có 5 chiếc bánh. Hỏi 6 hộp như thế có bao nhiêu chiếc bánh?",
+          "steps": [
+            "Mỗi hộp 5 chiếc, có 6 hộp nên phép tính là 5 × 6.",
+            "Theo bảng nhân 5: 5 × 6 = 30 (chiếc bánh)."
+          ],
+          "answer": "30 chiếc bánh"
+        }
+      }
+    },
+    "toan_b41": {
+      "learning_objectives": [
+        "Nhận biết ý nghĩa của phép chia (chia đều thành các phần bằng nhau và chia theo nhóm).",
+        "Biết từ một phép nhân lập được hai phép chia tương ứng (trong bảng 2 và 5)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b40"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Phép chia dùng để chia đều một số lượng thành các phần bằng nhau hoặc chia thành từng nhóm có số lượng như nhau. Phép chia là phép tính ngược của phép nhân.",
+        "key_rule_vi": "Từ phép nhân a × b = c (với bảng 2 và 5), ta lập được hai phép chia c : a = b và c : b = a.",
+        "worked_example": {
+          "prompt": "Từ phép nhân 2 × 5 = 10, viết hai phép chia tương ứng.",
+          "steps": [
+            "Lấy tích 10 chia cho thừa số 2 được thừa số 5: 10 : 2 = 5.",
+            "Lấy tích 10 chia cho thừa số 5 được thừa số 2: 10 : 5 = 2."
+          ],
+          "answer": "10 : 2 = 5 và 10 : 5 = 2"
+        }
+      }
+    },
+    "toan_b42": {
+      "learning_objectives": [
+        "Nhận biết đúng tên gọi các thành phần của phép chia: số bị chia, số chia, thương.",
+        "Tính được thương khi biết số bị chia và số chia (thuộc bảng 2 và 5)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b41"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Trong phép chia 15 : 5 = 3, số 15 đứng trước dấu chia là số bị chia, số 5 đứng sau dấu chia là số chia, kết quả 3 (và cả 15 : 5) gọi là thương.",
+        "key_rule_vi": "Số bị chia : Số chia = Thương; cẩn thận không đảo nhầm vị trí giữa số bị chia và số chia.",
+        "worked_example": {
+          "prompt": "Tìm thương biết số bị chia là 16 và số chia là 2.",
+          "steps": [
+            "Viết phép chia đúng thứ tự: 16 : 2.",
+            "Vì 2 × 8 = 16 nên 16 : 2 = 8."
+          ],
+          "answer": "8"
+        }
+      }
+    },
+    "toan_b43": {
+      "learning_objectives": [
+        "Lập, ghi nhớ và tính nhẩm thành thạo Bảng chia 2 (từ 2 : 2 đến 20 : 2).",
+        "Vận dụng bảng chia 2 giải bài toán chia đều, chia theo nhóm và tính kèm đơn vị đo."
+      ],
+      "prerequisite_lessons": [
+        "toan_b39",
+        "toan_b42"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng chia 2 được lập từ bảng nhân 2, gồm các phép chia hết từ 2 : 2 = 1 đến 20 : 2 = 10. Đặc biệt 2 : 2 = 1 (không phải 0).",
+        "key_rule_vi": "Muốn nhẩm a : 2, hãy nghĩ xem 2 nhân mấy thì bằng a.",
+        "worked_example": {
+          "prompt": "Có 18 quả cam xếp đều vào 2 đĩa. Hỏi mỗi đĩa có mấy quả cam?",
+          "steps": [
+            "Chia đều 18 quả vào 2 đĩa nên dùng phép chia 18 : 2.",
+            "Vì 2 × 9 = 18 nên 18 : 2 = 9 (quả cam)."
+          ],
+          "answer": "9 quả cam"
+        }
+      }
+    },
+    "toan_b44": {
+      "learning_objectives": [
+        "Lập, ghi nhớ và tính nhẩm thành thạo Bảng chia 5 (từ 5 : 5 đến 50 : 5).",
+        "Phân biệt nhanh kết quả giữa chia 2 và chia 5 cho cùng số bị chia (như 10 : 2 và 10 : 5)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b40",
+        "toan_b43"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bảng chia 5 được lập từ bảng nhân 5, gồm các phép chia hết từ 5 : 5 = 1 đến 50 : 5 = 10. Số bị chia luôn tận cùng bằng 5 hoặc 0.",
+        "key_rule_vi": "Muốn nhẩm a : 5, hãy nghĩ xem 5 nhân mấy thì bằng a; ghi nhớ 5 : 5 = 1.",
+        "worked_example": {
+          "prompt": "Có 25 bông hoa cắm vào các bình, mỗi bình 5 bông hoa. Hỏi cắm được mấy bình hoa?",
+          "steps": [
+            "Chia theo nhóm 5 bông mỗi bình nên phép tính là 25 : 5.",
+            "Vì 5 × 5 = 25 nên 25 : 5 = 5 (bình hoa)."
+          ],
+          "answer": "5 bình hoa"
+        }
+      }
+    },
+    "toan_b45": {
+      "learning_objectives": [
+        "Thành thạo tính nhẩm hỗn hợp cả bốn bảng: nhân 2, nhân 5, chia 2, chia 5.",
+        "Giải chuỗi mũi tên, bảng thành phần và bài toán lời văn một bước về nhân, chia."
+      ],
+      "prerequisite_lessons": [
+        "toan_b43",
+        "toan_b44"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 8 tổng hợp trọn bộ phép nhân, phép chia bảng 2 và 5 cùng tên gọi thành phần và bài toán có lời văn một bước.",
+        "key_rule_vi": "Nhìn kỹ dấu × hay dấu : trước khi tính; với phép nhân lời văn luôn viết giá trị 1 nhóm × số nhóm.",
+        "worked_example": {
+          "prompt": "Điền số thích hợp vào chuỗi: 16 : 2 → ? rồi × 5 → ?.",
+          "steps": [
+            "Bước 1: 16 : 2 = 8.",
+            "Bước 2: 8 × 5 = 40 (hoặc tính 5 × 8 = 40)."
+          ],
+          "answer": "8 và 40"
+        }
+      }
+    },
+    "toan_b46": {
+      "learning_objectives": [
+        "Nhận biết khối trụ, khối cầu và phân biệt với khối hộp chữ nhật, khối lập phương.",
+        "Liên hệ đúng các đồ vật quen thuộc trong thực tế có dạng khối trụ, khối cầu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b28"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khối trụ có hai mặt đáy là hình tròn phẳng và mặt xung quanh cong (như lon nước, hộp sữa tròn). Khối cầu tròn đều mọi hướng, không có mặt phẳng và lăn được về mọi phía (như quả bóng, viên bi, quả địa cầu).",
+        "key_rule_vi": "Khối trụ có 2 mặt tròn phẳng nên đứng được; khối cầu không có mặt phẳng (quả trứng gà không phải khối cầu).",
+        "worked_example": {
+          "prompt": "Trong các vật sau: lon nước ngọt, quả bóng đá, hộp phấn, viên xúc xắc, vật nào có dạng khối trụ và vật nào có dạng khối cầu?",
+          "steps": [
+            "Lon nước ngọt có hai đáy tròn phẳng và thân cong → khối trụ.",
+            "Quả bóng đá tròn đều mọi phía → khối cầu."
+          ],
+          "answer": "Khối trụ: lon nước ngọt; Khối cầu: quả bóng đá"
+        }
+      }
+    },
+    "toan_b47": {
+      "learning_objectives": [
+        "Củng cố phân loại 4 hình khối 3D (khối trụ, khối cầu, khối hộp chữ nhật, khối lập phương).",
+        "Đếm khối trong mô hình lắp ghép và nhận ra quy luật lặp của dãy hình khối."
+      ],
+      "prerequisite_lessons": [
+        "toan_b46"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập Chủ đề 9 rèn kỹ năng đếm phân loại khối trong mô hình, tìm khối tiếp theo theo quy luật lặp chu kỳ 3–4 khối và tìm đường qua mê cung hình khối.",
+        "key_rule_vi": "Khi tìm hình tiếp theo trong dãy, hãy khoanh cụm hình lặp lại đầu tiên rồi đếm lần lượt theo chu kỳ.",
+        "worked_example": {
+          "prompt": "Dãy hình xếp theo quy luật: khối trụ, khối cầu, khối lập phương, khối trụ, khối cầu, ... Hỏi hình tiếp theo là khối nào?",
+          "steps": [
+            "Chu kỳ lặp gồm 3 khối: (khối trụ → khối cầu → khối lập phương).",
+            "Sau khối cầu là khối lập phương."
+          ],
+          "answer": "Khối lập phương"
+        }
+      }
+    },
+    "toan_b48": {
+      "learning_objectives": [
+        "Nhận biết đơn vị, chục, trăm, nghìn và mối quan hệ thập phân: 10 đơn vị = 1 chục, 10 chục = 1 trăm, 10 trăm = 1 nghìn.",
+        "Đọc, viết các số tròn trăm từ 100 đến 1 000 trên mô hình tấm trăm, thanh chục, ô vuông."
+      ],
+      "prerequisite_lessons": [
+        "toan_b01"
+      ],
+      "knowledge_card": {
+        "summary_vi": "10 ô vuông rời ghép thành 1 thanh chục (10); 10 thanh chục ghép thành 1 tấm trăm (100); 10 tấm trăm ghép thành 1 khối nghìn (1 000).",
+        "key_rule_vi": "Ghi nhớ bậc đổi thập phân: 1 chục = 10 đơn vị, 1 trăm = 10 chục, 1 nghìn = 10 trăm = 1 000.",
+        "worked_example": {
+          "prompt": "Số gồm 6 tấm trăm là số nào? 1 nghìn bằng mấy trăm?",
+          "steps": [
+            "6 tấm trăm tức là 6 trăm, viết là 600 (đọc là sáu trăm).",
+            "1 nghìn = 10 trăm."
+          ],
+          "answer": "600; 10 trăm"
+        }
+      }
+    },
+    "toan_b49": {
+      "learning_objectives": [
+        "Đọc, viết và đếm các số tròn trăm, tròn chục trong phạm vi 1 000.",
+        "Nhận biết vị trí các số tròn trăm, tròn chục trên tia số và ước lượng theo tầng mẫu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b48"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Số tròn trăm có hai chữ số 0 ở tận cùng (100, 200, ..., 900). Số tròn chục trong phạm vi 1 000 có chữ số 0 ở hàng đơn vị (như 240, 580, 700).",
+        "key_rule_vi": "Mọi số tròn trăm cũng là số tròn chục; không được bỏ rơi chữ số 0 ở hàng đơn vị khi viết số tròn chục.",
+        "worked_example": {
+          "prompt": "Viết số gồm 7 trăm và 4 chục; cho biết số đó đọc như thế nào.",
+          "steps": [
+            "Hàng trăm là 7, hàng chục là 4, hàng đơn vị là 0 nên viết là 740.",
+            "Đọc là: bảy trăm bốn mươi."
+          ],
+          "answer": "740 (bảy trăm bốn mươi)"
+        }
+      }
+    },
+    "toan_b50": {
+      "learning_objectives": [
+        "So sánh hai số tròn trăm, hai số tròn chục trong phạm vi 1 000.",
+        "Sắp xếp dãy 4 số tròn trăm, tròn chục theo thứ tự từ bé đến lớn hoặc từ lớn đến bé."
+      ],
+      "prerequisite_lessons": [
+        "toan_b49"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi so sánh hai số tròn trăm, so sánh số trăm. Khi so sánh hai số tròn chục có ba chữ số, so sánh chữ số hàng trăm trước; nếu hàng trăm bằng nhau thì so sánh tiếp hàng chục.",
+        "key_rule_vi": "So sánh các số có ba chữ số từ trái sang phải: hàng trăm trước, rồi đến hàng chục.",
+        "worked_example": {
+          "prompt": "So sánh hai số 460 và 420; sắp xếp 350, 270, 300, 210 theo thứ tự từ bé đến lớn.",
+          "steps": [
+            "460 và 420 cùng có 4 trăm, 6 chục lớn hơn 2 chục nên 460 > 420.",
+            "Thứ tự từ bé đến lớn: 210, 270, 300, 350."
+          ],
+          "answer": "460 > 420; 210, 270, 300, 350"
+        }
+      }
+    },
+    "toan_b51": {
+      "learning_objectives": [
+        "Đọc, viết và phân tích cấu tạo trăm – chục – đơn vị của số có ba chữ số bất kỳ.",
+        "Đọc đúng chính tả các số có chữ số 0 ở hàng chục (linh), chữ số 1 (mốt) và chữ số 5 (lăm)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b49"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Số có ba chữ số gồm hàng trăm, hàng chục, hàng đơn vị. Khi hàng chục bằng 0 và hàng đơn vị khác 0 thì đọc là 'linh' (305 đọc là ba trăm linh năm); số 1 ở hàng đơn vị sau hàng chục >= 2 đọc là 'mốt'; số 5 sau hàng chục >= 1 đọc là 'lăm'.",
+        "key_rule_vi": "Hàng chục bằng 0 thì đọc 'linh' và viết rõ chữ số 0 giữ chỗ (không viết 305 thành 35); không đọc 'linh lăm'.",
+        "worked_example": {
+          "prompt": "Đọc các số 305, 415 và 371.",
+          "steps": [
+            "305 có 0 ở hàng chục nên đọc là: ba trăm linh năm.",
+            "415 có 1 ở hàng chục, 5 ở hàng đơn vị nên đọc là: bốn trăm mười lăm.",
+            "371 có 7 ở hàng chục, 1 ở hàng đơn vị nên đọc là: ba trăm bảy mươi mốt."
+          ],
+          "answer": "Ba trăm linh năm; bốn trăm mười lăm; ba trăm bảy mươi mốt"
+        }
+      }
+    },
+    "toan_b52": {
+      "learning_objectives": [
+        "Viết số có ba chữ số thành tổng các trăm, chục, đơn vị (rút gọn bỏ số hạng bằng 0).",
+        "Gộp tổng khai triển thành số tự nhiên, đặc biệt trường hợp khuyết chục hoặc khuyết đơn vị."
+      ],
+      "prerequisite_lessons": [
+        "toan_b51"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Mỗi số có ba chữ số viết thành tổng giá trị các hàng: abc = a trăm + b chục + c đơn vị. Nếu hàng chục hoặc hàng đơn vị bằng 0 thì không viết '+ 0' trong tổng.",
+        "key_rule_vi": "Bỏ '+ 0' khi khai triển; khi gộp tổng như 400 + 8 phải giữ chữ số 0 ở hàng chục để thành 408 (không phải 48 hay 480).",
+        "worked_example": {
+          "prompt": "Viết số 607 và 360 thành tổng các trăm, chục, đơn vị.",
+          "steps": [
+            "607 gồm 6 trăm, 0 chục, 7 đơn vị → 607 = 600 + 7.",
+            "360 gồm 3 trăm, 6 chục, 0 đơn vị → 360 = 300 + 60."
+          ],
+          "answer": "607 = 600 + 7; 360 = 300 + 60"
+        }
+      }
+    },
+    "toan_b53": {
+      "learning_objectives": [
+        "So sánh hai số bất kỳ trong phạm vi 1 000 (gồm số khác chữ số và số có ba chữ số).",
+        "Sắp xếp 4 số có ba chữ số và tìm số lớn nhất, số bé nhất trong nhóm."
+      ],
+      "prerequisite_lessons": [
+        "toan_b50",
+        "toan_b51"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Số có nhiều chữ số hơn thì lớn hơn (số 3 chữ số luôn lớn hơn số 2 chữ số, 1 000 lớn nhất). Hai số cùng có ba chữ số thì so sánh lần lượt từng hàng từ trái sang phải: trăm → chục → đơn vị.",
+        "key_rule_vi": "Đếm số chữ số trước; nếu cùng 3 chữ số thì so sánh từ trái sang phải: hàng trăm, hàng chục, rồi hàng đơn vị.",
+        "worked_example": {
+          "prompt": "So sánh 599 với 601 và 790 với 789.",
+          "steps": [
+            "599 và 601: hàng trăm 5 < 6 nên 599 < 601.",
+            "790 và 789: cùng 7 trăm, hàng chục 9 > 8 nên 790 > 789."
+          ],
+          "answer": "599 < 601 và 790 > 789"
+        }
+      }
+    },
+    "toan_b54": {
+      "learning_objectives": [
+        "Tổng hợp đọc, viết, khai triển tổng, tia số, liền trước/sau và so sánh số trong phạm vi 1 000.",
+        "Vận dụng điền chữ số ẩn vào bất đẳng thức và phân loại tập số theo ngưỡng chuẩn bị mốc Giữa học kì 2."
+      ],
+      "prerequisite_lessons": [
+        "toan_b51",
+        "toan_b52",
+        "toan_b53"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 10 củng cố trọn vẹn số học PV 1 000 (chưa mở cộng, trừ PV 1 000), chú trọng các mốc chuyển hàng 499–500, 679–680, 999–1 000.",
+        "key_rule_vi": "Khi tìm chữ số ẩn trong bất đẳng thức (như 263 < 2?3), so sánh từng hàng từ trái sang phải để chọn hết chữ số phù hợp.",
+        "worked_example": {
+          "prompt": "Tìm số liền trước của 500 và tìm các chữ số thích hợp thay cho dấu ? để 263 < 2?3.",
+          "steps": [
+            "Số liền trước của 500 là 500 - 1 = 499.",
+            "263 và 2?3 cùng hàng trăm là 2, cùng hàng đơn vị là 3 nên cần ? > 6 → các chữ số là 7, 8, 9."
+          ],
+          "answer": "499; các chữ số 7, 8, 9"
+        }
+      }
+    },
+    "toan_b55": {
+      "learning_objectives": [
+        "Nhận biết các đơn vị đo độ dài đề-xi-mét (dm), mét (m), ki-lô-mét (km) và ước lượng độ dài thực tế.",
+        "Thuộc và vận dụng quy đổi đơn vị: 1 dm = 10 cm, 1 m = 10 dm = 100 cm, 1 km = 1 000 m."
+      ],
+      "prerequisite_lessons": [
+        "toan_b27",
+        "toan_b48"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bốn đơn vị đo độ dài ở Lớp 2 xếp từ nhỏ đến lớn là cm, dm, m, km. Đơn vị km dùng để đo quãng đường dài giữa các địa phương (ví dụ quãng đường từ Hà Nội đi Hải Phòng).",
+        "key_rule_vi": "Ghi nhớ bảng đổi: 1 dm = 10 cm; 1 m = 10 dm = 100 cm; 1 km = 1 000 m. Chỉ cộng, trừ khi cùng đơn vị đo.",
+        "worked_example": {
+          "prompt": "Điền số thích hợp: 3 m = ? dm và 2 dm = ? cm.",
+          "steps": [
+            "Vì 1 m = 10 dm nên 3 m = 30 dm.",
+            "Vì 1 dm = 10 cm nên 2 dm = 20 cm."
+          ],
+          "answer": "30 dm và 20 cm"
+        }
+      }
+    },
+    "toan_b56": {
+      "learning_objectives": [
+        "Nhận biết các tờ tiền Việt Nam mệnh giá 100 đồng, 200 đồng, 500 đồng và 1 000 đồng.",
+        "Đếm tổng giá trị nhóm tờ tiền nhỏ (không quá 1 000 đồng) và chọn tờ tiền trả vừa đủ giá vật."
+      ],
+      "prerequisite_lessons": [
+        "toan_b49"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Các mệnh giá tiền Việt Nam học ở Lớp 2 gồm: 100 đồng, 200 đồng, 500 đồng và 1 000 đồng. Hai tờ 500 đồng có giá trị bằng một tờ 1 000 đồng.",
+        "key_rule_vi": "Nhìn kỹ số chữ số 0 trên tờ tiền để không nhầm 100 đồng với 1 000 đồng; cộng dồn mệnh giá để tính tổng.",
+        "worked_example": {
+          "prompt": "Có 1 tờ 500 đồng, 2 tờ 200 đồng và 1 tờ 100 đồng. Hỏi có tất cả bao nhiêu đồng?",
+          "steps": [
+            "Cộng giá trị các tờ tiền: 500 + 200 + 200 + 100.",
+            "500 + 200 = 700; 700 + 200 = 900; 900 + 100 = 1 000 (đồng)."
+          ],
+          "answer": "1 000 đồng"
+        }
+      }
+    },
+    "toan_b57": {
+      "learning_objectives": [
+        "Thực hành đo chiều dài đồ vật bằng thước thẳng, thước dây và ước lượng độ dài theo gang tay, sải tay, bước chân.",
+        "Chọn đúng đơn vị đo độ dài (cm, dm, m) phù hợp với từng vật thực tế."
+      ],
+      "prerequisite_lessons": [
+        "toan_b55"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài thực hành đo độ dài giúp học sinh dùng thước đo đúng từ vạch 0, biết kết hợp ước lượng theo đồ vật quen thuộc (như thước 2 dm, bước chân) rồi đo kiểm chứng.",
+        "key_rule_vi": "Đặt thước thẳng sát dọc theo cạnh vật, một đầu vật trùng vạch số 0 rồi đọc vạch ở đầu kia.",
+        "worked_example": {
+          "prompt": "Chiếc bút chì đặt dọc theo thước cm, đầu tẩy ở vạch 2 cm và đầu ngòi ở vạch 15 cm. Hỏi chiếc bút chì dài bao nhiêu xăng-ti-mét?",
+          "steps": [
+            "Vì đầu bút không đặt ở vạch 0 nên lấy số vạch cuối trừ đi số vạch đầu.",
+            "Phép tính: 15 - 2 = 13 (cm)."
+          ],
+          "answer": "13 cm"
+        }
+      }
+    },
+    "toan_b58": {
+      "learning_objectives": [
+        "Củng cố đổi đơn vị đo độ dài (cm, dm, m, km), tính độ dài đường gấp khúc đơn vị m và nhận biết tiền Việt Nam.",
+        "Giải bài toán thực tế về độ dài quãng đường và khoảng cách giữa các cọc trên cầu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b55",
+        "toan_b56",
+        "toan_b57"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 11 kết hợp quy đổi đơn vị độ dài, tính chiều dài cây cầu gỗ theo khoảng cách giữa các cọc và giải bài toán lời văn một bước.",
+        "key_rule_vi": "Đếm số khoảng cách giữa các cọc (số khoảng = số cọc - 1), không nhầm số cọc với độ dài đoạn thẳng.",
+        "worked_example": {
+          "prompt": "Một cây cầu thẳng có 6 cọc cắm đều nhau, hai cọc liền nhau cách nhau 1 m. Hỏi cây cầu dài bao nhiêu mét?",
+          "steps": [
+            "Giữa 6 cọc thẳng hàng có 6 - 1 = 5 khoảng cách.",
+            "Mỗi khoảng dài 1 m nên cây cầu dài 5 m."
+          ],
+          "answer": "5 m"
+        }
+      }
+    },
+    "toan_b59": {
+      "learning_objectives": [
+        "Tính nhẩm cộng các số tròn trăm, tròn chục và đặt tính rồi tính phép cộng không nhớ trong phạm vi 1 000.",
+        "Đặt tính đúng thẳng cột cả khi cộng số 3 chữ số với số 2 chữ số hoặc 1 chữ số."
+      ],
+      "prerequisite_lessons": [
+        "toan_b05",
+        "toan_b51"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Khi đặt tính cộng không nhớ trong phạm vi 1 000, viết hàng đơn vị thẳng đơn vị, hàng chục thẳng chục, hàng trăm thẳng trăm rồi cộng từ phải sang trái.",
+        "key_rule_vi": "Căn thẳng từ hàng đơn vị sang trái; cộng lần lượt từng cột đơn vị → chục → trăm.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 247 + 351 và 526 + 32.",
+          "steps": [
+            "247 + 351: 7 + 1 = 8, 4 + 5 = 9, 2 + 3 = 5 → 598.",
+            "526 + 32: đặt 32 thẳng cột chục và đơn vị; 6 + 2 = 8, 2 + 3 = 5, hạ 5 → 558."
+          ],
+          "answer": "598 và 558"
+        }
+      }
+    },
+    "toan_b60": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép cộng có nhớ tối đa một lượt trong phạm vi 1 000.",
+        "Phân biệt hai dạng nhớ: nhớ từ hàng đơn vị sang hàng chục và nhớ từ hàng chục sang hàng trăm."
+      ],
+      "prerequisite_lessons": [
+        "toan_b20",
+        "toan_b59"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Phép cộng có nhớ PV 1 000 ở Lớp 2 chỉ có tối đa 1 lượt nhớ: hoặc nhớ 1 từ hàng đơn vị sang hàng chục (427 + 246), hoặc nhớ 1 từ hàng chục sang hàng trăm (381 + 342).",
+        "key_rule_vi": "Đặt tính thẳng cột, cộng từ phải sang trái; cột nào có tổng >= 10 thì viết chữ số đơn vị và nhớ 1 sang cột liền trước.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 427 + 246 và 381 + 342.",
+          "steps": [
+            "427 + 246: 7 + 6 = 13 viết 3 nhớ 1; 2 + 4 + 1 = 7; 4 + 2 = 6 → 673.",
+            "381 + 342: 1 + 2 = 3; 8 + 4 = 12 viết 2 nhớ 1; 3 + 3 + 1 = 7 → 723."
+          ],
+          "answer": "673 và 723"
+        }
+      }
+    },
+    "toan_b61": {
+      "learning_objectives": [
+        "Tính nhẩm trừ các số tròn trăm, tròn chục (kể cả 1 000 trừ số tròn trăm) và đặt tính trừ không nhớ phạm vi 1 000.",
+        "Xử lý chính xác trường hợp hiệu còn hai chữ số (không viết số 0 ở đầu)."
+      ],
+      "prerequisite_lessons": [
+        "toan_b59"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Đặt tính thẳng cột hàng đơn vị, chục, trăm rồi trừ từ phải sang trái. Khi hai chữ số hàng trăm bằng nhau thì hiệu hàng trăm bằng 0 và không ghi chữ số 0 đứng đầu.",
+        "key_rule_vi": "Đặt thẳng cột từ hàng đơn vị; với phép trừ số tròn trăm như 1 000 - 400, nhẩm 10 trăm - 4 trăm = 6 trăm = 600.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 758 - 727 và nhẩm 1 000 - 400.",
+          "steps": [
+            "758 - 727: 8 - 7 = 1, 5 - 2 = 3, 7 - 7 = 0 → hiệu là 31.",
+            "1 000 - 400 = 10 trăm - 4 trăm = 6 trăm = 600."
+          ],
+          "answer": "31 và 600"
+        }
+      }
+    },
+    "toan_b62": {
+      "learning_objectives": [
+        "Thực hiện đặt tính rồi tính phép trừ có nhớ tối đa một lượt trong phạm vi 1 000.",
+        "Phát hiện và sửa lỗi đặt lệch cột hoặc quên trả nhớ 1 trong phép trừ cột dọc."
+      ],
+      "prerequisite_lessons": [
+        "toan_b23",
+        "toan_b61"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Phép trừ có nhớ PV 1 000 ở Lớp 2 chỉ có tối đa 1 lượt mượn: hoặc mượn 1 chục sang hàng đơn vị (485 - 128), hoặc mượn 1 trăm sang hàng chục (382 - 190).",
+        "key_rule_vi": "Trừ từ phải sang trái; cột nào không trừ được thì mượn 1 ở hàng liền trước, nhớ trả 1 vào cột liền trước khi trừ tiếp.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 485 - 128 và 382 - 190.",
+          "steps": [
+            "485 - 128: 15 - 8 = 7 viết 7 nhớ 1; 2 + 1 = 3, 8 - 3 = 5; 4 - 1 = 3 → 357.",
+            "382 - 190: 2 - 0 = 2; 18 - 9 = 9 viết 9 nhớ 1; 1 + 1 = 2, 3 - 2 = 1 → 192."
+          ],
+          "answer": "357 và 192"
+        }
+      }
+    },
+    "toan_b63": {
+      "learning_objectives": [
+        "Thành thạo hỗn hợp phép cộng và phép trừ (không nhớ và có nhớ tối đa 1 lượt) trong phạm vi 1 000.",
+        "Vận dụng kiểm tra bài làm cột dọc, tính biểu thức hai dấu và giải toán lời văn phạm vi 1 000."
+      ],
+      "prerequisite_lessons": [
+        "toan_b60",
+        "toan_b62"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài luyện tập cuối Chủ đề 12 giúp kiểm soát trọn vẹn phép cộng, trừ trong phạm vi 1 000, rà soát lỗi quên nhớ/quên mượn và chọn phép tính từ dữ kiện hình ảnh.",
+        "key_rule_vi": "Luôn kiểm tra thẳng cột hàng đơn vị, nhìn kỹ dấu + hay - và thử lại bằng phép tính ngược.",
+        "worked_example": {
+          "prompt": "Kiểm tra phép tính 421 - 70 = 451 đúng hay sai; nếu sai hãy sửa lại cho đúng.",
+          "steps": [
+            "Đặt tính lại: 1 - 0 = 1; 12 - 7 = 5 viết 5 nhớ 1; 4 - 1 = 3.",
+            "Kết quả đúng là 351 nên bài ghi 451 là sai (quên trừ 1 nhớ ở hàng trăm)."
+          ],
+          "answer": "Sai; kết quả đúng là 351"
+        }
+      }
+    },
+    "toan_b64": {
+      "learning_objectives": [
+        "Biết thu thập, phân loại các đối tượng theo một tiêu chí cho trước (hình dạng, màu sắc, chủng loại).",
+        "Biết kiểm đếm số lượng từng nhóm và ghi chép bảng số liệu chính xác."
+      ],
+      "prerequisite_lessons": [
+        "toan_b46"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Để thống kê đồ vật trong tranh hỗn hợp, ta chia đồ vật thành các nhóm rõ ràng không chồng lấn, đếm lần lượt từng nhóm (có thể gạch đánh dấu theo bó 5) rồi cộng tổng kiểm tra.",
+        "key_rule_vi": "Tổng số lượng tất cả các nhóm phải bằng đúng tổng số đồ vật ban đầu để tránh đếm sót hoặc đếm trùng.",
+        "worked_example": {
+          "prompt": "Trong khay có 6 khối lập phương, 5 khối trụ và 8 khối cầu. Lập bảng kiểm đếm và cho biết loại nào nhiều nhất.",
+          "steps": [
+            "Ghi số liệu từng nhóm: Khối lập phương: 6; Khối trụ: 5; Khối cầu: 8.",
+            "Tổng số khối: 6 + 5 + 8 = 19 khối. Khối cầu nhiều nhất (8 khối)."
+          ],
+          "answer": "Lập phương: 6, Trụ: 5, Cầu: 8; nhiều nhất là khối cầu"
+        }
+      }
+    },
+    "toan_b65": {
+      "learning_objectives": [
+        "Đọc và khai thác thông tin từ biểu đồ tranh (nhiều nhất, ít nhất, hơn kém nhau bao nhiêu, tổng số).",
+        "Biết vẽ bổ sung biểu tượng còn thiếu vào biểu đồ tranh theo bảng số liệu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b64"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Biểu đồ tranh dùng các hình ảnh (chấm tròn, bông hoa, quả...) xếp thành hàng hoặc cột đều nhau để biểu diễn số lượng từng nhóm. Nhìn độ dài hàng/cột có thể so sánh nhanh nhóm nhiều nhất, ít nhất.",
+        "key_rule_vi": "Luôn xem chú thích mỗi hình ứng với mấy đơn vị trước khi đếm; muốn tìm số hình cần vẽ thêm, lấy số mục tiêu trừ số hình đã có.",
+        "worked_example": {
+          "prompt": "Theo bảng kiểm đếm, tổ 1 có 8 bông hoa. Trên biểu đồ tranh (mỗi hình ứng với 1 bông) đã vẽ 6 bông hoa. Cần vẽ thêm mấy bông hoa nữa?",
+          "steps": [
+            "Số bông hoa cần vẽ thêm bằng số cần có trừ số đã vẽ.",
+            "Phép tính: 8 - 6 = 2 (bông hoa)."
+          ],
+          "answer": "2 bông hoa"
+        }
+      }
+    },
+    "toan_b66": {
+      "learning_objectives": [
+        "Nhận biết và sử dụng đúng ba cụm từ 'chắc chắn', 'có thể', 'không thể' để mô tả khả năng xảy ra của một sự kiện.",
+        "Đánh giá đúng khả năng trong phép thử rút vật từ hộp hoặc gieo xúc xắc 6 mặt."
+      ],
+      "prerequisite_lessons": [
+        "toan_b64"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Một sự kiện luôn luôn xảy ra gọi là 'chắc chắn'; không bao giờ xảy ra được gọi là 'không thể'; lúc xảy ra lúc không gọi là 'có thể'.",
+        "key_rule_vi": "Kiểm tra hết mọi kết quả có thể xảy ra: đúng với mọi trường hợp → Chắc chắn; không trường hợp nào đúng → Không thể; có đúng có sai → Có thể.",
+        "worked_example": {
+          "prompt": "Trong hộp chỉ có 3 bút chì (không có bút mực). Không nhìn vào hộp, lấy ra 1 chiếc bút. Dùng từ chắc chắn, có thể hay không thể điền vào: 'Việt ... lấy được bút chì' và 'Việt ... lấy được bút mực'.",
+          "steps": [
+            "Cả 3 chiếc trong hộp đều là bút chì nên lấy ra chắc chắn là bút chì.",
+            "Trong hộp không có bút mực nên không thể lấy được bút mực."
+          ],
+          "answer": "Chắc chắn lấy được bút chì; không thể lấy được bút mực"
+        }
+      }
+    },
+    "toan_b67": {
+      "learning_objectives": [
+        "Thực hành thu thập, phân loại, kiểm đếm số liệu thực tế trong tổ/lớp (màu sắc, phương tiện, số trang sách).",
+        "Biết đọc và rút ra nhận xét cơ bản từ bảng số liệu thu thập được."
+      ],
+      "prerequisite_lessons": [
+        "toan_b64",
+        "toan_b65"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài thực hành giúp học sinh tự khảo sát phiếu trong tổ hoặc khai thác số liệu có sẵn (như mục lục sách), lập bảng kiểm đếm và đối chiếu tổng số phiếu với sĩ số tổ.",
+        "key_rule_vi": "Kiểm tra tổng số lượt chọn bằng đúng số bạn được hỏi trước khi trả lời câu hỏi nhiều nhất, ít nhất.",
+        "worked_example": {
+          "prompt": "Khảo sát 10 bạn trong tổ về màu yêu thích thu được: 4 bạn thích màu xanh, 3 bạn thích màu đỏ, số bạn còn lại thích màu vàng. Hỏi có mấy bạn thích màu vàng?",
+          "steps": [
+            "Tổng số bạn chọn màu xanh và đỏ là 4 + 3 = 7 (bạn).",
+            "Số bạn thích màu vàng là 10 - 7 = 3 (bạn)."
+          ],
+          "answer": "3 bạn"
+        }
+      }
+    },
+    "toan_b68": {
+      "learning_objectives": [
+        "Ôn tập đọc, viết, cấu tạo hàng, tổng khai triển, tia số và so sánh các số trong phạm vi 1 000.",
+        "Củng cố lập số có ba chữ số từ 3 thẻ chữ số (có và không có thẻ 0) và sắp xếp dãy số."
+      ],
+      "prerequisite_lessons": [
+        "toan_b54"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Hệ thống trọn vẹn mạch số đến 1 000: đọc đúng 'linh', 'mốt', 'lăm', khai triển bỏ '+ 0', so sánh từng hàng từ trái sang phải và lập số không đặt 0 ở hàng trăm.",
+        "key_rule_vi": "Khi lập số có ba chữ số từ 3 thẻ có thẻ 0, chữ số 0 không bao giờ được đứng ở hàng trăm.",
+        "worked_example": {
+          "prompt": "Từ ba thẻ số 4, 0, 5, lập tất cả các số có ba chữ số khác nhau và tìm số lớn nhất, bé nhất.",
+          "steps": [
+            "Hàng trăm chỉ chọn 4 hoặc 5: lập được 405, 450, 504, 540.",
+            "Số lớn nhất là 540, số bé nhất là 405."
+          ],
+          "answer": "405, 450, 504, 540; lớn nhất 540, bé nhất 405"
+        }
+      }
+    },
+    "toan_b69": {
+      "learning_objectives": [
+        "Ôn tập cộng, trừ nhẩm và đặt tính cộng, trừ có nhớ trong phạm vi 100.",
+        "Củng cố xét đúng/sai đặt tính cột dọc, sơ đồ mũi tên và giải toán lời văn phạm vi 100."
+      ],
+      "prerequisite_lessons": [
+        "toan_b33"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Củng cố độ chính xác của toàn bộ phép cộng, trừ phạm vi 100 và tránh lỗi đặt lệch cột khi hai số có độ dài chữ số khác nhau (như 56 + 7, 75 - 6).",
+        "key_rule_vi": "Số có một chữ số luôn thẳng cột hàng đơn vị; kiểm tra lại lượt nhớ/mượn sau khi tính xong.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 57 + 28 và 90 - 76.",
+          "steps": [
+            "57 + 28: 7 + 8 = 15 viết 5 nhớ 1; 5 + 2 + 1 = 8 → 85.",
+            "90 - 76: 10 - 6 = 4 viết 4 nhớ 1; 7 + 1 = 8, 9 - 8 = 1 → 14."
+          ],
+          "answer": "85 và 14"
+        }
+      }
+    },
+    "toan_b70": {
+      "learning_objectives": [
+        "Ôn tập đặt tính cộng, trừ không nhớ và có nhớ tối đa một lượt trong phạm vi 1 000.",
+        "Củng cố giải toán lời văn một bước phạm vi 1 000 gắn với quãng đường và so sánh số liệu."
+      ],
+      "prerequisite_lessons": [
+        "toan_b63"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Tổng hợp toàn bộ phép cộng, trừ PV 1 000: tính nhẩm tròn trăm, đặt tính thẳng cột kể cả phép đảo số ngắn lên trên (67 + 829) và giải toán lời văn một bước.",
+        "key_rule_vi": "Đặt thẳng cột từ phải sang trái; mỗi phép cộng/trừ PV 1 000 ở Lớp 2 chỉ nhớ hoặc mượn tối đa 1 lượt.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính: 67 + 829 và 547 - 39.",
+          "steps": [
+            "67 + 829: 7 + 9 = 16 viết 6 nhớ 1; 6 + 2 + 1 = 9; hạ 8 → 896.",
+            "547 - 39: 17 - 9 = 8 viết 8 nhớ 1; 3 + 1 = 4, 4 - 4 = 0; hạ 5 → 508."
+          ],
+          "answer": "896 và 508"
+        }
+      }
+    },
+    "toan_b71": {
+      "learning_objectives": [
+        "Ôn tập toàn diện phép nhân, phép chia bảng 2 và 5, tên gọi thành phần và chuyển đổi tổng ↔ tích.",
+        "Vận dụng giải bài toán lời văn một bước về nhân, chia và suy luận thử chọn đơn giản."
+      ],
+      "prerequisite_lessons": [
+        "toan_b45"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Hệ thống trọn bộ Chủ đề 8: thuộc lòng bảng nhân 2, nhân 5, chia 2, chia 5, mối quan hệ giữa thừa số – tích và số bị chia – số chia – thương.",
+        "key_rule_vi": "Nhân 2, nhân 5 thì đọc giá trị 1 nhóm × số nhóm; chia đều hay chia nhóm đều kiểm tra lại bằng phép nhân ngược.",
+        "worked_example": {
+          "prompt": "Chia đều 35 quyển vở cho 5 bạn. Hỏi mỗi bạn được mấy quyển vở?",
+          "steps": [
+            "Chia đều 35 quyển cho 5 bạn dùng phép chia 35 : 5.",
+            "Vì 5 × 7 = 35 nên 35 : 5 = 7 (quyển vở)."
+          ],
+          "answer": "7 quyển vở"
+        }
+      }
+    },
+    "toan_b72": {
+      "learning_objectives": [
+        "Ôn tập toàn bộ Hình học Lớp 2: điểm, đoạn thẳng, đường cong, ba điểm thẳng hàng, tứ giác, đường gấp khúc và khối trụ, khối cầu.",
+        "Củng cố đếm hình tổ hợp và tính độ dài đoạn thành phần của đường gấp khúc."
+      ],
+      "prerequisite_lessons": [
+        "toan_b34",
+        "toan_b47"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Kết nối cả hình phẳng (HK1) và hình khối 3D (HK2): đếm đủ đoạn thẳng đơn và ghép khi có 3 điểm thẳng hàng, đếm tứ giác ghép và giải bài toán ngược độ dài đường gấp khúc.",
+        "key_rule_vi": "Biết độ dài đường gấp khúc ABCD và phần BCD, muốn tìm đoạn AB ta lấy tổng độ dài ABCD trừ đi BCD.",
+        "worked_example": {
+          "prompt": "Đường gấp khúc ABCD dài 160 m, biết độ dài đường gấp khúc BCD là 110 m. Tính độ dài đoạn thẳng AB.",
+          "steps": [
+            "Độ dài ABCD bằng tổng độ dài AB và BCD.",
+            "Độ dài đoạn AB là 160 - 110 = 50 (m)."
+          ],
+          "answer": "50 m"
+        }
+      }
+    },
+    "toan_b73": {
+      "learning_objectives": [
+        "Ôn tập toàn bộ Đo lường Lớp 2: cm, dm, m, km, kg, l, giờ, phút, ngày, tháng, năm và tiền Việt Nam.",
+        "Vận dụng quy đổi đơn vị, đọc đồng hồ, lịch và giải bài toán thực tế cân nặng, dung tích, quãng đường."
+      ],
+      "prerequisite_lessons": [
+        "toan_b35",
+        "toan_b58"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Tổng hợp đủ 13 đơn vị đo Lớp 2 cùng bài toán thực tế ứng dụng (như tính cân nặng con voi bằng tổng khối lượng các tảng đá thay thế trên thuyền).",
+        "key_rule_vi": "Kiểm tra đơn vị trước khi cộng trừ; nếu khác đơn vị độ dài liền kề (như dm và cm) phải đổi về cùng một đơn vị trước.",
+        "worked_example": {
+          "prompt": "Con voi nặng bằng tổng cân nặng của 3 tảng đá cân nặng lần lượt là 200 kg, 300 kg và 150 kg. Hỏi con voi nặng bao nhiêu ki-lô-gam?",
+          "steps": [
+            "Cộng khối lượng ba tảng đá từ trái sang phải: 200 + 300 = 500 (kg).",
+            "Tiếp tục cộng: 500 + 150 = 650 (kg)."
+          ],
+          "answer": "650 kg"
+        }
+      }
+    },
+    "toan_b74": {
+      "learning_objectives": [
+        "Ôn tập thu thập, kiểm đếm số liệu, đọc biểu đồ tranh (kể cả nhóm 10 và lẻ) và đánh giá khả năng 3 mức.",
+        "Vận dụng suy luận khả năng khi lấy đồng thời 2 vật từ hộp có số lượng ít."
+      ],
+      "prerequisite_lessons": [
+        "toan_b67"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Củng cố toàn bộ Chủ đề 13: tính tổng trên biểu đồ tranh kết hợp túi chục và quả lẻ, đồng thời phân tích đủ mọi cặp có thể lấy ra khi rút đồng thời 2 vật.",
+        "key_rule_vi": "Khi lấy cùng lúc 2 quả từ hộp có 2 quả xanh và 1 quả đỏ, luôn có ít nhất 1 quả xanh (Chắc chắn) và không thể lấy được 2 quả đỏ (Không thể).",
+        "worked_example": {
+          "prompt": "Trong hộp có 2 quả bóng xanh và 1 quả bóng đỏ. Lấy cùng lúc 2 quả bóng. Khả năng 'lấy được ít nhất 1 quả bóng xanh' là chắc chắn, có thể hay không thể?",
+          "steps": [
+            "Chỉ có 1 quả bóng đỏ nên khi lấy 2 quả không thể cả 2 đều là bóng đỏ.",
+            "Do đó chắc chắn có ít nhất 1 quả bóng xanh."
+          ],
+          "answer": "Chắc chắn"
+        }
+      }
+    },
+    "toan_b75": {
+      "learning_objectives": [
+        "Tổng hợp toàn diện chương trình Toán lớp 2 (Số đến 1 000, bốn phép tính, Hình học, Đo lường, Thống kê – Xác suất).",
+        "Hoàn thiện kỹ năng giải đề tổng hợp cuối năm học chính xác, khoa học."
+      ],
+      "prerequisite_lessons": [
+        "toan_b68",
+        "toan_b69",
+        "toan_b70",
+        "toan_b71",
+        "toan_b72",
+        "toan_b73",
+        "toan_b74"
+      ],
+      "knowledge_card": {
+        "summary_vi": "Bài ôn tập chung kết thúc năm học Lớp 2: kiểm tra liên thông cấu tạo số PV 1 000, cộng trừ tối đa 1 lượt nhớ, bảng nhân chia 2 và 5, hình học, đo lường và thống kê.",
+        "key_rule_vi": "Đọc hết đề bài, kiểm tra phân loại phép tính, kiểm chứng lại phép cộng/trừ có nhớ và kiểm tra đơn vị đáp số trước khi nộp bài.",
+        "worked_example": {
+          "prompt": "Đặt tính rồi tính cặp phép tính đối chứng: 526 + 147 và 673 - 147.",
+          "steps": [
+            "526 + 147: 6 + 7 = 13 viết 3 nhớ 1; 2 + 4 + 1 = 7; 5 + 1 = 6 → 673.",
+            "673 - 147: 13 - 7 = 6 viết 6 nhớ 1; 4 + 1 = 5, 7 - 5 = 2; 6 - 1 = 5 → 526."
+          ],
+          "answer": "673 và 526"
+        }
+      }
+    }
+  }
+}
