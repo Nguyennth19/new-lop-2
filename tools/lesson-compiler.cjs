@@ -17,6 +17,7 @@ const ARCHETYPE_MAP = Object.freeze({
   weight_scale: { type: 'weight', rendererId: 'D8B', legacy: false },
   capacity_weight: { type: 'capacity', rendererId: 'D8A', legacy: false },
   pictograph_count: { type: 'pictograph', rendererId: 'D9', legacy: false },
+  d1_multi: { type: 'pictograph', rendererId: 'D1', legacy: false },
   word_problem: { type: 'word_problem', rendererId: 'D10', legacy: true }
 });
 
@@ -136,6 +137,18 @@ function buildPublicVariant(q, routeInfo) {
   }
 
   // D3: Matching pairs
+  // D1 Multi-Template V1/V2 (G74Type1C2)
+  if (routeInfo.rendererId === 'D1' && !routeInfo.legacy) {
+    const rawPv = q.public_variant || q.d1_payload;
+    if (!rawPv || typeof rawPv !== 'object' || Array.isArray(rawPv)) {
+      throw new Error(`Cau D1_MULTI_V1 ${q.question_id} thieu object public_variant/d1_payload.`);
+    }
+    const pv = JSON.parse(JSON.stringify(rawPv));
+    if (pv.prompt !== undefined) {
+      pv.prompt = assertNoSpoiler(pv.prompt, `${q.question_id}.public_variant.prompt`);
+    }
+    return pv;
+  }
   if (routeInfo.type === 'matching') {
     const leftItems = (Array.isArray(q.left) ? q.left : []).map(it => {
       const text = assertNoSpoiler(it.text || '', `${q.question_id}.left.text`);
@@ -533,7 +546,7 @@ function compileLesson(authoring) {
 
     if (isStructured) {
       const evidenceId = `${cleanLesson}-${routeInfo.rendererId}-${routeInfo.type.toUpperCase()}-${dateStamp}`;
-      policySet.set(`${routeInfo.rendererId}:${routeInfo.type}`, {
+      policySet.set(`${routeInfo.rendererId}:${skillId}`, {
         rendererId: routeInfo.rendererId,
         questionType: routeInfo.type,
         skillId,
