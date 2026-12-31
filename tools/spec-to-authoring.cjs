@@ -239,10 +239,57 @@ function buildFromSubMode(spec, variant, opts) {
   throw new Error(`${variant.variant_id}.${mode}: chua ho tro sinh sub_mode cho archetype '${archetype}'`);
 }
 
+
+function buildD1MultiQuestion(spec, variant, opts = {}) {
+  const rr = variant.renderer_routing || {};
+  const pp = opts.publicVariantOverride || variant.public_payload_example;
+  if (!pp || typeof pp !== 'object') {
+    throw new Error(`${variant.variant_id}: thieu public_payload_example cho D1_MULTI_V1`);
+  }
+  const gs = variant.grading_spec || {};
+  const ttsRules = spec.tts_rules || [];
+  const level = String(opts.level || variant.level || 'LV1').toUpperCase();
+  const lessonId = opts.lessonId || 'sample';
+  const qid = opts.questionId || `${lessonId}_${level.toLowerCase()}_${variant.variant_id.toLowerCase()}`;
+  const sectionId = opts.sectionId || `${lessonId}_${level.toLowerCase()}_sec1`;
+  const promptText = String(opts.promptOverride || pp.prompt || variant.prompt_template || '').trim();
+  const pv = JSON.parse(JSON.stringify(pp));
+  if (!pv.schema) pv.schema = 'D1_MULTI_V1';
+  if (!pv.templateId && rr.template_id) pv.templateId = rr.template_id;
+  if (!pv.variantId) pv.variantId = variant.variant_id;
+  pv.prompt = promptText;
+
+  return {
+    question_id: qid,
+    level,
+    section_id: sectionId,
+    archetype: 'd1_multi',
+    skill_id: opts.skillId || `${lessonId.toUpperCase()}_D1_${String(pv.templateId || 'MULTI').toUpperCase()}`,
+    order: Number(opts.order || 1),
+    label: opts.label !== undefined ? opts.label : '',
+    theme: opts.theme || 'blue',
+    prompt: promptText,
+    tts: buildTtsText(promptText, ttsRules),
+    answer: String(opts.answerOverride !== undefined ? opts.answerOverride : (gs.answer_example || '')).trim(),
+    solution_prompt: String(opts.solutionPrompt || gs.solution_prompt_template || '').trim(),
+    public_variant: pv,
+    metadata_json: {
+      spec_source: `${spec.meta.group_id}:${variant.variant_id}`,
+      spec_strategy: rr.strategy,
+      spec_template: pv.templateId,
+      spec_mode: opts.modeId || variant.example_mode_id || (pv.data && pv.data.mode) || 'DEFAULT',
+      spec_schema: spec.schema_version
+    }
+  };
+}
+
 function buildAuthoringQuestion(spec, variant, opts = {}) {
   const rr = variant.renderer_routing || {};
+  if (rr.strategy === 'REUSE_D1' || rr.strategy === 'NEW_D1_WIDGET') {
+    return buildD1MultiQuestion(spec, variant, opts);
+  }
   if (rr.strategy !== 'REUSE_LEGACY') {
-    throw new Error(`Bridge v1.1 chi ho tro REUSE_LEGACY (${variant.variant_id} dang dung ${rr.strategy})`);
+    throw new Error(`Bridge v1.2 chua ho tro strategy ${rr.strategy} tai ${variant.variant_id}`);
   }
   const qtype = rr.question_type;
   const archetype = LEGACY_ARCHETYPE_BY_ROUTE[qtype];
@@ -471,7 +518,9 @@ function runSelfTest() {
       params: { larger_entity: 'Bao gạo tẻ', smaller_entity: 'Bao gạo nếp', larger_val: 45, smaller_val: 28, unit: 'kg' },
       summary: 'Bao gạo tẻ: 45 kg | Bao gạo nếp: 28 kg | Nặng hơn: ... kg?',
       statementLabel: 'Bao gạo tẻ nặng hơn bao gạo nếp số ki-lô-gam là:'
-    }
+    },
+    { id: 'D02_01', level: 'LV1', sec: 'test_lv1_s5', title: 'Tia số (REUSE_D1)' },
+    { id: 'D02_11', level: 'LV2', sec: 'test_lv2_s7', title: 'Bảng liền trước liền sau (NEW_D1_WIDGET)' }
   ];
 
   const sections = sampleCases.map(c => ({ section_id: c.sec, section_title: c.title }));
@@ -513,7 +562,7 @@ function runSelfTest() {
     throw new Error(`sub_mode D11_06 HK1 loi: ${JSON.stringify(smWord)}`);
   }
 
-  console.log(`[PASS] SPEC-TO-AUTHORING BRIDGE v1.1 SELF-TEST (${compiled.rows.length}/11 cases compiled clean, ${compiled.renderer_policies.length} policies):`);
+  console.log(`[PASS] SPEC-TO-AUTHORING BRIDGE v1.2 SELF-TEST (${compiled.rows.length}/13 cases compiled clean, ${compiled.renderer_policies.length} policies):`);
   for (const r of compiled.rows) {
     console.log(`  - ${r.question_id} | type=${r.type} | renderer=${r.renderer_id || 'legacy'} | answer=${r.answer} ${r.unit || ''}`.trimEnd());
   }
