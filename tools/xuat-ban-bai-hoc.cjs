@@ -457,13 +457,14 @@ console.log('=== [GATE 5] GHI FILE DATA & CẬP NHẬT MANIFEST (TỰ SỬA LỆ
 
   const manifest = JSON.parse(readLF(manifestPath));
   const lessons = Array.isArray(manifest.lessons) ? manifest.lessons : [];
+  const version = `${opts.versionPrefix}.${sha256.slice(0, 10)}${nonce}`;
   const entry = {
     lesson_id: meta.lessonId,
     title: meta.title,
     file: lessonRel,
-    rawUrl: RAW_BASE + lessonRel,
+    rawUrl: `${RAW_BASE}${lessonRel}?v=${version}`,
     questionCount: cleanRows.length,
-    version: `${opts.versionPrefix}.${sha256.slice(0, 10)}${nonce}`,
+    version,
     sha256,
     updatedAt: nowIso,
     question_count: cleanRows.length,
