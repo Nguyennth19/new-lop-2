@@ -57,13 +57,37 @@ function fisherYatesCopy(arr, seedStr) {
 // ============================================================================
 // 2. Sandboxed JS Evaluator & Template Interpolation
 // ============================================================================
+const BASE_VM_GLOBALS = Object.freeze({
+  Math, Number, String, Boolean, Array, Object, JSON,
+  parseInt, parseFloat, isNaN, isFinite
+});
+const SHARED_VM_CTX = vm.createContext(Object.assign(Object.create(null), BASE_VM_GLOBALS));
+const SCRIPT_CACHE = new Map();
+
 function evalSandboxedJs(expr, contextObj) {
-  const code = `(${String(expr).trim()})`;
-  const sandbox = Object.assign(Object.create(null), {
-    Math, Number, String, Boolean, Array, Object, JSON,
-    parseInt, parseFloat, isNaN, isFinite
-  }, contextObj || {});
-  return vm.runInNewContext(code, sandbox, { timeout: 100 });
+  const key = String(expr).trim();
+  let script = SCRIPT_CACHE.get(key);
+  if (!script) {
+    script = new vm.Script(`(${key})`);
+    SCRIPT_CACHE.set(key, script);
+  }
+  const keys = contextObj ? Object.keys(contextObj) : [];
+  for (let i = 0; i < keys.length; i += 1) {
+    const k = keys[i];
+    if (!Object.prototype.hasOwnProperty.call(BASE_VM_GLOBALS, k)) {
+      SHARED_VM_CTX[k] = contextObj[k];
+    }
+  }
+  try {
+    return script.runInContext(SHARED_VM_CTX, { timeout: 100 });
+  } finally {
+    for (let i = 0; i < keys.length; i += 1) {
+      const k = keys[i];
+      if (!Object.prototype.hasOwnProperty.call(BASE_VM_GLOBALS, k)) {
+        delete SHARED_VM_CTX[k];
+      }
+    }
+  }
 }
 
 function formatFormulaValue(val) {
@@ -195,9 +219,11 @@ function sampleDistinctPool({
 
   const results = [];
   const seenKeys = new Set();
-  const limit = maxAttempts || Math.max(2000, poolSize * 600);
+  const limit = maxAttempts || Math.min(1200, Math.max(300, poolSize * 100));
+  let consecutiveMisses = 0;
 
-  for (let attempt = 0; attempt < limit && results.length < poolSize; attempt += 1) {
+  for (let attempt = 0; attempt < limit && results.length < poolSize && consecutiveMisses < 200; attempt += 1) {
+    consecutiveMisses += 1;
     let params;
     try {
       params = sampleOneParamSet(mergedSpecs, rng);
@@ -252,6 +278,7 @@ function sampleDistinctPool({
     }
 
     seenKeys.add(paramKey);
+    consecutiveMisses = 0;
     results.push({ params, answerRaw: answerVal, answerText });
   }
 
