@@ -706,6 +706,85 @@ function planQuestion(data,q){
  if(envelope){const grant=resolve(envelope);if(!grant.ok)return {ok:false,reason:grant.reason};}
  return {ok:true,rendererId,assetPlan,envelope,intent};
 }
+/* kl-puzzle-scratchpad-v1 */
+function uxEnhancePuzzleScratchpad_(screen,q){
+ if(!screen||!q||q.type!=='missing_digit')return false;
+ const doc=screen.ownerDocument||(typeof document!=='undefined'?document:null);
+ if(!doc||typeof doc.createElement!=='function'||typeof screen.querySelectorAll!=='function')return false;
+ const cards=[...screen.querySelectorAll('#mlContent [data-ml-q-card], [data-ml-q-card]')];
+ const card=cards.find(el=>el&&el.dataset&&el.dataset.mlQCard===q.id);
+ if(!card||typeof card.querySelector!=='function')return false;
+ const puzzleEl=card.querySelector('.ml-puzzle');
+ if(!puzzleEl||puzzleEl.querySelector('.ml-scratch-row'))return false;
+ const opRaw=String(q.op||(card.querySelector('.ml-vert-row.rule .operator')||{}).textContent||'').trim();
+ const op=(opRaw==='-'||opRaw==='−')?'-':(opRaw==='+'?'+':opRaw);
+ if(op!=='+'&&op!=='-')return false;
+ const cols=Array.isArray(q.puzzle)&&Array.isArray(q.puzzle[0])?q.puzzle[0].length:2;
+ const is3=cols>=3;
+ const parseRowDigits=row=>{
+  if(!Array.isArray(row))return null;
+  let s='';
+  for(const v of row){
+   if(v&&typeof v==='object')return null;
+   const ch=String(v==null?'':v).trim();
+   if(ch&&!/^\d$/.test(ch))return null;
+   s+=ch;
+  }
+  return s?Number(s):null;
+ };
+ const rawN1=String(q.n1??'').trim(),rawN2=String(q.n2??'').trim();
+ const p0Num=Array.isArray(q.puzzle)?parseRowDigits(q.puzzle[0]):null;
+ const p1Num=Array.isArray(q.puzzle)?parseRowDigits(q.puzzle[1]):null;
+ const n1Num=rawN1!==''&&isFinite(Number(rawN1))?Number(rawN1):p0Num;
+ const n2Num=rawN2!==''&&isFinite(Number(rawN2))?Number(rawN2):p1Num;
+ const hasKnownTop=n1Num!==null&&n2Num!==null&&isFinite(n1Num)&&isFinite(n2Num);
+ const hasHiddenTop=Array.isArray(q.puzzle)&&((Array.isArray(q.puzzle[0])&&q.puzzle[0].some(v=>v&&typeof v==='object'))||(Array.isArray(q.puzzle[1])&&q.puzzle[1].some(v=>v&&typeof v==='object')));
+ let regTens=false,regHundreds=false;
+ if(hasKnownTop){
+  const a1=Math.abs(Math.trunc(n1Num))%10,b1=Math.abs(Math.trunc(n2Num))%10;
+  const a10=Math.floor(Math.abs(Math.trunc(n1Num))/10)%10,b10=Math.floor(Math.abs(Math.trunc(n2Num))/10)%10;
+  if(op==='-'){regTens=a1<b1;regHundreds=is3&&((a10-(regTens?1:0))<b10);}
+  else{regTens=(a1+b1)>=10;regHundreds=is3&&((a10+b10+(regTens?1:0))>=10);}
+ }
+ const needRegroup=regTens||regHundreds||hasHiddenTop;
+ if(!needRegroup)return false;
+ const noteEl=card.querySelector('.ml-vert-note');
+ if(noteEl){
+  noteEl.textContent=is3?(op==='-'?'ĐV → Mượn → Chục/Trăm':'ĐV → Nhớ → Chục/Trăm'):(op==='-'?'ĐV → Mượn → Chục':'ĐV → Nhớ → Chục');
+ }
+ const scratchLabel=op==='-'?'mượn':'nhớ';
+ const row=doc.createElement('div');
+ row.className='ml-vert-row ml-scratch-row';
+ const lbl=doc.createElement('span');
+ lbl.className='ml-remember-label'+(op==='-'?' is-sub':'');
+ lbl.textContent=scratchLabel;
+ row.appendChild(lbl);
+ const makeBtn=colName=>{
+  const btn=doc.createElement('button');
+  btn.type='button';
+  btn.className='ml-scratch-btn'+(op==='-'?' is-sub':'');
+  btn.setAttribute('data-ml-scratch','1');
+  btn.setAttribute('aria-pressed','false');
+  btn.setAttribute('title','Chạm để ghi nháp '+scratchLabel+' 1 ở cột '+colName+' (không tính điểm)');
+  btn.setAttribute('aria-label','Nháp '+scratchLabel+' 1 cột '+colName);
+  btn.addEventListener('click',ev=>{
+   if(ev&&typeof ev.preventDefault==='function')ev.preventDefault();
+   const on=btn.getAttribute('aria-pressed')!=='true';
+   btn.setAttribute('aria-pressed',on?'true':'false');
+   if(btn.classList)btn.classList.toggle('is-on',on);
+   btn.textContent=on?'1':'';
+   if(typeof root!=='undefined'&&root.DEM_TUONG_TAC&&typeof root.DEM_TUONG_TAC.touch==='function')root.DEM_TUONG_TAC.touch();
+  });
+  return btn;
+ };
+ if(is3)row.appendChild(makeBtn('Trăm'));
+ row.appendChild(makeBtn('Chục'));
+ row.appendChild(doc.createElement('span'));
+ const firstRow=puzzleEl.firstElementChild||puzzleEl.firstChild;
+ if(firstRow&&firstRow.nextSibling)puzzleEl.insertBefore(row,firstRow.nextSibling);
+ else puzzleEl.appendChild(row);
+ return true;
+}
 function mountLesson(data,screen,level){
  cleanup();
  if(screen)screen._d1ActiveHost=null;
@@ -716,6 +795,7 @@ function mountLesson(data,screen,level){
  for(const q of data.questions){
   if(q.level!==level){ignored++;continue;}
   /* multi-op-sync-v2 */ if((q.type==='mental'||q.type==='missing_digit')&&q.op&&q.op!=='+'){const mc=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);if(mc){const opEl=q.type==='mental'?[...mc.children].find(el=>el.tagName==='B'&&el.textContent.trim()==='+'):mc.querySelector('.ml-vert-row.rule .operator');if(opEl)opEl.textContent=String(q.op).trim();}}
+  if(q.type==='missing_digit')uxEnhancePuzzleScratchpad_(screen,q);
   if(!q.visualContract){ignored++;continue;}
   const card=[...screen.querySelectorAll('#mlContent [data-ml-q-card]')].find(el=>el.dataset.mlQCard===q.id);
   if(!card){denied++;continue;}
