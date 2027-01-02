@@ -785,6 +785,70 @@ function uxEnhancePuzzleScratchpad_(screen,q){
  else puzzleEl.appendChild(row);
  return true;
 }
+/* kl-hk2-ui-readiness-v1 */
+function uxPolishLegacyAndHk2_(screen,data,level){
+ if(!screen||!data||!Array.isArray(data.questions))return 0;
+ const doc=screen.ownerDocument||(typeof document!=='undefined'?document:null);
+ if(!doc||typeof screen.querySelectorAll!=='function')return 0;
+ const qs=data.questions.filter(q=>!level||q.level===level);
+ let touched=0;
+ if(!screen._klOpNormBound&&typeof screen.addEventListener==='function'){
+  screen._klOpNormBound=true;
+  screen.addEventListener('click',ev=>{
+   const btn=ev&&ev.target&&ev.target.closest?ev.target.closest('[data-ml-key]'):null;
+   if(!btn)return;
+   const k=String(btn.getAttribute('data-ml-key')||'');
+   if(k!=='×'&&k!=='÷')return;
+   const mapped=(k==='×')?'×':':';
+   const active=doc.activeElement;
+   const target=(active&&active.matches&&active.matches('[data-ml-field$=":op"]'))?active:null;
+   if(target){
+    setTimeout(()=>{if(target.value==='*'||target.value==='/'){target.value=mapped;if(typeof Event==='function')target.dispatchEvent(new Event('input',{bubbles:true}));}},0);
+   }
+  },true);
+ }
+ const cards=[...screen.querySelectorAll('#mlContent [data-ml-q-card], [data-ml-q-card]')];
+ for(let idx=0;idx<qs.length;idx++){
+  const q=qs[idx];
+  const card=cards.find(el=>el&&el.dataset&&el.dataset.mlQCard===q.id);
+  if(!card)continue;
+  if(q.type==='word_problem'||q.type==='mental'){
+   const fields=[...card.querySelectorAll('[data-ml-field]')];
+   for(const f of fields){
+    const key=String(f.getAttribute('data-ml-field')||'');
+    if(key.endsWith(':n1')||key.endsWith(':n2')){if(Number(f.maxLength)<3){f.maxLength=3;f.setAttribute('maxlength','3');touched++;}}
+    else if(key.endsWith(':sum')||key.endsWith(':answer')){if(Number(f.maxLength)<4){f.maxLength=4;f.setAttribute('maxlength','4');touched++;}}
+   }
+  }
+  if(q.type==='mental'&&!card.querySelector('.kl-mental-badge')&&typeof doc.createElement==='function'){
+   const badge=doc.createElement('span');
+   badge.className='kl-mental-badge';
+   badge.textContent=String(idx+1);
+   card.insertBefore(badge,card.firstChild);
+   touched++;
+  }
+  if(q.type==='vertical'){
+   const numRows=[...card.querySelectorAll('.ml-vert-row.numbers')];
+   for(const row of numRows){
+    const bs=[...row.querySelectorAll('b')];
+    for(let bi=0;bi<bs.length-1;bi++){
+     if(bs[bi].textContent.trim()==='0'){bs[bi].textContent='';touched++;}
+     else break;
+    }
+   }
+   const n1=Number(q.n1),n2=Number(q.n2);
+   if(isFinite(n1)&&isFinite(n2)&&((n1%10)+(n2%10))<10){
+    const note=card.querySelector('.ml-vert-note');
+    if(note&&!note.dataset.klNoCarryNote){
+     note.dataset.klNoCarryNote='1';
+     note.textContent='ĐV → Chục (không nhớ: điền 0)';
+     touched++;
+    }
+   }
+  }
+ }
+ return touched;
+}
 function mountLesson(data,screen,level){
  cleanup();
  if(screen)screen._d1ActiveHost=null;
@@ -829,6 +893,7 @@ function mountLesson(data,screen,level){
   }
  }
  uxApplyScreenEnhancements_(screen,level);
+ uxPolishLegacyAndHk2_(screen,data,level);
  return {ok:true,lessonId:data.lesson.id,mapped,ignored,denied,
   noClientGrading:true,assetLibraryCount:root.BE_HOC_ASSETS_288?.count||0};
 }
